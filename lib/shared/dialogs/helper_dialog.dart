@@ -9,7 +9,7 @@ class HelperDialog {
       context: context,
       builder: (BuildContext context) {
         return CustomAlertDialog(
-          title: context.l10n.loginWithBiometric,
+          title: context.l10n.english,
           description: context.l10n.english,
           onConfirm: () =>
               AppSettings.openAppSettings(type: AppSettingsType.security),
