@@ -98,48 +98,6 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
-  /// No description provided for @welcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome'**
-  String get welcome;
-
-  /// No description provided for @loginWithBiometric.
-  ///
-  /// In en, this message translates to:
-  /// **'Login with biometric'**
-  String get loginWithBiometric;
-
-  /// No description provided for @notReceivedOTP.
-  ///
-  /// In en, this message translates to:
-  /// **'Not received OTP?'**
-  String get notReceivedOTP;
-
-  /// No description provided for @successfullyResetMPIN.
-  ///
-  /// In en, this message translates to:
-  /// **'Successfully reset MPIN'**
-  String get successfullyResetMPIN;
-
-  /// No description provided for @successfullySendOTP.
-  ///
-  /// In en, this message translates to:
-  /// **'Successfully send OTP'**
-  String get successfullySendOTP;
-
-  /// No description provided for @enterYourADIDToResetYourMPIN.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your AD ID to reset your MPIN'**
-  String get enterYourADIDToResetYourMPIN;
-
-  /// No description provided for @biometricIsDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Biometric is disabled !'**
-  String get biometricIsDisabled;
-
   /// No description provided for @english.
   ///
   /// In en, this message translates to:
@@ -151,6 +109,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'اللغة العربية'**
   String get arabic;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'search'**
+  String get search;
 }
 
 class _AppLocalizationsDelegate
