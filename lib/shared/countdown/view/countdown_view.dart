@@ -71,8 +71,8 @@ class _CountdownDisplay extends StatelessWidget {
               state.maybeWhen(
                 running: timerCubit.formatDuration,
                 paused: timerCubit.formatDuration,
-                completed: () => context.l10n.notReceivedOTP,
-                orElse: () => context.l10n.notReceivedOTP,
+                completed: () => context.l10n.english,
+                orElse: () => context.l10n.english,
               ),
               textAlign: TextAlign.center,
               style: context.labelSmall?.copyWith(
