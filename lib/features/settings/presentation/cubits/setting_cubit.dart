@@ -1,0 +1,47 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/settings/domain/use_cases/sign_out_use_case.dart';
+import 'package:hr_wazen/features/settings/domain/use_cases/un_register_push_notifications_use_case.dart';
+import 'package:hr_wazen/features/settings/presentation/cubits/setting_state.dart';
+import 'package:injectable/injectable.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+
+@injectable
+class SettingCubit extends Cubit<SettingState> {
+  SettingCubit(
+    this.localStorage,
+    this.packageInfo,
+    this.deviceInfoService,
+    this.signOutUseCase,
+    this.unRegisterPushNotificationsUseCase,
+  ) : super(const SettingState.initial());
+
+  final LocalStorage localStorage;
+  final PackageInfo packageInfo;
+  final DeviceInfoService deviceInfoService;
+  final SignOutUseCase signOutUseCase;
+
+  final UnRegisterPushNotificationsUseCase unRegisterPushNotificationsUseCase;
+
+  Future<void> logout() async {
+    emit(const SettingState.loading());
+    final response = await signOutUseCase.execute();
+    response.fold((failure) => emit(SettingState.logoutError(failure)), (
+      _,
+    ) async {
+      await localStorage.logout();
+      emit(const SettingState.navigateToSplash());
+    });
+  }
+
+  Future<String> _getDeviceToken() async {
+    // TODO: Replace with actual Firebase messaging logic
+    return 'fetchPushNotificationToken()';
+  }
+
+  @override
+  void emit(SettingState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
+}

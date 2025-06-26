@@ -1,0 +1,32 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/home/home.dart';
+import 'package:hr_wazen/features/language/language.dart';
+import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
+import 'package:hr_wazen/features/splash/splash.dart';
+import 'package:hr_wazen/shared/shared.dart';
+import 'package:injectable/injectable.dart';
+
+part 'app_router.gr.dart';
+
+@Singleton()
+@AutoRouterConfig()
+class AppRouter extends RootStackRouter {
+  @override
+  RouteType get defaultRouteType => const RouteType.adaptive();
+
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
+    AutoRoute(
+      path: RoutePaths.language,
+      page: LanguageRoute.page,
+      initial: true,
+    ),
+  ];
+
+  @override
+  late final List<AutoRouteGuard> guards = [getIt.get<AuthGuard>()];
+}

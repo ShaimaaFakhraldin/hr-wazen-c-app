@@ -1,0 +1,21 @@
+//GENERATED BARREL FILE
+export './constants/app_borders.dart';
+export './constants/app_colors.dart';
+export './constants/app_constants.dart';
+export './constants/app_dimens.dart';
+export './constants/app_fonts.dart';
+export './constants/route_paths.dart';
+export './env/base/app_client_config.dart';
+export './env/base/app_environment.dart';
+export './env/base/build_config.dart';
+export './env/dev/dev_app_module.dart';
+export './env/dev/dev_build_config.dart';
+export './env/dev/dev_client_config.dart';
+export './env/mock/mock_app_module.dart';
+export './env/mock/mock_build_config.dart';
+export './env/mock/mock_client_config.dart';
+export './env/production/production_app_module.dart';
+export './env/production/production_build_config.dart';
+export './env/production/production_client_config.dart';
+export './routes/app_router.dart';
+export './routes/auth_guard.dart';
