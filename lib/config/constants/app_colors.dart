@@ -76,4 +76,11 @@ class AppColors {
   static const Color chineseBronze = Color(0xFFCC842A);
   static const Color shadowBlue = Color(0xFF7e8da6);
   static const Color rainbow = Color(0xFF163B6E);
+
+  /// primary Color
+  static const Color primary = Color(0xFF2DD4BF);
+
+
+  ///app bar colors #E4E4FA
+  static const Color notificationBorder = Color(0xE4E4FA);
 }
