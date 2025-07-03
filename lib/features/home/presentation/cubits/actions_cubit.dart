@@ -1,15 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/home/domain/enums/action_types_enums.dart';
-import 'package:hr_wazen/features/home/presentation/cubits/actions_state.dart';
+import 'package:hr_wazen/features/home/home.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class ActionsCubit extends Cubit<ActionsState> {
-  ActionsCubit({required this.localStorage})
+  ActionsCubit(this.getDashboardFeedsUseCase, {required this.localStorage})
     : super(const ActionsState.initial());
 
   LocalStorage localStorage;
+  final GetDashboardFeedsUseCase getDashboardFeedsUseCase;
 
   List<ActionsTypes> actions = [];
 
@@ -62,6 +62,15 @@ class ActionsCubit extends Cubit<ActionsState> {
     saveSelectionActions(newOrder);
     emit(ActionsState.onSavedActions(actions));
     emit(const ActionsState.initial());
+  }
+
+  loadData() async {
+    final response = await getDashboardFeedsUseCase.execute(
+      dashboardRequest: DashboardFeedsRequest.fromJson({}),
+    );
+    response.fold((_) {}, (_) {
+      emit(state);
+    });
   }
 
   @override
