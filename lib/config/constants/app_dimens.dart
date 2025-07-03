@@ -1,9 +1,20 @@
+import 'package:flutter/cupertino.dart';
+
 /// A collection of application-wide dimension constants.
 ///
 /// These dimensions provide a standardized sizing system across the app,
 /// ensuring consistency in spacing, sizing, and layout.
 class AppDimens {
   AppDimens._();
+
+  /// screen height
+  static double screenHeight(BuildContext context){
+    return MediaQuery.of(context).size.height;
+  }
+  /// screen height
+  static double screenWidth(BuildContext context){
+    return MediaQuery.of(context).size.width;
+  }
 
   /// Smallest spacing unit (4)
   static const double x6s = 4;
@@ -49,6 +60,7 @@ class AppDimens {
 
   /// Active border width for moon borders
   static const double activeBorderWidth = 1.5;
+  static const double smallBorderWidth = 1;
   static const double horizontalContentPadding = 26;
   static const double buttonPadding = 14;
   static const double highSettingRow = 60;
@@ -58,4 +70,13 @@ class AppDimens {
   static const double spaceSmall10 = 10;
   static const double spaceSmall20 = 20;
   static const double settingImageSize = 25;
+
+  ///appBarDimensions
+  static const double fontSize16 = 16;
+  static const double fontSize18 = 18;
+  static const double padding20 = 20;
+  static const double padding40 = 40;
+  static const double padding10 = 10;
+  static const double alpha35 = 0.35;
+
 }
