@@ -6,10 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CustomActionAppBarWidget extends StatefulWidget {
- // const CustomActionAppBarWidget({super.key, required this.number, required this.unit, required this.label});
-  // final String number;
-  // final String unit;
-  // final String label;
   const CustomActionAppBarWidget({super.key, required this.statistics,});
   final List<Map<String, String>> statistics;
 
@@ -50,35 +46,6 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
     );
   }
 
-  // Widget _buildStatics() {
-  //   return Column(
-  //     mainAxisSize: MainAxisSize.min,
-  //     children: [
-  //       Row(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         textBaseline: TextBaseline.alphabetic,
-  //         children: [
-  //           Text(widget.number, style: const TextStyle(
-  //             fontSize: AppDimens.x3s,
-  //             color: Colors.white,
-  //             fontWeight: FontWeight.bold,
-  //           )),
-  //           const SizedBox(width: 4),
-  //           Text(widget.unit,
-  //               textAlign: TextAlign.left,
-  //               style: const TextStyle(
-  //                 fontSize: AppDimens.x4s,
-  //                 color: Colors.white,
-  //               )),
-  //         ],
-  //       ),
-  //       Text(widget.label, style: const TextStyle(
-  //         fontSize: AppDimens.x4s,
-  //         color: Colors.white,
-  //       )),
-  //     ],
-  //   );
-  // }
   List<Widget> _buildDynamicStatistics() {
     List<Widget> widgets = [];
 
