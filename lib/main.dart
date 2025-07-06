@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
+import 'package:hr_wazen/features/requests/presentation/widgets/approval_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/widgets/app_text.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 
 void main() {
@@ -9,16 +13,12 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(),
+      home: MyHomePage(),
     );
   }
 }
@@ -31,13 +31,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,25 +39,50 @@ class _MyHomePageState extends State<MyHomePage> {
         context: context,
         name: 'Elasaby', //the name should get from Shared Preferences
         job: 'Mobile Developer', //the job should get from Shared Preferences
-        image: Assets.images.avatar.path, // the image should get from Shared Preferences
+        // the image should get from Shared Preferences
+        image: Assets.images.avatar.path,
       ),
-      body: Center(
+      body: Container(
+        height: AppDimens.screenHeight(context),
+        width: AppDimens.screenWidth(context),
+        color: AppColors.supportiveLight,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimens.padding20,
+          vertical: AppDimens.padding10,
+        ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+            AppText(
+              title: 'Approval Requests',
+              fontSize: AppDimens.fontSize18,
+              fontWeight: FontWeight.bold,
             ),
+            const SizedBox(height: AppDimens.padding10,),
+            const ApprovalWidget(title: 'نقل مشروع X إلي فريق الدعم',),
+            const SizedBox(height: AppDimens.padding20,),
+            AppText(
+              title: 'Accepted Requests',
+              fontSize: AppDimens.fontSize18,
+              fontWeight: FontWeight.bold,
+            ),
+            const SizedBox(height: AppDimens.padding10,),
+             AcceptedDeclinedRequestsWidget(
+              title: 'زيادة مرتب',
+              image: Assets.images.acceptCircle.path,),
+            const SizedBox(height: AppDimens.padding20,),
+            AppText(
+              title: 'Declined Requests',
+              fontSize: AppDimens.fontSize18,
+              fontWeight: FontWeight.bold,
+            ),
+            const SizedBox(height: AppDimens.padding10,),
+            AcceptedDeclinedRequestsWidget(
+              title: 'زيادة مرتب',
+              image: Assets.images.declinedCircle.path,),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
