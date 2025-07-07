@@ -31,15 +31,15 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
               SafeArea(
                 child: Center(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical:16),
+                    padding: const EdgeInsets.symmetric(horizontal: AppDimens.x2s, vertical:AppDimens.x3s),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(24),
+                          padding: const EdgeInsets.all(AppDimens.x2s),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(AppDimens.x3s),
                           ),
                           child: Form(
                             key: formKey,
@@ -50,7 +50,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                   Assets.images.logoArabic.path,
                                   fit: BoxFit.contain,
                                 ),
-                                const SizedBox(height: 16),
+                                const SizedBox(height: AppDimens.x3s),
                                 AppText(
                                   title:  'Welcome to Wazen',
                                   textAlign: TextAlign.center,
@@ -59,16 +59,15 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                   color: AppColors.primary,
                                 ),
 
-                                const SizedBox(height: 24),
+                                const SizedBox(height: AppDimens.x2s),
                                 AppText(
                                   title: 'Email',
-                                  //textAlign: TextAlign.right,
                                   fontSize: AppDimens.x4s,
                                   fontWeight: FontWeight.w500,
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: AppDimens.x5s),
                                 emailField(),
-                                const SizedBox(height: 16),
+                                const SizedBox(height: AppDimens.x3s),
                                 AppText(
                                   title: 'password',
                                   style: const TextStyle(
@@ -77,32 +76,18 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       fontStyle: FontStyle.normal,
                                       fontSize: 15),
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: AppDimens.x5s),
                                 passwordField(),
-                                const SizedBox(height: 12),
+                                const SizedBox(height: AppDimens.x4s),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Row(
-                                      children: [
-                                        Checkbox(value: false, onChanged: (_) {}),
-                                        const Text('Remember me'),
-                                      ],
-                                    ),
-                                    TextButton(
-                                      onPressed: () {},
-                                      child: const Text(
-                                        'Forget Password ?',
-                                        style: TextStyle(
-                                          color: Color(0xFF00CDBE),
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
+                                    rememberMe(),
+                                    forgetPasswordTxt()
                                   ],
                                 ),
 
-                                const SizedBox(height: 20),
+                                const SizedBox(height: AppDimens.padding20),
                                 loginButton()
                               ],
                             ),
@@ -139,10 +124,10 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       return BlocBuilder<LoginCubit, LoginState>(
         builder: (context, state) {
           return appTextField(
-            hint: 'enter_your_password',
+            hint: 'Enter your password',
             maxLines: 1,
             floatingLabelBehavior: FloatingLabelBehavior.always,
-            paddingIcon: 13,
+            paddingIcon: AppDimens.x4s,
             obscureText: state.isPasswordHidden,
             controller: passwordController,
             obscuringCharacter: '*',
@@ -150,14 +135,14 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                 passwordController.text, 'password'),
             focusNode: passwordFocusNode,
             endSuffix: state.isPasswordHidden
-                ? const Icon(Icons.remove_red_eye_outlined, size: 19)
+                ? const Icon(Icons.remove_red_eye_outlined, size:AppDimens.padding20)
                 : const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                FaIcon(FontAwesomeIcons.eyeSlash, size: 15),
+                FaIcon(FontAwesomeIcons.eyeSlash, size:AppDimens.x3s),
               ],
             ),
-            onSuffixTap: () => getIt<LoginCubit>()..togglePasswordVisibility(),
+            onSuffixTap: () => context.read<LoginCubit>().togglePasswordVisibility(),
             onTap: () {},
           );
         },
@@ -183,4 +168,27 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
     if (formKey.currentState!.validate()) {
     }
   }
+  Widget rememberMe(){
+    return Row(
+      children: [
+        Checkbox(value: false, onChanged: (_) {}),
+        const Text('Remember me'),
+      ],
+    );
+  }
+  Widget forgetPasswordTxt() {
+    return Align(
+     // alignment: AlignmentDirectional.centerEnd,
+      child: GestureDetector(
+        onTap: () {
+        },
+        child: AppText(
+          title: 'Forget Password',
+          color: AppColors.primary,
+          fontSize: AppDimens.x4s,
+        ),
+      ),
+    );
+  }
+
 }
