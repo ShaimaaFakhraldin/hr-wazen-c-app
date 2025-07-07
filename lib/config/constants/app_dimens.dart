@@ -25,6 +25,9 @@ class AppDimens {
   /// Slightly larger small spacing unit (12)
   static const double x4s = 12;
 
+  /// Small standard spacing unit (15)
+  static const double x7s = 15;
+
   /// Small standard spacing unit (16)
   static const double x3s = 16;
 
