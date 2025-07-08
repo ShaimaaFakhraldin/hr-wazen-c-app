@@ -23,7 +23,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   @override
   void initState() {
     super.initState();
-    initializeDateFormatting('ar', null);
+    initializeDateFormatting('ar', null );
   }
 
   @override
