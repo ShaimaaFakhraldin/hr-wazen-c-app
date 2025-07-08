@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/events_widget.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/start_work_widget.dart';
 import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
 import 'package:hr_wazen/features/requests/presentation/widgets/approval_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -46,35 +48,86 @@ class _MyHomePageState extends State<MyHomePage> {
         height: AppDimens.screenHeight(context),
         width: AppDimens.screenWidth(context),
         color: AppColors.supportiveLight,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.padding20,
-          vertical: AppDimens.padding10,
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            AppText(
-              title: 'Approval Requests',
-              fontSize: AppDimens.fontSize18,
-              fontWeight: FontWeight.bold,
+            Container(
+              width: AppDimens.screenWidth(context),
+              height: AppDimens.screenHeight(context)*AppDimens.alpha1,
+              decoration: const BoxDecoration(
+                color: AppColors.primary,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  StartWorkWidget(
+                    title: 'Start Work',
+                    image: Assets.images.signInCircle.path,
+                  ),
+                  StartWorkWidget(
+                    title: 'Permission',
+                    image: Assets.images.flagAlt.path,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppDimens.padding10,),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.padding20,
+              ),
+              child: AppText(
+                title: 'Upcoming Events',
+                fontSize: AppDimens.fontSize18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: AppDimens.padding10,),
+            EventsWidget(
+              title: 'Online Meeting',
+              desc: 'Online Meeting with Mobile Team Developers',
+              image: Assets.images.screen.path,
+              date: '10 july 2025',
+              time: '10:30',
+            ),
+            const SizedBox(height: AppDimens.padding10,),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.padding20,
+              ),
+              child: AppText(
+                title: 'Approval Requests',
+                fontSize: AppDimens.fontSize18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: AppDimens.padding10,),
             const ApprovalWidget(title: 'نقل مشروع X إلي فريق الدعم',),
             const SizedBox(height: AppDimens.padding20,),
-            AppText(
-              title: 'Accepted Requests',
-              fontSize: AppDimens.fontSize18,
-              fontWeight: FontWeight.bold,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.padding20,
+              ),
+              child: AppText(
+                title: 'Accepted Requests',
+                fontSize: AppDimens.fontSize18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: AppDimens.padding10,),
              AcceptedDeclinedRequestsWidget(
               title: 'زيادة مرتب',
               image: Assets.images.acceptCircle.path,),
             const SizedBox(height: AppDimens.padding20,),
-            AppText(
-              title: 'Declined Requests',
-              fontSize: AppDimens.fontSize18,
-              fontWeight: FontWeight.bold,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.padding20,
+              ),
+              child: AppText(
+                title: 'Declined Requests',
+                fontSize: AppDimens.fontSize18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: AppDimens.padding10,),
             AcceptedDeclinedRequestsWidget(
