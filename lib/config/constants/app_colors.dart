@@ -80,10 +80,9 @@ class AppColors {
   /// primary Color
   static const Color primary = Color(0xFF2DD4BF);
 
-
   ///app bar colors #E4E4FA #03A5C5 #03A5C5
   static const Color notificationBorder = Color(0xE4E4FA);
-   //apptextField
+  //apptextField
   static const boxBorderGray2 = Color(0xFFEFEFEF);
   static const hintGray = Color(0xFF828181);
   static const error = Color(0xFFEB5A5A);
@@ -93,9 +92,5 @@ class AppColors {
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
 
-
-
-
-
-  static const Color blueSquare = Color.fromRGBO(3, 165, 197,1);
+  static const Color blueSquare = Color.fromRGBO(3, 165, 197, 1);
 }
