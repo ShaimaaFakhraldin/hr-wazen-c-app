@@ -83,5 +83,15 @@ class AppColors {
 
   ///app bar colors #E4E4FA #03A5C5 #03A5C5
   static const Color notificationBorder = Color(0xE4E4FA);
+   //apptextField
+  static const boxBorderGray2 = Color(0xFFEFEFEF);
+  static const hintGray = Color(0xFF828181);
+  static const error = Color(0xFFEB5A5A);
+  static const hide = Color(0x00000000);
+  static const grayTextTitle = Color(0xFFB5B5B5);
+
+
+
+
   static const Color blueSquare = Color.fromRGBO(3, 165, 197,1);
 }
