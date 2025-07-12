@@ -65,7 +65,7 @@ class Validation {
     required BuildContext context,
   }) {
     if (value == null || value.trim().isEmpty) {
-      return context.l10n.english;
+      return "email_field_is_required";
     }
 
     final emailRegExp = RegExp(
@@ -73,7 +73,7 @@ class Validation {
     );
 
     if (value.trim().isNotEmpty && !emailRegExp.hasMatch(value)) {
-      return context.l10n.english;
+      return "email_field_is_required";
     }
     return null;
   }
@@ -90,5 +90,12 @@ class Validation {
       fieldName: context.l10n.english,
       context: context,
     );
+  }
+
+  static String? validateEmpty(String? value, String textField) {
+    if (value == null || value.trim().isEmpty) {
+      return "$textField ${"field_is_required"}";
+    }
+    return null;
   }
 }
