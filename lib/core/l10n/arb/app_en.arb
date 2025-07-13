@@ -3,7 +3,14 @@
   "@@Login": "*****************************************************",
   "english": "English",
   "arabic": "اللغة العربية",
-  "search": "search"
-
-
+  "search": "search",
+  "@@HomeScreen":"*****************************************************",
+  "startWork":"Start Work",
+  "permission":"Permission",
+  "upComingEvents":"UpComing Events",
+  "@@common":"*****************************************************",
+  "approvalRequests":"Approval Requests",
+  "acceptedRequests":"Accepted Requests",
+  "declinedRequests":"Declined Requests",
+  "requestType":"Request Type"
 }

@@ -16,4 +16,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get search => 'search';
+
+  @override
+  String get startWork => 'بدء العمل';
+
+  @override
+  String get permission => 'طلب اذن';
+
+  @override
+  String get upComingEvents => 'الاحداث القادمة';
+
+  @override
+  String get approvalRequests => 'طلبات الموافقة';
+
+  @override
+  String get acceptedRequests => 'طلبات مقبولة';
+
+  @override
+  String get declinedRequests => 'طلبات مرفوضة';
+
+  @override
+  String get requestType => 'نوع الطلب';
 }
