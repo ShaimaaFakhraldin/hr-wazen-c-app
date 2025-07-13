@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/app_text.dart';
@@ -26,21 +27,27 @@ class ApprovalWidget extends StatelessWidget {
           ),
           child: Row(
             children: [
-              appImage(Assets.images.clock.path),
+              SvgPicture.asset(
+                Assets.images.clock.path,
+              ),
               const SizedBox(width: AppDimens.spaceSmall,),
               SizedBox(
                 width: AppDimens.screenWidth(context)*AppDimens.alpha5,
-                child: AppText(
-                  title: title,
-                  fontSize: AppDimens.fontSize18,
+                child: Text(title,
                   maxLines: 2,
-                  textOverflow: TextOverflow.ellipsis,
-                ),
+                  style: const TextStyle(
+                      fontSize: AppDimens.fontSize18,
+                      overflow: TextOverflow.ellipsis,
+                  ),),
               ),
               const Spacer(),
-              appImage(Assets.images.acceptSquare.path),
+              SvgPicture.asset(
+                Assets.images.acceptSquare.path,
+              ),
               const SizedBox(width: AppDimens.spaceSmall,),
-              appImage(Assets.images.declineSquare.path)
+              SvgPicture.asset(
+                Assets.images.declineSquare.path,
+              ),
             ],
           ),
         ),

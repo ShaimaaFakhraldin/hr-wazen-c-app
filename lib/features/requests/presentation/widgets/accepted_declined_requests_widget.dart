@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/shared/widgets/app_text.dart';
-import 'package:hr_wazen/shared/widgets/custom_image.dart';
 
 class AcceptedDeclinedRequestsWidget extends StatelessWidget {
-  const AcceptedDeclinedRequestsWidget({required this.title,required this.image, super.key});
+  const AcceptedDeclinedRequestsWidget({
+    required this.title,
+    required this.image,
+    super.key});
   final String title;
   final String image;
 
@@ -34,23 +36,25 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    AppText(
-                      title: 'Request Type',
-                      fontSize: AppDimens.fontSize18,
-                      maxLines: 2,
-                      textOverflow: TextOverflow.ellipsis,
-                    ),
-                    AppText(
-                      title: title,
-                      fontSize: AppDimens.fontSize18,
+                    const Text('Request Type',
                       maxLines: 1,
-                      textOverflow: TextOverflow.ellipsis,
-                    ),
+                      style: TextStyle(
+                          fontSize: AppDimens.fontSize18,
+                          overflow: TextOverflow.ellipsis
+                      ),),
+                    Text(title,
+                      maxLines: 1,
+                      style: const TextStyle(
+                          fontSize: AppDimens.fontSize18,
+                          overflow: TextOverflow.ellipsis
+                      ),),
                   ],
                 ),
               ),
               const Spacer(),
-              appImage(image),
+              SvgPicture.asset(
+                image,
+              ),
             ],
           ),
         ),

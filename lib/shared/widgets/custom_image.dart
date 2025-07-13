@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
-import '../../gen/assets.gen.dart';
+
+import 'package:hr_wazen/gen/assets.gen.dart';
 
 Widget appImage(String image,
     {double? height,
@@ -20,7 +20,7 @@ Widget appImage(String image,
       width: width,
       fit: scale,
     );
-  } else if (image.endsWith("svg")) {
+  } else if (image.endsWith('svg')) {
     return SvgPicture.asset(
       image,
       height: height,
@@ -28,7 +28,7 @@ Widget appImage(String image,
       fit: scale,
       color: color,
     );
-  } else if (image.startsWith("http")) {
+  } else if (image.startsWith('http')) {
     return CachedNetworkImage(
       imageUrl: image,
       height: height,

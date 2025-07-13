@@ -1,21 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/shared/widgets/app_text.dart';
+import 'package:hr_wazen/features/home/data/models/events_data.dart';
 import 'package:hr_wazen/shared/widgets/custom_image.dart';
 
 class EventsWidget extends StatelessWidget {
   const EventsWidget({
-    required this.title,
-    required this.desc,
-    required this.image,
-    required this.date,
-    required this.time,
+    required this.eventsData,
     super.key,});
-  final String title;
-  final String desc;
-  final String image;
-  final String date;
-  final String time;
+  final EventsData eventsData;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +44,11 @@ class EventsWidget extends StatelessWidget {
                     end: Alignment.topRight,
                   ),
                 ),
-                child: Center(child: appImage(image)),
+                child: Center(
+                  child: SvgPicture.asset(
+                  eventsData.image,
+                ),
+                )
               ),
               const SizedBox(width: AppDimens.spaceSmall,),
               Expanded(
@@ -62,50 +59,50 @@ class EventsWidget extends StatelessWidget {
                       children: [
                         SizedBox(
                           width:AppDimens.screenWidth(context)*AppDimens.alpha4,
-                          child: AppText(
-                            title: title,
-                            fontSize: AppDimens.fontSize16,
-                            maxLines: 1,
-                            textOverflow: TextOverflow.ellipsis,
-                          ),
+                          child: Text(eventsData.title,
+                            maxLines:1,
+                            style: const TextStyle(
+                              fontSize: AppDimens.fontSize16,
+                              overflow: TextOverflow.ellipsis,
+                            ),),
                         ),
                         const Spacer(),
                         SizedBox(
                           width: AppDimens.screenWidth(context)*AppDimens.alpha25,
-                          child: AppText(
-                            title: date,
-                            fontSize: AppDimens.fontSize16,
-                            maxLines: 1,
-                            textOverflow: TextOverflow.ellipsis,
-                          ),
+                          child: Text(eventsData.date,
+                            maxLines:1,
+                            style: const TextStyle(
+                              fontSize: AppDimens.fontSize16,
+                              overflow: TextOverflow.ellipsis,
+                            ),),
                         ),
                       ],
                     ),
                     SizedBox(
                       width: AppDimens.screenWidth(context)*AppDimens.alpha6,
-                      child: AppText(
-                        title: desc,
-                        fontSize: AppDimens.fontSize14,
-                        maxLines: 2,
-                        textOverflow: TextOverflow.ellipsis,
-                      ),
+                      child: Text(eventsData.desc,
+                        maxLines:2,
+                        style: const TextStyle(
+                            fontSize: AppDimens.fontSize14,
+                            overflow: TextOverflow.ellipsis,
+                        ),),
                     ),
                     Row(
                       children: [
-                        AppText(
-                          title: 'Start at : ',
-                          fontSize: AppDimens.fontSize14,
-                          textOverflow: TextOverflow.ellipsis,
-                          color: AppColors.primaryTextDark.withValues(
-                            alpha: AppDimens.alpha6,
-                          ),
-                        ),
-                        AppText(
-                          title: time,
-                          fontSize: AppDimens.fontSize14,
-                          textOverflow: TextOverflow.ellipsis,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        Text('Start at : ',
+                          style: TextStyle(
+                              fontSize: AppDimens.fontSize14,
+                              color: AppColors.primaryTextDark.withValues(
+                                alpha: AppDimens.alpha6,
+                              ),
+                              overflow: TextOverflow.ellipsis
+                          ),),
+                        Text(eventsData.time,
+                          style: const TextStyle(
+                              fontSize: AppDimens.fontSize14,
+                              overflow: TextOverflow.ellipsis,
+                            fontWeight: FontWeight.bold
+                          ),),
                       ],
                     ),
                   ],
