@@ -71,6 +71,7 @@ dependencies:
   pdfx: "2.7.0"
   fl_chart: 0.69.2
   table_calendar: ^3.2.0
+  step_progress_indicator: ^1.0.2
 
 
 dependency_overrides:

@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "@@Login": "*****************************************************",
+  "welcomMsg":"Welcome to Wazen",
   "english": "English",
   "arabic": "اللغة العربية",
   "search": "search"

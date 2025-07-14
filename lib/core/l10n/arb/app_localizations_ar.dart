@@ -9,6 +9,9 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get welcomMsg => 'مرحبا بك في وازن';
+
+  @override
   String get english => 'English';
 
   @override

@@ -1,0 +1,108 @@
+part of 'reports_scene.dart';
+class ReportsSceneContent extends StatefulWidget {
+  const ReportsSceneContent({super.key});
+
+  @override
+  State<ReportsSceneContent> createState() => _ReportsSceneContentState();
+}
+
+class _ReportsSceneContentState extends State<ReportsSceneContent> {
+  String selectedDashboardItem = 'الحضور';
+  @override
+  Widget build(BuildContext context) {
+    return  Scaffold(
+      backgroundColor:AppColors.primary,
+      appBar: customAppbar(
+        context: context,
+        name: 'Elasaby', //the name should get from Shared Preferences
+        job: 'Mobile Developer', //the job should get from Shared Preferences
+        image: Assets.images.avatar.path, // the image should get from Shared Preferences
+      ),
+    body: Column(
+      children: [
+        Expanded(
+          child: GridView.count(
+            padding: const EdgeInsets.all(16),
+            crossAxisCount: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            children: const [
+              'الإجازات',
+              'الأذونات',
+              'الحضور',
+              'الملفات',
+              'الوقت الإضافي',
+              'المالية',
+            ].map((title) {
+              return DashboardItem(
+                title: title,
+                isSelected: selectedDashboardItem == title,
+                onTap: () {
+                  setState(() {
+                    selectedDashboardItem = title;
+                  });
+                },
+              );
+            }).toList(),
+          ),
+        ),
+        Expanded(
+          flex: 2,
+          child: Column(
+            children: [
+              const SizedBox(height: 24),
+              Center(
+                child: Container(
+                  height: 6,
+                  width: 55,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 28,vertical: 10),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(32),
+                      topRight: Radius.circular(32),
+                    ),
+                  ),
+
+                  child: _buildBottomContent(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),);
+  }
+
+Widget _buildBottomContent() {
+  switch (selectedDashboardItem) {
+    case 'الحضور':
+      return const AttendanceDetailsScreen();
+    case 'الإجازات':
+      return const HolidaysWidget();
+    case 'الملفات':
+      return const Center(child: Text('تفاصيل الملفات'));
+    case 'المالية':
+      return const Center(child: Text('المالية'));
+    case 'الوقت الإضافي':
+      return const Center(child: Text('الوقت الإضافي'));
+    case 'الأذونات':
+      return const PermissionsWidget();
+    default:
+      return const Center(child: Text('يرجى اختيار عنصر'));
+  }
+}
+}
+
+
+
