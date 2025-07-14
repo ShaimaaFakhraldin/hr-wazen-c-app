@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 
+
 class BoardingPageIndicator extends StatelessWidget {
 
   const BoardingPageIndicator({
@@ -28,3 +29,5 @@ class BoardingPageIndicator extends StatelessWidget {
     );
   }
 }
+
+

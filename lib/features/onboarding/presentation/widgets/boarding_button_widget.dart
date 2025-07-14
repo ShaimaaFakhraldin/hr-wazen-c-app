@@ -1,7 +1,9 @@
+import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
-import 'package:hr_wazen/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class BoardingPageButton extends StatelessWidget {
 
@@ -27,7 +29,6 @@ class BoardingPageButton extends StatelessWidget {
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
             );
-            context.read<OnboardingCubit>().setCurrentPage(currentPage + 1);
           }
         },
         style: ElevatedButton.styleFrom(
@@ -38,10 +39,14 @@ class BoardingPageButton extends StatelessWidget {
           backgroundColor: AppColors.primary,
         ),
         child: Text(
-          currentPage == pagesLength - 1 ? 'Get Started' : 'Next',
+          currentPage == pagesLength - 1 ? context.l10n.start : context.l10n.next,
           style: const TextStyle(color: Colors.white),
         ),
       ),
     );
   }
 }
+
+
+
+
