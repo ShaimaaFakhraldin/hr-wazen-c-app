@@ -26,10 +26,10 @@ class DevClientConfig extends AppClientConfig {
           responseHeader: true,
         ),
       ConnectivityInterceptor(),
-      DefaultInterceptor(),
-      AuthInterceptor(),
-      ErrorInterceptor(),
-      DummyInterceptor(),
+      // DefaultInterceptor(),
+      // AuthInterceptor(),
+      // ErrorInterceptor(),
+      // DummyInterceptor(),
     ];
   }
 }

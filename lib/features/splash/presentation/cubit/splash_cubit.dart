@@ -17,6 +17,7 @@ class SplashCubit extends Cubit<SplashState> {
     emit(const SplashState.loading());
     final os = Platform.operatingSystem;
     final response = await fetchAppVersionUseCase.execute(os);
+
     await response.fold((failure) async => emit(SplashState.error(failure)), (
       appVersionModel,
     ) async {

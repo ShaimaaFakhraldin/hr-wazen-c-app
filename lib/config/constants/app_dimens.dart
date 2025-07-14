@@ -25,8 +25,14 @@ class AppDimens {
   /// Slightly larger small spacing unit (12)
   static const double x4s = 12;
 
+  /// Small standard spacing unit (15)
+  static const double x7s = 15;
+
   /// Small standard spacing unit (16)
   static const double x3s = 16;
+
+  /// Small standard spacing unit (16)
+  static const double x8s = 18;
 
   /// Medium-small spacing unit (24)
   static const double x2s = 24;
@@ -93,5 +99,58 @@ class AppDimens {
   static const double alpha55 = 0.55;
   static const double alpha6 = 0.6;
 
+  // Padding and Margins
+  static const double paddingXS = 4.0;
+  static const double paddingS = 8.0;
+  static const double paddingM = 12.0;
+  static const double paddingL = 16.0;
+  static const double paddingXL = 20.0;
+  static const double paddingXXL = 24.0;
+  static const double paddingXXXL = 32.0;
 
+  // Border Radius
+  static const double radiusS = 6.0;
+  static const double radiusM = 8.0;
+  static const double radiusL = 12.0;
+  static const double radiusXL = 16.0;
+  static const double radiusXXL = 20.0;
+
+  // Elevation
+  static const double elevationS = 1.0;
+  static const double elevationM = 2.0;
+  static const double elevationL = 4.0;
+  static const double elevationXL = 8.0;
+
+  // Icon Sizes
+  static const double iconXS = 12.0;
+  static const double iconS = 16.0;
+  static const double iconM = 20.0;
+  static const double iconL = 24.0;
+  static const double iconXL = 28.0;
+  static const double iconXXL = 32.0;
+
+  // Font Sizes
+  static const double fontXS = 10.0;
+  static const double fontS = 12.0;
+  static const double fontM = 14.0;
+  static const double fontL = 16.0;
+  static const double fontXL = 18.0;
+  static const double fontXXL = 20.0;
+  static const double fontXXXL = 24.0;
+
+  // Component Heights
+  static const double buttonHeight = 48.0;
+  static const double inputHeight = 48.0;
+  static const double cardMinHeight = 80.0;
+  static const double appBarHeight = 56.0;
+  static const double fabSize = 56.0;
+
+  // Spacing
+  static const double spaceXS = 2.0;
+  static const double spaceS = 4.0;
+  static const double spaceM = 8.0;
+  static const double spaceL = 12.0;
+  static const double spaceXL = 16.0;
+  static const double spaceXXL = 20.0;
+  static const double spaceXXXL = 24.0;
 }

@@ -80,8 +80,75 @@ class AppColors {
   /// primary Color
   static const Color primary = Color(0xFF2DD4BF);
 
+  ///app bar colors #E4E4FA
+  static const Color notificationBorder = Color(0xE4E4FA);
+  // Primary Colors
+  static const Color primaryColor = Color(0xFF0267B3);
+  static const Color secondaryAccent = Color(0xFF0C7CD1);
+
+  // Status Colors
+  static const Color successGreen = Color(0xFF4CAF50);
+  static const Color warningOrange = Color(0xFFFF9800);
+  static const Color errorRed = Color(0xFFF44336);
+
+  // Background Colors
+  static const Color grayBackground = Color(0xFFF5F5F5);
+  static const Color cardSurface = Color(0xFFFFFFFF);
+
+  // Text Colors
+  static const Color textDarkGray = Color(0xFF212121);
+  static const Color dividerLightGray = Color(0xFFE0E0E0);
+
+  // FAB Color
+  static const Color fabAccent = Color(0xFF1788DE);
+
+  // Task Status Colors
+  static const Color pendingColor = warningOrange;
+  static const Color inProgressColor = secondaryAccent;
+  static const Color doneColor = successGreen;
+
+  // Additional UI Colors
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
+  static const Color transparent = Colors.transparent;
+  static const Color kPrimaryColor = Color(0xFF26A69A);
+  static const Color kBackgroundColor = Color(0xFFF5F5F5);
+  static const Color kCardBackgroundColor = Color(0xFFFFFFFF);
+  static const Color kLightGreenBackgroundColor = Color(0xFFE0F2F1);
+  static const Color kDarkTextColor = Color(0xFF333333);
+  static const Color kMediumTextColor = Color(0xFF666666);
+  static const Color kLightTextColor = Color(0xFF999999);
+  static const Color kRedTextColor = Color(0xFFE57373);
+  static const Color kBorderColor = Color(0xFFE0E0E0);
+  static const Color kIconColor = Color(0xFF757575);
+  static const Color kDownloadIconColor = Color(0xFF26A69A);
+  static const Color kEditIconColor = Color(0xFF4CAF50);
+  static const Color kDeleteIconColor = Color(0xFFF44336);
+  static const Color kStatusInProgressColor = Color(0xFFFFA726);
+  static const Color kStatusApprovedColor = Color(0xFF66BB6A);
+  static const Color kStatusRejectedColor = Color(0xFFEF5350);
+  static const Color kCardShadowColor = Color(0x1A000000);
+  static const Color kDividerColor = Color(0xFFEEEEEE);
+  static const Color kChipBackgroundColor = Color(0xFFE0F2F1);
+  static const Color kChipTextColor = Color(0xFF26A69A);
+  static const Color kDateIconColor = Color(0xFF757575);
+  static const Color kAttachmentIconColor = Color(0xFF42A5F5);
+  static const Color kAttachmentTextColor = Color(0xFF424242);
+  static const Color kAttachmentSizeColor = Color(0xFF757575);
+  static const Color kCommentBackgroundColor = Color(0xFFF5F5F5);
+  static const Color kCommentDateColor = Color(0xFF9E9E9E);
+  static const Color kSendButtonColor = Color(0xFF26A69A);
+  static const Color kInputHintColor = Color(0xFFBDBDBD);
+  //apptextField
+  static const boxBorderGray2 = Color(0xFFEFEFEF);
+  static const hintGray = Color(0xFF828181);
+  static const error = Color(0xFFEB5A5A);
+  static const hide = Color(0x00000000);
+  static const grayTextTitle = Color(0xFFB5B5B5);
+
+  //onboarding indicator
+  static const indicatorColor = Color(0xFF939393);
 
 
-  static const Color notificationBorder = Color(0xFFE4E4FA);
   static const Color blueSquare = Color(0xFF03A5C5);
 }

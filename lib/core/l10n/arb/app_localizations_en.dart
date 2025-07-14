@@ -18,6 +18,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'search';
 
   @override
+  String get appTitle => 'Tasks';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get noTasksForDate => 'No tasks for this date';
+
+  @override
+  String get addTaskHint => 'Tap the + button to add a new task';
+
+  @override
+  String get addNewTask => 'Add New Task';
+
+  @override
+  String get addTaskDescription =>
+      'Add task functionality will be implemented here.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get description => 'Description:';
+
+  @override
+  String get time => 'Time:';
+
+  @override
+  String get status => 'Status:';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get filterTasks => 'Filter Tasks';
+
+  @override
+  String get sortTasks => 'Sort Tasks';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get searchFunctionality => 'Search functionality coming soon';
+
+  @override
+  String get filterFunctionality => 'Filter functionality coming soon';
+
+  @override
+  String get sortFunctionality => 'Sort functionality coming soon';
+
+  @override
+  String get settingsFunctionality => 'Settings functionality coming soon';
+
+  @override
   String get startWork => 'Start Work';
 
   @override

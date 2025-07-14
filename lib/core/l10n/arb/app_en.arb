@@ -4,6 +4,98 @@
   "english": "English",
   "arabic": "اللغة العربية",
   "search": "search",
+  "@@taskScreen":  "*****************************************************",
+  "appTitle": "Tasks",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "tasks": "Tasks",
+  "@tasks": {
+    "description": "Tasks label"
+  },
+  "noTasksForDate": "No tasks for this date",
+  "@noTasksForDate": {
+    "description": "Message shown when no tasks are available for selected date"
+  },
+  "addTaskHint": "Tap the + button to add a new task",
+  "@addTaskHint": {
+    "description": "Hint text for adding new tasks"
+  },
+  "addNewTask": "Add New Task",
+  "@addNewTask": {
+    "description": "Title for add new task dialog"
+  },
+  "addTaskDescription": "Add task functionality will be implemented here.",
+  "@addTaskDescription": {
+    "description": "Description text for add task dialog"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "add": "Add",
+  "@add": {
+    "description": "Add button text"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close button text"
+  },
+  "description": "Description:",
+  "@description": {
+    "description": "Description label"
+  },
+  "time": "Time:",
+  "@time": {
+    "description": "Time label"
+  },
+  "status": "Status:",
+  "@status": {
+    "description": "Status label"
+  },
+  "pending": "Pending",
+  "@pending": {
+    "description": "Pending status"
+  },
+  "inProgress": "In Progress",
+  "@inProgress": {
+    "description": "In Progress status"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done status"
+  },
+  "filterTasks": "Filter Tasks",
+  "@filterTasks": {
+    "description": "Filter tasks menu option"
+  },
+  "sortTasks": "Sort Tasks",
+  "@sortTasks": {
+    "description": "Sort tasks menu option"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings menu option"
+  },
+  "searchFunctionality": "Search functionality coming soon",
+  "@searchFunctionality": {
+    "description": "Search functionality placeholder message"
+  },
+  "filterFunctionality": "Filter functionality coming soon",
+  "@filterFunctionality": {
+    "description": "Filter functionality placeholder message"
+  },
+  "sortFunctionality": "Sort functionality coming soon",
+  "@sortFunctionality": {
+    "description": "Sort functionality placeholder message"
+  },
+  "settingsFunctionality": "Settings functionality coming soon",
+  "@settingsFunctionality": {
+    "description": "Settings functionality placeholder message"
+  }
+
+
+  "search": "search",
   "@@HomeScreen":"*****************************************************",
   "startWork":"Start Work",
   "permission":"Permission",

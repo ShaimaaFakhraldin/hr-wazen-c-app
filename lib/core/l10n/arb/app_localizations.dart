@@ -116,6 +116,138 @@ abstract class AppLocalizations {
   /// **'search'**
   String get search;
 
+  /// The title of the application
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get appTitle;
+
+  /// Tasks label
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// Message shown when no tasks are available for selected date
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for this date'**
+  String get noTasksForDate;
+
+  /// Hint text for adding new tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the + button to add a new task'**
+  String get addTaskHint;
+
+  /// Title for add new task dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Task'**
+  String get addNewTask;
+
+  /// Description text for add task dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add task functionality will be implemented here.'**
+  String get addTaskDescription;
+
+  /// Cancel button text
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Add button text
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// Close button text
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Description label
+  ///
+  /// In en, this message translates to:
+  /// **'Description:'**
+  String get description;
+
+  /// Time label
+  ///
+  /// In en, this message translates to:
+  /// **'Time:'**
+  String get time;
+
+  /// Status label
+  ///
+  /// In en, this message translates to:
+  /// **'Status:'**
+  String get status;
+
+  /// Pending status
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// In Progress status
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get inProgress;
+
+  /// Done status
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Filter tasks menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Tasks'**
+  String get filterTasks;
+
+  /// Sort tasks menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Tasks'**
+  String get sortTasks;
+
+  /// Settings menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Search functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Search functionality coming soon'**
+  String get searchFunctionality;
+
+  /// Filter functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Filter functionality coming soon'**
+  String get filterFunctionality;
+
+  /// Sort functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Sort functionality coming soon'**
+  String get sortFunctionality;
+
+  /// Settings functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Settings functionality coming soon'**
+  String get settingsFunctionality;
+
   /// No description provided for @startWork.
   ///
   /// In en, this message translates to:

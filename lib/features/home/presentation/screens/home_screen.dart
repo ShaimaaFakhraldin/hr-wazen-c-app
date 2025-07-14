@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
+import 'package:hr_wazen/features/tasks/presentation/screens/tasks_screen.dart';
 
 @RoutePage()
 class HomeScreen extends StatefulWidget {
@@ -14,20 +15,10 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  final _inactivityService = getIt.get<InactivityService>();
-
-  void _resetTimer() => _inactivityService.resetTimer();
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _resetTimer();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _resetTimer();
   }
 
   @override
@@ -62,10 +53,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onPageChanged: (value) {
                     bottomNavCubit.onPageChanged(page: value);
                   },
-                  children: const [
-                    //TODO: Replace with actual pages when implemented
-                    DashboardScreen(),
-                  ],
+                  children: const [DashboardScreen(), TasksScreen()],
                 ),
               ),
             ),

@@ -18,6 +18,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'search';
 
   @override
+  String get appTitle => 'المهام';
+
+  @override
+  String get tasks => 'المهام';
+
+  @override
+  String get noTasksForDate => 'لا توجد مهام لهذا التاريخ';
+
+  @override
+  String get addTaskHint => 'اضغط على زر + لإضافة مهمة جديدة';
+
+  @override
+  String get addNewTask => 'إضافة مهمة جديدة';
+
+  @override
+  String get addTaskDescription => 'سيتم تنفيذ وظيفة إضافة المهام هنا.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get description => 'الوصف:';
+
+  @override
+  String get time => 'الوقت:';
+
+  @override
+  String get status => 'الحالة:';
+
+  @override
+  String get pending => 'معلقة';
+
+  @override
+  String get inProgress => 'قيد التنفيذ';
+
+  @override
+  String get done => 'مكتملة';
+
+  @override
+  String get filterTasks => 'تصفية المهام';
+
+  @override
+  String get sortTasks => 'ترتيب المهام';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get searchFunctionality => 'وظيفة البحث قريباً';
+
+  @override
+  String get filterFunctionality => 'وظيفة التصفية قريباً';
+
+  @override
+  String get sortFunctionality => 'وظيفة الترتيب قريباً';
+
+  @override
+  String get settingsFunctionality => 'وظيفة الإعدادات قريباً';
+
+  @override
   String get startWork => 'بدء العمل';
 
   @override
