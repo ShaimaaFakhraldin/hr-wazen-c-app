@@ -20,7 +20,9 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
-          width: AppDimens.screenWidth(context)*AppDimens.alpha55,
+          width: AppDimens.screenWidth(context) <=1000?
+          AppDimens.screenWidth(context)*AppDimens.alpha6
+              :AppDimens.screenWidth(context)*AppDimens.alpha55,
           padding: const EdgeInsets.symmetric(
               horizontal: AppDimens.x3s,
               vertical: AppDimens.x6s),

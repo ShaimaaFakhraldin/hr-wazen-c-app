@@ -67,7 +67,9 @@ class EventsWidget extends StatelessWidget {
                         ),
                         const Spacer(),
                         SizedBox(
-                          width: AppDimens.screenWidth(context)*AppDimens.alpha25,
+                          width: AppDimens.screenWidth(context) <=1000?
+                          AppDimens.screenWidth(context)*AppDimens.alpha2
+                              :AppDimens.screenWidth(context)*AppDimens.alpha25,
                           child: Text(eventsData.date,
                             maxLines:1,
                             style: const TextStyle(

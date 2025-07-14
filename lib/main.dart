@@ -53,92 +53,95 @@ class _MyHomePageState extends State<MyHomePage> {
         height: AppDimens.screenHeight(context),
         width: AppDimens.screenWidth(context),
         color: AppColors.supportiveLight,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Container(
-              width: AppDimens.screenWidth(context),
-              height: AppDimens.screenHeight(context)*AppDimens.alpha1,
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                width: AppDimens.screenWidth(context),
+                height: AppDimens.screenHeight(context)*AppDimens.alpha1,
+                decoration: const BoxDecoration(
+                  color: AppColors.primary,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    StartWorkWidget(
+                      title: context.l10n.startWork,
+                      image: Assets.images.signInCircle.path,
+                    ),
+                    StartWorkWidget(
+                      title: context.l10n.permission,
+                      image: Assets.images.flagAlt.path,
+                    ),
+                  ],
+                ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  StartWorkWidget(
-                    title: context.l10n.startWork,
-                    image: Assets.images.signInCircle.path,
-                  ),
-                  StartWorkWidget(
-                    title: context.l10n.permission,
-                    image: Assets.images.flagAlt.path,
-                  ),
-                ],
+              const SizedBox(height: AppDimens.padding10,),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.padding20,
+                ),
+                child: Text(context.l10n.upComingEvents,
+                  style: const TextStyle(
+                      fontSize: AppDimens.fontSize18,
+                      fontWeight: FontWeight.bold
+                  ),),
               ),
-            ),
-            const SizedBox(height: AppDimens.padding10,),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding20,
+              const SizedBox(height: AppDimens.padding10,),
+              EventsWidget(eventsData: EventsData(
+                title: 'Online Meeting', // this value from backend
+                desc: 'Online Meeting with Mobile Team Developers', // this value from backend
+                image: Assets.images.screen.path,
+                date: '10 july 2025', // this value from backend
+                time: '10:30', // this value from backend
+              )),
+              const SizedBox(height: AppDimens.padding10,),
+               Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.padding20,
+                ),
+                child: Text(context.l10n.approvalRequests,
+                  style: const TextStyle(
+                      fontSize: AppDimens.fontSize18,
+                      fontWeight: FontWeight.bold
+                  ),),
               ),
-              child: Text(context.l10n.upComingEvents,
-                style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
-                    fontWeight: FontWeight.bold
-                ),),
-            ),
-            const SizedBox(height: AppDimens.padding10,),
-            EventsWidget(eventsData: EventsData(
-              title: 'Online Meeting', // this value from backend
-              desc: 'Online Meeting with Mobile Team Developers', // this value from backend
-              image: Assets.images.screen.path,
-              date: '10 july 2025', // this value from backend
-              time: '10:30', // this value from backend
-            )),
-            const SizedBox(height: AppDimens.padding10,),
-             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding20,
+              const SizedBox(height: AppDimens.padding10,),
+              const ApprovalWidget(title: 'نقل مشروع X إلي فريق الدعم',), // this value from backend
+              const SizedBox(height: AppDimens.padding20,),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.padding20,
+                ),
+                child: Text(context.l10n.acceptedRequests,
+                  style: const TextStyle(
+                      fontSize: AppDimens.fontSize18,
+                      fontWeight: FontWeight.bold
+                  ),),
               ),
-              child: Text(context.l10n.approvalRequests,
-                style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
-                    fontWeight: FontWeight.bold
-                ),),
-            ),
-            const SizedBox(height: AppDimens.padding10,),
-            const ApprovalWidget(title: 'نقل مشروع X إلي فريق الدعم',), // this value from backend
-            const SizedBox(height: AppDimens.padding20,),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding20,
+              const SizedBox(height: AppDimens.padding10,),
+               AcceptedDeclinedRequestsWidget(
+                title: 'زيادة مرتب', // this value from backend
+                image: Assets.images.acceptCircle.path,),
+              const SizedBox(height: AppDimens.padding20,),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.padding20,
+                ),
+                child: Text(context.l10n.declinedRequests,
+                  style: const TextStyle(
+                      fontSize: AppDimens.fontSize18,
+                      fontWeight: FontWeight.bold
+                  ),),
               ),
-              child: Text(context.l10n.acceptedRequests,
-                style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
-                    fontWeight: FontWeight.bold
-                ),),
-            ),
-            const SizedBox(height: AppDimens.padding10,),
-             AcceptedDeclinedRequestsWidget(
-              title: 'زيادة مرتب', // this value from backend
-              image: Assets.images.acceptCircle.path,),
-            const SizedBox(height: AppDimens.padding20,),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding20,
-              ),
-              child: Text(context.l10n.declinedRequests,
-                style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
-                    fontWeight: FontWeight.bold
-                ),),
-            ),
-            const SizedBox(height: AppDimens.padding10,),
-            AcceptedDeclinedRequestsWidget(
-              title: 'زيادة مرتب', // this value from backend
-              image: Assets.images.declinedCircle.path,),
-          ],
+              const SizedBox(height: AppDimens.padding10,),
+              AcceptedDeclinedRequestsWidget(
+                title: 'زيادة مرتب', // this value from backend
+                image: Assets.images.declinedCircle.path,),
+            ],
+          ),
         ),
       ),
     );
