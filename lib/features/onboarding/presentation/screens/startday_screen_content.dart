@@ -1,0 +1,183 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/services/location_service.dart';
+import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
+import 'package:intl/intl.dart';
+
+
+class BottomSheetWithMap extends StatefulWidget {
+  const BottomSheetWithMap({super.key});
+
+  @override
+  State<BottomSheetWithMap> createState() => _BottomSheetWithMapState();
+}
+
+class _BottomSheetWithMapState extends State<BottomSheetWithMap> {
+  LatLng? _currentPosition;
+  LocalStorage? localStorage;
+  GoogleMapController? mapController;
+  dynamic currentLanguage;
+
+  @override
+  void initState() {
+    super.initState();
+
+    currentLanguage = context.read<LanguageCubit>().appLanguage;
+    _getCurrentLocation();
+  }
+
+  Future<void> _getCurrentLocation() async {
+    try {
+      await checkAndRequestPermission();
+      final position = await Geolocator.getCurrentPosition();
+
+      setState(() {
+        _currentPosition = LatLng(position.latitude, position.longitude);
+      });
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error: $e');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: MediaQuery.of(context).size.height*0.7,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: _currentPosition == null
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+        children: [
+          Expanded(
+            child: ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              child: GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: _currentPosition!,
+                  zoom: 14,
+                ),
+                markers: {
+                  Marker(
+                    markerId: const MarkerId('current_location'),
+                    position: _currentPosition!,
+                  ),
+                },
+                onMapCreated: (controller) {
+                  mapController = controller;
+                },
+                myLocationButtonEnabled: false,
+              ),
+            ),
+          ),
+          // Clock & date
+          Padding(
+            padding:  EdgeInsets.symmetric(vertical:30,
+                horizontal:context.screenWidth *0.1),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  DateFormat(' hh:mm:ss a',currentLanguage.toString()).
+                  format(DateTime.now()),
+                  style: const TextStyle(fontSize: AppDimens.x2s,
+                      fontWeight: FontWeight.bold),
+                ),
+
+                Row(
+                  children: [
+                    Text(DateFormat(' d MMMM yyyy ',
+                        currentLanguage.toString()).format(DateTime.now()),
+                     style: const TextStyle(fontSize: AppDimens.x7s,
+                         color: Colors.grey) ),
+                    const SizedBox(width: 5,),
+                    const Text(
+                      'UTC/GMT +2 hours',
+                      style: TextStyle(fontSize: AppDimens.x7s,
+                          color: Colors.grey),
+                    ),
+
+                  ],
+                ),
+                const SizedBox(height: 10 ),
+                Row(
+                 // mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _timeContainer(context.l10n.startDay,'--:--'),
+                    const SizedBox(width: 15),
+                    _timeContainer(context.l10n.endDay,'--:--'),
+
+                  ],
+                ),
+               const SizedBox(height: 10 ),
+                Row(
+                 // mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    _timeContainer(context.l10n.startBreak,'--:--'),
+                    const SizedBox(width: 15),
+                    _timeContainer(context.l10n.endBreak,'--:--'),
+
+                  ],
+                )
+              ],
+            ),
+          ),
+          // Actions
+
+        ],
+      ),
+    );
+  }
+  Widget _timeContainer (String title , String time)
+  {
+    return   Container(
+      width: MediaQuery.of(context).size.width * 0.38,   // fixed width
+      height: 80,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0A000000),
+            blurRadius: 25,
+            spreadRadius: 6,
+          ),
+        ],
+
+      ),
+      child:  Column(
+        mainAxisAlignment: MainAxisAlignment.center,  // center vertically
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: AppDimens.x8s,
+              color: Colors.black,
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            time,
+            style: const TextStyle(
+              fontSize: AppDimens.x3s,
+              color: Color(0xff888888),
+              fontWeight: FontWeight.w400,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+
+    );
+  }
+}

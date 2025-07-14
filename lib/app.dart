@@ -35,6 +35,11 @@ class App extends StatelessWidget {
                 return MaterialApp(
                   title: 'Flutter Demo',
                   debugShowCheckedModeBanner: false,
+                  locale: const Locale('ar'),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                    localizationsDelegates: const [
+                      ...AppLocalizations.localizationsDelegates,
+                    ],
                   theme: ThemeData(
                     colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
                   ),

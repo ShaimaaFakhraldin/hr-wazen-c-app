@@ -163,6 +163,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.'**
   String get descThree;
+
+  /// No description provided for @startDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start WorkDay'**
+  String get startDay;
+
+  /// No description provided for @endDay.
+  ///
+  /// In en, this message translates to:
+  /// **'End WorkDay'**
+  String get endDay;
+
+  /// No description provided for @startBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Break'**
+  String get startBreak;
+
+  /// No description provided for @endBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'End Break'**
+  String get endBreak;
 }
 
 class _AppLocalizationsDelegate

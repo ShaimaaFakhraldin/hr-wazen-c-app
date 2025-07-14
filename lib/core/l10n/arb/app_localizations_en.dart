@@ -45,4 +45,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get descThree =>
       'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.';
+
+  @override
+  String get startDay => 'Start WorkDay';
+
+  @override
+  String get endDay => 'End WorkDay';
+
+  @override
+  String get startBreak => 'Start Break';
+
+  @override
+  String get endBreak => 'End Break';
 }

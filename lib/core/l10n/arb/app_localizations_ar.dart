@@ -43,4 +43,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get descThree =>
       'من خلال تطبيق وازن تقدر تراجع وتوافق على كل الطلبات والمعاملات الإدارية بضغطة زر، في أي وقت وأي مكان، وبشكل رسمي وآمن.';
+
+  @override
+  String get startDay => 'بدء الدوام';
+
+  @override
+  String get endDay => 'نهاية الدوام';
+
+  @override
+  String get startBreak => 'بدء الإستراحة';
+
+  @override
+  String get endBreak => 'نهاية الإستراحة';
 }
