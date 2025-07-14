@@ -14,16 +14,15 @@ import 'package:hr_wazen/shared/widgets/app_textfield.dart';
 
 part 'login_scene_content.dart';
 
-
-@RoutePage(name: 'LoginRoute')
-class LoginScene extends StatelessWidget {
-  const LoginScene({super.key});
+@RoutePage()
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<LoginCubit>(),
-      child:  const _LoginSceneContent(),
+      child: const _LoginSceneContent(),
     );
   }
 }

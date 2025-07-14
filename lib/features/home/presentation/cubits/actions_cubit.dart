@@ -73,6 +73,10 @@ class ActionsCubit extends Cubit<ActionsState> {
     });
   }
 
+  navigat() {
+    emit(const ActionsState.initial());
+  }
+
   @override
   void emit(ActionsState state) {
     if (isClosed) return;

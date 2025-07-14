@@ -1,11 +1,12 @@
-import 'package:hr_wazen/features/home/domain/enums/action_types_enums.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/home/domain/enums/action_types_enums.dart';
 
 part 'actions_state.freezed.dart';
 
 @freezed
 class ActionsState with _$ActionsState {
   const factory ActionsState.initial() = _Initial;
+  const factory ActionsState.openTask() = _OpenTask;
 
   const factory ActionsState.onActionsChangeOrder(ActionsTypes action) =
       _onActionsChangeOrder;

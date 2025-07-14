@@ -73,6 +73,7 @@ dependencies:
   google_maps_flutter: ^2.12.3
   geolocator: ^14.0.2
   table_calendar: ^3.2.0
+  easy_date_timeline: ^2.0.9
 
 
 dependency_overrides:
