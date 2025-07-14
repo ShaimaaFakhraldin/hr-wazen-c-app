@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @welcomMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Wazen'**
+  String get welcomMsg;
+
   /// No description provided for @english.
   ///
   /// In en, this message translates to:

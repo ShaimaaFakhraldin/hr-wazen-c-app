@@ -10,36 +10,39 @@ class ApprovalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      elevation: 3,
-      borderRadius: AppBorders.borderRadiusLg,
-      child: Container(
-        width: AppDimens.screenWidth(context),
-        height: AppDimens.screenHeight(context)*AppDimens.alpha07,
-        padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s),
-        decoration: const BoxDecoration(
-          color: AppColors.supportiveLight,
-          borderRadius: AppBorders.borderRadiusLg,
-
-        ),
-        child: Row(
-          children: [
-            appImage(Assets.images.clock.path),
-            const SizedBox(width: AppDimens.spaceSmall,),
-            SizedBox(
-              width: AppDimens.screenWidth(context)*AppDimens.alpha5,
-              child: AppText(
-                title: title,
-                fontSize: AppDimens.fontSize18,
-                maxLines: 2,
-                textOverflow: TextOverflow.ellipsis,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimens.padding20,
+      ),
+      child: Material(
+        elevation: 3,
+        borderRadius: AppBorders.borderRadiusLg,
+        child: Container(
+          width: AppDimens.screenWidth(context),
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s,vertical: AppDimens.x3s),
+          decoration: const BoxDecoration(
+            color: AppColors.supportiveLight,
+            borderRadius: AppBorders.borderRadiusLg,
+          ),
+          child: Row(
+            children: [
+              appImage(Assets.images.clock.path),
+              const SizedBox(width: AppDimens.spaceSmall,),
+              SizedBox(
+                width: AppDimens.screenWidth(context)*AppDimens.alpha5,
+                child: AppText(
+                  title: title,
+                  fontSize: AppDimens.fontSize18,
+                  maxLines: 2,
+                  textOverflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
-            const Spacer(),
-            appImage(Assets.images.acceptSquare.path),
-            const SizedBox(width: AppDimens.spaceSmall,),
-            appImage(Assets.images.declineSquare.path)
-          ],
+              const Spacer(),
+              appImage(Assets.images.acceptSquare.path),
+              const SizedBox(width: AppDimens.spaceSmall,),
+              appImage(Assets.images.declineSquare.path)
+            ],
+          ),
         ),
       ),
     );
