@@ -6,12 +6,12 @@ import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class CustomActionAppBarWidget extends StatefulWidget {
-  const CustomActionAppBarWidget({super.key, required this.statistics,});
+  const CustomActionAppBarWidget({required this.statistics, super.key});
   final List<Map<String, String>> statistics;
 
-
   @override
-  State<CustomActionAppBarWidget> createState() => _CustomActionAppBarWidgetState();
+  State<CustomActionAppBarWidget> createState() =>
+      _CustomActionAppBarWidgetState();
 }
 
 class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
@@ -23,7 +23,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   @override
   void initState() {
     super.initState();
-    initializeDateFormatting('ar', null );
+    initializeDateFormatting('ar', null);
   }
 
   @override
@@ -31,17 +31,12 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 20,),
+        const SizedBox(height: 20),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-
-            _buildCalendarHeader(),
-            ..._buildDynamicStatistics()
-          ],
+          children: [_buildCalendarHeader(), ..._buildDynamicStatistics()],
         ),
-        if (_showCalendar)
-          _buildFullWidthCalendar(),
+        if (_showCalendar) _buildFullWidthCalendar(),
       ],
     );
   }
@@ -65,25 +60,30 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Text(item['number'] ?? '', style: const TextStyle(
-              fontSize: AppDimens.x3s,
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            )),
+            Text(
+              item['number'] ?? '',
+              style: const TextStyle(
+                fontSize: AppDimens.x3s,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(width: 4),
-            Text(item['unit'] ?? '',
-                textAlign: TextAlign.left,
-                style: const TextStyle(
-                  fontSize: AppDimens.x4s,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                )),
+            Text(
+              item['unit'] ?? '',
+              textAlign: TextAlign.left,
+              style: const TextStyle(
+                fontSize: AppDimens.x4s,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
           ],
         ),
-        Text(item['label'] ?? '', style: const TextStyle(
-          fontSize: AppDimens.x4s,
-          color: Colors.white,
-        )),
+        Text(
+          item['label'] ?? '',
+          style: const TextStyle(fontSize: AppDimens.x4s, color: Colors.white),
+        ),
       ],
     );
   }
@@ -107,7 +107,10 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   }
 
   Widget _buildCalendarHeader() {
-    String formattedMonthYear = DateFormat('MMMM yyyy', 'ar').format(_focusedDay);
+    final formattedMonthYear = DateFormat(
+      'MMMM yyyy',
+      'ar',
+    ).format(_focusedDay);
     return InkWell(
       onTap: () {
         setState(() {
@@ -115,21 +118,22 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
         });
       },
       child: Container(
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
           borderRadius: AppBorders.borderRadiusSm,
         ),
         child: Row(
           children: [
-
             const Icon(Icons.keyboard_arrow_down, color: Colors.white),
             const SizedBox(width: 4),
             Text(
               formattedMonthYear,
-              style: const TextStyle(color: Colors.white, fontSize: AppDimens.x3s),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: AppDimens.x3s,
+              ),
             ),
-
           ],
         ),
       ),
@@ -167,19 +171,26 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
             border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
             borderRadius: AppBorders.borderRadiusSm,
           ),
-          child: const Center(child: Icon(Icons.chevron_left, color: Colors.white)),
+          child: const Center(
+            child: Icon(Icons.chevron_left, color: Colors.white),
+          ),
         ),
         rightChevronIcon: Container(
-          padding: EdgeInsets.all(4),
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
             borderRadius: AppBorders.borderRadiusSm,
           ),
-          child: const Center(child: Icon(Icons.chevron_right, color: Colors.white)),
+          child: const Center(
+            child: Icon(Icons.chevron_right, color: Colors.white),
+          ),
         ),
         titleTextFormatter: (date, locale) =>
             DateFormat('MMMM yyyy', 'ar').format(date),
-        titleTextStyle: const TextStyle(color: Colors.white, fontSize: AppDimens.x8s),
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: AppDimens.x8s,
+        ),
       ),
       calendarStyle: CalendarStyle(
         defaultTextStyle: const TextStyle(color: Colors.white),
@@ -189,29 +200,29 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
       calendarBuilders: CalendarBuilders(
         selectedBuilder: (context, date, _) {
           return Container(
-            margin: EdgeInsets.all(4),
+            margin: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: Colors.black.withOpacity(0.3),
-              borderRadius: AppBorders.borderRadiusS,
+              borderRadius: AppBorders.borderRadiusSm10,
             ),
             alignment: Alignment.center,
             child: Text(
               '${date.day}',
-              style: TextStyle(color: Colors.white),
+              style: const TextStyle(color: Colors.white),
             ),
           );
         },
         todayBuilder: (context, date, _) {
           return Container(
-            margin: EdgeInsets.all(4),
+            margin: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.4),
-              borderRadius: AppBorders.borderRadiusS,
+              borderRadius: AppBorders.borderRadiusSm10,
             ),
             alignment: Alignment.center,
             child: Text(
               '${date.day}',
-              style: TextStyle(color: Colors.white),
+              style: const TextStyle(color: Colors.white),
             ),
           );
         },
@@ -219,7 +230,6 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
       daysOfWeekStyle: const DaysOfWeekStyle(
         weekdayStyle: TextStyle(color: Colors.white),
         weekendStyle: TextStyle(color: Colors.white),
-
       ),
       daysOfWeekHeight: 32,
     );

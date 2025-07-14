@@ -1,4 +1,5 @@
 //GENERATED BARREL FILE
+export './data/enums/loading_list_type.dart';
 export './data/models/api_response.dart';
 export './data/models/device_information.dart';
 export './data/models/paginated_request_model.dart';
@@ -29,7 +30,6 @@ export './network/interceptors/dummy_interceptor.dart';
 export './network/interceptors/error_interceptor.dart';
 export './services/device_info_service.dart';
 export './services/download_service.dart';
-export './services/inactivity_service.dart';
 export './services/sms_retriever_service.dart';
 export './theme/dark_theme.dart';
 export './theme/light_theme.dart';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/app_text.dart';
 import 'package:hr_wazen/shared/widgets/custom_image.dart';
@@ -8,16 +9,17 @@ AppBar customAppbar({
   required BuildContext context,
   required String name,
   required String job,
-  required String image,}){
+  required String image,
+}) {
   return AppBar(
     actionsPadding: const EdgeInsets.symmetric(horizontal: AppDimens.padding20),
     backgroundColor: AppColors.primary,
     title: Row(
       children: [
         appImage(image),
-        const SizedBox(width: AppDimens.padding10,),
+        const SizedBox(width: AppDimens.padding10),
         SizedBox(
-          width: AppDimens.screenWidth(context)*AppDimens.alpha35,
+          width: context.screenWidth * AppDimens.alpha35,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -31,10 +33,11 @@ AppBar customAppbar({
                 title: job,
                 fontSize: AppDimens.fontSize16,
                 color: AppColors.ghostWhite,
-                textOverflow: TextOverflow.ellipsis,)
+                textOverflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
-        )
+        ),
       ],
     ),
     actions: [
@@ -52,7 +55,7 @@ AppBar customAppbar({
         ),
         child: Center(child: appImage(Assets.images.message1.path)),
       ),
-      const SizedBox(width: AppDimens.padding10,),
+      const SizedBox(width: AppDimens.padding10),
       Container(
         height: AppDimens.sm,
         width: AppDimens.sm,

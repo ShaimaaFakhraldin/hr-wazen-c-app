@@ -9,7 +9,6 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
-import 'package:hr_wazen/shared/shared.dart';
 
 class AppMock extends StatelessWidget {
   const AppMock({super.key});
@@ -38,11 +37,9 @@ class AppMock extends StatelessWidget {
                       useInheritedMediaQuery: true,
                       locale: context.read<LanguageCubit>().appLanguage,
                       builder: (context, child) {
-                        return InactivityWrapper(
-                          child: DevicePreview.appBuilder(
-                            context,
-                            BotToastInit()(context, child),
-                          ),
+                        return DevicePreview.appBuilder(
+                          context,
+                          BotToastInit()(context, child),
                         );
                       },
                       theme: lightTheme(),
