@@ -5,6 +5,8 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/language/language.dart';
+import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
+import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/shared/shared.dart';
 
@@ -30,23 +32,31 @@ class App extends StatelessWidget {
           builder: (context, themeMode) {
             return BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, state) {
-                return MaterialApp.router(
-                  locale: context.read<LanguageCubit>().appLanguage,
-                  builder: (context, child) {
-                    return InactivityWrapper(
-                      child: BotToastInit()(context, child),
-                    );
-                  },
-                  theme: lightTheme(),
-                  darkTheme: darkTheme(),
-                  themeMode: themeMode,
+                return MaterialApp(
+                  title: 'Flutter Demo',
                   debugShowCheckedModeBanner: false,
-                  supportedLocales: AppLocalizations.supportedLocales,
-                  localizationsDelegates: const [
-                    ...AppLocalizations.localizationsDelegates,
-                  ],
-                  routerConfig: getIt<AppRouter>().config(),
+                  theme: ThemeData(
+                    colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+                  ),
+                  home: const OnboardingScreen(),
                 );
+                // return MaterialApp.router(
+                //   locale: context.read<LanguageCubit>().appLanguage,
+                //   builder: (context, child) {
+                //     return InactivityWrapper(
+                //       child: BotToastInit()(context, child),
+                //     );
+                //   },
+                //   theme: lightTheme(),
+                //   darkTheme: darkTheme(),
+                //   themeMode: themeMode,
+                //   debugShowCheckedModeBanner: false,
+                //   supportedLocales: AppLocalizations.supportedLocales,
+                //   localizationsDelegates: const [
+                //     ...AppLocalizations.localizationsDelegates,
+                //   ],
+                //   routerConfig: getIt<AppRouter>().config(),
+                // );
               },
             );
           },
