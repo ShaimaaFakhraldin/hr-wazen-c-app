@@ -69,9 +69,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                   _buildStartWorkSection(),
                   const SizedBox(height: AppDimens.spaceSmall20,),
                   InkWell(
-                    onTap: () {
-                      print(context.screenWidth);
-                    },
+                    onTap: () {},
                     child: _buildSectionTitle('مهام اليوم', 'عرض الجميع'),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),
