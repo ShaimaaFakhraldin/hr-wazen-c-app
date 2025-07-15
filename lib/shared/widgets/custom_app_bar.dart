@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class CustomAppBar extends AppBar {
@@ -26,12 +26,13 @@ class _CustomAppBarState extends State<CustomAppBar> {
       backgroundColor: AppColors.primary,
       title: Row(
         children: [
-          Image.asset(
+          if (widget.image == '') Assets.images.avatar.image()
+          else Image.network(
             widget.image,
           ),
           const SizedBox(width: AppDimens.padding10,),
           SizedBox(
-            width: AppDimens.screenWidth(context)*AppDimens.alpha35,
+            width: context.screenWidth*AppDimens.alpha35,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -65,9 +66,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
             borderRadius: AppBorders.borderRadiusSm10,
           ),
           child: Center(child:
-          SvgPicture.asset(
-            Assets.images.message1.path,
-          ),
+            Assets.images.message1.svg(),
           ),
         ),
         const SizedBox(width: AppDimens.padding10,),
@@ -83,14 +82,10 @@ class _CustomAppBarState extends State<CustomAppBar> {
             borderRadius: AppBorders.borderRadiusSm10,
           ),
           child: Center(
-            child:
-            SvgPicture.asset(
-              Assets.images.notification1.path,
-            ),
+            child: Assets.images.notification1.svg(),
           ),
         ),
       ],
     );
   }
 }
-

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/app_text.dart';
 import 'package:hr_wazen/shared/widgets/custom_image.dart';
@@ -19,7 +20,7 @@ class ApprovalWidget extends StatelessWidget {
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
-          width: AppDimens.screenWidth(context),
+          width: context.screenWidth,
           padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s,vertical: AppDimens.x3s),
           decoration: const BoxDecoration(
             color: AppColors.supportiveLight,
@@ -32,7 +33,7 @@ class ApprovalWidget extends StatelessWidget {
               ),
               const SizedBox(width: AppDimens.spaceSmall,),
               SizedBox(
-                width: AppDimens.screenWidth(context)*AppDimens.alpha5,
+                width: context.screenWidth*AppDimens.alpha5,
                 child: Text(title,
                   maxLines: 2,
                   style: const TextStyle(

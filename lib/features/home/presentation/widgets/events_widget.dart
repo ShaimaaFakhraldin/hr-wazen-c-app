@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/data/models/events_data.dart';
 
 class EventsWidget extends StatelessWidget {
@@ -19,7 +20,7 @@ class EventsWidget extends StatelessWidget {
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
-          width: AppDimens.screenWidth(context),
+          width: context.screenWidth,
           padding: const EdgeInsets.symmetric(
               horizontal: AppDimens.x3s,
               vertical: AppDimens.x6s),
@@ -57,7 +58,7 @@ class EventsWidget extends StatelessWidget {
                     Row(
                       children: [
                         SizedBox(
-                          width:AppDimens.screenWidth(context)*AppDimens.alpha4,
+                          width:context.screenWidth*AppDimens.alpha4,
                           child: Text(eventsData.title,
                             maxLines:1,
                             style: const TextStyle(
@@ -67,9 +68,9 @@ class EventsWidget extends StatelessWidget {
                         ),
                         const Spacer(),
                         SizedBox(
-                          width: AppDimens.screenWidth(context) <=1000?
-                          AppDimens.screenWidth(context)*AppDimens.alpha2
-                              :AppDimens.screenWidth(context)*AppDimens.alpha25,
+                          width: context.screenWidth <=400?
+                          context.screenWidth*AppDimens.alpha2
+                              :context.screenWidth*AppDimens.alpha25,
                           child: Text(eventsData.date,
                             maxLines:1,
                             style: const TextStyle(
@@ -80,7 +81,7 @@ class EventsWidget extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
-                      width: AppDimens.screenWidth(context)*AppDimens.alpha6,
+                      width: context.screenWidth*AppDimens.alpha6,
                       child: Text(eventsData.desc,
                         maxLines:2,
                         style: const TextStyle(

@@ -7,15 +7,6 @@ import 'package:flutter/cupertino.dart';
 class AppDimens {
   AppDimens._();
 
-  /// screen height
-  static double screenHeight(BuildContext context){
-    return MediaQuery.of(context).size.height;
-  }
-  /// screen height
-  static double screenWidth(BuildContext context){
-    return MediaQuery.of(context).size.width;
-  }
-
   /// Smallest spacing unit (4)
   static const double x6s = 4;
 

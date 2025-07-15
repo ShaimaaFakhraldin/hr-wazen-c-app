@@ -92,10 +92,7 @@
   "settingsFunctionality": "Settings functionality coming soon",
   "@settingsFunctionality": {
     "description": "Settings functionality placeholder message"
-  }
-
-
-  "search": "search",
+  },
   "@@HomeScreen":"*****************************************************",
   "startWork":"Start Work",
   "permission":"Permission",
