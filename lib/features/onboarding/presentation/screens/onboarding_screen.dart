@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:hr_wazen/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:hr_wazen/features/onboarding/presentation/screens/startday_screen_content.dart';
 import 'package:hr_wazen/features/onboarding/presentation/widgets/boarding_content_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
@@ -19,7 +18,7 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<OnboardingCubit>(),
-      child: const _OnBoardingSceneContent() ,
+      child: const _OnBoardingSceneContent(),
     );
   }
 }

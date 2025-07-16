@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
+import 'package:hr_wazen/core/ext/bottom_sheet_ext.dart';
 import 'package:hr_wazen/features/home/home.dart';
-import 'package:hr_wazen/features/onboarding/presentation/screens/startday_screen_content.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/bottom_sheet_with_map_widget.dart';
 import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/task_card.dart';
 import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
@@ -78,7 +79,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                   ),
                   const SizedBox(height: 200),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                    },
                     child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
                   ),
                   const SizedBox(height: 200),
@@ -101,30 +103,15 @@ class _DashboardScreenState extends State<DashboardScreen>
             title,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
-          InkWell(
-            onTap: (){
-              _showBottomSheet(context);
-            },
-            child: Text(
-              action,
-              style: const TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.bold,
-              ),
+          Text(
+            action,
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ],
       ),
     );
   }
-}
-void _showBottomSheet(BuildContext context) {
-  showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-    ),
-    builder: (context) => const BottomSheetWithMapScreen(),
-  );
 }

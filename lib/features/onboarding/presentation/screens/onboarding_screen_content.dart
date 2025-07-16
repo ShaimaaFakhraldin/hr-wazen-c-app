@@ -76,7 +76,7 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
                             index: currentPage,
                             pageController: _pageController,
                             onFinish: () {
-                              _showBottomSheet(context);
+                            // context.showBottomSheet(const BottomSheetWithMapScreen());
                               // context.router.push(const LoginRoute());
                             },
                           ),
@@ -91,16 +91,6 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
           );
         },
       ),
-    );
-  }
-  void _showBottomSheet(BuildContext context) {
-      showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => const BottomSheetWithMapScreen(),
     );
   }
 }

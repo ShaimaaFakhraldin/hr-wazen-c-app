@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/onboarding/presentation/widgets/boarding_button_widget.dart';
 import 'package:hr_wazen/features/onboarding/presentation/widgets/page_indicator_widget.dart';
@@ -31,10 +32,10 @@ class BoardingContentWidget extends StatelessWidget {
           maxHeight: context.screenHeight*0.46
         ),
         child: Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
+          padding: const EdgeInsets.all(AppDimens.paddingXL),
+          decoration: const BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: AppBorders.borderRadiusRounded,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -43,7 +44,7 @@ class BoardingContentWidget extends StatelessWidget {
                 page['title'] ?? '',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 20,
+                  fontSize: AppDimens.fontXXL,
                   fontWeight: FontWeight.w700,
                   color: Colors.black,
 
@@ -53,8 +54,8 @@ class BoardingContentWidget extends StatelessWidget {
                 page['description'] ?? '',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF9E9E9E),
+                  fontSize: AppDimens.fontSize14,
+                  color: AppColors.kCommentDateColor,
                 ),
               ),
              Column(

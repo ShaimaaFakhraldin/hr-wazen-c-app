@@ -7,6 +7,7 @@ class OnboardingState with _$OnboardingState {
     required List<Map<String, String>> pages,
     required int currentPage,
   }) = _Loaded;
+
   const factory OnboardingState.initial() = _Initial;
 
 }

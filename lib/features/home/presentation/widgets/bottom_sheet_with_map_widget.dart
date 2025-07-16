@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/services/location_service.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
@@ -50,7 +50,9 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
       height: MediaQuery.of(context).size.height * 0.71,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppDimens.radiusXXL),
+        ),
       ),
       child: _currentPosition == null
           ? const Center(child: CircularProgressIndicator())
@@ -59,7 +61,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                 Expanded(
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(20),
+                      top: Radius.circular(AppDimens.radiusXXL),
                     ),
                     child: GoogleMap(
                       initialCameraPosition: CameraPosition(
@@ -96,6 +98,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                         style: const TextStyle(
                           fontSize: AppDimens.x2s,
                           fontWeight: FontWeight.bold,
+                          color: AppColors.black,
                         ),
                       ),
 
@@ -123,20 +126,30 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                       ),
                       const SizedBox(height: 10),
                       Row(
-                        // mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _timeContainer(context.l10n.startDay, '--:--'),
+                          TimeContainer(
+                            title: context.l10n.startDay,
+                            time: '--:--',
+                          ),
                           const SizedBox(width: 15),
-                          _timeContainer(context.l10n.endDay, '--:--'),
+                          TimeContainer(
+                            title: context.l10n.endDay,
+                            time: '--:--',
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Row(
-                        // mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          _timeContainer(context.l10n.startBreak, '--:--'),
+                          TimeContainer(
+                            title: context.l10n.startBreak,
+                            time: '--:--',
+                          ),
                           const SizedBox(width: 15),
-                          _timeContainer(context.l10n.endBreak, '--:--'),
+                          TimeContainer(
+                            title: context.l10n.endBreak,
+                            time: '--:--',
+                          ),
                         ],
                       ),
                     ],
@@ -148,20 +161,31 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
             ),
     );
   }
+}
 
-  Widget _timeContainer(String title, String time) {
+class TimeContainer extends StatelessWidget {
+  const TimeContainer({required this.title, required this.time, super.key});
+  final String title;
+  final String time;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width * 0.38, // fixed width
+      width: MediaQuery.of(context).size.width * 0.38,
       height: 80,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(color: Color(0x0A000000), blurRadius: 25, spreadRadius: 6),
+        borderRadius: AppBorders.borderRadiusXl,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.shadowColor,
+            blurRadius: 25,
+            spreadRadius: 6,
+          ),
         ],
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center, // center vertically
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             title,
@@ -176,7 +200,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
             time,
             style: const TextStyle(
               fontSize: AppDimens.x3s,
-              color: Color(0xff888888),
+              color: AppColors.lightGrayColor,
               fontWeight: FontWeight.w400,
             ),
             textAlign: TextAlign.center,
