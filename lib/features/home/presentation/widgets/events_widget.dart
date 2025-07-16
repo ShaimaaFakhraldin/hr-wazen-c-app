@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/data/models/events_data.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 
 class EventsWidget extends StatelessWidget {
   const EventsWidget({
@@ -15,6 +16,7 @@ class EventsWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.padding20,
+        vertical: AppDimens.x6s
       ),
       child: Material(
         elevation: 3,
@@ -45,8 +47,10 @@ class EventsWidget extends StatelessWidget {
                   ),
                 ),
                 child: Center(
-                  child: SvgPicture.asset(
-                  eventsData.image,
+                  child: eventsData.image != ''? Image.network(
+                    eventsData.image,
+                  ):SvgPicture.asset(
+                    Assets.images.screen.path,
                 ),
                 )
               ),
@@ -91,7 +95,7 @@ class EventsWidget extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        Text('Start at : ',
+                        Text(context.l10n.startAt,
                           style: TextStyle(
                               fontSize: AppDimens.fontSize14,
                               color: AppColors.primaryTextDark.withValues(

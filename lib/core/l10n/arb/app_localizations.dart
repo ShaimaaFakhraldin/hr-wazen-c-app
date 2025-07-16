@@ -266,6 +266,12 @@ abstract class AppLocalizations {
   /// **'UpComing Events'**
   String get upComingEvents;
 
+  /// No description provided for @startAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at : '**
+  String get startAt;
+
   /// No description provided for @approvalRequests.
   ///
   /// In en, this message translates to:

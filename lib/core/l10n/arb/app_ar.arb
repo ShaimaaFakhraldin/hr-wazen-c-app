@@ -32,6 +32,7 @@
   "startWork":"بدء العمل",
   "permission":"طلب اذن",
   "upComingEvents":"الاحداث القادمة",
+  "startAt":"يبدأ في :",
   "@@common":"*****************************************************",
   "approvalRequests":"طلبات الموافقة",
   "acceptedRequests":"طلبات مقبولة",

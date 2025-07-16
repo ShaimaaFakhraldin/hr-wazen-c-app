@@ -94,6 +94,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get upComingEvents => 'UpComing Events';
 
   @override
+  String get startAt => 'Start at : ';
+
+  @override
   String get approvalRequests => 'Approval Requests';
 
   @override

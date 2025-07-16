@@ -32,7 +32,6 @@ class _DashboardScreenState extends State<DashboardScreen>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
-      backgroundColor: AppColors.white,
       body: BlocProvider<ActionsCubit>(
         create: (BuildContext context) =>
             getIt<ActionsCubit>()..getSavedAction(),
@@ -88,13 +87,21 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),
-                  EventsWidget(
-                    eventsData: EventsData(
-                      title: 'Online Meeting',
-                      desc: 'Online Meeting With Mobile Developers Team',
-                      image: Assets.images.screen.path,
-                      date: '15 july 2025',
-                      time: '10:30',
+                  SizedBox(
+                    height: context.screenHeight*AppDimens.alpha12,
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 2,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder:(context,index)=>EventsWidget(
+                        eventsData: EventsData(
+                          title: 'Online Meeting',
+                          desc: 'Online Meeting With Mobile Developers Team',
+                          image: '',
+                          date: '15 july 2025',
+                          time: '10:30',
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall20,),
@@ -103,7 +110,18 @@ class _DashboardScreenState extends State<DashboardScreen>
                     child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),
-                  const ApprovalWidget(title: 'نقل مشروع X إلي فريق الدعم',),
+                  SizedBox(
+                    height: context.screenHeight*AppDimens.alpha08,
+                    child: ListView.builder(
+                      // shrinkWrap: true,
+                      itemCount: 2,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder:(context,index)=>
+                      const ApprovalWidget(
+                        title: 'نقل مشروع X إلي فريق الدعم',
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: AppDimens.spaceSmall20,),
                   Padding(
                     padding: const EdgeInsets.symmetric(
@@ -116,9 +134,18 @@ class _DashboardScreenState extends State<DashboardScreen>
                       ),),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),
-                  AcceptedDeclinedRequestsWidget(
-                    title: 'زيادة مرتب', // this value from backend
-                    image: Assets.images.acceptCircle.path,),
+                  SizedBox(
+                    height: context.screenHeight*AppDimens.alpha08,
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 2,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder:(context,index)=>
+                          AcceptedDeclinedRequestsWidget(
+                        title: 'زيادة مرتب', // this value from backend
+                        image: Assets.images.acceptCircle.path,),
+                    ),
+                  ),
                   const SizedBox(height: AppDimens.spaceSmall20,),
                   Padding(
                     padding: const EdgeInsets.symmetric(
@@ -131,9 +158,18 @@ class _DashboardScreenState extends State<DashboardScreen>
                       ),),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),
-                  AcceptedDeclinedRequestsWidget(
-                    title: 'زيادة مرتب', // this value from backend
-                    image: Assets.images.declinedCircle.path,),
+                  SizedBox(
+                    height: context.screenHeight*AppDimens.alpha08,
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 2,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder:(context,index)=>
+                          AcceptedDeclinedRequestsWidget(
+                            title: 'رفع التأمين', // this value from backend
+                            image: Assets.images.declinedCircle.path,),
+                    ),
+                  ),
                   const SizedBox(height: AppDimens.spaceSmall20,),
                 ],
               ),
