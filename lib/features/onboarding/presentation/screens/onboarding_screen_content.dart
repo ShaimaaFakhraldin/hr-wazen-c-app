@@ -100,7 +100,7 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => const BottomSheetWithMap(),
+      builder: (context) => const BottomSheetWithMapScreen(),
     );
   }
 }
