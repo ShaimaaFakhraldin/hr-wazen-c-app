@@ -25,7 +25,6 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
   @override
   void initState() {
     super.initState();
-
     currentLanguage = context.read<LanguageCubit>().appLanguage;
     _getCurrentLocation();
   }
