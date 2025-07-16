@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 
 class DateDetailesRowWidget extends StatelessWidget {
-  const DateDetailesRowWidget({super.key});
+ final MonthAttendanceData monthData;
+  const DateDetailesRowWidget({super.key,required this.monthData});
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       children: [
         Text(
-          'June',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          //'June',
+          monthData.month,
+          style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
-        SizedBox(width: 8),
+        const SizedBox(width: 8),
         Text(
-          '2025',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+         // '2025',
+          monthData.year,
+          style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
-        Spacer(),
-        Row(
+        const Spacer(),
+        const Row(
           children: [
             Text(
               'Detailes',

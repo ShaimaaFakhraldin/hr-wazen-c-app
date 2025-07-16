@@ -12,6 +12,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomMsg => 'مرحبا بك في وازن';
 
   @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get attendance => 'الحضور';
+
+  @override
+  String get permissions => 'الأذونات';
+
+  @override
+  String get files => 'الملفات';
+
+  @override
+  String get overTime => 'الوقت الإضافي';
+
+  @override
+  String get finance => 'المالية';
+
+  @override
+  String get holidays => 'الإجازات';
+
+  @override
+  String get details => 'Details';
+
+  @override
   String get english => 'English';
 
   @override

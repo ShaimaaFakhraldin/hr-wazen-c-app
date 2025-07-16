@@ -106,7 +106,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
     );
   }
 
-  Widget _buildCalendarHeader() {
+ Widget _buildCalendarHeader() {
     final formattedMonthYear = DateFormat(
       'MMMM yyyy',
       'ar',

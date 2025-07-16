@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/task_card.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 
@@ -43,9 +44,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                   // App bar
                   customAppbar(
                     context: context,
-                    name: 'Shaimaa',
+                    name: 'Mai',
                     job: 'Senior flutter develoer ',
-                    image: "",
+                    image: Assets.images.avatar.path,
                   ),
                   //CustomActionApp
                   Container(

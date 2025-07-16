@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progressBar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class AttendanceDetailsScreen extends StatelessWidget {
-  const AttendanceDetailsScreen({super.key});
+  final List<MonthAttendanceData> data;
+  const AttendanceDetailsScreen({required this.data, super.key});
+
 
 
 
@@ -13,30 +16,56 @@ class AttendanceDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const DateDetailesRowWidget(),
-          const SizedBox(height: 16),
-          Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.containerColor,
-                borderRadius: BorderRadius.circular(16),
-              ),child: Column(
+      body:  ListView.builder(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        itemCount: data.length,
+        itemBuilder: (context, index) {
+          final monthData = data[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProgressbarWidget(label: 'Delay', value: '4 hours',
-                    img:Assets.images.progressIcon.path,
-                    totalSteps: 100,currentStep:80 ),
-                const SizedBox(height: 16,),
-                ProgressbarWidget(label:'Absence', value: '15 days',
-                    img:Assets.images.criticalDuotone.path,totalSteps: 30,currentStep:19),
-                const SizedBox(height: 16,),
-                ProgressbarWidget(label: 'Attendance', value: '15 days',
-                    img:Assets.images.check.path,totalSteps:30,currentStep:16),
-
-              ])),
-        ],
+                DateDetailesRowWidget(monthData: monthData),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: AppColors.containerColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    children: [
+                      ProgressbarWidget(
+                        label: 'Delay',
+                        value: '${monthData.delayValue}',
+                        img: Assets.images.progressIcon.path,
+                        totalSteps: monthData.delayTotal,
+                        currentStep: monthData.delayCurrent,
+                      ),
+                      const SizedBox(height: 16),
+                      ProgressbarWidget(
+                        label: 'Absence',
+                        value: '${monthData.absenceValue}',
+                        img: Assets.images.criticalDuotone.path,
+                        totalSteps: monthData.absenceTotal,
+                        currentStep: monthData.absenceCurrent,
+                      ),
+                      const SizedBox(height: 16),
+                      ProgressbarWidget(
+                        label: 'Attendance',
+                        value: '${monthData.attendanceValue}',
+                        img: Assets.images.check.path,
+                        totalSteps: monthData.absenceTotal,
+                        currentStep: monthData.absenceCurrent,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

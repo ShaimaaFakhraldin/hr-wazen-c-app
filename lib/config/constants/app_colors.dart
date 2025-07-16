@@ -82,6 +82,8 @@ class AppColors {
 
   ///app bar colors #E4E4FA
   static const Color notificationBorder = Color(0xE4E4FA);
+  static const Color blueSquare = Color.fromRGBO(3, 165, 197, 1);
+
   // Primary Colors
   static const Color primaryColor = Color(0xFF0267B3);
   static const Color secondaryAccent = Color(0xFF0C7CD1);

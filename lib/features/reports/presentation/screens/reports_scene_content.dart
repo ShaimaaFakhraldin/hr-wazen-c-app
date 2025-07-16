@@ -7,7 +7,49 @@ class ReportsSceneContent extends StatefulWidget {
 }
 
 class _ReportsSceneContentState extends State<ReportsSceneContent> {
-  String selectedDashboardItem = 'الحضور';
+  String selectedDashboardItem = 'Attendance';
+  List<MonthAttendanceData> attendanceData = [];
+  @override
+  void initState() {
+    super.initState();
+    fetchAttendanceData();
+  }
+
+  Future<void> fetchAttendanceData() async {
+    // TODO: Replace this with actual API call
+    await Future.delayed(const Duration(seconds: 1));
+    setState(() {
+      attendanceData = [
+        MonthAttendanceData(
+          month: 'june',
+          year: '2025',
+          delayValue: '4 hours',
+          delayCurrent: 4,
+          delayTotal: 5,
+          absenceValue: '15 days',
+          absenceCurrent: 15,
+          absenceTotal: 20,
+          attendanceTotal: 30,
+          attendanceCurrent: 15,
+          attendanceValue: '15 days', items: []
+        ),
+        MonthAttendanceData(
+            month: 'July',
+            year: '2025',
+            delayValue: '4 hours',
+            delayCurrent: 4,
+            delayTotal: 5,
+            absenceValue: '15 days',
+            absenceCurrent: 15,
+            absenceTotal: 20,
+            attendanceTotal: 30,
+            attendanceCurrent: 15,
+            attendanceValue: '15 days', items: []
+        ),
+      ];
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
@@ -26,13 +68,13 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
             crossAxisCount: 3,
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            children: const [
-              'الإجازات',
-              'الأذونات',
-              'الحضور',
-              'الملفات',
-              'الوقت الإضافي',
-              'المالية',
+            children:  [
+              context.l10n.holidays,
+              context.l10n.permissions,
+              context.l10n.attendance,
+              context.l10n.files,
+              context.l10n.overTime,
+              context.l10n.finance,
             ].map((title) {
               return DashboardItem(
                 title: title,
@@ -85,22 +127,27 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
   }
 
 Widget _buildBottomContent() {
-  switch (selectedDashboardItem) {
-    case 'الحضور':
-      return const AttendanceDetailsScreen();
-    case 'الإجازات':
-      return const HolidaysWidget();
-    case 'الملفات':
-      return const Center(child: Text('تفاصيل الملفات'));
-    case 'المالية':
-      return const Center(child: Text('المالية'));
-    case 'الوقت الإضافي':
-      return const Center(child: Text('الوقت الإضافي'));
-    case 'الأذونات':
-      return const PermissionsWidget();
-    default:
-      return const Center(child: Text('يرجى اختيار عنصر'));
+  if (selectedDashboardItem == context.l10n.attendance) {
+    return AttendanceDetailsScreen(data: attendanceData);
   }
+  else if (selectedDashboardItem == context.l10n.holidays) {
+    return HolidaysWidget(data: attendanceData);
+  }
+  else if (selectedDashboardItem == context.l10n.files) {
+    return FilesWidgets(data: attendanceData);
+  }
+  else if (selectedDashboardItem == context.l10n.finance) {
+    return HolidaysWidget(data: attendanceData);
+  }
+  else if (selectedDashboardItem == context.l10n.overTime) {
+    return HolidaysWidget(data: attendanceData);
+  }
+  else if (selectedDashboardItem == context.l10n.permissions) {
+    return PermissionsWidget(data: attendanceData);
+  }
+  else
+      return const Center(child: Text('يرجى اختيار عنصر'));
+
 }
 }
 

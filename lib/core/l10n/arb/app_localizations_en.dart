@@ -12,6 +12,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomMsg => 'Welcome to Wazen';
 
   @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'password';
+
+  @override
+  String get attendance => 'Attendance';
+
+  @override
+  String get permissions => 'Permissions';
+
+  @override
+  String get files => 'Files';
+
+  @override
+  String get overTime => 'Overtime';
+
+  @override
+  String get finance => 'Finance';
+
+  @override
+  String get holidays => 'Holidays';
+
+  @override
+  String get details => 'Details';
+
+  @override
   String get english => 'English';
 
   @override
