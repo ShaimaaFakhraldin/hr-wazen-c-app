@@ -16,6 +16,7 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.padding20,
+        vertical: AppDimens.x6s,
       ),
       child: Material(
         elevation: 3,
@@ -39,9 +40,9 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Request Type',
+                     Text(context.l10n.requestType,
                       maxLines: 1,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: AppDimens.fontSize18,
                           overflow: TextOverflow.ellipsis
                       ),),

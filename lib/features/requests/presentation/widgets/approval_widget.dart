@@ -11,7 +11,10 @@ class ApprovalWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppDimens.padding20),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimens.padding20,
+        vertical: AppDimens.x6s,
+      ),
       child: Material(
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,

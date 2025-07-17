@@ -93,6 +93,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get upComingEvents => 'الاحداث القادمة';
 
   @override
+  String get startAt => 'يبدأ في :';
+
+  @override
   String get approvalRequests => 'طلبات الموافقة';
 
   @override

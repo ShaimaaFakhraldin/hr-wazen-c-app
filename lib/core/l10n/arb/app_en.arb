@@ -97,6 +97,7 @@
   "startWork":"Start Work",
   "permission":"Permission",
   "upComingEvents":"UpComing Events",
+  "startAt":"Start at : ",
   "@@common":"*****************************************************",
   "approvalRequests":"Approval Requests",
   "acceptedRequests":"Accepted Requests",
