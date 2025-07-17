@@ -39,6 +39,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get details => 'Details';
 
   @override
+  String get chooseItem => 'يرجى اختيار عنصر';
+
+  @override
   String get english => 'English';
 
   @override

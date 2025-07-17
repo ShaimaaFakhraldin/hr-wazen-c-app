@@ -39,6 +39,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get details => 'Details';
 
   @override
+  String get chooseItem => 'Please select an item';
+
+  @override
   String get english => 'English';
 
   @override

@@ -56,9 +56,9 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
       backgroundColor:AppColors.primary,
       appBar: customAppbar(
         context: context,
-        name: 'Elasaby', //the name should get from Shared Preferences
-        job: 'Mobile Developer', //the job should get from Shared Preferences
-        image: Assets.images.avatar.path, // the image should get from Shared Preferences
+        name: 'Elasaby',
+        job: 'Mobile Developer',
+        image: Assets.images.avatar.path,
       ),
     body: Column(
       children: [
@@ -107,7 +107,8 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 28,vertical: 10),
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
                   decoration: const BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.only(
@@ -145,9 +146,9 @@ Widget _buildBottomContent() {
   else if (selectedDashboardItem == context.l10n.permissions) {
     return PermissionsWidget(data: attendanceData);
   }
-  else
-      return const Center(child: Text('يرجى اختيار عنصر'));
-
+  else {
+    return Center(child: Text(context.l10n.chooseItem));
+  }
 }
 }
 

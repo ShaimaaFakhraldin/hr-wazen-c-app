@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
-import 'package:hr_wazen/features/reports/presentation/widgets/progressBar_widget.dart';
+import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class AttendanceDetailsScreen extends StatelessWidget {

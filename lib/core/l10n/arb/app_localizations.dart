@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get details;
 
+  /// No description provided for @chooseItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an item'**
+  String get chooseItem;
+
   /// No description provided for @english.
   ///
   /// In en, this message translates to:
