@@ -1,18 +1,5 @@
-import 'package:flutter/cupertino.dart';
 
 class MonthAttendanceData {
-  final String month;
-  final String year;
-  final String delayValue;
-  final String absenceValue;
-  final String attendanceValue;
-  final int delayCurrent;
-  final int delayTotal;
-  final int absenceCurrent;
-  final int absenceTotal;
-  final int attendanceCurrent;
-  final int attendanceTotal;
-  final List<AttendanceItem> items;
 
   MonthAttendanceData({
       required this.delayValue,
@@ -26,18 +13,32 @@ class MonthAttendanceData {
       required this.attendanceTotal,
       required this.month,
       required this.year,
-      required this.items,
+    required this.items,
+
   });
+  final String month;
+  final String year;
+  final String delayValue;
+  final String absenceValue;
+  final String attendanceValue;
+  final int delayCurrent;
+  final int delayTotal;
+  final int absenceCurrent;
+  final int absenceTotal;
+  final int attendanceCurrent;
+  final int attendanceTotal;
+
+
+  final List<AttendanceItem> items;
 }
 
 class AttendanceItem {
-  final String label;
-  final String value;
-
-
   AttendanceItem({
     required this.label,
     required this.value,
-
+    required this.type,
   });
+  final String label;
+  final String value;
+  final String type;
 }

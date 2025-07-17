@@ -5,6 +5,7 @@ import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/cubits/reports_cubit.dart';
+import 'package:hr_wazen/features/reports/presentation/widgets/finance_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/holidays_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/attendence_detailes_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/dashboard_item_widget.dart';

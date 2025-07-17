@@ -17,7 +17,6 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
 
   Future<void> fetchAttendanceData() async {
     // TODO: Replace this with actual API call
-    await Future.delayed(const Duration(seconds: 1));
     setState(() {
       attendanceData = [
         MonthAttendanceData(
@@ -31,7 +30,12 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
           absenceTotal: 20,
           attendanceTotal: 30,
           attendanceCurrent: 15,
-          attendanceValue: '15 days', items: []
+          attendanceValue: '15 days',
+          items: [
+            AttendanceItem(label: "2000 ريال", value: "راتب / 15فبراير 2025", type:"1"),
+             AttendanceItem(label: "2000 ريال", value: "خصومات / 15فبراير 2025", type:"2")
+          ],
+
         ),
         MonthAttendanceData(
             month: 'July',
@@ -44,7 +48,8 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
             absenceTotal: 20,
             attendanceTotal: 30,
             attendanceCurrent: 15,
-            attendanceValue: '15 days', items: []
+            attendanceValue: '15 days', items: [],
+
         ),
       ];
     });
@@ -138,7 +143,7 @@ Widget _buildBottomContent() {
     return FilesWidgets(data: attendanceData);
   }
   else if (selectedDashboardItem == context.l10n.finance) {
-    return HolidaysWidget(data: attendanceData);
+    return FinanceWidget(data: attendanceData);
   }
   else if (selectedDashboardItem == context.l10n.overTime) {
     return HolidaysWidget(data: attendanceData);

@@ -151,4 +151,6 @@ class AppColors {
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
   static const containerColor = Color(0xFFFBFBFB);
+  static const imgContainerColor = Color(0xFFECF7F6);
+
 }
