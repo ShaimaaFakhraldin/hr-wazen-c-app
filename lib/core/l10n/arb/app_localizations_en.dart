@@ -124,4 +124,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endBreak => 'End Break';
+  String get startWork => 'Start Work';
+
+  @override
+  String get permission => 'Permission';
+
+  @override
+  String get upComingEvents => 'UpComing Events';
+
+  @override
+  String get startAt => 'Start at : ';
+
+  @override
+  String get approvalRequests => 'Approval Requests';
+
+  @override
+  String get acceptedRequests => 'Accepted Requests';
+
+  @override
+  String get declinedRequests => 'Declined Requests';
+
+  @override
+  String get requestType => 'Request Type';
 }

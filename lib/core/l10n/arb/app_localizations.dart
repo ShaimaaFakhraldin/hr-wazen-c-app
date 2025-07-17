@@ -319,6 +319,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End Break'**
   String get endBreak;
+=======
+  /// No description provided for @startWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Work'**
+  String get startWork;
+
+  /// No description provided for @permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission'**
+  String get permission;
+
+  /// No description provided for @upComingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'UpComing Events'**
+  String get upComingEvents;
+
+  /// No description provided for @startAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at : '**
+  String get startAt;
+
+  /// No description provided for @approvalRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval Requests'**
+  String get approvalRequests;
+
+  /// No description provided for @acceptedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted Requests'**
+  String get acceptedRequests;
+
+  /// No description provided for @declinedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined Requests'**
+  String get declinedRequests;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
 }
 
 class _AppLocalizationsDelegate
