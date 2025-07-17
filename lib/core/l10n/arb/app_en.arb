@@ -117,10 +117,9 @@
        "startDay": "Start WorkDay",
         "endDay": "End WorkDay",
         "startBreak": "Start Break",
-        "endBreak": "End Break"
+        "endBreak": "End Break",
 
 
-=======
   "@@HomeScreen":"*****************************************************",
   "startWork":"Start Work",
   "permission":"Permission",

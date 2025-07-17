@@ -59,11 +59,10 @@ class _ReportsSceneContentState extends State<ReportsSceneContent> {
   Widget build(BuildContext context) {
     return  Scaffold(
       backgroundColor:AppColors.primary,
-      appBar: customAppbar(
-        context: context,
+      appBar: CustomAppBar(
         name: 'Elasaby',
         job: 'Mobile Developer',
-        image: Assets.images.avatar.path,
+        image: ''
       ),
     body: Column(
       children: [

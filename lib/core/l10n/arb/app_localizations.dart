@@ -385,7 +385,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End Break'**
   String get endBreak;
-=======
+
   /// No description provided for @startWork.
   ///
   /// In en, this message translates to:
