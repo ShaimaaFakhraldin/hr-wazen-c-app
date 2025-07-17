@@ -146,7 +146,7 @@ Widget _buildBottomContent() {
     return FinanceWidget(data: attendanceData);
   }
   else if (selectedDashboardItem == context.l10n.overTime) {
-    return HolidaysWidget(data: attendanceData);
+    return OverTimeWidget(data: attendanceData);
   }
   else if (selectedDashboardItem == context.l10n.permissions) {
     return PermissionsWidget(data: attendanceData);

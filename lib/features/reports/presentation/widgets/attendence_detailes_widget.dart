@@ -6,8 +6,8 @@ import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widg
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class AttendanceDetailsScreen extends StatelessWidget {
-  final List<MonthAttendanceData> data;
   const AttendanceDetailsScreen({required this.data, super.key});
+  final List<MonthAttendanceData> data;
 
 
 
@@ -46,7 +46,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       ProgressbarWidget(
                         label: 'Absence',
-                        value: '${monthData.absenceValue}',
+                        value: monthData.absenceValue,
                         img: Assets.images.criticalDuotone.path,
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
@@ -54,7 +54,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       ProgressbarWidget(
                         label: 'Attendance',
-                        value: '${monthData.attendanceValue}',
+                        value: monthData.attendanceValue,
                         img: Assets.images.check.path,
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,

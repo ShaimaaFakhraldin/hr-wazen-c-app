@@ -10,6 +10,7 @@ import 'package:hr_wazen/features/reports/presentation/widgets/holidays_widget.d
 import 'package:hr_wazen/features/reports/presentation/widgets/attendence_detailes_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/dashboard_item_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/files_widgets.dart';
+import 'package:hr_wazen/features/reports/presentation/widgets/over_time_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/permissions_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
