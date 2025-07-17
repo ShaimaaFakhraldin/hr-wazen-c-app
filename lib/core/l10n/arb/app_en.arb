@@ -92,7 +92,15 @@
   "settingsFunctionality": "Settings functionality coming soon",
   "@settingsFunctionality": {
     "description": "Settings functionality placeholder message"
-  }
-
-
+  },
+  "@@HomeScreen":"*****************************************************",
+  "startWork":"Start Work",
+  "permission":"Permission",
+  "upComingEvents":"UpComing Events",
+  "startAt":"Start at : ",
+  "@@common":"*****************************************************",
+  "approvalRequests":"Approval Requests",
+  "acceptedRequests":"Accepted Requests",
+  "declinedRequests":"Declined Requests",
+  "requestType":"Request Type"
 }

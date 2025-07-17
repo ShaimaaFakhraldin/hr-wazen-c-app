@@ -27,5 +27,15 @@
   "searchFunctionality": "وظيفة البحث قريباً",
   "filterFunctionality": "وظيفة التصفية قريباً",
   "sortFunctionality": "وظيفة الترتيب قريباً",
-  "settingsFunctionality": "وظيفة الإعدادات قريباً"
+  "settingsFunctionality": "وظيفة الإعدادات قريباً",
+  "@@HomeScreen":"*****************************************************",
+  "startWork":"بدء العمل",
+  "permission":"طلب اذن",
+  "upComingEvents":"الاحداث القادمة",
+  "startAt":"يبدأ في :",
+  "@@common":"*****************************************************",
+  "approvalRequests":"طلبات الموافقة",
+  "acceptedRequests":"طلبات مقبولة",
+  "declinedRequests":"طلبات مرفوضة",
+  "requestType":"نوع الطلب"
 }

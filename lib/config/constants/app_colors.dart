@@ -148,4 +148,7 @@ class AppColors {
 
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
+
+
+  static const Color blueSquare = Color(0xFF03A5C5);
 }

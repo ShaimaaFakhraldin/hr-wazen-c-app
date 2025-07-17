@@ -7,16 +7,6 @@ import 'package:flutter/cupertino.dart';
 class AppDimens {
   AppDimens._();
 
-  /// screen height
-  static double screenHeight(BuildContext context) {
-    return MediaQuery.of(context).size.height;
-  }
-
-  /// screen height
-  static double screenWidth(BuildContext context) {
-    return MediaQuery.of(context).size.width;
-  }
-
   /// Smallest spacing unit (4)
   static const double x6s = 4;
 
@@ -78,14 +68,27 @@ class AppDimens {
   static const double spaceSmall20 = 20;
   static const double settingImageSize = 25;
 
-  ///appBarDimensions
+  ///MyWazenDimensions
+  static const double fontSize11 = 11;
+  static const double fontSize12 = 12;
+  static const double fontSize14 = 14;
   static const double fontSize16 = 16;
   static const double fontSize18 = 18;
   static const double padding20 = 20;
   static const double padding40 = 40;
+  static const double padding50 = 50;
   static const double padding10 = 10;
   static const double alpha35 = 0.35;
+  static const double alpha45 = 0.45;
+  static const double alpha4 = 0.4;
   static const double alpha07 = 0.07;
+  static const double alpha08 = 0.08;
+  static const double alpha05 = 0.05;
+  static const double alpha1 = 0.1;
+  static const double alpha12 = 0.12;
+  static const double alpha15 = 0.15;
+  static const double alpha2 = 0.2;
+  static const double alpha25 = 0.25;
   static const double alpha5 = 0.5;
   static const double alpha55 = 0.55;
   static const double alpha6 = 0.6;
