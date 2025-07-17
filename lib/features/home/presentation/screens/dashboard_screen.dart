@@ -2,6 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/di/dependencies.dart';
+import 'package:hr_wazen/core/ext/bottom_sheet_ext.dart';
+import 'package:hr_wazen/features/home/home.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/bottom_sheet_with_map_widget.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/data/models/events_data.dart';
 import 'package:hr_wazen/features/home/home.dart';
@@ -106,7 +110,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                   ),
                   const SizedBox(height: AppDimens.spaceSmall20,),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                    },
                     child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
                   ),
                   const SizedBox(height: AppDimens.spaceSmall10,),

@@ -98,6 +98,7 @@ class AppColors {
   // Text Colors
   static const Color textDarkGray = Color(0xFF212121);
   static const Color dividerLightGray = Color(0xFFE0E0E0);
+  static const Color lightGrayColor= Color(0xff888888);
 
   // FAB Color
   static const Color fabAccent = Color(0xFF1788DE);
@@ -145,10 +146,12 @@ class AppColors {
   static const error = Color(0xFFEB5A5A);
   static const hide = Color(0x00000000);
   static const grayTextTitle = Color(0xFFB5B5B5);
-
+  static const Color blueSquare = Color.fromRGBO(3, 165, 197, 1);
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
 
+  //container shadow
+  static const shadowColor = Color(0x0A000000);
 
   static const Color blueSquare = Color(0xFF03A5C5);
 }
