@@ -121,7 +121,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get endBreak => 'نهاية الإستراحة';
-=======
+
+  @override
   String get startWork => 'بدء العمل';
 
   @override

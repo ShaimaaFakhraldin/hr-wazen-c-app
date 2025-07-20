@@ -54,10 +54,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onPageChanged: (value) {
                     bottomNavCubit.onPageChanged(page: value);
                   },
-                  children: const [
-                    DashboardScreen(),
-                    TasksScreen(),
-                    RequestsScreen(),
+                  children:  [
+                    const DashboardScreen(),
+                    const TasksScreen(),
+                    Container(),
+                    const RequestsScreen(),
                   ],
                 ),
               ),

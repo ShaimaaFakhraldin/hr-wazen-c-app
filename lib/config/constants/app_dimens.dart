@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 
 /// A collection of application-wide dimension constants.
 ///
@@ -85,8 +84,6 @@ class AppDimens {
   static const double alpha05 = 0.05;
   static const double alpha1 = 0.1;
   static const double alpha08 = 0.08;
-  static const double alpha05 = 0.05;
-  static const double alpha1 = 0.1;
   static const double alpha12 = 0.12;
   static const double alpha15 = 0.15;
   static const double alpha2 = 0.2;

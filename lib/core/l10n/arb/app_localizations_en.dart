@@ -124,6 +124,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endBreak => 'End Break';
+
+  @override
   String get startWork => 'Start Work';
 
   @override
