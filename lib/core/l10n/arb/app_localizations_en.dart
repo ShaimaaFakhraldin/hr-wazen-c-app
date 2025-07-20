@@ -97,6 +97,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startAt => 'Start at : ';
 
   @override
+  String get allRequests => 'All Requests';
+
+  @override
+  String get pendingRequests => 'Pending Requests';
+
+  @override
+  String get createRequest => 'Create Request';
+
+  @override
   String get approvalRequests => 'Approval Requests';
 
   @override

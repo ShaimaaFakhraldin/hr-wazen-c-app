@@ -32,6 +32,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
+      backgroundColor: AppColors.primary,
       body: BlocProvider<ActionsCubit>(
         create: (BuildContext context) =>
             getIt<ActionsCubit>()..getSavedAction(),
@@ -66,111 +67,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                   ),
                   _buildStartWorkSection(),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
-                  InkWell(
-                    onTap: () {},
-                    child: _buildSectionTitle('مهام اليوم', 'عرض الجميع'),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
-                  TaskCard(
-                    task: SampleData.getTasksForDate(DateTime.now())[0],
-                    onTap: () {
-                      getIt<ActionsCubit>().navigat();
-                    },
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
-                  InkWell(
-                    onTap: () {},
-                    child: _buildSectionTitle(
-                      'الفعاليات القادمة',
-                      'عرض الجميع',
-                    ),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
-                  SizedBox(
-                    height: context.screenHeight*AppDimens.alpha12,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: 2,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>EventsWidget(
-                        eventsData: EventsData(
-                          title: 'Online Meeting',
-                          desc: 'Online Meeting With Mobile Developers Team',
-                          image: '',
-                          date: '15 july 2025',
-                          time: '10:30',
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
-                  InkWell(
-                    onTap: () {},
-                    child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
-                  SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
-                    child: ListView.builder(
-                      // shrinkWrap: true,
-                      itemCount: 2,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
-                      const ApprovalWidget(
-                        title: 'نقل مشروع X إلي فريق الدعم',
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.padding20,
-                    ),
-                    child: Text(context.l10n.acceptedRequests,
-                      style: const TextStyle(
-                          fontSize: AppDimens.fontSize18,
-                          fontWeight: FontWeight.bold
-                      ),),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
-                  SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: 2,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
-                          AcceptedDeclinedRequestsWidget(
-                        title: 'زيادة مرتب', // this value from backend
-                        image: Assets.images.acceptCircle.path,),
-                    ),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.spaceSmall20,
-                    ),
-                    child: Text(context.l10n.declinedRequests,
-                      style: const TextStyle(
-                          fontSize: AppDimens.fontSize18,
-                          fontWeight: FontWeight.bold
-                      ),),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
-                  SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: 2,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
-                          AcceptedDeclinedRequestsWidget(
-                            title: 'رفع التأمين', // this value from backend
-                            image: Assets.images.declinedCircle.path,),
-                    ),
-                  ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  _buildHomeMainView()
                 ],
               ),
             );
@@ -202,7 +99,6 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-
   Widget _buildStartWorkSection(){
     return Container(
       width: context.screenWidth,
@@ -221,6 +117,128 @@ class _DashboardScreenState extends State<DashboardScreen>
             title: context.l10n.permission,
             image: Assets.images.flagAlt.path,
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHomeMainView(){
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(AppDimens.radiusXXXL),
+          topRight: Radius.circular(AppDimens.radiusXXXL),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          InkWell(
+            onTap: () {},
+            child: _buildSectionTitle('مهام اليوم', 'عرض الجميع'),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          TaskCard(
+            task: SampleData.getTasksForDate(DateTime.now())[0],
+            onTap: () {
+              getIt<ActionsCubit>().navigat();
+            },
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          InkWell(
+            onTap: () {},
+            child: _buildSectionTitle(
+              'الفعاليات القادمة',
+              'عرض الجميع',
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          SizedBox(
+            height: context.screenHeight*AppDimens.alpha12,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: 2,
+              scrollDirection: Axis.horizontal,
+              itemBuilder:(context,index)=>EventsWidget(
+                eventsData: EventsData(
+                  title: 'Online Meeting',
+                  desc: 'Online Meeting With Mobile Developers Team',
+                  image: '',
+                  date: '15 july 2025',
+                  time: '10:30',
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          InkWell(
+            onTap: () {},
+            child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          SizedBox(
+            height: context.screenHeight*AppDimens.alpha08,
+            child: ListView.builder(
+              // shrinkWrap: true,
+              itemCount: 2,
+              scrollDirection: Axis.horizontal,
+              itemBuilder:(context,index)=>
+              const ApprovalWidget(
+                title: 'نقل مشروع X إلي فريق الدعم',
+              ),
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.padding20,
+            ),
+            child: Text(context.l10n.acceptedRequests,
+              style: const TextStyle(
+                  fontSize: AppDimens.fontSize18,
+                  fontWeight: FontWeight.bold
+              ),),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          SizedBox(
+            height: context.screenHeight*AppDimens.alpha08,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: 2,
+              scrollDirection: Axis.horizontal,
+              itemBuilder:(context,index)=>
+                  AcceptedDeclinedRequestsWidget(
+                    title: 'زيادة مرتب', // this value from backend
+                    image: Assets.images.acceptCircle.path,),
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.spaceSmall20,
+            ),
+            child: Text(context.l10n.declinedRequests,
+              style: const TextStyle(
+                  fontSize: AppDimens.fontSize18,
+                  fontWeight: FontWeight.bold
+              ),),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          SizedBox(
+            height: context.screenHeight*AppDimens.alpha08,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: 2,
+              scrollDirection: Axis.horizontal,
+              itemBuilder:(context,index)=>
+                  AcceptedDeclinedRequestsWidget(
+                    title: 'رفع التأمين', // this value from backend
+                    image: Assets.images.declinedCircle.path,),
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
         ],
       ),
     );
