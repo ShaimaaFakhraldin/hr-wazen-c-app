@@ -6,42 +6,39 @@ class _TasksContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tasksCubit = getIt<TasksCubit>();
-    return BlocBuilder<TasksCubit, TasksState>(
-      buildWhen: (previous, current) {
-        return current.maybeWhen(
-          loadTasksList: (_) => true,
-          onDateSelected: (_) => true,
-          orElse: () => false,
-        );
-      },
-      builder: (context, state) {
-        return Scaffold(
-          backgroundColor: AppColors.primary,
-          body: Column(
+    final tasksCubit = context.read<TasksCubit>();
+    return Scaffold(
+      backgroundColor: AppColors.primary,
+      body: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: context.screenHeight + (context.screenHeight * .5),
+          ),
+          child: Column(
             children: [
               DateSelectorWidget(
                 selectedDate: tasksCubit.selectedDate,
                 onDateSelected: tasksCubit.onDateSelected,
               ),
-
-              // Tasks list
               Expanded(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(30),
-                      topRight: Radius.circular(30),
-                    ),
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(AppDimens.spaceLarge),
+                    topRight: Radius.circular(AppDimens.spaceLarge),
                   ),
-                  child: TasksList(tasks: tasks, onTaskTap: (task) {}),
+
+                  child: Container(
+                    color: Colors.white,
+                    width: context.screenWidth,
+
+                    child: TasksList(tasks: tasks, onTaskTap: (task) {}),
+                  ),
                 ),
               ),
             ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

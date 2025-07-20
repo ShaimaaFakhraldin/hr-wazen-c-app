@@ -35,7 +35,7 @@ class LoadingListView extends StatelessWidget {
       case LoadingListType.column:
         return Skeletonizer(
           ignoreContainers: true,
-          containersColor: Colors.grey.withValues(alpha: 4),
+          containersColor: context.shimmerColor,
           child: SizedBox(
             width: context.screenWidth,
             height: context.screenHeight,
@@ -46,6 +46,7 @@ class LoadingListView extends StatelessWidget {
         );
       case LoadingListType.separated:
         return Skeletonizer(
+          containersColor: context.shimmerColor,
           child: ListView.separated(
             itemBuilder: (context, index) => child,
             separatorBuilder: (context, index) {
@@ -56,6 +57,8 @@ class LoadingListView extends StatelessWidget {
         );
       case LoadingListType.list:
         return Skeletonizer(
+          ignoreContainers: true,
+          containersColor: context.shimmerColor,
           child: ListView(children: List.generate(10, (index) => child)),
         );
     }

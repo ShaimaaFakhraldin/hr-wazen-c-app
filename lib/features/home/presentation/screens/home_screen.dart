@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
+import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/tasks_screen.dart';
 
 @RoutePage()
@@ -54,11 +55,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onPageChanged: (value) {
                     bottomNavCubit.onPageChanged(page: value);
                   },
-                  children:  [
-                    const DashboardScreen(),
-                    const TasksScreen(),
-                    Container(),
-                    const RequestsScreen(),
+                  children: const [
+                     DashboardScreen(),
+                     TasksScreen(),
+                     ReportsScreen(),
+                     RequestsScreen(),
                   ],
                 ),
               ),

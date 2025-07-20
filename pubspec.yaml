@@ -74,6 +74,8 @@ dependencies:
   geolocator: ^14.0.2
   table_calendar: ^3.2.0
   easy_date_timeline: ^2.0.9
+  step_progress_indicator: ^1.0.2
+
 
 
 dependency_overrides:

@@ -15,6 +15,7 @@ class TasksList extends StatelessWidget {
       return const EmptyTasksView();
     }
     return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(vertical: AppDimens.paddingM),
       itemCount: tasks.length,
       itemBuilder: (context, index) {

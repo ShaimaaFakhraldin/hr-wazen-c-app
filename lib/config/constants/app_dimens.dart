@@ -147,4 +147,5 @@ class AppDimens {
   static const double spaceXL = 16.0;
   static const double spaceXXL = 20.0;
   static const double spaceXXXL = 24.0;
+  static const double spaceLarge = 30;
 }

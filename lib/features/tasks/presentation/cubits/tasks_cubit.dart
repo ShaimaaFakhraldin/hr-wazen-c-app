@@ -8,22 +8,19 @@ class TasksCubit extends Cubit<TasksState> {
   DateTime selectedDate = DateTime.now();
 
   /// Handle date selection
-  onDateSelected(DateTime date) {
+  Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
     selectedDate = date;
-    emit(TasksState.onDateSelected(date));
-    loadTasksForSelectedDate();
+    if (withLoading) {
+      emit(const TasksState.loading());
+      await Future.delayed(const Duration(seconds: 3)).then((_) {});
+    }
+    emit(TasksState.onDateSelectedChange(selectedDate));
+    await loadTasksForSelectedDate(withLoading);
   }
 
   /// Load tasks for the selected date
-  loadTasksForSelectedDate() {
-    print("selectedDate");
-    print(selectedDate);
-    emit(const TasksState.loading());
-    Future.delayed(const Duration(seconds: 5)).then((_) {
-      print("Future");
-
-      emit(TasksState.loadTasksList(SampleData.getTasksForDate(selectedDate)));
-    });
+  Future<void> loadTasksForSelectedDate(bool withLoading) async {
+    emit(TasksState.loadTasksList(SampleData.getTasksForDate(selectedDate)));
   }
 
   @override

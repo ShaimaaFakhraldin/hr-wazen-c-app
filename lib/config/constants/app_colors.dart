@@ -148,9 +148,9 @@ class AppColors {
   static const grayTextTitle = Color(0xFFB5B5B5);
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
-
+  static const containerColor = Color(0xFFFBFBFB);
+  static const imgContainerColor = Color(0xFFECF7F6);
   //container shadow
   static const shadowColor = Color(0x0A000000);
-
   static const Color blueSquare = Color(0xFF03A5C5);
 }

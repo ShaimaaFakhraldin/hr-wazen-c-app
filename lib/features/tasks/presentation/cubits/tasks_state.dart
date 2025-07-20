@@ -10,8 +10,8 @@ class TasksState with _$TasksState {
   const factory TasksState.openTask() = _OpenTask;
 
   const factory TasksState.loading() = _Loading;
-  //   void onDateSelected(DateTime date) {
-  const factory TasksState.onDateSelected(DateTime date) = _OnDateSelected;
+  const factory TasksState.onDateSelectedChange(DateTime date) =
+      _OnDateSelectedChange;
 
   const factory TasksState.emptyList() = _EmptyList;
   const factory TasksState.loadTasksList(List<TaskModel> tasks) =

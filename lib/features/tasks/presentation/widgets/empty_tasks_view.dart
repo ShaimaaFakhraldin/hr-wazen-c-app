@@ -7,8 +7,9 @@ class EmptyTasksView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
+    return SingleChildScrollView(
+      child: Container(
+        alignment: Alignment.center,
         padding: const EdgeInsets.all(AppDimens.paddingXXXL),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
