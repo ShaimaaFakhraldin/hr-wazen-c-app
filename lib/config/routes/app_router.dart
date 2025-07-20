@@ -35,7 +35,11 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
-    AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
+    AutoRoute(
+      path: RoutePaths.reportsRoute,
+      page: ReportsRoute.page,
+      // initial: true,
+    ),
   ];
 
   @override

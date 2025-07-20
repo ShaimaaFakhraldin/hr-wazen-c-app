@@ -2,10 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/core/di/dependencies.dart';
-import 'package:hr_wazen/core/ext/bottom_sheet_ext.dart';
-import 'package:hr_wazen/features/home/home.dart';
-import 'package:hr_wazen/features/home/presentation/widgets/bottom_sheet_with_map_widget.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/data/models/events_data.dart';
 import 'package:hr_wazen/features/home/home.dart';
@@ -16,8 +12,7 @@ import 'package:hr_wazen/features/requests/presentation/widgets/approval_widget.
 import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/task_card.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
-import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
-import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
+import 'package:hr_wazen/shared/shared.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -28,7 +23,6 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen>
     with AutomaticKeepAliveClientMixin {
-
   @override
   bool get wantKeepAlive => true;
 
@@ -70,19 +64,19 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                   ),
                   _buildStartWorkSection(),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                   InkWell(
                     onTap: () {},
                     child: _buildSectionTitle('مهام اليوم', 'عرض الجميع'),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
+                  const SizedBox(height: AppDimens.spaceSmall10),
                   TaskCard(
                     task: SampleData.getTasksForDate(DateTime.now())[0],
                     onTap: () {
                       getIt<ActionsCubit>().navigat();
                     },
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                   InkWell(
                     onTap: () {},
                     child: _buildSectionTitle(
@@ -90,14 +84,14 @@ class _DashboardScreenState extends State<DashboardScreen>
                       'عرض الجميع',
                     ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
+                  const SizedBox(height: AppDimens.spaceSmall10),
                   SizedBox(
-                    height: context.screenHeight*AppDimens.alpha12,
+                    height: context.screenHeight * AppDimens.alpha12,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 2,
                       scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>EventsWidget(
+                      itemBuilder: (context, index) => EventsWidget(
                         eventsData: EventsData(
                           title: 'Online Meeting',
                           desc: 'Online Meeting With Mobile Developers Team',
@@ -108,74 +102,78 @@ class _DashboardScreenState extends State<DashboardScreen>
                       ),
                     ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                   InkWell(
-                    onTap: () {
-                    },
+                    onTap: () {},
                     child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
+                  const SizedBox(height: AppDimens.spaceSmall10),
                   SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
+                    height: context.screenHeight * AppDimens.alpha08,
                     child: ListView.builder(
                       // shrinkWrap: true,
                       itemCount: 2,
                       scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
-                      const ApprovalWidget(
+                      itemBuilder: (context, index) => const ApprovalWidget(
                         title: 'نقل مشروع X إلي فريق الدعم',
                       ),
                     ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppDimens.padding20,
                     ),
-                    child: Text(context.l10n.acceptedRequests,
+                    child: Text(
+                      context.l10n.acceptedRequests,
                       style: const TextStyle(
-                          fontSize: AppDimens.fontSize18,
-                          fontWeight: FontWeight.bold
-                      ),),
+                        fontSize: AppDimens.fontSize18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
+                  const SizedBox(height: AppDimens.spaceSmall10),
                   SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
+                    height: context.screenHeight * AppDimens.alpha08,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 2,
                       scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
+                      itemBuilder: (context, index) =>
                           AcceptedDeclinedRequestsWidget(
-                        title: 'زيادة مرتب', // this value from backend
-                        image: Assets.images.acceptCircle.path,),
+                            title: 'زيادة مرتب', // this value from backend
+                            image: Assets.images.acceptCircle.path,
+                          ),
                     ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppDimens.spaceSmall20,
                     ),
-                    child: Text(context.l10n.declinedRequests,
+                    child: Text(
+                      context.l10n.declinedRequests,
                       style: const TextStyle(
-                          fontSize: AppDimens.fontSize18,
-                          fontWeight: FontWeight.bold
-                      ),),
+                        fontSize: AppDimens.fontSize18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall10,),
+                  const SizedBox(height: AppDimens.spaceSmall10),
                   SizedBox(
-                    height: context.screenHeight*AppDimens.alpha08,
+                    height: context.screenHeight * AppDimens.alpha08,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: 2,
                       scrollDirection: Axis.horizontal,
-                      itemBuilder:(context,index)=>
+                      itemBuilder: (context, index) =>
                           AcceptedDeclinedRequestsWidget(
                             title: 'رفع التأمين', // this value from backend
-                            image: Assets.images.declinedCircle.path,),
+                            image: Assets.images.declinedCircle.path,
+                          ),
                     ),
                   ),
-                  const SizedBox(height: AppDimens.spaceSmall20,),
+                  const SizedBox(height: AppDimens.spaceSmall20),
                 ],
               ),
             );
@@ -207,14 +205,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-
-  Widget _buildStartWorkSection(){
+  Widget _buildStartWorkSection() {
     return Container(
       width: context.screenWidth,
-      height: context.screenHeight*AppDimens.alpha1,
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
-      ),
+      height: context.screenHeight * AppDimens.alpha1,
+      decoration: const BoxDecoration(color: AppColors.primary),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
