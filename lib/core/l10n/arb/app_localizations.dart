@@ -98,6 +98,72 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @welcomMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Wazen'**
+  String get welcomMsg;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'password'**
+  String get password;
+
+  /// No description provided for @attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendance;
+
+  /// No description provided for @permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissions;
+
+  /// No description provided for @files.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get files;
+
+  /// No description provided for @overTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime'**
+  String get overTime;
+
+  /// No description provided for @finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @holidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays'**
+  String get holidays;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @chooseItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an item'**
+  String get chooseItem;
+
   /// No description provided for @english.
   ///
   /// In en, this message translates to:
@@ -319,6 +385,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End Break'**
   String get endBreak;
+
+  /// No description provided for @startWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Work'**
+  String get startWork;
+
+  /// No description provided for @permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission'**
+  String get permission;
+
+  /// No description provided for @upComingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'UpComing Events'**
+  String get upComingEvents;
+
+  /// No description provided for @startAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at : '**
+  String get startAt;
+
+  /// No description provided for @approvalRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval Requests'**
+  String get approvalRequests;
+
+  /// No description provided for @acceptedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted Requests'**
+  String get acceptedRequests;
+
+  /// No description provided for @declinedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined Requests'**
+  String get declinedRequests;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
 }
 
 class _AppLocalizationsDelegate

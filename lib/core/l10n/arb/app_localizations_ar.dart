@@ -9,6 +9,39 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get welcomMsg => 'مرحبا بك في وازن';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get attendance => 'الحضور';
+
+  @override
+  String get permissions => 'الأذونات';
+
+  @override
+  String get files => 'الملفات';
+
+  @override
+  String get overTime => 'الوقت الإضافي';
+
+  @override
+  String get finance => 'المالية';
+
+  @override
+  String get holidays => 'الإجازات';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get chooseItem => 'يرجى اختيار عنصر';
+
+  @override
   String get english => 'English';
 
   @override
@@ -121,4 +154,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get endBreak => 'نهاية الإستراحة';
+
+  @override
+  String get startWork => 'بدء العمل';
+
+  @override
+  String get permission => 'طلب اذن';
+
+  @override
+  String get upComingEvents => 'الاحداث القادمة';
+
+  @override
+  String get startAt => 'يبدأ في :';
+
+  @override
+  String get approvalRequests => 'طلبات الموافقة';
+
+  @override
+  String get acceptedRequests => 'طلبات مقبولة';
+
+  @override
+  String get declinedRequests => 'طلبات مرفوضة';
+
+  @override
+  String get requestType => 'نوع الطلب';
 }

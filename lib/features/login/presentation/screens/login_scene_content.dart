@@ -51,25 +51,30 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                   fit: BoxFit.contain,
                                 ),
                                 const SizedBox(height: AppDimens.x3s),
-                                AppText(
-                                  title:  'Welcome to Wazen',
+                                Text(
+                                  context.l10n.welcomMsg,
                                   textAlign: TextAlign.center,
-                                  fontSize: AppDimens.horizontalContentPadding,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.primary,
+                                  style:const TextStyle(
+                                    fontSize: AppDimens.horizontalContentPadding,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.primary,) ,
+
                                 ),
 
                                 const SizedBox(height: AppDimens.x2s),
-                                AppText(
-                                  title: 'Email',
-                                  fontSize: AppDimens.x4s,
-                                  fontWeight: FontWeight.w500,
+                                Text(
+                                  context.l10n.email,
+                                  style:const TextStyle(
+                                    fontSize: AppDimens.x4s,
+                                    fontWeight: FontWeight.w500,
+                                  )
+
                                 ),
                                 const SizedBox(height: AppDimens.x5s),
                                 emailField(),
                                 const SizedBox(height: AppDimens.x3s),
-                                AppText(
-                                  title: 'password',
+                                Text(
+                                  context.l10n.password,
                                   style: const TextStyle(
                                     //color: AppColors.subTitleGray,
                                       fontWeight: FontWeight.w500,
@@ -182,10 +187,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       child: GestureDetector(
         onTap: () {
         },
-        child: AppText(
-          title: 'Forget Password',
-          color: AppColors.primary,
-          fontSize: AppDimens.x4s,
+        child: const Text(
+          'Forget Password',
+          style: TextStyle(
+            color: AppColors.primary,
+            fontSize: AppDimens.x4s,
+          ),
+
         ),
       ),
     );

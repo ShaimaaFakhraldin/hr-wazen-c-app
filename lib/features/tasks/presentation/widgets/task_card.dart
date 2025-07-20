@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/avatar/avatar_model.dart';
@@ -10,11 +11,13 @@ import 'package:hr_wazen/shared/avatar/avatar_section_widget.dart';
 class TaskCard extends StatefulWidget {
   const TaskCard({
     required this.task,
+    this.loading = false,
     super.key,
     this.onTap,
     this.onStatusChanged,
   });
   final TaskModel task;
+  final bool loading;
   final VoidCallback? onTap;
   final void Function(TaskStatus)? onStatusChanged;
 
@@ -65,7 +68,16 @@ class _TaskCardState extends State<TaskCard> {
                     child: Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.rotationY(math.pi),
-                      child: Assets.svg.icHighLight.svg(width: 19, height: 19),
+                      child: Assets.svg.icHighLight.svg(
+                        width: 19,
+                        height: 19,
+                        colorFilter: widget.loading
+                            ? ColorFilter.mode(
+                                context.shimmerColor,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                     ),
                   ),
                   // const SizedBox(width: 12),
@@ -119,7 +131,16 @@ class _TaskCardState extends State<TaskCard> {
                   // Comment icon
                   Row(
                     children: [
-                      Assets.svg.icChat.svg(width: 19, height: 19),
+                      Assets.svg.icChat.svg(
+                        width: 19,
+                        height: 19,
+                        colorFilter: widget.loading
+                            ? ColorFilter.mode(
+                                context.shimmerColor,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         '5',
@@ -135,7 +156,16 @@ class _TaskCardState extends State<TaskCard> {
                   // Refresh icon
                   Row(
                     children: [
-                      Assets.svg.icLink.svg(width: 19, height: 19),
+                      Assets.svg.icLink.svg(
+                        width: 19,
+                        height: 19,
+                        colorFilter: widget.loading
+                            ? ColorFilter.mode(
+                                context.shimmerColor,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         '1',
@@ -293,19 +323,20 @@ class _TaskCardState extends State<TaskCard> {
           ),
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: Assets.svg.icAlert.svg(width: 19, height: 19),
+            child: Assets.svg.icAlert.svg(
+              width: 19,
+              height: 19,
+              colorFilter: widget.loading
+                  ? ColorFilter.mode(context.shimmerColor, BlendMode.srcIn)
+                  : null,
+            ),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             '15, اغسطس 2025',
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 12,
-              fontFamily: '29LT Bukra',
-              fontWeight: FontWeight.w700,
-            ),
+            style: context.labelMedium!.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
       ],

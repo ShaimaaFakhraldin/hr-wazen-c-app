@@ -1,6 +1,17 @@
 {
   "@@locale": "en",
   "@@Login": "*****************************************************",
+  "welcomMsg":"Welcome to Wazen",
+  "email":"Email",
+  "password":"password",
+  "attendance":"Attendance",
+  "permissions":"Permissions",
+   "files":"Files",
+   "overTime":"Overtime",
+   "finance":"Finance",
+   "holidays":"Holidays",
+   "details":"Details",
+   "chooseItem":"Please select an item",
   "english": "English",
   "arabic": "اللغة العربية",
   "search": "search",
@@ -106,7 +117,17 @@
        "startDay": "Start WorkDay",
         "endDay": "End WorkDay",
         "startBreak": "Start Break",
-        "endBreak": "End Break"
+        "endBreak": "End Break",
 
 
+  "@@HomeScreen":"*****************************************************",
+  "startWork":"Start Work",
+  "permission":"Permission",
+  "upComingEvents":"UpComing Events",
+  "startAt":"Start at : ",
+  "@@common":"*****************************************************",
+  "approvalRequests":"Approval Requests",
+  "acceptedRequests":"Accepted Requests",
+  "declinedRequests":"Declined Requests",
+  "requestType":"Request Type"
 }

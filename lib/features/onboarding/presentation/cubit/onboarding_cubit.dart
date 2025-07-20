@@ -8,6 +8,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   void loadPages(List<Map<String, String>> pages) {
     emit(OnboardingState.loaded(pages: pages, currentPage: 0));
   }
+
   void setCurrentPage(int index) {
     state.maybeWhen(
       loaded: (pages, _) {
@@ -16,6 +17,4 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       orElse: () {},
     );
   }
-
-
 }

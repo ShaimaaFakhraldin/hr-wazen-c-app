@@ -9,6 +9,39 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get welcomMsg => 'Welcome to Wazen';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'password';
+
+  @override
+  String get attendance => 'Attendance';
+
+  @override
+  String get permissions => 'Permissions';
+
+  @override
+  String get files => 'Files';
+
+  @override
+  String get overTime => 'Overtime';
+
+  @override
+  String get finance => 'Finance';
+
+  @override
+  String get holidays => 'Holidays';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get chooseItem => 'Please select an item';
+
+  @override
   String get english => 'English';
 
   @override
@@ -124,4 +157,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endBreak => 'End Break';
+
+  @override
+  String get startWork => 'Start Work';
+
+  @override
+  String get permission => 'Permission';
+
+  @override
+  String get upComingEvents => 'UpComing Events';
+
+  @override
+  String get startAt => 'Start at : ';
+
+  @override
+  String get approvalRequests => 'Approval Requests';
+
+  @override
+  String get acceptedRequests => 'Accepted Requests';
+
+  @override
+  String get declinedRequests => 'Declined Requests';
+
+  @override
+  String get requestType => 'Request Type';
 }
