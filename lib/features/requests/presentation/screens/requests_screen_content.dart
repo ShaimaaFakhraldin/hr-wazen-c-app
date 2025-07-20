@@ -10,15 +10,12 @@ class _RequestsScreenContent extends StatelessWidget {
       appBar: CustomAppBar(name: 'Elasaby', job: 'Mobile Dev', image: ''),
       body: Column(
         children: [
-          const ColoredBox(
-            color: AppColors.primary,
-            child: CustomActionAppBarWidget(
-              statistics: [
-                {'number': '400', 'unit': 'Days', 'label': 'Late'},
-                {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
-                {'number': '3', 'unit': 'Days', 'label': 'Absent'},
-              ],
-            ),
+          const CustomActionAppBarWidget(
+            statistics: [
+              {'number': '400', 'unit': 'Days', 'label': 'Late'},
+              {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
+              {'number': '3', 'unit': 'Days', 'label': 'Absent'},
+            ],
           ),
           _createRequest(context),
           _bottomTabBar(context)

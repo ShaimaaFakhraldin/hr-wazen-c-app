@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/home/data/models/events_data.dart';
 import 'package:hr_wazen/features/home/home.dart';
-import 'package:hr_wazen/features/home/presentation/widgets/events_widget.dart';
-import 'package:hr_wazen/features/home/presentation/widgets/start_work_widget.dart';
 import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
 import 'package:hr_wazen/features/requests/presentation/widgets/approval_widget.dart';
 import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
@@ -33,6 +30,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     super.build(context);
     return Scaffold(
       backgroundColor: AppColors.primary,
+      appBar: CustomAppBar(
+        name: 'Elasaby',
+        job: 'Senior flutter developer ',
+        image: '',
+      ),
       body: BlocProvider<ActionsCubit>(
         create: (BuildContext context) =>
             getIt<ActionsCubit>()..getSavedAction(),
@@ -49,22 +51,13 @@ class _DashboardScreenState extends State<DashboardScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // App bar
-                  CustomAppBar(
-                    name: 'Elasaby',
-                    job: 'Senior flutter developer ',
-                    image: '',
-                  ),
                   //CustomActionApp
-                  const ColoredBox(
-                    color: AppColors.primary,
-                    child: CustomActionAppBarWidget(
-                      statistics: [
-                        {'number': '400', 'unit': 'Days', 'label': 'Late'},
-                        {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
-                        {'number': '3', 'unit': 'Days', 'label': 'Absent'},
-                      ],
-                    ),
+                  const CustomActionAppBarWidget(
+                    statistics: [
+                      {'number': '400', 'unit': 'Days', 'label': 'Late'},
+                      {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
+                      {'number': '3', 'unit': 'Days', 'label': 'Absent'},
+                    ],
                   ),
                   _buildStartWorkSection(),
                   _buildHomeMainView()

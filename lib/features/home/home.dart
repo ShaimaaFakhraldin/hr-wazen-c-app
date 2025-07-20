@@ -1,6 +1,6 @@
-//GENERATED BARREL FILE
 export './data/models/dashboard_data_request.dart';
 export './data/models/dashboard_feeds_request.dart';
+export './data/models/events_data.dart';
 export './data/remote/endpoints/home_endpoints.dart';
 export './data/remote/services/home_service.dart';
 export './data/remote/source/home_source.dart';
@@ -15,4 +15,7 @@ export './presentation/cubits/bottom_nav_cubit.dart';
 export './presentation/cubits/bottom_nav_state.dart';
 export './presentation/screens/dashboard_screen.dart';
 export './presentation/screens/home_screen.dart';
+export './presentation/widgets/bottom_sheet_with_map_widget.dart';
+export './presentation/widgets/events_widget.dart';
 export './presentation/widgets/home_bottom_nav.dart';
+export './presentation/widgets/start_work_widget.dart';
