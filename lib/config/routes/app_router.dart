@@ -5,6 +5,7 @@ import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hr_wazen/features/reports_details/presentation/screen/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/request_details_screen.dart';
@@ -25,6 +26,10 @@ class AppRouter extends RootStackRouter {
     // AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
     AutoRoute(path: RoutePaths.language, page: LanguageRoute.page),
     AutoRoute(path: RoutePaths.requestDetails, page: RequestDetailsRoute.page),
+    AutoRoute(
+      path: RoutePaths.reportDetails,
+      page: AttendanceReportDetailsRoute.page,
+    ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.home, page: HomeRoute.page, initial: true),
     AutoRoute(
