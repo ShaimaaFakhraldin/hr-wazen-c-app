@@ -248,6 +248,78 @@ abstract class AppLocalizations {
   /// **'Settings functionality coming soon'**
   String get settingsFunctionality;
 
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Stated'**
+  String get start;
+
+  /// No description provided for @titleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'All your daily tasks organized and completely under your control'**
+  String get titleOne;
+
+  /// No description provided for @titleTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant and effective communication with your colleagues and team'**
+  String get titleTwo;
+
+  /// No description provided for @titleThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your tasks easily from your mobile'**
+  String get titleThree;
+
+  /// No description provided for @descOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.'**
+  String get descOne;
+
+  /// No description provided for @descTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Communicate with the team, stay updated with the latest news, and ask about anything related to HR directly — all from within the app itself.'**
+  String get descTwo;
+
+  /// No description provided for @descThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.'**
+  String get descThree;
+
+  /// No description provided for @startDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start WorkDay'**
+  String get startDay;
+
+  /// No description provided for @endDay.
+  ///
+  /// In en, this message translates to:
+  /// **'End WorkDay'**
+  String get endDay;
+
+  /// No description provided for @startBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Break'**
+  String get startBreak;
+
+  /// No description provided for @endBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'End Break'**
+  String get endBreak;
+=======
   /// No description provided for @startWork.
   ///
   /// In en, this message translates to:
