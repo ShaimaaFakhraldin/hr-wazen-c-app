@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 
+
 class EmptyReportView extends StatelessWidget {
   const EmptyReportView({super.key});
 
@@ -29,7 +30,7 @@ class EmptyReportView extends StatelessWidget {
             ),
             const SizedBox(height: AppDimens.spaceXXXL),
             Text(
-              'No Report Found',
+              context.l10n.detailsFound,
               style: TextStyle(
                 fontSize: AppDimens.fontXL,
                 fontWeight: FontWeight.w600,
@@ -38,7 +39,6 @@ class EmptyReportView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppDimens.spaceM),
-
           ],
         ),
       ),

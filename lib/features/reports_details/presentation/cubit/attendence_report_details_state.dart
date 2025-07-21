@@ -15,5 +15,6 @@ class AttendenceReportDetailsState with _$AttendenceReportDetailsState {
   const factory AttendenceReportDetailsState.emptyList() = _EmptyList;
   const factory AttendenceReportDetailsState.loadReportDetailsList(
     List<ReportDetailsModel> reportDetails,
+      DateTime selectedDate,
   ) = _LoadReportDetailsList;
 }

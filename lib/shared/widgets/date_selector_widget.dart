@@ -32,6 +32,16 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
     _focusedDay = widget.selectedDate;
     _events = _getEventsMap();
   }
+  @override
+  void didUpdateWidget(covariant DateSelectorWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!isSameDay(oldWidget.selectedDate, widget.selectedDate)) {
+      setState(() {
+        _selectedDay = widget.selectedDate;
+        _focusedDay = widget.selectedDate;
+      });
+    }
+  }
 
   Map<DateTime, List<TaskModel>> _getEventsMap() {
     final map = <DateTime, List<TaskModel>>{};
@@ -164,7 +174,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                   });
                  eventBus.fire(RefreshDetailsReportEvent(selectedDay));
 
-                   widget.onDateSelected(selectedDay);
+                  // widget.onDateSelected(selectedDay);
                 },
                 onPageChanged: (focusedDay) {
                   setState(() {

@@ -181,4 +181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestType => 'Request Type';
+
+  @override
+  String get detailsFound => 'No Report Details Found';
 }

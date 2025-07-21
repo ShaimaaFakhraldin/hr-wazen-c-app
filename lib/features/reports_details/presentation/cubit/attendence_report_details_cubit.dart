@@ -13,7 +13,7 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
       : super(const AttendenceReportDetailsState.initial()) {
     // 🔁 Listen to RefreshDetailsReportEvent
     _subscription = eventBus.on<RefreshDetailsReportEvent>().listen((event) {
-      onDateSelected(event.date, withLoading: false);
+      onDateSelected(event.date, withLoading: true);
     });
   }
 
@@ -24,10 +24,11 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
   Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
     selectedDate = date;
 
-    // if (withLoading) {
-    //   emit(const AttendenceReportDetailsState.loading());
-    //   await Future.delayed(const Duration(seconds: 3));
-    // }
+    if (withLoading) {
+      emit(const AttendenceReportDetailsState.loading());
+      await Future.delayed(const Duration(seconds: 3));
+
+    }
 
     emit(AttendenceReportDetailsState.onDateSelectedChange(selectedDate));
     await getReportDetailsForSelectedDate(withLoading);
@@ -36,7 +37,7 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
   /// Load report details for the selected date
   Future<void> getReportDetailsForSelectedDate(bool withLoading) async {
     final reportDetails = DetailsData.getReportDetailsForDate(selectedDate);
-    emit(AttendenceReportDetailsState.loadReportDetailsList(reportDetails));
+    emit(AttendenceReportDetailsState.loadReportDetailsList(reportDetails,selectedDate));
   }
 
   @override

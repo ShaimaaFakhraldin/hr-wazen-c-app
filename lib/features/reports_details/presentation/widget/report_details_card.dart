@@ -8,7 +8,7 @@ import 'package:hr_wazen/shared/report_details/report_details_model.dart';
 class ReportDetailsCard extends StatelessWidget {
   const ReportDetailsCard({
     required this.detailsModel,
-     this.loading =false,
+    this.loading = false,
     super.key,
   });
   final ReportDetailsModel detailsModel;
@@ -16,22 +16,22 @@ class ReportDetailsCard extends StatelessWidget {
 
   SvgPicture _getIconForTitle(int type) {
     switch (type) {
-      case  1 :
+      case 1:
         return Assets.svg.startWork.svg(
           width: AppDimens.xs,
           height: AppDimens.xs,
         );
-      case 2 :
+      case 2:
         return Assets.svg.startBreak.svg(
           width: AppDimens.xs,
           height: AppDimens.xs,
         );
-      case 3 :
+      case 3:
         return Assets.svg.endBreak.svg(
           width: AppDimens.xs,
           height: AppDimens.xs,
         );
-      case 4 :
+      case 4:
         return Assets.svg.endWork.svg(
           width: AppDimens.xs,
           height: AppDimens.xs,
@@ -49,10 +49,12 @@ class ReportDetailsCard extends StatelessWidget {
     final icon = _getIconForTitle(detailsModel.type);
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      margin: const EdgeInsets.symmetric(vertical: AppDimens.paddingS),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xff9B9B9B).withOpacity(0.2)),
+        border: Border.all(
+          color: const Color(0xff9B9B9B).withValues(alpha: 0.2),
+        ),
         borderRadius: BorderRadius.circular(AppDimens.radiusXL),
       ),
       child: Row(
@@ -78,7 +80,7 @@ class ReportDetailsCard extends StatelessWidget {
                 ),
               ),
               Text(
-                detailsModel.value??'',
+                detailsModel.value ?? '',
                 style: const TextStyle(
                   fontSize: AppDimens.fontSize12,
                   color: Colors.black,
