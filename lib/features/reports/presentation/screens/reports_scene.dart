@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/reports/data/dummy/reports_sample_data.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/cubits/reports_cubit.dart';
+import 'package:hr_wazen/features/reports/presentation/cubits/reports_state.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/finance_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/holidays_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/attendence_detailes_widget.dart';
@@ -24,7 +26,7 @@ class ReportsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<ReportsCubit>(),
+      create: (_) => getIt<ReportsCubit>()..loadReports(),
       child:  const ReportsSceneContent(),
     );
   }

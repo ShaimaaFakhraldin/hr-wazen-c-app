@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -15,19 +16,22 @@ class OverTimeWidget extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body:  ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
         itemCount: 1,
         itemBuilder: (context, index) {
           final monthData = data[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal:
+            AppDimens.x5s, vertical: AppDimens.x5s),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DateDetailesRowWidget(monthData: monthData),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppDimens.fontSize12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal:AppDimens.fontSize12, vertical: AppDimens.spaceSmall10),
+
                   decoration: BoxDecoration(
                     color: AppColors.containerColor,
                     borderRadius: BorderRadius.circular(16),
@@ -41,7 +45,7 @@ class OverTimeWidget extends StatelessWidget {
                         totalSteps: monthData.delayTotal,
                         currentStep: monthData.delayCurrent,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
                         label: 'Net overtime',
                         value: monthData.absenceValue,
@@ -49,7 +53,7 @@ class OverTimeWidget extends StatelessWidget {
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
                         label: 'Total overtime',
                         value: monthData.attendanceValue,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
@@ -12,17 +13,19 @@ class FliesListWidget extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
       //  shrinkWrap: true,
         separatorBuilder: (context, index) =>
-        const SizedBox(height: 10),
+        const SizedBox(height: AppDimens.spaceSmall10),
         itemCount:2,
         itemBuilder: (context, index) {
           return Container(
-            padding: const EdgeInsets.all(23.0),
+            padding: const EdgeInsets.all(AppDimens.fontXXXL),
            // margin: const EdgeInsets.symmetric(vertical: 10),
             decoration: ShapeDecoration(
               color: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(15)),
+              shape: RoundedRectangleBorder(
+                  borderRadius:BorderRadius.circular(AppDimens.x7s)),
               shadows: const [
-                BoxShadow(color: Color(0x269B9B9B), blurRadius: 5, spreadRadius: 1),
+                BoxShadow(color: AppColors.filesBoxShadowColor,
+                    blurRadius: 5, spreadRadius: 1),
               ],
             ),
             child: InkWell(

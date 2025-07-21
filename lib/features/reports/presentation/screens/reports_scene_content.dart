@@ -1,160 +1,273 @@
 part of 'reports_scene.dart';
-class ReportsSceneContent extends StatefulWidget {
+// class ReportsSceneContent extends StatefulWidget {
+//   const ReportsSceneContent({super.key});
+//
+//   @override
+//   State<ReportsSceneContent> createState() => _ReportsSceneContentState();
+// }
+//
+// class _ReportsSceneContentState extends State<ReportsSceneContent> {
+//   String selectedDashboardItem = 'Attendance';
+//   List<MonthAttendanceData> attendanceData = [];
+//   @override
+//   void initState() {
+//     super.initState();
+//     //fetchAttendanceData();
+//   }
+//
+//   // Future<void> fetchAttendanceData() async {
+//   //   // TODO: Replace this with actual API call
+//   //   setState(() {
+//   //     attendanceData = [
+//   //       MonthAttendanceData(
+//   //         month: 'june',
+//   //         year: '2025',
+//   //         delayValue: '4 hours',
+//   //         delayCurrent: 4,
+//   //         delayTotal: 5,
+//   //         absenceValue: '15 days',
+//   //         absenceCurrent: 15,
+//   //         absenceTotal: 20,
+//   //         attendanceTotal: 30,
+//   //         attendanceCurrent: 15,
+//   //         attendanceValue: '15 days',
+//   //         items: [
+//   //           AttendanceItem(label: "2000 ريال", value: "راتب / 15فبراير 2025", type:"1"),
+//   //            AttendanceItem(label: "2000 ريال", value: "خصومات / 15فبراير 2025", type:"2")
+//   //         ],
+//   //
+//   //       ),
+//   //       MonthAttendanceData(
+//   //           month: 'July',
+//   //           year: '2025',
+//   //           delayValue: '4 hours',
+//   //           delayCurrent: 4,
+//   //           delayTotal: 5,
+//   //           absenceValue: '15 days',
+//   //           absenceCurrent: 15,
+//   //           absenceTotal: 20,
+//   //           attendanceTotal: 30,
+//   //           attendanceCurrent: 15,
+//   //           attendanceValue: '15 days', items: [],
+//   //
+//   //       ),
+//   //     ];
+//   //   });
+//   // }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return  Scaffold(
+//       backgroundColor:AppColors.primary,
+//       appBar: CustomAppBar(
+//         name: 'Elasaby',
+//         job: 'Mobile Developer',
+//         image: ''
+//       ),
+//     body: Column(
+//       children: [
+//         Expanded(
+//           child: GridView.count(
+//             padding: const EdgeInsets.all(16),
+//             crossAxisCount: 3,
+//             mainAxisSpacing: 12,
+//             crossAxisSpacing: 12,
+//             children:  [
+//               context.l10n.holidays,
+//               context.l10n.permissions,
+//               context.l10n.attendance,
+//               context.l10n.files,
+//               context.l10n.overTime,
+//               context.l10n.finance,
+//             ].map((title) {
+//               return DashboardItem(
+//                 title: title,
+//                 isSelected: selectedDashboardItem == title,
+//                 onTap: () {
+//                   setState(() {
+//                     selectedDashboardItem = title;
+//                   });
+//                 },
+//               );
+//             }).toList(),
+//           ),
+//         ),
+//         Expanded(
+//           flex: 2,
+//           child: Column(
+//             children: [
+//               const SizedBox(height: 24),
+//               Center(
+//                 child: Container(
+//                   height: 6,
+//                   width: 55,
+//                   decoration: BoxDecoration(
+//                     color: Colors.white.withValues(alpha: 0.3),
+//                     borderRadius: BorderRadius.circular(24),
+//                   ),
+//                 ),
+//               ),
+//               const SizedBox(height: 12),
+//               Expanded(
+//                 child: Container(
+//                   width: double.infinity,
+//                   padding:
+//                   const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
+//                   decoration: const BoxDecoration(
+//                     color: Colors.white,
+//                     borderRadius: BorderRadius.only(
+//                       topLeft: Radius.circular(32),
+//                       topRight: Radius.circular(32),
+//                     ),
+//                   ),
+//
+//                   child: _buildBottomContent(),
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ],
+//     ),);
+//   }
+//
+// Widget _buildBottomContent() {
+//     attendanceData=ReportsData.getReportsData();
+//   if (selectedDashboardItem == context.l10n.attendance) {
+//     return AttendanceDetailsScreen(data: attendanceData);
+//   }
+//   else if (selectedDashboardItem == context.l10n.holidays) {
+//     return HolidaysWidget(data: attendanceData);
+//   }
+//   else if (selectedDashboardItem == context.l10n.files) {
+//     return FilesWidgets(data: attendanceData);
+//   }
+//   else if (selectedDashboardItem == context.l10n.finance) {
+//     return FinanceWidget(data: attendanceData);
+//   }
+//   else if (selectedDashboardItem == context.l10n.overTime) {
+//     return OverTimeWidget(data: attendanceData);
+//   }
+//   else if (selectedDashboardItem == context.l10n.permissions) {
+//     return PermissionsWidget(data: attendanceData);
+//   }
+//   else {
+//     return Center(child: Text(context.l10n.chooseItem));
+//   }
+// }
+// }
+
+class ReportsSceneContent extends StatelessWidget {
   const ReportsSceneContent({super.key});
 
-  @override
-  State<ReportsSceneContent> createState() => _ReportsSceneContentState();
-}
-
-class _ReportsSceneContentState extends State<ReportsSceneContent> {
-  String selectedDashboardItem = 'Attendance';
-  List<MonthAttendanceData> attendanceData = [];
-  @override
-  void initState() {
-    super.initState();
-    fetchAttendanceData();
-  }
-
-  Future<void> fetchAttendanceData() async {
-    // TODO: Replace this with actual API call
-    setState(() {
-      attendanceData = [
-        MonthAttendanceData(
-          month: 'june',
-          year: '2025',
-          delayValue: '4 hours',
-          delayCurrent: 4,
-          delayTotal: 5,
-          absenceValue: '15 days',
-          absenceCurrent: 15,
-          absenceTotal: 20,
-          attendanceTotal: 30,
-          attendanceCurrent: 15,
-          attendanceValue: '15 days',
-          items: [
-            AttendanceItem(label: "2000 ريال", value: "راتب / 15فبراير 2025", type:"1"),
-             AttendanceItem(label: "2000 ريال", value: "خصومات / 15فبراير 2025", type:"2")
-          ],
-
-        ),
-        MonthAttendanceData(
-            month: 'July',
-            year: '2025',
-            delayValue: '4 hours',
-            delayCurrent: 4,
-            delayTotal: 5,
-            absenceValue: '15 days',
-            absenceCurrent: 15,
-            absenceTotal: 20,
-            attendanceTotal: 30,
-            attendanceCurrent: 15,
-            attendanceValue: '15 days', items: [],
-
-        ),
-      ];
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
       backgroundColor:AppColors.primary,
       appBar: CustomAppBar(
-        name: 'Elasaby',
-        job: 'Mobile Developer',
-        image: ''
+          name: 'Elasaby',
+          job: 'Mobile Developer',
+          image: ''
       ),
-    body: Column(
-      children: [
-        Expanded(
-          child: GridView.count(
-            padding: const EdgeInsets.all(16),
-            crossAxisCount: 3,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            children:  [
-              context.l10n.holidays,
-              context.l10n.permissions,
-              context.l10n.attendance,
-              context.l10n.files,
-              context.l10n.overTime,
-              context.l10n.finance,
-            ].map((title) {
-              return DashboardItem(
-                title: title,
-                isSelected: selectedDashboardItem == title,
-                onTap: () {
-                  setState(() {
-                    selectedDashboardItem = title;
-                  });
-                },
-              );
-            }).toList(),
-          ),
-        ),
-        Expanded(
-          flex: 2,
-          child: Column(
-            children: [
-              const SizedBox(height: 24),
-              Center(
-                child: Container(
-                  height: 6,
-                  width: 55,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                ),
+      body:BlocBuilder<ReportsCubit, ReportsState>(
+    builder: (context,state){
+      return state.maybeWhen(
+      loadDataList: (data, selectedItem)
+      {
+        return  Column(
+          children: [
+            Expanded(
+              child: GridView.count(
+                padding: const EdgeInsets.all(16),
+                crossAxisCount: 3,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                children:  [
+                  context.l10n.holidays,
+                  context.l10n.permissions,
+                  context.l10n.attendance,
+                  context.l10n.files,
+                  context.l10n.overTime,
+                  context.l10n.finance,
+                ].map((title) {
+                  return DashboardItem(
+                    title: title,
+                    isSelected: selectedItem == title,
+                    onTap: () {
+                      context.read<ReportsCubit>().changeSelectedItem(title);
+                    },
+                  );
+                }).toList(),
               ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(32),
-                      topRight: Radius.circular(32),
+            ),
+            Expanded(
+              flex: 2,
+              child: Column(
+                children: [
+                  const SizedBox(height: 24),
+                  Center(
+                    child: Container(
+                      height: 6,
+                      width: 55,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.3),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: Container(
+                      width: double.infinity,
+                      padding:
+                      const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(32),
+                          topRight: Radius.circular(32),
+                        ),
+                      ),
 
-                  child: _buildBottomContent(),
-                ),
+                      child: _buildBottomContent(context, selectedItem, data),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-      ],
-    ),);
+            ),
+          ],
+        );
+      },
+        orElse: () => const Center(child: CircularProgressIndicator()),
+      );
+    }
+  )
+  );
   }
 
-Widget _buildBottomContent() {
-  if (selectedDashboardItem == context.l10n.attendance) {
-    return AttendanceDetailsScreen(data: attendanceData);
-  }
-  else if (selectedDashboardItem == context.l10n.holidays) {
-    return HolidaysWidget(data: attendanceData);
-  }
-  else if (selectedDashboardItem == context.l10n.files) {
-    return FilesWidgets(data: attendanceData);
-  }
-  else if (selectedDashboardItem == context.l10n.finance) {
-    return FinanceWidget(data: attendanceData);
-  }
-  else if (selectedDashboardItem == context.l10n.overTime) {
-    return OverTimeWidget(data: attendanceData);
-  }
-  else if (selectedDashboardItem == context.l10n.permissions) {
-    return PermissionsWidget(data: attendanceData);
-  }
-  else {
-    return Center(child: Text(context.l10n.chooseItem));
+  Widget _buildBottomContent(BuildContext context, String selectedDashboardItem,
+                           List<MonthAttendanceData> attendanceData) {
+    if (selectedDashboardItem == context.l10n.attendance) {
+      return AttendanceDetailsScreen(data: attendanceData);
+    }
+    else if (selectedDashboardItem == context.l10n.holidays) {
+      return HolidaysWidget(data: attendanceData);
+    }
+    else if (selectedDashboardItem == context.l10n.files) {
+      return FilesWidgets(data: attendanceData);
+    }
+    else if (selectedDashboardItem == context.l10n.finance) {
+      return FinanceWidget(data: attendanceData);
+    }
+    else if (selectedDashboardItem == context.l10n.overTime) {
+      return OverTimeWidget(data: attendanceData);
+    }
+    else if (selectedDashboardItem == context.l10n.permissions) {
+      return PermissionsWidget(data: attendanceData);
+    }
+    else {
+      return Center(child: Text(context.l10n.chooseItem));
+    }
   }
 }
-}
-
-
-

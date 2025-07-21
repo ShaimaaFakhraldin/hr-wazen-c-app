@@ -45,7 +45,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
               StepProgressIndicator(
                 totalSteps: widget.totalSteps,
                 currentStep: widget.currentStep,
-                fallbackLength: 200,
+                fallbackLength: 180,
                 size: AppDimens.x5s,
                 padding: 0,
                 selectedColor: Colors.yellow,

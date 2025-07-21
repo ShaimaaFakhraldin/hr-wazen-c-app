@@ -38,7 +38,7 @@ class FilesWidgets extends StatelessWidget {
          ),
           const SizedBox(height: AppDimens.fontSize18),
           Container(
-            height: context.screenHeight * AppDimens.alpha4,
+            height: context.screenHeight * AppDimens.alpha35,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

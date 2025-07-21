@@ -20,7 +20,7 @@ class HolidaysWidget extends StatelessWidget {
         final monthData = data[index];
         return Padding(
           padding: const EdgeInsets.symmetric
-            (horizontal: AppDimens.spaceSmall10, vertical: AppDimens.x5s),
+            (horizontal: AppDimens.x5s, vertical: AppDimens.x5s),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -28,7 +28,7 @@ class HolidaysWidget extends StatelessWidget {
               const SizedBox(height: AppDimens.fontSize12),
               Container(
                 padding: const EdgeInsets.symmetric
-                  (horizontal: AppDimens.x7s,vertical: AppDimens.spaceSmall10),
+                  (horizontal: AppDimens.fontSize12,vertical: AppDimens.spaceSmall10),
                 decoration: BoxDecoration(
                   color: AppColors.containerColor,
                   borderRadius: BorderRadius.circular(AppDimens.fontSize16),
