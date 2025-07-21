@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/eventbus/report_details_event.dart';
 import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:intl/intl.dart';
@@ -161,7 +162,9 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                     _selectedDay = selectedDay;
                     _focusedDay = focusedDay;
                   });
-                  widget.onDateSelected(selectedDay);
+                 eventBus.fire(RefreshDetailsReportEvent(selectedDay));
+
+                   widget.onDateSelected(selectedDay);
                 },
                 onPageChanged: (focusedDay) {
                   setState(() {
