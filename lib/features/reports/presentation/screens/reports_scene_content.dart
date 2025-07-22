@@ -201,9 +201,10 @@ class ReportsSceneContent extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       children: [
-        Expanded(
-          flex: 1,
+        SizedBox(
+          height: context.screenHeight *.3,
           child: GridView.count(
+            physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             crossAxisCount: 3,
             mainAxisSpacing: 12,
@@ -230,7 +231,7 @@ class ReportsSceneContent extends StatelessWidget {
           flex: 2,
           child: Column(
             children: [
-              const SizedBox(height: 24),
+              const SizedBox(height: 14),
               Center(
                 child: Container(
                   height: 6,
