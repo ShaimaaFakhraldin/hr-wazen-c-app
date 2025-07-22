@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
-import 'package:percent_indicator/multi_segment_linear_indicator.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class ProgressbarWidget extends StatefulWidget {
@@ -11,21 +9,44 @@ class ProgressbarWidget extends StatefulWidget {
     required this.img,
     required this.totalSteps,
     required this.currentStep,
-    super.key,
+    this.progressGradient = const LinearGradient(
+    colors: [Color(0xFFFF4080), Color(0xFFFFBF1A)],
+   ),
+  this.backgroundColor = const Color(0xFFFFE6EC), // default pink[50]
+
+  super.key,
   });
   final String label;
   final String value;
   final String img;
   final int totalSteps;
   final int currentStep;
+  final LinearGradient progressGradient;
+  final Color backgroundColor;
   @override
   State<ProgressbarWidget> createState() => _ProgressbarWidgetState();
 }
 
-class _ProgressbarWidgetState extends State<ProgressbarWidget> {
+  class _ProgressbarWidgetState extends State<ProgressbarWidget> {
+  List<double> getAdjustedStops(double percent, int colorCount) {
+  if (percent == 0) return List.filled(colorCount, 0.0);
+  final step = percent / (colorCount - 1);
+  return List.generate(colorCount, (index) => index * step);
+  }
+
   @override
   Widget build(BuildContext context) {
     final isArabic = Directionality.of(context) == TextDirection.rtl;
+    final percent = widget.totalSteps == 0
+        ? 0.0
+        : widget.currentStep / widget.totalSteps;
+
+    final gradient = LinearGradient(
+      begin: isArabic ? Alignment.topLeft : Alignment.topRight,
+      end: isArabic ? Alignment.bottomRight : Alignment.bottomLeft,
+      colors: widget.progressGradient.colors,
+      stops: getAdjustedStops(percent, widget.progressGradient.colors.length),
+    );
     return  Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,60 +63,62 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal:10),
-                child: Text(widget.label,
-                    textAlign: isArabic ? TextAlign.end : TextAlign.start, style:
-                const TextStyle(fontSize: AppDimens.fontSize12,
-                    color: Colors.black)),
-              ),
+              Text(widget.label,
+                  textAlign: isArabic ? TextAlign.end : TextAlign.start, style:
+              const TextStyle(fontSize: AppDimens.fontSize12,
+                  color: Colors.black)),
               const SizedBox(height: AppDimens.radiusS),
-              // Directionality(
-              //   textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
-              //   child: StepProgressIndicator(
-              //     totalSteps: widget.totalSteps,
-              //     currentStep: widget.currentStep,
-              //     fallbackLength: 180,
-              //     size: AppDimens.x5s,
-              //     padding: 0,
-              //
-              //     // selectedColor: Colors.yellow,
-              //     // unselectedColor: Colors.orange,
-              //     roundedEdges: const Radius.circular(AppDimens.spaceSmall10),
-              //     selectedGradientColor: const LinearGradient(
-              //         begin: Alignment.topRight,
-              //         end: Alignment.bottomLeft,
-              //         colors: [Color(0xFFFF4080),Color(0xFFFFBF1A),
-              //         ]),
-              //     unselectedGradientColor: LinearGradient(
-              //       begin: Alignment.topRight,
-              //       end: Alignment.bottomLeft,
-              //       colors: [?Colors.pink[50], ?Colors.pink[50]],
-              //     ),
-              //
-              //   ),
-              // ),
-              LinearPercentIndicator(
-                isRTL: isArabic,
-                width: 200,
-                lineHeight: 8,
-                percent:
-                widget.totalSteps == 0 ? 0 : widget.currentStep / widget.totalSteps,
-                linearGradient: const LinearGradient(
-                  colors: [Color(0xFFFF4080),Color(0xFFFFBF1A)],
+              Directionality(
+                textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
+                child: StepProgressIndicator(
+                  totalSteps: widget.totalSteps,
+                  currentStep: widget.currentStep,
+                  fallbackLength: 170,
+                  size: AppDimens.x5s,
+                  padding: 0,
+                  progressDirection:  isArabic ? TextDirection.rtl : TextDirection.ltr,
+                  // selectedColor: Colors.yellow,
+                  // unselectedColor: Colors.orange,
+                  roundedEdges: const Radius.circular(AppDimens.spaceSmall10),
+                  selectedGradientColor: gradient,
+                  unselectedGradientColor: LinearGradient(
+                    begin: isArabic ? Alignment.topLeft : Alignment.topRight,
+                    end: isArabic ? Alignment.bottomRight : Alignment.bottomLeft,
+                    colors: [?Colors.pink[50], ?Colors.pink[50]],
+                  ),
+
                 ),
-                backgroundColor: Colors.pink.shade50,
-                barRadius: const Radius.circular(AppDimens.spaceSmall10),
-                animation: true,
               ),
+              // LinearPercentIndicator(
+              //   isRTL: isArabic,
+              //   width: 200,
+              //   lineHeight: 8,
+              //   percent: percent,
+              //   linearGradient: gradient,
+              //   backgroundColor: widget.backgroundColor,
+              //   barRadius: const Radius.circular(AppDimens.spaceSmall10),
+              //   animation: true,
+              // ),
             ],
           ),
           // const Spacer(),
           Padding(
             padding: const EdgeInsets.only(top: AppDimens.x7s),
-            child: Text(widget.value,
-                style: const TextStyle(fontSize: AppDimens.fontSize12,
-                    color: Colors.black,fontWeight: FontWeight.w600)),
+            child: SizedBox(
+              width: 60, // العرض اللي يناسبك
+              child: Text(
+                widget.value,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: AppDimens.fontSize12,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            )
+            ,
           ),                              ],
       );
     }

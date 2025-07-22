@@ -44,6 +44,15 @@ class OverTimeWidget extends StatelessWidget {
                         img: Assets.images.overtime.path,
                         totalSteps: monthData.delayTotal,
                         currentStep: monthData.delayCurrent,
+                        progressGradient:const LinearGradient(
+                          colors: [
+                            Color(0xFFFF2E00),
+                            Color(0xFFFF4080),
+                            Color(0xFFF3AF3D),
+                            Color(0xFF8ACD41),
+                            Color(0xFF32D172),
+                            Color(0xFF6BD5BF)],
+                        ),
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
@@ -60,6 +69,10 @@ class OverTimeWidget extends StatelessWidget {
                         img: Assets.images.lightningRing.path,
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
+                        progressGradient:const LinearGradient(
+                          colors: [Color(0xFF2FEA9B),Color(0xFF7FDD53)],
+                        ),
+                        backgroundColor: const Color(0xFFE8F5E9),
                       ),
                     ],
                   ),

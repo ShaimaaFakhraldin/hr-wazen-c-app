@@ -62,6 +62,10 @@ class AttendanceDetailsScreen extends StatelessWidget {
                         img: Assets.images.check.path,
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
+                        progressGradient:const LinearGradient(
+                            colors: [Color(0xFF2FEA9B),Color(0xFF7FDD53)],
+                          ),
+                        backgroundColor: const Color(0xFFE8F5E9),
                       ),
                     ],
                   ),

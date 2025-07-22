@@ -41,6 +41,10 @@ class HolidaysWidget extends StatelessWidget {
                       img:Assets.images.drinkLight.path,
                       totalSteps: monthData.delayTotal,
                       currentStep: monthData.delayCurrent,
+                      progressGradient:const LinearGradient(
+                        colors: [Color(0xFF7FDD53),Color(0xFFFFBF1A)],
+                      ),
+                     // backgroundColor: const Color(0xFFE8F5E9),
                     ),
                     const SizedBox(height: AppDimens.fontSize16),
 
