@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -15,6 +16,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: Colors.white,
       body:  ListView.builder(
@@ -40,7 +42,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                     children: [
                       ProgressbarWidget(
                         label: 'Delay',
-                        value: '${monthData.delayValue}',
+                        value: monthData.delayValue,
                         img: Assets.images.progressIcon.path,
                         totalSteps: monthData.delayTotal,
                         currentStep: monthData.delayCurrent,
@@ -55,7 +57,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
-                        label: 'Attendance',
+                        label: l10n.attendance,
                         value: monthData.attendanceValue,
                         img: Assets.images.check.path,
                         totalSteps: monthData.absenceTotal,

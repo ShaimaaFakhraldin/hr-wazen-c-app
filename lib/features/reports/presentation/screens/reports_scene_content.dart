@@ -163,6 +163,7 @@ class ReportsSceneContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return  Scaffold(
       backgroundColor:AppColors.primary,
       appBar: CustomAppBar(
@@ -172,102 +173,114 @@ class ReportsSceneContent extends StatelessWidget {
       ),
       body:BlocBuilder<ReportsCubit, ReportsState>(
     builder: (context,state){
-      return state.maybeWhen(
-      loadDataList: (data, selectedItem)
-      {
-        return  Column(
-          children: [
-            Expanded(
-              child: GridView.count(
-                padding: const EdgeInsets.all(16),
-                crossAxisCount: 3,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                children:  [
-                  context.l10n.holidays,
-                  context.l10n.permissions,
-                  context.l10n.attendance,
-                  context.l10n.files,
-                  context.l10n.overTime,
-                  context.l10n.finance,
-                ].map((title) {
-                  return DashboardItem(
-                    title: title,
-                    isSelected: selectedItem == title,
-                    onTap: () {
-                      context.read<ReportsCubit>().changeSelectedItem(title);
-                    },
-                  );
-                }).toList(),
-              ),
-            ),
-            Expanded(
-              flex: 2,
-              child: Column(
-                children: [
-                  const SizedBox(height: 24),
-                  Center(
-                    child: Container(
-                      height: 6,
-                      width: 55,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      padding:
-                      const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(32),
-                          topRight: Radius.circular(32),
-                        ),
-                      ),
-
-                      child: _buildBottomContent(context, selectedItem, data),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-      },
-        orElse: () => const Center(child: CircularProgressIndicator()),
+      return state.when(
+        initial: () => const Center(child: CircularProgressIndicator()),
+        attendanceLoaded: (data) => _buildMainLayout(context,
+            l10n.attendance,data),
+        holidaysLoaded: (data) => _buildMainLayout(context,
+            l10n.holidays, data),
+        filesLoaded: (data) => _buildMainLayout(context,
+            l10n.files, data),
+        financeLoaded: (data) => _buildMainLayout(context,
+            l10n.finance, data),
+        overTimeLoaded: (data) => _buildMainLayout(context,
+            l10n.overTime, data),
+        permissionsLoaded: (data) => _buildMainLayout(context,
+            l10n.permissions, data),
+         loading: () => const Center(child: CircularProgressIndicator()),
+         error: (String message) => const Center() ,
       );
-    }
-  )
-  );
+    },
+      ),
+    );
   }
 
-  Widget _buildBottomContent(BuildContext context, String selectedDashboardItem,
-                           List<MonthAttendanceData> attendanceData) {
-    if (selectedDashboardItem == context.l10n.attendance) {
-      return AttendanceDetailsScreen(data: attendanceData);
-    }
-    else if (selectedDashboardItem == context.l10n.holidays) {
-      return HolidaysWidget(data: attendanceData);
-    }
-    else if (selectedDashboardItem == context.l10n.files) {
-      return FilesWidgets(data: attendanceData);
-    }
-    else if (selectedDashboardItem == context.l10n.finance) {
-      return FinanceWidget(data: attendanceData);
-    }
-    else if (selectedDashboardItem == context.l10n.overTime) {
-      return OverTimeWidget(data: attendanceData);
-    }
-    else if (selectedDashboardItem == context.l10n.permissions) {
-      return PermissionsWidget(data: attendanceData);
-    }
-    else {
-      return Center(child: Text(context.l10n.chooseItem));
+  Widget _buildMainLayout(
+      BuildContext context, String selectedItem, List<dynamic> data)
+  {
+    final l10n = context.l10n;
+    return Column(
+      children: [
+        Expanded(
+          flex: 1,
+          child: GridView.count(
+            padding: const EdgeInsets.all(16),
+            crossAxisCount: 3,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            children: [
+              l10n.holidays,
+              l10n.permissions,
+              l10n.attendance,
+              l10n.files,
+              l10n.overTime,
+              l10n.finance,
+            ].map((title) {
+              return DashboardItem(
+                title: title,
+                isSelected: selectedItem == title,
+                onTap: () {
+                  context.read<ReportsCubit>().fetchByItem(context,title);
+                },
+              );
+            }).toList(),
+          ),
+        ),
+        Expanded(
+          flex: 2,
+          child: Column(
+            children: [
+              const SizedBox(height: 24),
+              Center(
+                child: Container(
+                  height: 6,
+                  width: 55,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withAlpha(77),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(32),
+                      topRight: Radius.circular(32),
+                    ),
+                  ),
+                  child: _buildBottomContent(context, selectedItem, data),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBottomContent<T>(
+      BuildContext context, String selectedItem, List<T> data)
+  {
+    final l10n = context.l10n;
+    if (selectedItem == l10n.attendance) {
+      return AttendanceDetailsScreen(data: data.cast<MonthAttendanceData>());
+    } else if (selectedItem == l10n.holidays) {
+      return HolidaysWidget(data: data.cast<MonthAttendanceData>());
+    } else if (selectedItem == l10n.files) {
+      return FilesWidgets(data: data.cast<MonthAttendanceData>());
+    } else if (selectedItem == l10n.finance) {
+      return FinanceWidget(data: data.cast<MonthAttendanceData>());
+    } else if (selectedItem == l10n.overTime) {
+      return OverTimeWidget(data: data.cast<MonthAttendanceData>());
+    } else if (selectedItem == l10n.permissions) {
+      return PermissionsWidget(data: data.cast<MonthAttendanceData>());
+    } else {
+      return Center(child: Text(l10n.chooseItem));
     }
   }
 }

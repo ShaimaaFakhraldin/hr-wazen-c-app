@@ -26,7 +26,7 @@ class ReportsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<ReportsCubit>()..loadReports(),
+      create: (_) => getIt<ReportsCubit>()..fetchByItem(context,context.l10n.attendance),
       child:  const ReportsSceneContent(),
     );
   }
