@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class DashboardItem extends StatelessWidget {
   final String title;
@@ -20,8 +21,14 @@ class DashboardItem extends StatelessWidget {
      // borderRadius: BorderRadius.circular(AppDimens.fontSize12),
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF00B5A6) : Colors.white.withOpacity(0.1),
+          gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomCenter,
+          colors: isSelected?
+          [ const Color(0xFF00B5A6).withValues(alpha: 0),const Color(0xFF00B5A6),]:
+          [AppColors.primary, AppColors.primary.withValues(alpha: 0.9)],),
          borderRadius: BorderRadius.circular(AppDimens.fontSize12),
+          border: Border.all(color: AppColors.white.withAlpha(35))
         ),
         child: Center(
           child: Text(

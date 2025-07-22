@@ -202,20 +202,21 @@ class ReportsSceneContent extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: context.screenHeight *.3,
+          height: context.screenHeight *.28,
           child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             crossAxisCount: 3,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
+            childAspectRatio: 1.1,
             children: [
-              l10n.holidays,
-              l10n.permissions,
               l10n.attendance,
-              l10n.files,
-              l10n.overTime,
+              l10n.permissions,
+              l10n.holidays,
               l10n.finance,
+              l10n.overTime,
+              l10n.files,
             ].map((title) {
               return DashboardItem(
                 title: title,

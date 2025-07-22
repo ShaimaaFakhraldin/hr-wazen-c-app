@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 
 class DateDetailesRowWidget extends StatelessWidget {
@@ -22,11 +23,11 @@ class DateDetailesRowWidget extends StatelessWidget {
           style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
         const Spacer(),
-        const Row(
+         Row(
           children: [
             Text(
-              'Detailes',
-              style: TextStyle(
+              context.l10n.details,
+              style: const TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w500,
                 fontSize: 16,
