@@ -1,3 +1,4 @@
+
 /// A collection of application-wide dimension constants.
 ///
 /// These dimensions provide a standardized sizing system across the app,
@@ -106,6 +107,7 @@ class AppDimens {
   static const double radiusL = 12.0;
   static const double radiusXL = 16.0;
   static const double radiusXXL = 20.0;
+  static const double radiusXXXL = 30.0;
 
   // Elevation
   static const double elevationS = 1.0;

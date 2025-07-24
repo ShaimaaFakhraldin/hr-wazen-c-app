@@ -2,9 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
+import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/tasks_screen.dart';
 
 @RoutePage()
@@ -30,36 +32,46 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<BottomNavCubit>(
-      create: (context) => getIt.get<BottomNavCubit>()..setIsRegister(),
-      child: Builder(
-        builder: (ctx) {
-          final bottomNavCubit = ctx.read<BottomNavCubit>();
-          return PopScope(
-            canPop: false,
-            onPopInvokedWithResult: (didPop, result) {
-              if (didPop) return;
-              if (bottomNavCubit.currentPage != 0) {
-                bottomNavCubit.changePage(page: 0);
-                return;
-              }
-              SystemNavigator.pop();
-            },
-            child: Scaffold(
-              bottomNavigationBar: const HomeBottomNav(),
-              body: SafeArea(
-                child: PageView(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: const SystemUiOverlayStyle(
+          statusBarColor: AppColors.primary,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.light,
+    ),
+      child: BlocProvider<BottomNavCubit>(
+        create: (context) => getIt.get<BottomNavCubit>()..setIsRegister(),
+        child: Builder(
+          builder: (ctx) {
+            final bottomNavCubit = ctx.read<BottomNavCubit>();
+            return PopScope(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, result) {
+                if (didPop) return;
+                if (bottomNavCubit.currentPage != 0) {
+                  bottomNavCubit.changePage(page: 0);
+                  return;
+                }
+                SystemNavigator.pop();
+              },
+              child: Scaffold(
+                bottomNavigationBar: const HomeBottomNav(),
+                body: PageView(
                   physics: const NeverScrollableScrollPhysics(),
                   controller: bottomNavCubit.pageController,
                   onPageChanged: (value) {
                     bottomNavCubit.onPageChanged(page: value);
                   },
-                  children: const [DashboardScreen(), TasksScreen(),ReportsScreen()],
+                  children: const [
+                     DashboardScreen(),
+                     TasksScreen(),
+                     ReportsScreen(),
+                     RequestsScreen(),
+                  ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

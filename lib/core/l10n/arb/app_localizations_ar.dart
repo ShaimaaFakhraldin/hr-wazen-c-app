@@ -168,6 +168,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startAt => 'يبدأ في :';
 
   @override
+  String get allRequests => 'الجميع';
+
+  @override
+  String get pendingRequests => 'طلبات معلقة';
+
+  @override
+  String get createRequest => 'إنشاء طلب';
+
+  @override
   String get approvalRequests => 'طلبات الموافقة';
 
   @override

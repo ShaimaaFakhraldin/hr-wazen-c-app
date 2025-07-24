@@ -410,6 +410,24 @@ abstract class AppLocalizations {
   /// **'Start at : '**
   String get startAt;
 
+  /// No description provided for @allRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'All Requests'**
+  String get allRequests;
+
+  /// No description provided for @pendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get pendingRequests;
+
+  /// No description provided for @createRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Request'**
+  String get createRequest;
+
   /// No description provided for @approvalRequests.
   ///
   /// In en, this message translates to:

@@ -118,13 +118,15 @@
         "endDay": "End WorkDay",
         "startBreak": "Start Break",
         "endBreak": "End Break",
-
-
   "@@HomeScreen":"*****************************************************",
   "startWork":"Start Work",
   "permission":"Permission",
   "upComingEvents":"UpComing Events",
   "startAt":"Start at : ",
+  "@@requestsScreen":"*****************************************************",
+  "allRequests":"All Requests",
+  "pendingRequests":"Pending Requests",
+  "createRequest":"Create Request",
   "@@common":"*****************************************************",
   "approvalRequests":"Approval Requests",
   "acceptedRequests":"Accepted Requests",
