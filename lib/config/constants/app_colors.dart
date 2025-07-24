@@ -146,12 +146,11 @@ class AppColors {
   static const error = Color(0xFFEB5A5A);
   static const hide = Color(0x00000000);
   static const grayTextTitle = Color(0xFFB5B5B5);
-  static const Color blueSquare = Color.fromRGBO(3, 165, 197, 1);
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
-
+  static const containerColor = Color(0xFFFBFBFB);
+  static const imgContainerColor = Color(0xFFECF7F6);
   //container shadow
   static const shadowColor = Color(0x0A000000);
-
   static const Color blueSquare = Color(0xFF03A5C5);
 }

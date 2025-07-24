@@ -22,7 +22,6 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
-          width: AppDimens.screenWidth(context)*AppDimens.alpha55,
           width: context.screenWidth <=400?
           context.screenWidth*AppDimens.alpha6
               :context.screenWidth*AppDimens.alpha55,
@@ -36,29 +35,11 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
           child: Row(
             children: [
               SizedBox(
-                width: AppDimens.screenWidth(context)*AppDimens.alpha35,
                 width: context.screenWidth*AppDimens.alpha35,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    AppText(
-                      title: 'Request Type',
-                      fontSize: AppDimens.fontSize18,
-                      maxLines: 2,
-                      textOverflow: TextOverflow.ellipsis,
-                    ),
-                    AppText(
-                      title: title,
-                      fontSize: AppDimens.fontSize18,
-                      maxLines: 1,
-                      textOverflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              appImage(image),
                      Text(context.l10n.requestType,
                       maxLines: 1,
                       style: const TextStyle(

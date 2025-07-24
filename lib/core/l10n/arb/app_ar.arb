@@ -2,6 +2,17 @@
   "@@locale": "ar",
   "@@Login": "*****************************************************",
   "search": "search",
+  "welcomMsg":"مرحبا بك في وازن",
+  "email":"البريد الإلكتروني",
+  "password":"كلمة المرور",
+   "attendance":"الحضور",
+   "permissions":"الأذونات",
+   "files":"الملفات",
+   "overTime":"الوقت الإضافي",
+   "finance":"المالية",
+   "holidays":"الإجازات",
+   "detailes":"التفاصيل",
+   "chooseItem":"يرجى اختيار عنصر",
   "@@language":  "*****************************************************",
   "english": "English",
   "arabic": "اللغة العربية",
@@ -41,9 +52,7 @@
       "searchFunctionality": "وظيفة البحث قريباً",
       "filterFunctionality": "وظيفة التصفية قريباً",
       "sortFunctionality": "وظيفة الترتيب قريباً",
-      "settingsFunctionality": "وظيفة الإعدادات قريباً"
-
-=======
+      "settingsFunctionality": "وظيفة الإعدادات قريباً",
   "@@taskScreen":  "*****************************************************",
   "appTitle": "المهام",
   "tasks": "المهام",
