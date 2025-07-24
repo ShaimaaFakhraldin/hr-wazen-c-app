@@ -187,4 +187,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestType => 'نوع الطلب';
+
+  @override
+  String get detailsFound => 'لا يوجد تقربر';
 }
