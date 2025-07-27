@@ -7,5 +7,6 @@ class RoutePaths {
   static String onBoardingRoute = '/onBoarding_route';
   static String requests = '/requests_route';
   static String reportsRoute = '/reports_route';
+  static String permission = '/permission_route';
 
 }

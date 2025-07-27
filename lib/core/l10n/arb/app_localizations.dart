@@ -428,6 +428,90 @@ abstract class AppLocalizations {
   /// **'Create Request'**
   String get createRequest;
 
+  /// No description provided for @earlyExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Exit'**
+  String get earlyExit;
+
+  /// No description provided for @lateAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Late Attendance'**
+  String get lateAttendance;
+
+  /// No description provided for @workErrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Errand'**
+  String get workErrand;
+
+  /// No description provided for @exitAndReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit and return during the working hours'**
+  String get exitAndReturn;
+
+  /// No description provided for @absence.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence'**
+  String get absence;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @fromTime.
+  ///
+  /// In en, this message translates to:
+  /// **'From Time'**
+  String get fromTime;
+
+  /// No description provided for @toTime.
+  ///
+  /// In en, this message translates to:
+  /// **'To Time'**
+  String get toTime;
+
+  /// No description provided for @desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get desc;
+
+  /// No description provided for @descHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the request description'**
+  String get descHint;
+
+  /// No description provided for @chooseRequestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Request Type'**
+  String get chooseRequestType;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
+
   /// No description provided for @approvalRequests.
   ///
   /// In en, this message translates to:
@@ -445,12 +529,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Declined Requests'**
   String get declinedRequests;
-
-  /// No description provided for @requestType.
-  ///
-  /// In en, this message translates to:
-  /// **'Request Type'**
-  String get requestType;
 }
 
 class _AppLocalizationsDelegate
