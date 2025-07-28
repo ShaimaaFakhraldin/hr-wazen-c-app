@@ -32,6 +32,7 @@ class AllRequestsWidget extends StatelessWidget {
               itemCount: 2,
               itemBuilder:(context,index)=>
               const ApprovalWidget(
+                hasPadding: false,
                 title: 'نقل مشروع X إلي فريق الدعم',
               ),
             ),
@@ -49,8 +50,8 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height:context.screenHeight > 700 ?
-            context.screenHeight*AppDimens.alpha08 :
+            height:context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha09 :
             context.screenHeight*AppDimens.alpha12 ,
             child: ListView.builder(
               shrinkWrap: true,
@@ -76,8 +77,8 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 700 ?
-            context.screenHeight*AppDimens.alpha08 :
+            height: context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha09 :
             context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
@@ -103,8 +104,8 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 700 ?
-            context.screenHeight*AppDimens.alpha08 :
+            height: context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha09 :
             context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,

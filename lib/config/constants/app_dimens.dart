@@ -84,7 +84,9 @@ class AppDimens {
   static const double alpha05 = 0.05;
   static const double alpha1 = 0.1;
   static const double alpha08 = 0.08;
+  static const double alpha09 = 0.09;
   static const double alpha12 = 0.12;
+  static const double alpha14 = 0.14;
   static const double alpha15 = 0.15;
   static const double alpha17 = 0.17;
   static const double alpha2 = 0.2;

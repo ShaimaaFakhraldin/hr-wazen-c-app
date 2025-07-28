@@ -15,6 +15,7 @@ class ApprovalRequestsWidget extends StatelessWidget {
             itemCount: 15,
             itemBuilder:(context,index)=>
             const ApprovalWidget(
+              hasPadding: false,
               title: 'نقل مشروع X إلي فريق الدعم',
             ),
           ),
