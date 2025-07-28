@@ -36,6 +36,11 @@ class ReportDetailsCard extends StatelessWidget {
           width: AppDimens.xs,
           height: AppDimens.xs,
         );
+      case 5:
+        return Assets.svg.flag.svg(
+          width: AppDimens.xs,
+          height: AppDimens.xs,
+        );
       default:
         return Assets.svg.icAlert.svg(
           width: AppDimens.xs,
