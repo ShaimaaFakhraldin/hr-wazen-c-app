@@ -36,7 +36,7 @@ class ApprovalWidget extends StatelessWidget {
                 width: context.screenWidth * AppDimens.alpha5,
                 child: Text(
                   title,
-                  maxLines: 2,
+                  maxLines:context.screenHeight > 700 ? 2:1,
                   style: const TextStyle(
                     fontSize: AppDimens.fontSize18,
                     overflow: TextOverflow.ellipsis,

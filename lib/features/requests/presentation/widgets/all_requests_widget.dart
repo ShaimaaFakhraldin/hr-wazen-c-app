@@ -49,7 +49,9 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height:context.screenHeight > 700 ?
+            context.screenHeight*AppDimens.alpha08 :
+            context.screenHeight*AppDimens.alpha12 ,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -74,7 +76,9 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height: context.screenHeight > 700 ?
+            context.screenHeight*AppDimens.alpha08 :
+            context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -99,7 +103,9 @@ class AllRequestsWidget extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height: context.screenHeight > 700 ?
+            context.screenHeight*AppDimens.alpha08 :
+            context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
