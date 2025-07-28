@@ -1,4 +1,5 @@
 import 'package:bot_toast/bot_toast.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
@@ -29,10 +30,13 @@ class App extends StatelessWidget {
           builder: (context, themeMode) {
             return BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, state) {
-                return MaterialApp.router(
-                  locale: context.read<LanguageCubit>().appLanguage,
-                  builder: (context, child) {
-                    return BotToastInit()(context, child);
+                return DevicePreview(builder:(context)=>
+                    MaterialApp.router(
+                      useInheritedMediaQuery: true,
+                      locale: context.read<LanguageCubit>().appLanguage,
+                       builder: (context, child) {
+                       return DevicePreview.appBuilder
+                         (context,BotToastInit()(context, child));
                   },
                   theme: lightTheme(),
                   darkTheme: darkTheme(),
@@ -43,7 +47,7 @@ class App extends StatelessWidget {
                     ...AppLocalizations.localizationsDelegates,
                   ],
                   routerConfig: getIt<AppRouter>().config(),
-                );
+                ));
               },
             );
           },

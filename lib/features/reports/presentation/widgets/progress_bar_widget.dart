@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class ProgressbarWidget extends StatefulWidget {
@@ -52,7 +53,7 @@ class ProgressbarWidget extends StatefulWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.all(AppDimens.radiusS),
             decoration: BoxDecoration(
               color: Colors.grey[100],
               borderRadius: BorderRadius.circular(AppDimens.x5s),
@@ -73,7 +74,7 @@ class ProgressbarWidget extends StatefulWidget {
                 child: StepProgressIndicator(
                   totalSteps: widget.totalSteps,
                   currentStep: widget.currentStep,
-                  fallbackLength: 170,
+                  fallbackLength: context.screenWidth*.39,
                   size: AppDimens.x5s,
                   padding: 0,
                   progressDirection:  isArabic ? TextDirection.rtl : TextDirection.ltr,
@@ -105,7 +106,7 @@ class ProgressbarWidget extends StatefulWidget {
           Padding(
             padding: const EdgeInsets.only(top: AppDimens.x7s),
             child: SizedBox(
-              width: 60, // العرض اللي يناسبك
+              width: context.screenWidth*.13,
               child: Text(
                 widget.value,
                 overflow: TextOverflow.ellipsis,
