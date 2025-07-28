@@ -202,14 +202,16 @@ class ReportsSceneContent extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: context.screenHeight *.28,
+          height:context.screenHeight <750?
+          context.screenHeight *.3:
+          context.screenHeight *.25,
           child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             crossAxisCount: 3,
             mainAxisSpacing: 14,
-            crossAxisSpacing: 14,
-            childAspectRatio: 1.1,
+            crossAxisSpacing: 22,
+            childAspectRatio: 1.3,
             children: [
               l10n.attendance,
               l10n.permissions,
@@ -247,7 +249,8 @@ class ReportsSceneContent extends StatelessWidget {
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 28, vertical: 10),
                   decoration: const BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.only(
