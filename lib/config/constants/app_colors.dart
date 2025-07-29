@@ -150,6 +150,7 @@ class AppColors {
   static const indicatorColor = Color(0xFF939393);
   static const containerColor = Color(0xFFFBFBFB);
   static const imgContainerColor = Color(0xFFECF7F6);
+  static const filesBoxShadowColor = Color(0x269B9B9B);
   //container shadow
   static const shadowColor = Color(0x0A000000);
   static const Color blueSquare = Color(0xFF03A5C5);

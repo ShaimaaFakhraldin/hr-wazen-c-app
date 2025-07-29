@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -14,36 +16,38 @@ class AttendanceDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: Colors.white,
       body:  ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
         itemCount: data.length,
         itemBuilder: (context, index) {
           final monthData = data[index];
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: AppDimens.x5s, vertical: AppDimens.x5s),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DateDetailesRowWidget(monthData: monthData),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppDimens.fontSize12),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal:
+                  AppDimens.fontSize12, vertical: AppDimens.spaceSmall10),
                   decoration: BoxDecoration(
                     color: AppColors.containerColor,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppDimens.fontSize16),
                   ),
                   child: Column(
                     children: [
                       ProgressbarWidget(
                         label: 'Delay',
-                        value: '${monthData.delayValue}',
+                        value: monthData.delayValue,
                         img: Assets.images.progressIcon.path,
                         totalSteps: monthData.delayTotal,
                         currentStep: monthData.delayCurrent,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
                         label: 'Absence',
                         value: monthData.absenceValue,
@@ -51,13 +55,17 @@ class AttendanceDetailsScreen extends StatelessWidget {
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
-                        label: 'Attendance',
+                        label: l10n.attendance,
                         value: monthData.attendanceValue,
                         img: Assets.images.check.path,
                         totalSteps: monthData.absenceTotal,
                         currentStep: monthData.absenceCurrent,
+                        progressGradient:const LinearGradient(
+                            colors: [Color(0xFF2FEA9B),Color(0xFF7FDD53)],
+                          ),
+                        backgroundColor: const Color(0xFFE8F5E9),
                       ),
                     ],
                   ),
