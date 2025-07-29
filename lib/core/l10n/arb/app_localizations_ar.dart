@@ -177,6 +177,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createRequest => 'إنشاء طلب';
 
   @override
+  String get earlyExit => 'خروج مبكر';
+
+  @override
+  String get lateAttendance => 'حضور متأخر';
+
+  @override
+  String get workErrand => 'مأمورية عمل';
+
+  @override
+  String get exitAndReturn => 'الخروج و العودة اثناء الدوام';
+
+  @override
+  String get absence => 'عدم الحضور';
+
+  @override
+  String get requestType => 'نوع الطلب';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get fromTime => 'من وقت';
+
+  @override
+  String get toTime => 'الي وقت';
+
+  @override
+  String get desc => 'الوصف';
+
+  @override
+  String get descHint => 'ادخل تفاصيل الطلب';
+
+  @override
+  String get chooseRequestType => 'اختر نوع الطلب';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get selectTime => 'اختر التوقيت';
+
+  @override
   String get approvalRequests => 'طلبات الموافقة';
 
   @override
@@ -184,10 +226,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get declinedRequests => 'طلبات مرفوضة';
-
-  @override
-  String get requestType => 'نوع الطلب';
-
-  @override
   String get detailsFound => 'لا يوجد تقربر';
 }

@@ -5,8 +5,10 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class ApprovalWidget extends StatelessWidget {
-  const ApprovalWidget({required this.title, super.key});
+  const ApprovalWidget({required this.title,
+    required this.hasPadding, super.key});
   final String title;
+  final bool hasPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +22,9 @@ class ApprovalWidget extends StatelessWidget {
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
           width: context.screenWidth,
-          padding: const EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: AppDimens.x3s,
-            vertical: AppDimens.x3s,
+            vertical:hasPadding ?0: AppDimens.x3s,
           ),
           decoration: const BoxDecoration(
             color: AppColors.supportiveLight,
@@ -36,9 +38,9 @@ class ApprovalWidget extends StatelessWidget {
                 width: context.screenWidth * AppDimens.alpha5,
                 child: Text(
                   title,
-                  maxLines: 2,
+                  maxLines:context.screenHeight > 700 ? 2:1,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.fontSize16,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

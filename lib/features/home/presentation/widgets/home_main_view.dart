@@ -44,7 +44,11 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha12,
+            height:context.screenHeight < 700 ?
+            context.screenHeight*AppDimens.alpha17 :
+            context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha12 :
+            context.screenHeight*AppDimens.alpha14,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -67,13 +71,14 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height: context.screenHeight > 700 ?context.screenHeight*AppDimens.alpha08 :context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               // shrinkWrap: true,
               itemCount: 2,
               scrollDirection: Axis.horizontal,
               itemBuilder:(context,index)=>
               const ApprovalWidget(
+                hasPadding: true,
                 title: 'نقل مشروع X إلي فريق الدعم',
               ),
             ),
@@ -91,7 +96,7 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height: context.screenHeight > 855 ?context.screenHeight*AppDimens.alpha09 :context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -115,7 +120,7 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight*AppDimens.alpha08,
+            height: context.screenHeight > 855 ?context.screenHeight*AppDimens.alpha09 :context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,

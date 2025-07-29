@@ -153,4 +153,7 @@ class AppColors {
   //container shadow
   static const shadowColor = Color(0x0A000000);
   static const Color blueSquare = Color(0xFF03A5C5);
+
+  static const Color permissionIcon = Color(0xFF484C52);
+  static const Color permissionFont = Color(0xFF666666);
 }
