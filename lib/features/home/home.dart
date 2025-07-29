@@ -18,4 +18,6 @@ export './presentation/screens/home_screen.dart';
 export './presentation/widgets/bottom_sheet_with_map_widget.dart';
 export './presentation/widgets/events_widget.dart';
 export './presentation/widgets/home_bottom_nav.dart';
+export './presentation/widgets/home_main_view.dart';
+export './presentation/widgets/start_work_section.dart';
 export './presentation/widgets/start_work_widget.dart';

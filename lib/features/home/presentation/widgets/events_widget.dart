@@ -57,6 +57,7 @@ class EventsWidget extends StatelessWidget {
               const SizedBox(width: AppDimens.spaceSmall,),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(

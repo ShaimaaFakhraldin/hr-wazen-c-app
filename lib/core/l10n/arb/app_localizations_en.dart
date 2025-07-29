@@ -180,6 +180,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createRequest => 'Create Request';
 
   @override
+  String get earlyExit => 'Early Exit';
+
+  @override
+  String get lateAttendance => 'Late Attendance';
+
+  @override
+  String get workErrand => 'Work Errand';
+
+  @override
+  String get exitAndReturn => 'Exit and return during the working hours';
+
+  @override
+  String get absence => 'Absence';
+
+  @override
+  String get requestType => 'Request Type';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get fromTime => 'From Time';
+
+  @override
+  String get toTime => 'To Time';
+
+  @override
+  String get desc => 'Description';
+
+  @override
+  String get descHint => 'Enter the request description';
+
+  @override
+  String get chooseRequestType => 'Choose Request Type';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get selectTime => 'Select Time';
+
+  @override
   String get approvalRequests => 'Approval Requests';
 
   @override
@@ -187,7 +229,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get declinedRequests => 'Declined Requests';
-
-  @override
-  String get requestType => 'Request Type';
+  String get detailsFound => 'No Report Details Found';
 }
