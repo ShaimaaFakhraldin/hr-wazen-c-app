@@ -9,4 +9,5 @@ class RoutePaths {
   static String reportsRoute = '/reports_route';
   static String permission = '/permission_route';
 
+  static String reportDetails = '/report_details_route';
 }

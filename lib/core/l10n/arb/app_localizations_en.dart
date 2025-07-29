@@ -229,4 +229,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get declinedRequests => 'Declined Requests';
+  String get detailsFound => 'No Report Details Found';
 }

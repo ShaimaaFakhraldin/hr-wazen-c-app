@@ -529,6 +529,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Declined Requests'**
   String get declinedRequests;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
+
+  /// No description provided for @detailsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Report Details Found'**
+  String get detailsFound;
 }
 
 class _AppLocalizationsDelegate

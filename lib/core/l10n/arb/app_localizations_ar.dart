@@ -226,4 +226,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get declinedRequests => 'طلبات مرفوضة';
+  String get detailsFound => 'لا يوجد تقربر';
 }
