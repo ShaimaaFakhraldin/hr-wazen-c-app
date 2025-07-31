@@ -207,6 +207,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toTime => 'To Time';
 
   @override
+  String get fromDate => 'From Date';
+
+  @override
+  String get toDate => 'To Date';
+
+  @override
   String get desc => 'Description';
 
   @override
@@ -220,6 +226,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectTime => 'Select Time';
+
+  @override
+  String get vacationType => 'Vacation Type';
+
+  @override
+  String get chooseVacationType => 'Choose Vacation Type';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get enterAmount => 'Enter Amount';
+
+  @override
+  String get attendanceType => 'Attendance Type';
+
+  @override
+  String get chooseAttendanceType => 'Choose Attendance type';
 
   @override
   String get approvalRequests => 'Approval Requests';

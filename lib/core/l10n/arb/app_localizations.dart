@@ -482,6 +482,18 @@ abstract class AppLocalizations {
   /// **'To Time'**
   String get toTime;
 
+  /// No description provided for @fromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From Date'**
+  String get fromDate;
+
+  /// No description provided for @toDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To Date'**
+  String get toDate;
+
   /// No description provided for @desc.
   ///
   /// In en, this message translates to:
@@ -511,6 +523,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Time'**
   String get selectTime;
+
+  /// No description provided for @vacationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation Type'**
+  String get vacationType;
+
+  /// No description provided for @chooseVacationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Vacation Type'**
+  String get chooseVacationType;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Amount'**
+  String get enterAmount;
+
+  /// No description provided for @attendanceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Type'**
+  String get attendanceType;
+
+  /// No description provided for @chooseAttendanceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Attendance type'**
+  String get chooseAttendanceType;
 
   /// No description provided for @approvalRequests.
   ///
