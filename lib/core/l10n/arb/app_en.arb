@@ -155,7 +155,6 @@
   "approvalRequests":"Approval Requests",
   "acceptedRequests":"Accepted Requests",
   "declinedRequests":"Declined Requests",
-  "requestType":"Request Type",
    "@@ReportDetails":"*****************************************************",
     "detailsFound" :"No Report Details Found"
 }

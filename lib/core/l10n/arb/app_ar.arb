@@ -90,7 +90,6 @@
   "approvalRequests":"طلبات الموافقة",
   "acceptedRequests":"طلبات مقبولة",
   "declinedRequests":"طلبات مرفوضة",
-  "requestType":"نوع الطلب",
   "@@ReportDetails":"*****************************************************",
   "detailsFound" :"لا يوجد تقربر"
 }
