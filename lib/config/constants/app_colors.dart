@@ -82,8 +82,8 @@ class AppColors {
 
   ///app bar colors #E4E4FA #03A5C5 #03A5C5
   static const Color notificationBorder = Color(0xE4E4FA);
+
   ///app bar colors #E4E4FA
-  static const Color notificationBorder = Color(0xE4E4FA);
   // Primary Colors
   static const Color primaryColor = Color(0xFF0267B3);
   static const Color secondaryAccent = Color(0xFF0C7CD1);
@@ -100,7 +100,7 @@ class AppColors {
   // Text Colors
   static const Color textDarkGray = Color(0xFF212121);
   static const Color dividerLightGray = Color(0xFFE0E0E0);
-  static const Color lightGrayColor= Color(0xff888888);
+  static const Color lightGrayColor = Color(0xff888888);
 
   // FAB Color
   static const Color fabAccent = Color(0xFF1788DE);
@@ -157,7 +157,6 @@ class AppColors {
   static const filesBoxShadowColor = Color(0x269B9B9B);
   //container shadow
   static const shadowColor = Color(0x0A000000);
-  static const Color blueSquare = Color(0xFF03A5C5);
 
   static const Color permissionIcon = Color(0xFF484C52);
   static const Color permissionFont = Color(0xFF666666);
