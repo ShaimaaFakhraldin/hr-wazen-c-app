@@ -13,6 +13,7 @@ import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.d
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/request_details_screen.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:hr_wazen/features/vacation_loan/presentation/screens/vacation_loan_screen.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:injectable/injectable.dart';
 
@@ -35,9 +36,11 @@ class AppRouter extends RootStackRouter {
        initial: true,
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
-    AutoRoute(path: RoutePaths.home, page: HomeRoute.page, initial: true),
+    AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
     AutoRoute(path: RoutePaths.requests, page: RequestsRoute.page),
     AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
+    AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
+    AutoRoute(path: RoutePaths.vacationLoan, page: VacationLoanRoute.page, initial: true),
     AutoRoute(path: RoutePaths.home,
         page: HomeRoute.page,
        // initial: true

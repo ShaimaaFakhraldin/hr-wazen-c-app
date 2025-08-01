@@ -204,6 +204,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toTime => 'الي وقت';
 
   @override
+  String get fromDate => 'من تاريخ';
+
+  @override
+  String get toDate => 'الي تاريخ';
+
+  @override
   String get desc => 'الوصف';
 
   @override
@@ -217,6 +223,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectTime => 'اختر التوقيت';
+
+  @override
+  String get vacationType => 'نوع الاجازة';
+
+  @override
+  String get chooseVacationType => 'اختر نوع الاجازة';
+
+  @override
+  String get amount => 'المبلغ';
+
+  @override
+  String get enterAmount => 'ادخل المبلغ';
+
+  @override
+  String get attendanceType => 'نوع البصمة';
+
+  @override
+  String get chooseAttendanceType => 'اختر نوع البصمة';
 
   @override
   String get approvalRequests => 'طلبات الموافقة';
