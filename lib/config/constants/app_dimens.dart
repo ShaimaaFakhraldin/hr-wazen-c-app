@@ -95,6 +95,7 @@ class AppDimens {
   static const double alpha55 = 0.55;
   static const double alpha6 = 0.6;
 
+
   // Padding and Margins
   static const double paddingXS = 4.0;
   static const double paddingS = 8.0;

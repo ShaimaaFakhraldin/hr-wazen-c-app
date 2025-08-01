@@ -80,6 +80,8 @@ class AppColors {
   /// primary Color
   static const Color primary = Color(0xFF2DD4BF);
 
+  ///app bar colors #E4E4FA #03A5C5 #03A5C5
+  static const Color notificationBorder = Color(0xE4E4FA);
   ///app bar colors #E4E4FA
   static const Color notificationBorder = Color(0xE4E4FA);
   // Primary Colors
@@ -148,6 +150,8 @@ class AppColors {
   static const grayTextTitle = Color(0xFFB5B5B5);
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
+
+  static const Color blueSquare = Color.fromRGBO(3, 165, 197, 1);
   static const containerColor = Color(0xFFFBFBFB);
   static const imgContainerColor = Color(0xFFECF7F6);
   static const filesBoxShadowColor = Color(0x269B9B9B);

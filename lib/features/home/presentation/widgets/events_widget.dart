@@ -1,4 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/shared/widgets/app_text.dart';
+import 'package:hr_wazen/shared/widgets/custom_image.dart';
+
+class EventsWidget extends StatelessWidget {
+  const EventsWidget({
+    required this.title,
+    required this.desc,
+    required this.image,
+    required this.date,
+    required this.time,
+    super.key,});
+  final String title;
+  final String desc;
+  final String image;
+  final String date;
+  final String time;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -22,6 +39,7 @@ class EventsWidget extends StatelessWidget {
         elevation: 3,
         borderRadius: AppBorders.borderRadiusLg,
         child: Container(
+          width: AppDimens.screenWidth(context),
           width: context.screenWidth,
           padding: const EdgeInsets.symmetric(
               horizontal: AppDimens.x3s,
@@ -46,6 +64,7 @@ class EventsWidget extends StatelessWidget {
                     end: Alignment.topRight,
                   ),
                 ),
+                child: Center(child: appImage(image)),
                 child: Center(
                   child: eventsData.image != ''? Image.network(
                     eventsData.image,
@@ -63,6 +82,23 @@ class EventsWidget extends StatelessWidget {
                     Row(
                       children: [
                         SizedBox(
+                          width:AppDimens.screenWidth(context)*AppDimens.alpha4,
+                          child: AppText(
+                            title: title,
+                            fontSize: AppDimens.fontSize16,
+                            maxLines: 1,
+                            textOverflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const Spacer(),
+                        SizedBox(
+                          width: AppDimens.screenWidth(context)*AppDimens.alpha25,
+                          child: AppText(
+                            title: date,
+                            fontSize: AppDimens.fontSize16,
+                            maxLines: 1,
+                            textOverflow: TextOverflow.ellipsis,
+                          ),
                           width:context.screenWidth*AppDimens.alpha4,
                           child: Text(eventsData.title,
                             maxLines:1,
@@ -86,6 +122,30 @@ class EventsWidget extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
+                      width: AppDimens.screenWidth(context)*AppDimens.alpha6,
+                      child: AppText(
+                        title: desc,
+                        fontSize: AppDimens.fontSize14,
+                        maxLines: 2,
+                        textOverflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        AppText(
+                          title: 'Start at : ',
+                          fontSize: AppDimens.fontSize14,
+                          textOverflow: TextOverflow.ellipsis,
+                          color: AppColors.primaryTextDark.withValues(
+                            alpha: AppDimens.alpha6,
+                          ),
+                        ),
+                        AppText(
+                          title: time,
+                          fontSize: AppDimens.fontSize14,
+                          textOverflow: TextOverflow.ellipsis,
+                          fontWeight: FontWeight.bold,
+                        ),
                       width: context.screenWidth*AppDimens.alpha6,
                       child: Text(eventsData.desc,
                         maxLines:2,

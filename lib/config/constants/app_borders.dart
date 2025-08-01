@@ -18,6 +18,11 @@ class AppBorders {
     Radius.circular(10),
   );
 
+  /// Small border radius (10)
+  static const BorderRadius borderRadiusS = BorderRadius.all(
+    Radius.circular(10),
+  );
+
   /// Medium border radius (12)
   static const BorderRadius borderRadiusMd = BorderRadius.all(
     Radius.circular(12),
