@@ -10,4 +10,5 @@ class RoutePaths {
   static String permission = '/permission_route';
   static String vacationLoan = '/vacationLoan_route';
 
+  static String reportDetails = '/report_details_route';
 }

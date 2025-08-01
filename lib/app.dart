@@ -30,6 +30,13 @@ class App extends StatelessWidget {
           builder: (context, themeMode) {
             return BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, state) {
+                return DevicePreview(builder:(context)=>
+                    MaterialApp.router(
+                      useInheritedMediaQuery: true,
+                      locale: context.read<LanguageCubit>().appLanguage,
+                       builder: (context, child) {
+                       return DevicePreview.appBuilder
+                         (context,BotToastInit()(context, child));
                 return DevicePreview(
                     builder: (context)=>MaterialApp.router(
                   useInheritedMediaQuery: true,

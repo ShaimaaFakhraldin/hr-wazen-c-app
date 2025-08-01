@@ -21,7 +21,7 @@ class PermissionsWidget extends StatelessWidget {
           final monthData = data[index];
           return Padding(
             padding: const EdgeInsets.symmetric
-              (horizontal: AppDimens.spaceSmall10, vertical: AppDimens.x5s),
+              (horizontal: AppDimens.x5s, vertical: AppDimens.x5s),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -29,7 +29,7 @@ class PermissionsWidget extends StatelessWidget {
                 const SizedBox(height: AppDimens.fontSize12),
                 Container(
                   padding: const EdgeInsets.symmetric
-                    (horizontal:AppDimens.fontSize16,
+                    (horizontal:AppDimens.fontSize12,
                       vertical:AppDimens.spaceSmall10),
                   decoration: BoxDecoration(
                     color: AppColors.containerColor,
