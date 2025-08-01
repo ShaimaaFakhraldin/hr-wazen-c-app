@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
+import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
+import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
+
+class HolidaysWidget extends StatelessWidget {
+  const HolidaysWidget({required this.data, super.key});
+  final List<MonthAttendanceData> data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: Colors.white,
+    body:  ListView.builder(
+      padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
+      itemCount: data.length,
+      itemBuilder: (context, index) {
+        final monthData = data[index];
+        return Padding(
+          padding: const EdgeInsets.symmetric
+            (horizontal: AppDimens.x5s, vertical: AppDimens.x5s),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DateDetailesRowWidget(monthData: monthData),
+              const SizedBox(height: AppDimens.fontSize12),
+              Container(
+                padding: const EdgeInsets.symmetric
+                  (horizontal: AppDimens.fontSize12,vertical: AppDimens.spaceSmall10),
+                decoration: BoxDecoration(
+                  color: AppColors.containerColor,
+                  borderRadius: BorderRadius.circular(AppDimens.fontSize16),
+                ),
+                child: Column(
+                  children: [
+                    ProgressbarWidget(
+                      label: 'Holidays',
+                      value: monthData.delayValue,
+                      img:Assets.images.drinkLight.path,
+                      totalSteps: monthData.delayTotal,
+                      currentStep: monthData.delayCurrent,
+                      progressGradient:const LinearGradient(
+                        colors: [Color(0xFF7FDD53),Color(0xFFFFBF1A)],
+                      ),
+                     // backgroundColor: const Color(0xFFE8F5E9),
+                    ),
+                    const SizedBox(height: AppDimens.fontSize16),
+
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+     );
+  }
+}

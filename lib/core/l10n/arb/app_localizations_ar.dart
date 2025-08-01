@@ -9,6 +9,39 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get welcomMsg => 'مرحبا بك في وازن';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get attendance => 'الحضور';
+
+  @override
+  String get permissions => 'الأذونات';
+
+  @override
+  String get files => 'الملفات';
+
+  @override
+  String get overTime => 'الوقت الإضافي';
+
+  @override
+  String get finance => 'المالية';
+
+  @override
+  String get holidays => 'الإجازات';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get chooseItem => 'يرجى اختيار عنصر';
+
+  @override
   String get english => 'English';
 
   @override
@@ -16,4 +49,206 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get search => 'search';
+
+  @override
+  String get appTitle => 'المهام';
+
+  @override
+  String get tasks => 'المهام';
+
+  @override
+  String get noTasksForDate => 'لا توجد مهام لهذا التاريخ';
+
+  @override
+  String get addTaskHint => 'اضغط على زر + لإضافة مهمة جديدة';
+
+  @override
+  String get addNewTask => 'إضافة مهمة جديدة';
+
+  @override
+  String get addTaskDescription => 'سيتم تنفيذ وظيفة إضافة المهام هنا.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get description => 'الوصف:';
+
+  @override
+  String get time => 'الوقت:';
+
+  @override
+  String get status => 'الحالة:';
+
+  @override
+  String get pending => 'معلقة';
+
+  @override
+  String get inProgress => 'قيد التنفيذ';
+
+  @override
+  String get done => 'مكتملة';
+
+  @override
+  String get filterTasks => 'تصفية المهام';
+
+  @override
+  String get sortTasks => 'ترتيب المهام';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get searchFunctionality => 'وظيفة البحث قريباً';
+
+  @override
+  String get filterFunctionality => 'وظيفة التصفية قريباً';
+
+  @override
+  String get sortFunctionality => 'وظيفة الترتيب قريباً';
+
+  @override
+  String get settingsFunctionality => 'وظيفة الإعدادات قريباً';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get start => 'تسجيل الدخول';
+
+  @override
+  String get titleOne => 'كل مهامك اليومية مرتبة وتحت تحكّمك الكامل';
+
+  @override
+  String get titleTwo => 'تواصل فوري وفعّال مع زملاءك وفريق العمل ';
+
+  @override
+  String get titleThree => 'أنجز مهامك بكل سهولة  من جوالك';
+
+  @override
+  String get descOne =>
+      'تابع كل مهامك اليومية، نظّم أولوياتك، واشعر بالإنجاز حين تكمّل كل مهمة بخطوات سهلة وواضحة تساعدك في التركيز على شغلك.';
+
+  @override
+  String get descTwo =>
+      'تواصل مع الفريق، تابع آخر التحديثات، واستفسر عن أي شيء يخص الموارد البشرية بشكل مباشر، وكل هذا من داخل التطبيق نفسه.';
+
+  @override
+  String get descThree =>
+      'من خلال تطبيق وازن تقدر تراجع وتوافق على كل الطلبات والمعاملات الإدارية بضغطة زر، في أي وقت وأي مكان، وبشكل رسمي وآمن.';
+
+  @override
+  String get startDay => 'بدء الدوام';
+
+  @override
+  String get endDay => 'نهاية الدوام';
+
+  @override
+  String get startBreak => 'بدء الإستراحة';
+
+  @override
+  String get endBreak => 'نهاية الإستراحة';
+
+  @override
+  String get startWork => 'بدء العمل';
+
+  @override
+  String get permission => 'طلب اذن';
+
+  @override
+  String get upComingEvents => 'الاحداث القادمة';
+
+  @override
+  String get startAt => 'يبدأ في :';
+
+  @override
+  String get allRequests => 'الجميع';
+
+  @override
+  String get pendingRequests => 'طلبات معلقة';
+
+  @override
+  String get createRequest => 'إنشاء طلب';
+
+  @override
+  String get earlyExit => 'خروج مبكر';
+
+  @override
+  String get lateAttendance => 'حضور متأخر';
+
+  @override
+  String get workErrand => 'مأمورية عمل';
+
+  @override
+  String get exitAndReturn => 'الخروج و العودة اثناء الدوام';
+
+  @override
+  String get absence => 'عدم الحضور';
+
+  @override
+  String get requestType => 'نوع الطلب';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get fromTime => 'من وقت';
+
+  @override
+  String get toTime => 'الي وقت';
+
+  @override
+  String get fromDate => 'من تاريخ';
+
+  @override
+  String get toDate => 'الي تاريخ';
+
+  @override
+  String get desc => 'الوصف';
+
+  @override
+  String get descHint => 'ادخل تفاصيل الطلب';
+
+  @override
+  String get chooseRequestType => 'اختر نوع الطلب';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get selectTime => 'اختر التوقيت';
+
+  @override
+  String get vacationType => 'نوع الاجازة';
+
+  @override
+  String get chooseVacationType => 'اختر نوع الاجازة';
+
+  @override
+  String get amount => 'المبلغ';
+
+  @override
+  String get enterAmount => 'ادخل المبلغ';
+
+  @override
+  String get attendanceType => 'نوع البصمة';
+
+  @override
+  String get chooseAttendanceType => 'اختر نوع البصمة';
+
+  @override
+  String get approvalRequests => 'طلبات الموافقة';
+
+  @override
+  String get acceptedRequests => 'طلبات مقبولة';
+
+  @override
+  String get declinedRequests => 'طلبات مرفوضة';
+  String get detailsFound => 'لا يوجد تقربر';
 }

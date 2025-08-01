@@ -3,27 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/core/utilities/validation.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/app_button.dart';
-import 'package:hr_wazen/shared/widgets/app_text.dart';
 import 'package:hr_wazen/shared/widgets/app_textfield.dart';
 
 part 'login_scene_content.dart';
 
-
-@RoutePage(name: 'LoginRoute')
-class LoginScene extends StatelessWidget {
-  const LoginScene({super.key});
+@RoutePage()
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<LoginCubit>(),
-      child:  const _LoginSceneContent(),
+      child: const _LoginSceneContent(),
     );
   }
 }

@@ -1,15 +1,21 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
+import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
+import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
+import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
+import 'package:hr_wazen/features/reports_details/presentation/screen/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
+import 'package:hr_wazen/features/tasks/presentation/screens/request_details_screen.dart';
+import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:hr_wazen/features/vacation_loan/presentation/screens/vacation_loan_screen.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:injectable/injectable.dart';
-import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
 
 part 'app_router.gr.dart';
 
@@ -21,17 +27,39 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
+    // AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
+    AutoRoute(path: RoutePaths.language, page: LanguageRoute.page),
+    AutoRoute(path: RoutePaths.requestDetails, page: RequestDetailsRoute.page),
     AutoRoute(
-      path: RoutePaths.language,
-      page: LanguageRoute.page,
-      //initial: true,
+      path: RoutePaths.reportDetails,
+      page: AttendanceReportDetailsRoute.page,
+       initial: true,
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
-    AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
+    AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
+    AutoRoute(path: RoutePaths.requests, page: RequestsRoute.page),
+    AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
+    AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
+    AutoRoute(path: RoutePaths.vacationLoan, page: VacationLoanRoute.page, initial: true),
+    AutoRoute(path: RoutePaths.home,
+        page: HomeRoute.page,
+       // initial: true
+    ),
 
+    AutoRoute(
+      path: RoutePaths.onBoardingRoute,
+      page: OnBoardingRoute.page,
+      // initial: true,
+    ),
+    AutoRoute(
+      path: RoutePaths.reportsRoute,
+      page: ReportsRoute.page,
+      // initial: true,
+    ),
   ];
 
   @override
-  late final List<AutoRouteGuard> guards = [getIt.get<AuthGuard>()];
+  late final List<AutoRouteGuard> guards = [
+    // getIt.get<AuthGuard>()
+  ];
 }

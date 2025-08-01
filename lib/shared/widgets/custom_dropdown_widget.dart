@@ -1,3 +1,4 @@
+import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:flutter/material.dart';
@@ -85,9 +86,14 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
           DropdownButtonFormField<T>(
             value: _selectedItem,
             enableFeedback: false,
+            dropdownColor: AppColors.primary,
             decoration: InputDecoration(
+              fillColor: AppColors.primary.withValues(alpha: 0.2),
+              // focusColor: AppColors.primary,
               focusedBorder: decoration.enabledBorder,
-            ).applyDefaults(decoration),
+              disabledBorder: InputBorder.none,
+              filled: true
+            ),
             isExpanded: true,
             items: widget.items.map((T item) {
               return DropdownMenuItem<T>(
@@ -113,6 +119,7 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
             ),
             style: decoration.labelStyle,
             validator: widget.validator,
+
           ),
         ],
       ),

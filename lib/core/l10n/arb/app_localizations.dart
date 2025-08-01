@@ -98,6 +98,72 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @welcomMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Wazen'**
+  String get welcomMsg;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'password'**
+  String get password;
+
+  /// No description provided for @attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendance;
+
+  /// No description provided for @permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissions;
+
+  /// No description provided for @files.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get files;
+
+  /// No description provided for @overTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime'**
+  String get overTime;
+
+  /// No description provided for @finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @holidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays'**
+  String get holidays;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @chooseItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an item'**
+  String get chooseItem;
+
   /// No description provided for @english.
   ///
   /// In en, this message translates to:
@@ -115,6 +181,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'search'**
   String get search;
+
+  /// The title of the application
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get appTitle;
+
+  /// Tasks label
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// Message shown when no tasks are available for selected date
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for this date'**
+  String get noTasksForDate;
+
+  /// Hint text for adding new tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the + button to add a new task'**
+  String get addTaskHint;
+
+  /// Title for add new task dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Task'**
+  String get addNewTask;
+
+  /// Description text for add task dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add task functionality will be implemented here.'**
+  String get addTaskDescription;
+
+  /// Cancel button text
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Add button text
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// Close button text
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Description label
+  ///
+  /// In en, this message translates to:
+  /// **'Description:'**
+  String get description;
+
+  /// Time label
+  ///
+  /// In en, this message translates to:
+  /// **'Time:'**
+  String get time;
+
+  /// Status label
+  ///
+  /// In en, this message translates to:
+  /// **'Status:'**
+  String get status;
+
+  /// Pending status
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// In Progress status
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get inProgress;
+
+  /// Done status
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Filter tasks menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Tasks'**
+  String get filterTasks;
+
+  /// Sort tasks menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Tasks'**
+  String get sortTasks;
+
+  /// Settings menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Search functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Search functionality coming soon'**
+  String get searchFunctionality;
+
+  /// Filter functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Filter functionality coming soon'**
+  String get filterFunctionality;
+
+  /// Sort functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Sort functionality coming soon'**
+  String get sortFunctionality;
+
+  /// Settings functionality placeholder message
+  ///
+  /// In en, this message translates to:
+  /// **'Settings functionality coming soon'**
+  String get settingsFunctionality;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Stated'**
+  String get start;
+
+  /// No description provided for @titleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'All your daily tasks organized and completely under your control'**
+  String get titleOne;
+
+  /// No description provided for @titleTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant and effective communication with your colleagues and team'**
+  String get titleTwo;
+
+  /// No description provided for @titleThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your tasks easily from your mobile'**
+  String get titleThree;
+
+  /// No description provided for @descOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.'**
+  String get descOne;
+
+  /// No description provided for @descTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Communicate with the team, stay updated with the latest news, and ask about anything related to HR directly — all from within the app itself.'**
+  String get descTwo;
+
+  /// No description provided for @descThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.'**
+  String get descThree;
+
+  /// No description provided for @startDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start WorkDay'**
+  String get startDay;
+
+  /// No description provided for @endDay.
+  ///
+  /// In en, this message translates to:
+  /// **'End WorkDay'**
+  String get endDay;
+
+  /// No description provided for @startBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Break'**
+  String get startBreak;
+
+  /// No description provided for @endBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'End Break'**
+  String get endBreak;
+
+  /// No description provided for @startWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Work'**
+  String get startWork;
+
+  /// No description provided for @permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission'**
+  String get permission;
+
+  /// No description provided for @upComingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'UpComing Events'**
+  String get upComingEvents;
+
+  /// No description provided for @startAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at : '**
+  String get startAt;
+
+  /// No description provided for @allRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'All Requests'**
+  String get allRequests;
+
+  /// No description provided for @pendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Requests'**
+  String get pendingRequests;
+
+  /// No description provided for @createRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Request'**
+  String get createRequest;
+
+  /// No description provided for @earlyExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Early Exit'**
+  String get earlyExit;
+
+  /// No description provided for @lateAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Late Attendance'**
+  String get lateAttendance;
+
+  /// No description provided for @workErrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Errand'**
+  String get workErrand;
+
+  /// No description provided for @exitAndReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit and return during the working hours'**
+  String get exitAndReturn;
+
+  /// No description provided for @absence.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence'**
+  String get absence;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @fromTime.
+  ///
+  /// In en, this message translates to:
+  /// **'From Time'**
+  String get fromTime;
+
+  /// No description provided for @toTime.
+  ///
+  /// In en, this message translates to:
+  /// **'To Time'**
+  String get toTime;
+
+  /// No description provided for @fromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From Date'**
+  String get fromDate;
+
+  /// No description provided for @toDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To Date'**
+  String get toDate;
+
+  /// No description provided for @desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get desc;
+
+  /// No description provided for @descHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the request description'**
+  String get descHint;
+
+  /// No description provided for @chooseRequestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Request Type'**
+  String get chooseRequestType;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
+
+  /// No description provided for @vacationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation Type'**
+  String get vacationType;
+
+  /// No description provided for @chooseVacationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Vacation Type'**
+  String get chooseVacationType;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Amount'**
+  String get enterAmount;
+
+  /// No description provided for @attendanceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Type'**
+  String get attendanceType;
+
+  /// No description provided for @chooseAttendanceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Attendance type'**
+  String get chooseAttendanceType;
+
+  /// No description provided for @approvalRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval Requests'**
+  String get approvalRequests;
+
+  /// No description provided for @acceptedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted Requests'**
+  String get acceptedRequests;
+
+  /// No description provided for @declinedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined Requests'**
+  String get declinedRequests;
+
+  /// No description provided for @requestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Type'**
+  String get requestType;
+
+  /// No description provided for @detailsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Report Details Found'**
+  String get detailsFound;
 }
 
 class _AppLocalizationsDelegate
