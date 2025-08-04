@@ -27,13 +27,12 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
+    // AutoRoute(path: RoutePaths.splash, page: SplashRoute.page),
     AutoRoute(path: RoutePaths.language, page: LanguageRoute.page),
     AutoRoute(path: RoutePaths.requestDetails, page: RequestDetailsRoute.page),
     AutoRoute(
       path: RoutePaths.reportDetails,
       page: AttendanceReportDetailsRoute.page,
-      initial: true,
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
@@ -43,12 +42,12 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.vacationLoan,
       page: VacationLoanRoute.page,
-      initial: true,
+     // initial: true,
     ),
     AutoRoute(
       path: RoutePaths.home,
       page: HomeRoute.page,
-      // initial: true
+      initial: true
     ),
 
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
