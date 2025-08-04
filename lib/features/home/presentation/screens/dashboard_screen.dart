@@ -5,6 +5,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/data/models/events_data.dart';
 import 'package:hr_wazen/features/home/home.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/bottom_sheet_with_map_widget.dart';
 import 'package:hr_wazen/features/home/presentation/widgets/events_widget.dart';
 import 'package:hr_wazen/features/home/presentation/widgets/start_work_widget.dart';
 import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
@@ -213,9 +214,14 @@ class _DashboardScreenState extends State<DashboardScreen>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          StartWorkWidget(
-            title: context.l10n.startWork,
-            image: Assets.images.signInCircle.path,
+          InkWell(
+            onTap: (){
+              context.showBottomSheet(const BottomSheetWithMapScreen());
+            },
+            child: StartWorkWidget(
+              title: context.l10n.startWork,
+              image: Assets.images.signInCircle.path,
+            ),
           ),
           StartWorkWidget(
             title: context.l10n.permission,

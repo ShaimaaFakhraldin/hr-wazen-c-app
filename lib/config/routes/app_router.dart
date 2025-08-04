@@ -30,7 +30,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.reportDetails,
       page: AttendanceReportDetailsRoute.page,
-       initial: true,
+       //initial: true,
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.home,
@@ -41,7 +41,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.onBoardingRoute,
       page: OnBoardingRoute.page,
-      // initial: true,
+       initial: true,
     ),
     AutoRoute(
       path: RoutePaths.reportsRoute,

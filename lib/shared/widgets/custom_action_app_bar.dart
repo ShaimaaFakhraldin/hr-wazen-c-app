@@ -62,29 +62,31 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   }
 
   Widget _buildStatistics(Map<String, String> item) {
+    final screenScale = MediaQuery.of(context).size.width / 375.0;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          textBaseline: TextBaseline.alphabetic,
+          //textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
               item['number'] ?? '',
-              style: const TextStyle(
-                fontSize: AppDimens.x3s,
+              style: TextStyle(
+                fontSize: AppDimens.x3s*screenScale,
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
+                textBaseline: TextBaseline.alphabetic,
               ),
             ),
             const SizedBox(width: 4),
             Text(
               item['unit'] ?? '',
-              textAlign: TextAlign.left,
-              style: const TextStyle(
-                fontSize: AppDimens.x4s,
+              style:  TextStyle(
+                fontSize: AppDimens.x4s* screenScale,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
+                textBaseline: TextBaseline.alphabetic,
               ),
             ),
           ],
