@@ -170,42 +170,44 @@ class TimeContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.38,
-      height: 80,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: AppBorders.borderRadiusXl,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowColor,
-            blurRadius: 25,
-            spreadRadius: 6,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: AppDimens.x8s,
-              color: Colors.black,
-              fontWeight: FontWeight.w500,
+    return Expanded(
+      child: Container(
+        width: MediaQuery.of(context).size.width * 0.38,
+        height: 80,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: AppBorders.borderRadiusXl,
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadowColor,
+              blurRadius: 25,
+              spreadRadius: 6,
             ),
-            textAlign: TextAlign.center,
-          ),
-          Text(
-            time,
-            style: const TextStyle(
-              fontSize: AppDimens.x3s,
-              color: AppColors.lightGrayColor,
-              fontWeight: FontWeight.w400,
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: AppDimens.x8s,
+                color: Colors.black,
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
+            Text(
+              time,
+              style: const TextStyle(
+                fontSize: AppDimens.x3s,
+                color: AppColors.lightGrayColor,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }

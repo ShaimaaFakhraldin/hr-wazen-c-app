@@ -18,9 +18,14 @@ class StartWorkSection extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          StartWorkWidget(
-            title: context.l10n.startWork,
-            image: Assets.images.signInCircle.path,
+          InkWell(
+            onTap: (){
+              context.showBottomSheet(const BottomSheetWithMapScreen());
+            },
+            child: StartWorkWidget(
+              title: context.l10n.startWork,
+              image: Assets.images.signInCircle.path,
+            ),
           ),
           StartWorkWidget(
             title: context.l10n.permission,

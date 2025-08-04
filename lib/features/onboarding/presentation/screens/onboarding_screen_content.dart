@@ -75,8 +75,7 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
                             index: currentPage,
                             pageController: _pageController,
                             onFinish: () {
-                              // context.showBottomSheet(const BottomSheetWithMapScreen());
-                              // context.router.push(const LoginRoute());
+                               context.router.push(const LoginRoute());
                             },
                           ),
                         ),
