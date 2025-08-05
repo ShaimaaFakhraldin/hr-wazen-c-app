@@ -171,7 +171,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allRequests => 'الجميع';
 
   @override
-  String get pendingRequests => 'طلبات معلقة';
+  String get pendingRequests => 'الطلبات المعلقة';
 
   @override
   String get createRequest => 'إنشاء طلب';
@@ -243,13 +243,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseAttendanceType => 'اختر نوع البصمة';
 
   @override
-  String get approvalRequests => 'طلبات الموافقة';
+  String get approvalRequests => 'الطلبات الموافقة';
 
   @override
-  String get acceptedRequests => 'طلبات مقبولة';
+  String get acceptedRequests => 'الطلبات المقبولة';
 
   @override
-  String get declinedRequests => 'طلبات مرفوضة';
+  String get declinedRequests => 'الطلبات المرفوضة';
 
   @override
   String get detailsFound => 'لا يوجد تقربر';

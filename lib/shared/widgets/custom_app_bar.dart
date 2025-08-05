@@ -1,3 +1,4 @@
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -38,13 +39,13 @@ class _CustomAppBarState extends State<CustomAppBar> {
               children: [
                 Text(widget.name,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.fontSize12,
                     color: AppColors.ghostWhite,
                     overflow: TextOverflow.ellipsis
                   ),),
                 Text(widget.job,
                   style: const TextStyle(
-                      fontSize: AppDimens.fontSize16,
+                      fontSize: AppDimens.fontSize10,
                       color: AppColors.ghostWhite,
                       overflow: TextOverflow.ellipsis,
                   ),)
@@ -65,8 +66,12 @@ class _CustomAppBarState extends State<CustomAppBar> {
             ),
             borderRadius: AppBorders.borderRadiusSm10,
           ),
-          child: Center(child:
-            Assets.images.message1.svg(),
+          child: badges.Badge(
+            badgeContent: const Text('',style: TextStyle(fontSize: 8),),
+            position: badges.BadgePosition.topStart(start: 5,top: 0.0),
+            child: Center(
+              child: Assets.images.message1.svg(),
+            ),
           ),
         ),
         const SizedBox(width: AppDimens.padding10,),
@@ -81,8 +86,12 @@ class _CustomAppBarState extends State<CustomAppBar> {
             ),
             borderRadius: AppBorders.borderRadiusSm10,
           ),
-          child: Center(
-            child: Assets.images.notification1.svg(),
+          child: badges.Badge(
+            badgeContent: const Text('',style: TextStyle(fontSize: 8),),
+            position: badges.BadgePosition.topStart(start: 8,top: 0.0),
+            child: Center(
+              child: Assets.images.notification1.svg(),
+            ),
           ),
         ),
       ],
