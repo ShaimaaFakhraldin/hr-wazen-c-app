@@ -41,7 +41,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       ProgressbarWidget(
-                        label: 'Delay',
+                        label: l10n.delay,
                         value: monthData.delayValue,
                         img: Assets.images.progressIcon.path,
                         totalSteps: monthData.delayTotal,
@@ -49,7 +49,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
-                        label: 'Absence',
+                        label: l10n.absenceTitle,
                         value: monthData.absenceValue,
                         img: Assets.images.criticalDuotone.path,
                         totalSteps: monthData.absenceTotal,
