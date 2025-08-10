@@ -204,7 +204,7 @@ class ReportsSceneContent extends StatelessWidget {
         SizedBox(
           height:context.screenHeight <750?
           context.screenHeight *.3:
-          context.screenHeight *.25,
+          context.screenHeight *.24,
           child: GridView.count(
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
