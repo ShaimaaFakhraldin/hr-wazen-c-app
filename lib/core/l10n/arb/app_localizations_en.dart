@@ -51,6 +51,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'search';
 
   @override
+  String get delay => 'Delay';
+
+  @override
+  String get absenceTitle => 'Absence';
+
+  @override
+  String get overTimeRate => 'Overtime rate';
+
+  @override
+  String get netOverTime => 'Net overtime';
+
+  @override
+  String get totalOverTime => 'Total overtime';
+
+  @override
   String get appTitle => 'Tasks';
 
   @override

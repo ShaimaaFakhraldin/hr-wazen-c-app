@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_detailes_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -11,6 +12,7 @@ class HolidaysWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
         backgroundColor: Colors.white,
     body:  ListView.builder(
@@ -36,7 +38,7 @@ class HolidaysWidget extends StatelessWidget {
                 child: Column(
                   children: [
                     ProgressbarWidget(
-                      label: 'Holidays',
+                      label: l10n.holidays,
                       value: monthData.delayValue,
                       img:Assets.images.drinkLight.path,
                       totalSteps: monthData.delayTotal,

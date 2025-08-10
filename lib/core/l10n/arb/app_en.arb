@@ -15,6 +15,11 @@
   "english": "English",
   "arabic": "اللغة العربية",
   "search": "search",
+  "delay":"Delay",
+  "absenceTitle":"Absence",
+  "overTimeRate":"Overtime rate",
+  "netOverTime":"Net overtime",
+  "totalOverTime":"Total overtime",
   "@@taskScreen":  "*****************************************************",
   "appTitle": "Tasks",
   "@appTitle": {
