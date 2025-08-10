@@ -182,6 +182,36 @@ abstract class AppLocalizations {
   /// **'search'**
   String get search;
 
+  /// No description provided for @delay.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay'**
+  String get delay;
+
+  /// No description provided for @absenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence'**
+  String get absenceTitle;
+
+  /// No description provided for @overTimeRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime rate'**
+  String get overTimeRate;
+
+  /// No description provided for @netOverTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Net overtime'**
+  String get netOverTime;
+
+  /// No description provided for @totalOverTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total overtime'**
+  String get totalOverTime;
+
   /// The title of the application
   ///
   /// In en, this message translates to:

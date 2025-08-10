@@ -51,6 +51,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'search';
 
   @override
+  String get delay => 'التأخير';
+
+  @override
+  String get absenceTitle => 'الغياب';
+
+  @override
+  String get overTimeRate => 'معدل العمل الإضافي';
+
+  @override
+  String get netOverTime => 'صافي العمل الإضافي';
+
+  @override
+  String get totalOverTime => 'إجمالي العمل الإضافي';
+
+  @override
   String get appTitle => 'المهام';
 
   @override
