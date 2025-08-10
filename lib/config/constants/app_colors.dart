@@ -162,4 +162,25 @@ class AppColors {
   static const Color titleReqTypeColor = Color(0xFF9A999D);
   static const Color shadowxColor = Color(0x9B9B9B4D);
 
+  // Primary Colors from Design
+  static const Color primaryTeal = Color(0xFF39D2C0);
+  static const Color lightGreenBackground = Color(0xFFD6F4F1);
+  static const Color sectionDivider = Color(0xFFE3F7F6);
+
+  // Text Colors
+  static const Color darkText = Color(0xFF202124);
+  static const Color grayLabel = Color(0xFF6E6E6E);
+  static const Color whiteText = Colors.white;
+
+  // Accent Colors
+  static const Color redFlag = Color(0xFFFD4F5A);
+  static const Color yellowFlag = Color(0xFFFEC22D);
+
+  // Background Colors
+  static const Color screenBackground = Color(0xFFF8F9FA);
+  static const Color cardBackground = Colors.white;
+
+  // Border and Shadow
+  static const Color borderColor = Color(0xFFE0E0E0);
+  static const Color shadowColor2 = Color(0x1A000000);
 }

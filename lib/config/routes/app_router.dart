@@ -41,18 +41,16 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.vacationLoan,
       page: VacationLoanRoute.page,
-     // initial: true,
+      // initial: true,
     ),
-    AutoRoute(
-      path: RoutePaths.home,
-      page: HomeRoute.page,
-      initial: true
-    ),
+    AutoRoute(path: RoutePaths.home, page: HomeRoute.page, initial: true),
     AutoRoute(
       path: RoutePaths.newEvents,
       page: NewEventsRoute.page,
       // initial: true
     ),
+    AutoRoute(path: RoutePaths.vacationLoan, page: VacationLoanRoute.page),
+    AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
 
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),

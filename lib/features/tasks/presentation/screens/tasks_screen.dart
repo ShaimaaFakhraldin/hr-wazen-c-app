@@ -19,7 +19,11 @@ class TasksScreen extends StatelessWidget {
           getIt<TasksCubit>()
             ..onDateSelected(DateTime.now(), withLoading: true),
       child: Scaffold(
-        appBar: AppBar(title: Text(context.l10n.tasks)),
+        appBar: CustomAppBar(
+          name: 'Elasaby',
+          job: 'Senior flutter developer ',
+          image: '',
+        ),
         body: const _TasksView(),
       ),
     );

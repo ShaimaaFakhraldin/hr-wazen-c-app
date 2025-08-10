@@ -1,5 +1,5 @@
 class RoutePaths {
-  static String splash = '/';
+  static String splash = '/splash';
   static String language = '/language_route';
   static String home = '/home_route';
   static String requestDetails = '/request_details_route';
