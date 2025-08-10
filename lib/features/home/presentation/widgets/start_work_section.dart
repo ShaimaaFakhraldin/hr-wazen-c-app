@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -26,10 +27,17 @@ class StartWorkSection extends StatelessWidget {
               title: context.l10n.startWork,
               image: Assets.images.signInCircle.path,
             ),
+          StartWorkWidget(
+            title: context.l10n.startWork,
+            image: Assets.images.signInCircle.path,
+            onTap: (){},
           ),
           StartWorkWidget(
             title: context.l10n.permission,
             image: Assets.images.flagAlt.path,
+            onTap: (){
+              context.router.pushNamed(RoutePaths.permission);
+            },
           ),
         ],
       ),

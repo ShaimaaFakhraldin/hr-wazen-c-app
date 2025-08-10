@@ -19,10 +19,13 @@ class MainViewTabBar extends StatelessWidget {
             ),
           ),
           child: DefaultTabController(
-            length: 5,
+            length: 4,
             child: Column(
               children: [
                 TabBar(
+                  labelPadding: const EdgeInsets.symmetric(
+                      horizontal: AppDimens.padding10),
+                  tabAlignment: TabAlignment.start,
                   labelStyle: const TextStyle(
                       color: AppColors.white,
                       fontSize: AppDimens.fontSize18,
@@ -44,7 +47,7 @@ class MainViewTabBar extends StatelessWidget {
                   ),
                   tabs:  [
                     Tab(text: context.l10n.allRequests),
-                    Tab(text: context.l10n.approvalRequests),
+                    // Tab(text: context.l10n.approvalRequests),
                     Tab(text: context.l10n.acceptedRequests),
                     Tab(text: context.l10n.declinedRequests),
                     Tab(text: context.l10n.pendingRequests),
@@ -54,7 +57,7 @@ class MainViewTabBar extends StatelessWidget {
                   child: TabBarView(
                     children: [
                       AllRequestsWidget(),
-                      ApprovalRequestsWidget(),
+                      // ApprovalRequestsWidget(),
                       AcceptedRequestsWidget(),
                       DeclinedRequestsWidget(),
                       PendingRequestsWidget(),

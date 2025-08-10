@@ -68,6 +68,7 @@ class AppDimens {
   static const double settingImageSize = 25;
 
   ///MyWazenDimensions
+  static const double fontSize10 = 10;
   static const double fontSize11 = 11;
   static const double fontSize12 = 12;
   static const double fontSize14 = 14;

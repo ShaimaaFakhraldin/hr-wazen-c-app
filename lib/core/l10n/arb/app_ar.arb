@@ -60,7 +60,7 @@
   "startAt":"يبدأ في :",
   "@@requestsScreen":"*****************************************************",
   "allRequests":"الجميع",
-  "pendingRequests":"طلبات معلقة",
+  "pendingRequests":"الطلبات المعلقة",
   "createRequest":"إنشاء طلب",
   "@@createRequest":"*****************************************************",
   "earlyExit":"خروج مبكر",
@@ -87,9 +87,10 @@
   "attendanceType":"نوع البصمة",
   "chooseAttendanceType":"اختر نوع البصمة",
   "@@common":"*****************************************************",
-  "approvalRequests":"طلبات الموافقة",
-  "acceptedRequests":"طلبات مقبولة",
-  "declinedRequests":"طلبات مرفوضة",
+  "approvalRequests":"الطلبات الموافقة",
+  "acceptedRequests":"الطلبات المقبولة",
+  "declinedRequests":"الطلبات المرفوضة",
+  "requestType":"نوع الطلب",
   "@@ReportDetails":"*****************************************************",
   "detailsFound" :"لا يوجد تقربر"
 }

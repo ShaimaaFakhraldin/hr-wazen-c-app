@@ -67,7 +67,7 @@ class ProgressbarWidget extends StatefulWidget {
               Text(widget.label,
                   textAlign: isArabic ? TextAlign.end : TextAlign.start, style:
               const TextStyle(fontSize: AppDimens.fontSize12,
-                  color: Colors.black)),
+                  fontWeight: FontWeight.w400, color: Colors.black)),
               const SizedBox(height: AppDimens.radiusS),
               Directionality(
                 textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
@@ -75,7 +75,7 @@ class ProgressbarWidget extends StatefulWidget {
                   totalSteps: widget.totalSteps,
                   currentStep: widget.currentStep,
                   fallbackLength: context.screenWidth*.39,
-                  size: AppDimens.x5s,
+                 // size: AppDimens.x6s,
                   padding: 0,
                   progressDirection:  isArabic ? TextDirection.rtl : TextDirection.ltr,
                   // selectedColor: Colors.yellow,
