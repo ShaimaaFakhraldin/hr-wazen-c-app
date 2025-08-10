@@ -4,6 +4,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
+import 'package:hr_wazen/features/new_events/presentation/screens/new_events_screen.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
@@ -35,9 +36,7 @@ class AppRouter extends RootStackRouter {
       page: AttendanceReportDetailsRoute.page,
     ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
-    AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
     AutoRoute(path: RoutePaths.requests, page: RequestsRoute.page),
-    AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
     AutoRoute(path: RoutePaths.permission, page: PermissionRoute.page),
     AutoRoute(
       path: RoutePaths.vacationLoan,
@@ -48,6 +47,11 @@ class AppRouter extends RootStackRouter {
       path: RoutePaths.home,
       page: HomeRoute.page,
       initial: true
+    ),
+    AutoRoute(
+      path: RoutePaths.newEvents,
+      page: NewEventsRoute.page,
+      // initial: true
     ),
 
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),

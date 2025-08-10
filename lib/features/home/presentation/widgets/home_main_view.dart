@@ -1,4 +1,6 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
@@ -36,7 +38,9 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall20,),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              context.router.pushNamed(RoutePaths.newEvents);
+            },
             child: _buildSectionTitle(
               'الفعاليات القادمة',
               'عرض الجميع',
@@ -56,7 +60,8 @@ class HomeMainView extends StatelessWidget {
               itemBuilder:(context,index)=>EventsWidget(
                 eventsData: EventsData(
                   title: 'Online Meeting',
-                  desc: 'Online Meeting With Mobile Developers Team',
+                  desc: 'Online Meeting With Mobile Developers Team to discuss'
+                      ' the new project MyWazen',
                   image: '',
                   date: '15 july 2025',
                   time: '10:30',
@@ -66,23 +71,14 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall20,),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              context.read<BottomNavCubit>().changePage(page: 3);
+              // context.router.replaceNamed(RoutePaths.home);
+              debugPrint('hhhhh');
+            },
             child: _buildSectionTitle('أحدث الطلبات ', 'عرض الجميع'),
           ),
-          const SizedBox(height: AppDimens.spaceSmall10,),
-          SizedBox(
-            height: context.screenHeight > 700 ?context.screenHeight*AppDimens.alpha08 :context.screenHeight*AppDimens.alpha12,
-            child: ListView.builder(
-              // shrinkWrap: true,
-              itemCount: 2,
-              scrollDirection: Axis.horizontal,
-              itemBuilder:(context,index)=>
-              const ApprovalWidget(
-                hasPadding: true,
-                title: 'نقل مشروع X إلي فريق الدعم',
-              ),
-            ),
-          ),
+
           const SizedBox(height: AppDimens.spaceSmall20,),
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -90,13 +86,15 @@ class HomeMainView extends StatelessWidget {
             ),
             child: Text(context.l10n.acceptedRequests,
               style: const TextStyle(
-                  fontSize: AppDimens.fontSize18,
+                  fontSize: AppDimens.fontSize14,
                   fontWeight: FontWeight.bold
               ),),
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 855 ?context.screenHeight*AppDimens.alpha09 :context.screenHeight*AppDimens.alpha12,
+            height: context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha09 :
+            context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -110,17 +108,19 @@ class HomeMainView extends StatelessWidget {
           const SizedBox(height: AppDimens.spaceSmall20,),
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.spaceSmall20,
+              horizontal: AppDimens.spaceSmall10,
             ),
             child: Text(context.l10n.declinedRequests,
               style: const TextStyle(
-                  fontSize: AppDimens.fontSize18,
+                  fontSize: AppDimens.fontSize14,
                   fontWeight: FontWeight.bold
               ),),
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 855 ?context.screenHeight*AppDimens.alpha09 :context.screenHeight*AppDimens.alpha12,
+            height: context.screenHeight > 855 ?
+            context.screenHeight*AppDimens.alpha09 :
+            context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: 2,
@@ -145,12 +145,13 @@ class HomeMainView extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold,),
           ),
           Text(
             action,
             style: const TextStyle(
               color: AppColors.primary,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
           ),
