@@ -22,36 +22,40 @@ class MainViewTabBar extends StatelessWidget {
             length: 4,
             child: Column(
               children: [
-                TabBar(
-                  labelPadding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.padding10),
-                  tabAlignment: TabAlignment.start,
-                  labelStyle: const TextStyle(
-                      color: AppColors.white,
-                      fontSize: AppDimens.fontSize18,
-                      fontWeight: FontWeight.bold
-                  ),
-                  indicator: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(
-                        AppDimens.spaceSmall10),
-                  ),
+                Padding(
                   padding: const EdgeInsets.symmetric(
-                      vertical: AppDimens.padding20),
-                  isScrollable: true,
-                  labelColor: AppColors.white,
-                  unselectedLabelColor: AppColors.primary,
-                  unselectedLabelStyle: const TextStyle(
-                      fontSize: AppDimens.fontSize14,
-                      fontWeight: FontWeight.bold
+                      horizontal: AppDimens.padding20),
+                  child: TabBar(
+                    labelPadding: const EdgeInsets.symmetric(
+                        horizontal: AppDimens.padding10),
+                    tabAlignment: TabAlignment.start,
+                    labelStyle: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: AppDimens.fontSize18,
+                        fontWeight: FontWeight.bold
+                    ),
+                    indicator: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(
+                          AppDimens.spaceSmall10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: AppDimens.padding20),
+                    isScrollable: true,
+                    labelColor: AppColors.white,
+                    unselectedLabelColor: AppColors.primary,
+                    unselectedLabelStyle: const TextStyle(
+                        fontSize: AppDimens.fontSize14,
+                        fontWeight: FontWeight.bold
+                    ),
+                    tabs:  [
+                      Tab(text: context.l10n.allRequests),
+                      // Tab(text: context.l10n.approvalRequests),
+                      Tab(text: context.l10n.acceptedRequests),
+                      Tab(text: context.l10n.declinedRequests),
+                      Tab(text: context.l10n.pendingRequests),
+                    ],
                   ),
-                  tabs:  [
-                    Tab(text: context.l10n.allRequests),
-                    // Tab(text: context.l10n.approvalRequests),
-                    Tab(text: context.l10n.acceptedRequests),
-                    Tab(text: context.l10n.declinedRequests),
-                    Tab(text: context.l10n.pendingRequests),
-                  ],
                 ),
                 const Expanded(
                   child: TabBarView(
