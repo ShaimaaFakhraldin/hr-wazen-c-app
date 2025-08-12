@@ -12,30 +12,20 @@ class StartWorkSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: context.screenWidth,
-      height: context.screenHeight*AppDimens.alpha1,
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
-      ),
+      height: context.screenHeight * AppDimens.alpha1,
+      decoration: const BoxDecoration(color: AppColors.primary),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          InkWell(
-            onTap: (){
-              context.showBottomSheet(const BottomSheetWithMapScreen());
-            },
-            child: StartWorkWidget(
-              title: context.l10n.startWork,
-              image: Assets.images.signInCircle.path,
-            ),
           StartWorkWidget(
             title: context.l10n.startWork,
             image: Assets.images.signInCircle.path,
-            onTap: (){},
+            onTap: () {},
           ),
           StartWorkWidget(
             title: context.l10n.permission,
             image: Assets.images.flagAlt.path,
-            onTap: (){
+            onTap: () {
               context.router.pushNamed(RoutePaths.permission);
             },
           ),
