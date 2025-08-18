@@ -7,6 +7,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
+import 'package:hr_wazen/features/security/presentation/screens/security_screen.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/tasks_screen.dart';
 
 @RoutePage()
@@ -66,6 +67,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                      TasksScreen(),
                      ReportsScreen(),
                      RequestsScreen(),
+                     SecurityScreen(),
+
                   ],
                 ),
               ),
