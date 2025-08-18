@@ -162,5 +162,12 @@
   "declinedRequests":"Declined Requests",
   "requestType":"Request Type",
    "@@ReportDetails":"*****************************************************",
-    "detailsFound" :"No Report Details Found"
+    "detailsFound" :"No Report Details Found",
+     "@@ProfileData":"*****************************************************",
+      "profile" :"Personal Info",
+       "phone" :"Phone",
+       "nationality" :"Nationality",
+       "nationalId" :"National Id",
+       "camera" :"Camera",
+         "gallery" :"Gallery"
 }

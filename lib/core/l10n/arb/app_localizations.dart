@@ -613,6 +613,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Report Details Found'**
   String get detailsFound;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info'**
+  String get profile;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get nationality;
+
+  /// No description provided for @nationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'National Id'**
+  String get nationalId;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
 }
 
 class _AppLocalizationsDelegate

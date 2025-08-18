@@ -12,4 +12,5 @@ class RoutePaths {
   static String newEvents = '/new_events_route';
 
   static String reportDetails = '/report_details_route';
+  static String profileData = '/profileData_route';
 }
