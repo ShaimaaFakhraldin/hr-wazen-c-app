@@ -161,5 +161,8 @@ class AppColors {
   static const Color descEventsColor = Color(0xFF000000);
   static const Color titleReqTypeColor = Color(0xFF9A999D);
   static const Color shadowxColor = Color(0x9B9B9B4D);
+  static const Color textBlueColor = Color(0xFF155E75);
+  static const Color textFieldColor = Color(0xFFFBFBFB);
+
 
 }

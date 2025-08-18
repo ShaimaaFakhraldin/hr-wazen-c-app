@@ -268,4 +268,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get detailsFound => 'لا يوجد تقربر';
+
+  @override
+  String get contactUsCreateTicket => 'تواصل معنا / رفع تذكرة';
+
+  @override
+  String get followSocialMedia => 'تابعنا علي صفحاتنا الاجتماعية';
+
+  @override
+  String get sendEmailToUs => 'راسلنا علي البريد الالكتروني الرسمي';
+
+  @override
+  String get wazenSystemDesc =>
+      'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
 }

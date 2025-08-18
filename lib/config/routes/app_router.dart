@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/contact_us_create_task/presentation/screens/contact_us_create_task_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
@@ -46,12 +47,17 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.home,
       page: HomeRoute.page,
-      initial: true
+      // initial: true
     ),
     AutoRoute(
       path: RoutePaths.newEvents,
       page: NewEventsRoute.page,
       // initial: true
+    ),
+    AutoRoute(
+        path: RoutePaths.contactUsCreateTask,
+        page: ContactUsCreateTaskRoute.page,
+        initial: true
     ),
 
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),

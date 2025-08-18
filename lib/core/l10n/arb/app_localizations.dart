@@ -613,6 +613,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Report Details Found'**
   String get detailsFound;
+
+  /// No description provided for @contactUsCreateTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us / Create Ticket'**
+  String get contactUsCreateTicket;
+
+  /// No description provided for @followSocialMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Our Social Media'**
+  String get followSocialMedia;
+
+  /// No description provided for @sendEmailToUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us on our Official Email'**
+  String get sendEmailToUs;
+
+  /// No description provided for @wazenSystemDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.'**
+  String get wazenSystemDesc;
 }
 
 class _AppLocalizationsDelegate
