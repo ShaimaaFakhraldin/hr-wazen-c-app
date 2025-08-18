@@ -271,4 +271,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailsFound => 'No Report Details Found';
+
+  @override
+  String get privacySecurity => 'Privacy and Security';
 }

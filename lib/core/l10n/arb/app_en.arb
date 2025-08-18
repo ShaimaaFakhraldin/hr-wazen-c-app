@@ -162,5 +162,7 @@
   "declinedRequests":"Declined Requests",
   "requestType":"Request Type",
    "@@ReportDetails":"*****************************************************",
-    "detailsFound" :"No Report Details Found"
+    "detailsFound" :"No Report Details Found",
+    "@@privacySecurity":"**************************************************************",
+    "privacySecurity":"Privacy and Security"
 }
