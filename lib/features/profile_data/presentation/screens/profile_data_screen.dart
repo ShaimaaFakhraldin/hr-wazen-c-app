@@ -7,12 +7,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/profile_data/data/dummy/profile_data.dart';
+import 'package:hr_wazen/features/profile_data/data/model/profile_model.dart';
 import 'package:hr_wazen/features/profile_data/presentation/cubit/profile_data_cubit.dart';
 import 'package:hr_wazen/features/profile_data/presentation/cubit/profile_data_state.dart';
 import 'package:hr_wazen/features/profile_data/presentation/widget/custom_text_input_widget.dart';
+import 'package:hr_wazen/features/profile_data/presentation/widget/profile_avatar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/app_textfield.dart';
+import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 part 'profile_data_screen_content.dart';
 
@@ -23,8 +28,42 @@ class ProfileDataScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ProfileDataCubit>(
-      create: (context) => getIt<ProfileDataCubit>()..getProfileData() ,
-      child: const _ProfileDataScreenContent(),
+      create: (context) => getIt<ProfileDataCubit>()..getProfileData(),
+      child: const _ProfileView(),
     );
   }
 }
+
+class _ProfileView extends StatelessWidget {
+  const _ProfileView();
+
+  @override
+  Widget build(BuildContext context) {
+    final tasksCubit = context.read<ProfileDataCubit>();
+
+    return BlocConsumer<ProfileDataCubit, ProfileDataState>(
+      listener: (context, state) {},
+      builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          loading: () => true,
+          orElse: () => false,
+        );
+
+        final profileData = state.maybeWhen(
+          loadProfileData: (data) => data,
+          orElse: () => ProfileData.getProfileData(),
+        );
+
+        return Skeletonizer(
+          enabled: isLoading,
+          effect: ShimmerEffect(
+            baseColor: Colors.grey.shade300,
+            highlightColor: Colors.grey.shade100,
+          ),
+          child: _ProfileDataScreenContent(profileData: profileData),
+        );
+      },
+    );
+  }
+  }
+
