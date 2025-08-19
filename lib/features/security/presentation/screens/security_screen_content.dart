@@ -13,7 +13,7 @@ class SecurityScreenContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
     backgroundColor:AppColors.primary,
-    appBar: _buildAppBar(),
+    appBar: _buildAppBar(context),
     body: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,7 +31,7 @@ class SecurityScreenContent extends StatelessWidget {
 
 
 
-   PreferredSizeWidget _buildAppBar() {
+   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: AppColors.primary,
       elevation: 0,
@@ -39,9 +39,9 @@ class SecurityScreenContent extends StatelessWidget {
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () {},
       ),
-      title: const Text(
-        'الخصوصية و الأمان',
-        style: TextStyle(
+      title: Text(
+        context.l10n.privacySecurity,
+        style:  const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: Colors.white,
@@ -82,7 +82,7 @@ class SecurityScreenContent extends StatelessWidget {
            padding: const EdgeInsets.all(16),
 
            child: Form(
-             // key: formKey,
+              key: formKey,
              child: Column(
                crossAxisAlignment: CrossAxisAlignment.stretch,
                children: [
@@ -93,8 +93,7 @@ class SecurityScreenContent extends StatelessWidget {
                  const SizedBox(height: AppDimens.x4s),
                  passwordConfirmField(),
                  const SizedBox(height: AppDimens.iconL),
-                 // قائمة الشروط
-                 ValidationContainer()
+                 const ValidationContainer()
                ],
              ),
            ),
