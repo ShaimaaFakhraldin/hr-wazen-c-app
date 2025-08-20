@@ -273,6 +273,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailsFound => 'No Report Details Found';
 
   @override
+  String get contactUsCreateTicket => 'Contact Us / Create Ticket';
+
+  @override
+  String get followSocialMedia => 'Follow Our Social Media';
+
+  @override
+  String get sendEmailToUs => 'Contact us on our Official Email';
+
+  @override
+  String get wazenSystemDesc =>
+      'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
   String get profile => 'Personal Info';
 
   @override
