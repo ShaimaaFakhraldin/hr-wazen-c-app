@@ -13,4 +13,5 @@ class RoutePaths {
 
   static String reportDetails = '/report_details_route';
   static String contactUsCreateTask = '/contact_us_create_task_route';
+  static String profileData = '/profileData_route';
 }
