@@ -270,5 +270,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailsFound => 'لا يوجد تقربر';
 
   @override
+  String get profile => 'بياناتي الشخصية';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get nationality => 'الجنسية';
+
+  @override
+  String get nationalId => 'رقم الهوية';
+
+  @override
+  String get camera => 'الكاميرا';
+
+  @override
+  String get gallery => 'المعرض';
   String get privacySecurity => 'الخصوصية والأمان';
 }
