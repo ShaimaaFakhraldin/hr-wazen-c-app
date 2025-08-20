@@ -170,4 +170,6 @@
        "nationalId" :"National Id",
        "camera" :"Camera",
          "gallery" :"Gallery"
+    "@@privacySecurity":"**************************************************************",
+    "privacySecurity":"Privacy and Security"
 }

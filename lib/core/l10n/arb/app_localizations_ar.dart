@@ -286,4 +286,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gallery => 'المعرض';
+  String get privacySecurity => 'الخصوصية والأمان';
 }

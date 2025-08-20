@@ -649,6 +649,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Security'**
+  String get privacySecurity;
 }
 
 class _AppLocalizationsDelegate

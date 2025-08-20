@@ -11,6 +11,7 @@ import 'package:hr_wazen/features/profile_data/presentation/screens/profile_data
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
+import 'package:hr_wazen/features/security/presentation/screens/security_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/presentation/screens/request_details_screen.dart';
