@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/reports/data/dummy/reports_sample_data.dart';
 import 'package:hr_wazen/features/reports/presentation/cubits/reports_state.dart';
 import 'package:injectable/injectable.dart';

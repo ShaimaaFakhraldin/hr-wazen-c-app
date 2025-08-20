@@ -268,4 +268,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get detailsFound => 'لا يوجد تقربر';
+
+  @override
+  String get privacySecurity => 'الخصوصية والأمان';
 }

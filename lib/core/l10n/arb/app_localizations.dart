@@ -613,6 +613,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Report Details Found'**
   String get detailsFound;
+
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Security'**
+  String get privacySecurity;
 }
 
 class _AppLocalizationsDelegate
