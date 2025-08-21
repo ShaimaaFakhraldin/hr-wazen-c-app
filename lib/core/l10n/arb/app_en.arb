@@ -167,7 +167,7 @@
   "contactUsCreateTicket":"Contact Us / Create Ticket",
   "followSocialMedia":"Follow Our Social Media",
   "sendEmailToUs":"Contact us on our Official Email",
-  "wazenSystemDesc":"An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files."
+  "wazenSystemDesc":"An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.",
    "@@ReportDetails":"*****************************************************",
     "detailsFound" :"No Report Details Found",
      "@@ProfileData":"*****************************************************",
@@ -176,7 +176,7 @@
        "nationality" :"Nationality",
        "nationalId" :"National Id",
        "camera" :"Camera",
-         "gallery" :"Gallery"
+         "gallery" :"Gallery",
     "@@privacySecurity":"**************************************************************",
     "privacySecurity":"Privacy and Security"
 }
