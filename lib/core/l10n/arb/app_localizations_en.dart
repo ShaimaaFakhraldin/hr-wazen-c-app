@@ -284,6 +284,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wazenSystemDesc =>
       'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
+
+  @override
   String get profile => 'Personal Info';
 
   @override
@@ -300,5 +302,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
   String get privacySecurity => 'Privacy and Security';
 }

@@ -281,6 +281,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wazenSystemDesc =>
       'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
+
+  @override
   String get profile => 'بياناتي الشخصية';
 
   @override
@@ -297,5 +299,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gallery => 'المعرض';
+
+  @override
   String get privacySecurity => 'الخصوصية والأمان';
 }

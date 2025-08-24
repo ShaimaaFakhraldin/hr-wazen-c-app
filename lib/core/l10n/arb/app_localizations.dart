@@ -637,6 +637,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.'**
   String get wazenSystemDesc;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:
@@ -672,6 +673,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+
   /// No description provided for @privacySecurity.
   ///
   /// In en, this message translates to:

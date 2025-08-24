@@ -8,13 +8,8 @@ class _LoginSceneContent extends StatefulWidget {
 }
 
 class _LoginSceneContentState extends State<_LoginSceneContent> {
-  final FocusNode mobileNumberFocusNode = FocusNode();
-  final FocusNode passwordFocusNode = FocusNode();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
   dynamic phoneValidation;
-  bool startPhoneValidation = false;
   //bool _passwordVisible = true;
   int counterLoginTime = 0;
   String? language;
@@ -71,7 +66,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
                                 ),
                                 const SizedBox(height: AppDimens.x5s),
-                                emailField(),
+                                EmailField(),
                                 const SizedBox(height: AppDimens.x3s),
                                 Text(
                                   context.l10n.password,
@@ -82,13 +77,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       fontSize: 15),
                                 ),
                                 const SizedBox(height: AppDimens.x5s),
-                                passwordField(),
+                                PasswordField(),
                                 const SizedBox(height: AppDimens.x4s),
-                                Row(
+                                const Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    rememberMe(),
-                                    forgetPasswordTxt()
+                                    RememberMe(),
+                                    ForgetPasswordTxt()
                                   ],
                                 ),
 
@@ -106,53 +101,8 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
     );
   }
-  Widget emailField() {
-    return appTextField(
-      paddingIcon: 13,
-      hint: 'Enter your email',
-      validator: (email) => Validation.validateEmail(value: email, context: context),
 
-      floatingLabelBehavior: FloatingLabelBehavior.always,
-      onChanged: (String? value) {
-        if (value == null || value.trim().isEmpty) {
-          startPhoneValidation = false;
-        } else {
-          startPhoneValidation = true;
-        }
-      },
-      focusNode: mobileNumberFocusNode,
-      controller: phoneController,
-    );
-  }
 
-  Widget passwordField() {
-      return BlocBuilder<LoginCubit, LoginState>(
-        builder: (context, state) {
-          return appTextField(
-            hint: 'Enter your password',
-            maxLines: 1,
-            floatingLabelBehavior: FloatingLabelBehavior.always,
-            paddingIcon: AppDimens.x4s,
-            obscureText: state.isPasswordHidden,
-            controller: passwordController,
-            obscuringCharacter: '*',
-            validator: (value) => Validation.validateEmpty(
-                passwordController.text, 'password'),
-            focusNode: passwordFocusNode,
-            endSuffix: state.isPasswordHidden
-                ? const Icon(Icons.remove_red_eye_outlined, size:AppDimens.padding20)
-                : const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FaIcon(FontAwesomeIcons.eyeSlash, size:AppDimens.x3s),
-              ],
-            ),
-            onSuffixTap: () => context.read<LoginCubit>().togglePasswordVisibility(),
-            onTap: () {},
-          );
-        },
-      );
-    }
   Widget loginButton() {
     return Container(
       width: double.infinity,
@@ -173,17 +123,18 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
     if (formKey.currentState!.validate()) {
     }
   }
-  Widget rememberMe(){
-    return Row(
-      children: [
-        Checkbox(value: false, onChanged: (_) {}),
-        const Text('Remember me'),
-      ],
-    );
-  }
-  Widget forgetPasswordTxt() {
+
+
+
+}
+
+class ForgetPasswordTxt extends StatelessWidget {
+ const ForgetPasswordTxt({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Align(
-     // alignment: AlignmentDirectional.centerEnd,
+      // alignment: AlignmentDirectional.centerEnd,
       child: GestureDetector(
         onTap: () {
         },
@@ -197,6 +148,21 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
         ),
       ),
     );
-  }
 
+  }
 }
+class RememberMe extends StatelessWidget {
+  const RememberMe({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Checkbox(value: false, onChanged: (_) {}),
+        const Text('Remember me'),
+      ],
+    );
+  }
+}
+
+
