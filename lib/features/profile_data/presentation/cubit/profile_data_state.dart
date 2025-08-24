@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/profile_data/data/model/employee_data_entity.dart';
 import 'package:hr_wazen/features/profile_data/data/model/profile_model.dart';
 
 part  'profile_data_state.freezed.dart';
@@ -7,6 +8,6 @@ part  'profile_data_state.freezed.dart';
 class ProfileDataState with _$ProfileDataState {
   const factory ProfileDataState.initial() = _Initial;
   const factory ProfileDataState.loading() = _Loading;
-  const factory ProfileDataState.loadProfileData(ProfileModel profileModel) = _LoadProfileData;
+  const factory ProfileDataState.loadProfileData(EmployeeDataEntity profileModel) = _LoadProfileData;
   const factory ProfileDataState.error(String message) = _Error;
 }

@@ -82,36 +82,46 @@ class ProfileAvatar extends StatelessWidget {
   }
 
   Widget _buildAvatarImage() {
+    final borderRadius = BorderRadius.circular(AppDimens.radiusL);
     if (avatarUrl != null && avatarUrl!.isNotEmpty) {
       if (avatarUrl!.startsWith("http")) {
-        return Image.network(
-          avatarUrl!,
-          width: 125,
-          height: 120,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return Image.asset(
-              Assets.images.editAvatar.path,
-              width: 125,
-              height: 120,
-              fit: BoxFit.cover,
-            );
-          },
+        return ClipRRect(
+          borderRadius: borderRadius,
+          child: Image.network(
+            avatarUrl!,
+            width: 125,
+            height: 120,
+            fit: BoxFit.fill,
+            errorBuilder: (context, error, stackTrace) {
+              return Image.asset(
+                Assets.images.editAvatar.path,
+                width: 125,
+                height: 120,
+                fit: BoxFit.fill,
+              );
+            },
+          ),
         );
       } else {
-        return Image.file(
-          File(avatarUrl!),
-          width: 125,
-          height: 120,
-          fit: BoxFit.cover,
+        return ClipRRect(
+          borderRadius: borderRadius,
+          child: Image.file(
+            File(avatarUrl!),
+            width: 125,
+            height: 120,
+            fit: BoxFit.fill,
+          ),
         );
       }
     }
-    return Image.asset(
-      Assets.images.editAvatar.path,
-      width: 125,
-      height: 120,
-      fit: BoxFit.cover,
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: Image.asset(
+        Assets.images.editAvatar.path,
+        width: 125,
+        height: 120,
+        fit: BoxFit.cover,
+      ),
     );
   }
 }

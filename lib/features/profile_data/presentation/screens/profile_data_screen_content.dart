@@ -2,7 +2,7 @@ part of 'profile_data_screen.dart';
 
 class _ProfileDataScreenContent extends StatelessWidget {
   const _ProfileDataScreenContent({super.key, required this.profileData});
-  final ProfileModel profileData;
+  final EmployeeDataEntity? profileData;
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +60,10 @@ class _ProfileDataScreenContent extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                   ProfileAvatar(avatarUrl: profileData.image),
+                   ProfileAvatar(avatarUrl: profileData?.data?.employeeImage),
                     const SizedBox(height: AppDimens.space15),
                     Text(
-                      profileData.name ?? '',
+                      profileData?.data?.employeeNameEn ?? '',
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
@@ -71,7 +71,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      profileData.jobTitle ?? '',
+                      profileData?.data?.jobNameEn ?? '',
                       style: const TextStyle(
                         color: Color(0xff5A5858),
                         fontWeight: FontWeight.w500,
@@ -84,28 +84,28 @@ class _ProfileDataScreenContent extends StatelessWidget {
                       children: [
                         ProfileInputField(
                           label: context.l10n.email,
-                          hint: profileData.email ?? '',
+                          hint: profileData?.data?.email ?? '',
                           controller: emailController,
                           icon: Assets.svg.mail.path,
                         ),
                         const SizedBox(height: AppDimens.spaceXXL),
                         ProfileInputField(
                           label: context.l10n.phone,
-                          hint: profileData.phone ?? '',
+                          hint: profileData?.data?.phone ?? '',
                           controller: phoneController,
                           icon: Assets.svg.call.path,
                         ),
                         const SizedBox(height: AppDimens.spaceXXL),
                         ProfileInputField(
                           label: context.l10n.nationality,
-                          hint: profileData.nationality ?? '',
+                          hint: profileData?.data?.countryNameEn ?? '',
                           controller: nationalityController,
                           icon: Assets.images.flag.path,
                         ),
                         const SizedBox(height: AppDimens.spaceXXL),
                         ProfileInputField(
                           label: context.l10n.nationalId,
-                          hint: profileData.nationalId ?? '',
+                          hint: profileData?.data?.username ?? '',
                           controller: nationalIdController,
                           icon: Assets.svg.creditCard.path,
                         ),

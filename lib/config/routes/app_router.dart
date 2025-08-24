@@ -49,7 +49,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.home,
       page: HomeRoute.page,
-       initial: true
+      // initial: true
     ),
     AutoRoute(
       path: RoutePaths.newEvents,
@@ -67,7 +67,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.profileData,
       page: ProfileDataRoute.page,
-      //   initial: true
+        initial: true
     ),
   ];
 
