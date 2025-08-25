@@ -40,6 +40,7 @@ Widget appTextField({
   Color? fillColor,
   FloatingLabelBehavior? floatingLabelBehavior,
   bool enableInteractiveSelection = true,
+  TextStyle? hintStyle,
 }) {
   if (formatter != null) {
     formatter.add(LengthLimitingTextInputFormatter(maxLength));
@@ -89,11 +90,7 @@ Widget appTextField({
                 : AppColors.hintGray,
       ),
       errorMaxLines: 2,
-      // hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-      //   color: AppColors.subTitleBlack,
-      //   fontWeight: FontWeight.normal,
-      //   fontSize: 13,
-      // ),
+      hintStyle:hintStyle,
       enabledBorder: AppOutlineInputBorder(
         color: AppColors.boxBorderGray2,
         isReadOnly: readOnly,

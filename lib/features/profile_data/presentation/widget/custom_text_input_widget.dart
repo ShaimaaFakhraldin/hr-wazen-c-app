@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/shared/widgets/app_textfield.dart';
 
 class ProfileInputField extends StatelessWidget {
   const ProfileInputField({
     required this.label, required this.hint, required this.controller, super.key,
     this.icon,
-    this.onChanged, this.focusNode,
+    this.onChanged, this.focusNode, this.readOnly,
   });
   final String label;
   final String hint;
@@ -13,6 +14,7 @@ class ProfileInputField extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
+  final bool? readOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,11 @@ class ProfileInputField extends StatelessWidget {
         appTextField(
           paddingIcon: 13,
           hint: hint,
-          //hintStyle: const TextStyle(color: Color(0xffABABAB), fontSize: 14),
+          hintStyle: const TextStyle(
+            color: AppColors.grayHintStyle,
+            fontWeight: FontWeight.w500
+          ),
+          readOnly: readOnly ?? false,
           image: icon,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           onChanged: onChanged,

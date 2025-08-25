@@ -146,6 +146,7 @@ class AppColors {
   static const error = Color(0xFFEB5A5A);
   static const hide = Color(0x00000000);
   static const grayTextTitle = Color(0xFFB5B5B5);
+  static const grayHintStyle = Color(0xFFABABAB);
   //onboarding indicator
   static const indicatorColor = Color(0xFF939393);
   static const containerColor = Color(0xFFFBFBFB);
