@@ -6,6 +6,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/core/utilities/validation.dart';
+import 'package:hr_wazen/features/login/data/models/login_form_entity.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 import 'package:hr_wazen/features/login/presentation/widgets/email_widget.dart';

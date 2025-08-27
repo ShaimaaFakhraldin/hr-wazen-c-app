@@ -97,7 +97,7 @@ dev_dependencies:
   freezed: ^2.5.7
   flutter_flavorizr: ^2.2.3
   flutter_gen_runner: ^5.8.0
-  retrofit_generator: ^9.1.5
+  retrofit_generator: ^8.0.6
 
 
 flutter_gen:
