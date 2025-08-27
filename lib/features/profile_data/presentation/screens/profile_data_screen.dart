@@ -27,7 +27,7 @@ class ProfileDataScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ProfileDataCubit>(
-      create: (context) => getIt<ProfileDataCubit>()..getProfileData(),
+      create: (context) => getIt<ProfileDataCubit>()..getProfileData(true),
       child: const _ProfileDataScreenContent(),
     );
   }

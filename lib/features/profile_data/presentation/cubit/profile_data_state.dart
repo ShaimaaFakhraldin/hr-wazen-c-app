@@ -7,7 +7,7 @@ part  'profile_data_state.freezed.dart';
 @freezed
 class ProfileDataState with _$ProfileDataState {
   const factory ProfileDataState.initial() = _Initial;
-  const factory ProfileDataState.loading() = _Loading;
+  const factory ProfileDataState.loading(bool isLoading) = _Loading;
   const factory ProfileDataState.loadProfileData(EmployeeDataEntity profileModel) = _LoadProfileData;
   const factory ProfileDataState.error(String message) = _Error;
   const factory ProfileDataState.imageUpdated(String message) = _ImageUpdated;

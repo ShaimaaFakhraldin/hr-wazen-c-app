@@ -15,9 +15,10 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
   final ImagePicker _picker = ImagePicker();
   final GetProfileDataUseCase getProfileDataUseCase;
   final EditEmployeeImageUseCase editEmployeeImageUseCase;
+  String? localAvatarPath;
 
-  Future<void> getProfileData() async {
-    emit(const ProfileDataState.loading());
+  Future<void> getProfileData(bool isLoading) async {
+    emit( ProfileDataState.loading(isLoading));
   try{
     final response = await getProfileDataUseCase.execute();
     response.fold(
@@ -66,12 +67,14 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
   Future<void> updateImage(File file) async {
     emit(const ProfileDataState.imageUpdateLoading());
     try {
+       localAvatarPath = file.path;
       final response = await editEmployeeImageUseCase.execute(file);
       response.fold(
             (failure) => emit(ProfileDataState.error(failure.message!)),
             (success) async {
+              localAvatarPath = null;
               emit(ProfileDataState.imageUpdated(success.messages!));
-              await getProfileData();
+              await getProfileData(true);
             }
       );
     } catch (e) {
