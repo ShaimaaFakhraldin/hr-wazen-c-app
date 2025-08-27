@@ -1,4 +1,7 @@
 import 'package:bloc/bloc.dart';
+import 'package:hr_wazen/core/local/local_storage.dart';
+import 'package:hr_wazen/core/local/storage_keys.dart';
+import 'package:hr_wazen/features/login/data/models/login_entity.dart';
 import 'package:hr_wazen/features/login/data/models/login_form_entity.dart';
 import 'package:hr_wazen/features/login/domain/use_cases/login_use_case.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
@@ -6,8 +9,9 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this._loginUseCase) : super(const LoginState.initial());
+  LoginCubit(this._loginUseCase,this.localStorage) : super(const LoginState.initial());
   final LoginUseCase _loginUseCase;
+   LocalStorage localStorage;
 
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordHidden: !state.isPasswordHidden));
@@ -17,22 +21,6 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isChecked: !state.isChecked));
   }
 
-//   Future<void> login(LoginFormEntity loginForm) async {
-//     emit(const LoginState.loading());
-//     try{
-//       final response = await _loginUseCase.execute(loginForm: loginForm);
-//       response.fold(
-//             (failure) {
-//           emit(LoginState.error(failure.message!));
-//         },
-//             (data) {
-//           emit(LoginState.loginFormData(data));
-//         },
-//       );
-//     }catch(e){
-//       emit(LoginState.error(e.toString()));
-//     }
-// }
   Future<void> login(LoginFormEntity loginForm) async {
     emit(LoginState.loading(
       isPasswordHidden: state.isPasswordHidden,
@@ -56,7 +44,8 @@ class LoginCubit extends Cubit<LoginState> {
             isPasswordHidden: state.isPasswordHidden,
             isChecked: state.isChecked,
           ));
-        },
+           saveToken(data);
+            },
       );
     } catch (e) {
       emit(LoginState.error(
@@ -65,4 +54,9 @@ class LoginCubit extends Cubit<LoginState> {
         isChecked: state.isChecked,
       ));
     }
+  }
+
+  Future<void> saveToken(LoginEntity data) async {
+    await localStorage.save(StorageKeys.token, data.accessToken);
+
   }}
