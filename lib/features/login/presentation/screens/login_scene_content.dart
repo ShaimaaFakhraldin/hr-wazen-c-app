@@ -28,12 +28,11 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
             listener: (context, state) {
               state.maybeWhen(
                 success: (isPasswordHidden, isChecked, data) {
-                  // ✅ لو الـ login نجح
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Login successful")),
                   );
-                  // ممكن تعمل navigation هنا
-                  // context.router.replace(const HomeRoute());
+                  //   navigation
+
                 },
                 error: (isPasswordHidden, isChecked, message) {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -45,8 +44,6 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
             },
             builder: (context, state) {
               final cubit = context.read<LoginCubit>();
-
-              // معرفة لو في loading
               final isLoading = state.maybeWhen(
                 loading: (_, __) => true,
                 orElse: () => false,

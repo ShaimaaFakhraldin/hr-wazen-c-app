@@ -19,7 +19,7 @@ class LoginState with _$LoginState {
   const factory LoginState.success({
     @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
-    required Object data, // هنا حطي UserModel أو Token أو أي response
+    required LoginEntity data,
   }) = _Success;
 
   const factory LoginState.error({
