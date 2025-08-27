@@ -32,7 +32,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                     const SnackBar(content: Text("Login successful")),
                   );
                   //   navigation
-
+                  context.router.replace(const HomeRoute());
                 },
                 error: (isPasswordHidden, isChecked, message) {
                   ScaffoldMessenger.of(context).showSnackBar(
