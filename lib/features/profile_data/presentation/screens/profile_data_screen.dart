@@ -15,6 +15,7 @@ import 'package:hr_wazen/features/profile_data/presentation/cubit/profile_data_s
 import 'package:hr_wazen/features/profile_data/presentation/widget/custom_text_input_widget.dart';
 import 'package:hr_wazen/features/profile_data/presentation/widget/profile_avatar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 part 'profile_data_screen_content.dart';

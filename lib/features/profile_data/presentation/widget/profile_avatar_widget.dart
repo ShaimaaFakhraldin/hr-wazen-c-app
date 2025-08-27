@@ -116,12 +116,7 @@ class ProfileAvatar extends StatelessWidget {
     }
     return ClipRRect(
       borderRadius: borderRadius,
-      child: Image.asset(
-        Assets.images.editAvatar.path,
-        width: 125,
-        height: 120,
-        fit: BoxFit.cover,
-      ),
+      child: SizedBox(width: 125,height: 120,)
     );
   }
 }

@@ -20,7 +20,9 @@ class StartWorkSection extends StatelessWidget {
           StartWorkWidget(
             title: context.l10n.startWork,
             image: Assets.images.signInCircle.path,
-            onTap: () {},
+            onTap: () {
+              context.showBottomSheet(const BottomSheetWithMapScreen());
+            },
           ),
           StartWorkWidget(
             title: context.l10n.permission,

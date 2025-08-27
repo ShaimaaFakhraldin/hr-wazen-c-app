@@ -2,9 +2,6 @@ part of 'profile_data_screen.dart';
 
 class _ProfileDataScreenContent extends StatelessWidget {
   const _ProfileDataScreenContent({super.key});
-
-  // final EmployeeDataEntity? profileData;
-
   @override
   Widget build(BuildContext context) {
     final phoneController = TextEditingController();
@@ -70,10 +67,25 @@ class _ProfileDataScreenContent extends StatelessWidget {
                             data.data?.countryNameEn ?? '';
                         nationalIdController.text = data.data?.username ?? '';
                       },
+                      imageUpdated: (msg) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Center(child: Text(msg)),
+                            backgroundColor: Colors.green,
+                            behavior: SnackBarBehavior.fixed,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(10),
+                                topLeft: Radius.circular(10),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                       error: (message) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(message),
+                            content: Center(child: Text(message)),
                             backgroundColor: Colors.red,
                             behavior: SnackBarBehavior.fixed,
                             shape: const RoundedRectangleBorder(
@@ -98,6 +110,10 @@ class _ProfileDataScreenContent extends StatelessWidget {
                       loadProfileData: (data) => data,
                       orElse: () => null,
                     );
+                    final isImageUpdating = state.maybeWhen(
+                      imageUpdateLoading: () => true,
+                      orElse: () => false,
+                    );
 
                     final Widget skeleton = Skeletonizer(
                       enabled: isLoading,
@@ -107,9 +123,23 @@ class _ProfileDataScreenContent extends StatelessWidget {
                       ),
                       child: Column(
                         children: [
-                          ProfileAvatar(
-                            avatarUrl: profileData?.data?.employeeImage,
+                          Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              if (isImageUpdating)
+                              const Positioned.fill(
+                                child: Align(
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.primary  ,
+                                  ),
+                                ),
+                              ),
+                              ProfileAvatar(avatarUrl: profileData?.data?.image),
+
+                            ],
                           ),
+                         // ProfileAvatar(avatarUrl: profileData?.data?.image),
                           const SizedBox(height: AppDimens.space15),
                           Text(
                             profileData?.data?.employeeNameEn ?? '',

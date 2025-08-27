@@ -10,4 +10,7 @@ class ProfileDataState with _$ProfileDataState {
   const factory ProfileDataState.loading() = _Loading;
   const factory ProfileDataState.loadProfileData(EmployeeDataEntity profileModel) = _LoadProfileData;
   const factory ProfileDataState.error(String message) = _Error;
+  const factory ProfileDataState.imageUpdated(String message) = _ImageUpdated;
+  const factory ProfileDataState.imageUpdateLoading() = _ImageUpdateLoading;
+
 }

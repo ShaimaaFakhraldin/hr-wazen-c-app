@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/profile_data/data/model/employee_data_entity.dart';
 import 'package:hr_wazen/features/profile_data/data/remote/source/profile_source.dart';
@@ -12,7 +16,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   final ProfileSource _profileSource;
 
   @override
-  Future<Either<AppExceptions,EmployeeDataEntity>> getProfileData() async {
+  Future<Either<AppExceptions, EmployeeDataEntity>> getProfileData() async {
     try {
       final response = await _profileSource.getProfileData();
       return Right(response);
@@ -21,4 +25,17 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(exception);
     }
   }
+
+  @override
+  Future<Either<AppExceptions, GeneralApiResponseEntity>> updateEmployeeImage(
+      File file) async {
+    try {
+      final response = await _profileSource.updateEmployeeImage(file);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+
 }
