@@ -6,4 +6,6 @@ class HomeEndpoints {
   static const String notifications = 'notification';
   static const String registerPushNotification =
       'push-notification/register-device';
+  static const String setAttendenceApi = 'employee/set-attendance';
+
 }
