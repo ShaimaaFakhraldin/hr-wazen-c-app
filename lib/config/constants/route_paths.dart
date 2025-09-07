@@ -1,0 +1,19 @@
+class RoutePaths {
+  static String splash = '/splash';
+  static String language = '/language_route';
+  static String home = '/home_route';
+  static String requestDetails = '/request_details_route';
+  static String loginRoute = '/login_route';
+  static String onBoardingRoute = '/onBoarding_route';
+  static String requests = '/requests_route';
+  static String reportsRoute = '/reports_route';
+  static String permission = '/permission_route';
+  static String vacationLoan = '/vacationLoan_route';
+  static String newEvents = '/new_events_route';
+
+  static String reportDetails = '/report_details_route';
+  static String reportHolidayDetails = '/report_holiday_details';
+  static String profile = '/profile';
+  static String securityScreen = '/securityScreen';
+  static String contactUsScreen = '/contactUsScreen';
+}

@@ -1,0 +1,37 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:hr_wazen/features/settings/settings.dart';
+import 'package:injectable/injectable.dart';
+
+@Injectable(as: SettingsRepository)
+class SettingsRepositoryImpl implements SettingsRepository {
+  SettingsRepositoryImpl(this._settingsSource);
+
+  final SettingsSource _settingsSource;
+
+  @override
+  Future<Either<AppExceptions, void>> signOut() async {
+    try {
+      final response = await _settingsSource.signOut();
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, void>> unRegisterPushNotifications(
+    String pushNotificationsRequest,
+  ) async {
+    try {
+      final response = await _settingsSource.unRegisterPushNotifications(
+        pushNotificationsRequest,
+      );
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+}

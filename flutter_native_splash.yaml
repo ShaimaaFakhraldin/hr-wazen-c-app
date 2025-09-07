@@ -1,0 +1,16 @@
+flutter_native_splash:
+   background_image: assets/images/splash.png
+   fullscreen: true
+   android_gravity: center
+   ios_content_mode: center
+   android: true
+   ios: true
+   web: false
+
+
+   # Android 12+ (must set icon or image instead of background only)
+   android_12:
+      image: assets/images/logo.png
+      fullscreen: true
+      android_gravity: center
+      ios_content_mode: center

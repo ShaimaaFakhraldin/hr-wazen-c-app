@@ -1,0 +1,20 @@
+import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'setting_state.freezed.dart';
+
+@freezed
+abstract class SettingState with _$SettingState {
+  const factory SettingState.initial() = _Initial;
+
+  const factory SettingState.logout() = _logout;
+
+  const factory SettingState.loading() = _Loading;
+
+  const factory SettingState.navigateToSplash() = _NavigateToSplash;
+
+  const factory SettingState.unRegisterPushError(AppExceptions error) =
+      _UnRegisterPushError;
+
+  const factory SettingState.logoutError(AppExceptions error) = _LogoutError;
+}

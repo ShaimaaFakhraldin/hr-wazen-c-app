@@ -1,0 +1,166 @@
+{
+  "@@locale": "en",
+  "@@Login": "*****************************************************",
+  "welcomMsg":"Welcome to Wazen",
+  "email":"Email",
+  "password":"password",
+  "attendance":"Attendance",
+  "permissions":"Permissions",
+   "files":"Files",
+   "overTime":"Overtime",
+   "finance":"Finance",
+   "holidays":"Holidays",
+   "details":"Details",
+   "chooseItem":"Please select an item",
+  "english": "English",
+  "arabic": "اللغة العربية",
+  "search": "search",
+  "delay":"Delay",
+  "absenceTitle":"Absence",
+  "overTimeRate":"Overtime rate",
+  "netOverTime":"Net overtime",
+  "totalOverTime":"Total overtime",
+  "@@taskScreen":  "*****************************************************",
+  "appTitle": "Tasks",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "tasks": "Tasks",
+  "@tasks": {
+    "description": "Tasks label"
+  },
+  "noTasksForDate": "No tasks for this date",
+  "@noTasksForDate": {
+    "description": "Message shown when no tasks are available for selected date"
+  },
+  "addTaskHint": "Tap the + button to add a new task",
+  "@addTaskHint": {
+    "description": "Hint text for adding new tasks"
+  },
+  "addNewTask": "Add New Task",
+  "@addNewTask": {
+    "description": "Title for add new task dialog"
+  },
+  "addTaskDescription": "Add task functionality will be implemented here.",
+  "@addTaskDescription": {
+    "description": "Description text for add task dialog"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button text"
+  },
+  "add": "Add",
+  "@add": {
+    "description": "Add button text"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close button text"
+  },
+  "description": "Description:",
+  "@description": {
+    "description": "Description label"
+  },
+  "time": "Time:",
+  "@time": {
+    "description": "Time label"
+  },
+  "status": "Status:",
+  "@status": {
+    "description": "Status label"
+  },
+  "pending": "Pending",
+  "@pending": {
+    "description": "Pending status"
+  },
+  "inProgress": "In Progress",
+  "@inProgress": {
+    "description": "In Progress status"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done status"
+  },
+  "filterTasks": "Filter Tasks",
+  "@filterTasks": {
+    "description": "Filter tasks menu option"
+  },
+  "sortTasks": "Sort Tasks",
+  "@sortTasks": {
+    "description": "Sort tasks menu option"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings menu option"
+  },
+  "searchFunctionality": "Search functionality coming soon",
+  "@searchFunctionality": {
+    "description": "Search functionality placeholder message"
+  },
+  "filterFunctionality": "Filter functionality coming soon",
+  "@filterFunctionality": {
+    "description": "Filter functionality placeholder message"
+  },
+  "sortFunctionality": "Sort functionality coming soon",
+  "@sortFunctionality": {
+    "description": "Sort functionality placeholder message"
+  },
+  "settingsFunctionality": "Settings functionality coming soon",
+  "@settingsFunctionality": {
+    "description": "Settings functionality placeholder message"
+  },
+   "@@onBoarding":"*****************************************************",
+    "next" :"Next",
+     "start" :"Get Stated",
+     "titleOne": "All your daily tasks organized and completely under your control",
+     "titleTwo": "Instant and effective communication with your colleagues and team",
+     "titleThree": "Complete your tasks easily from your mobile",
+     "descOne": "Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.",
+     "descTwo": "Communicate with the team, stay updated with the latest news, and ask about anything related to HR directly — all from within the app itself.",
+      "descThree": "Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.",
+    "@@CheckIn":"*****************************************************",
+       "startDay": "Start WorkDay",
+        "endDay": "End WorkDay",
+        "startBreak": "Start Break",
+        "endBreak": "End Break",
+  "@@HomeScreen":"*****************************************************",
+  "startWork":"Start Work",
+  "permission":"Permission",
+  "upComingEvents":"UpComing Events",
+  "startAt":"Start at : ",
+  "@@requestsScreen":"*****************************************************",
+  "allRequests":"All Requests",
+  "pendingRequests":"Pending Requests",
+  "createRequest":"Create Request",
+  "@@createRequest":"*****************************************************",
+  "earlyExit":"Early Exit",
+  "lateAttendance":"Late Attendance",
+  "workErrand":"Work Errand",
+  "exitAndReturn":"Exit and return during the working hours",
+  "absence":"Absence",
+  "requestType":"Request Type",
+  "date":"Date",
+  "fromTime":"From Time",
+  "toTime":"To Time",
+  "fromDate":"From Date",
+  "toDate":"To Date",
+  "desc":"Description",
+  "descHint":"Enter the request description",
+  "chooseRequestType":"Choose Request Type",
+  "send":"Send",
+  "selectTime":"Select Time",
+  "@@vacationLoanScreen":"*****************************************************",
+  "vacationType":"Vacation Type",
+  "chooseVacationType":"Choose Vacation Type",
+  "amount":"Amount",
+  "enterAmount":"Enter Amount",
+  "attendanceType":"Attendance Type",
+  "chooseAttendanceType":"Choose Attendance type",
+  "@@common":"*****************************************************",
+  "approvalRequests":"Approval Requests",
+  "acceptedRequests":"Accepted Requests",
+  "declinedRequests":"Declined Requests",
+  "requestType":"Request Type",
+   "@@ReportDetails":"*****************************************************",
+    "detailsFound" :"No Report Details Found"
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" launchScreen="YES" initialViewController="ViewController">
+    <scenes>
+        <scene sceneID="splash">
+            <objects>
+                <viewController id="ViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleAspectFill" id="mainView">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" image="SplashBackground" id="bgImage"/>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="bgImage" firstAttribute="top" secondItem="mainView" secondAttribute="top" id="top"/>
+                            <constraint firstItem="bgImage" firstAttribute="bottom" secondItem="mainView" secondAttribute="bottom" id="bottom"/>
+                            <constraint firstItem="bgImage" firstAttribute="leading" secondItem="mainView" secondAttribute="leading" id="leading"/>
+                            <constraint firstItem="bgImage" firstAttribute="trailing" secondItem="mainView" secondAttribute="trailing" id="trailing"/>
+                        </constraints>
+                    </view>
+                </viewController>
+            </objects>
+        </scene>
+    </scenes>
+</document>

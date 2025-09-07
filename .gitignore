@@ -1,0 +1,154 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+doc/api/
+build/
+ios/Flutter/.last_build_id
+
+# Symbolication related
+app*.symbols
+
+# Android Studio will place build artifacts here
+android/app/debug
+android/app/profile
+android/app/release
+
+# Android related
+android/local.properties
+android/**/gradle-wrapper.jar
+android/.gradle
+android/captures/
+android/gradlew
+android/gradlew.bat
+*.jks
+
+# iOS/XCode related
+ios/**/DerivedData/
+
+# Exceptions to above rules.
+!ios/**/default.mode1v3
+!ios/**/default.mode2v3
+!ios/**/default.pbxuser
+!ios/**/default.perspectivev3
+!/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
+
+# VS Code related
+.vscode/
+
+# Fuchsia related
+.metadata
+.packages.generated
+
+
+# Crashlytics
+crashlytics-build.properties
+
+# Environment files
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS generated files
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Keystore files
+*.keystore
+
+# Mason related
+.mason/
+mason-lock.json
+
+# Melos related
+pubspec_overrides.yaml
+
+# Design files
+*.sketch
+*.fig
+*.xd
+
+# dotenv environment variables file
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Custom build outputs
+custom_build/
+
+# Generated files
+
+**/*.freezed.dart
+**/*.g.dart
+**/*.gr.dart
+**/*.config.dart
+**/*.gen.dart
+
+# Generated plugin files
+**/GeneratedPluginRegistrant.*
+**/generated_plugin_registrant.*
+**/generated_plugin.*
+**/generated_plugins.*
+**/Flutter/ephemeral/
+**/Flutter/Generated.xcconfig

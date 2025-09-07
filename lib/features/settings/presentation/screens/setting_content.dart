@@ -1,0 +1,334 @@
+part of 'setting_screen.dart';
+
+class _SettingContent extends StatefulWidget {
+  const _SettingContent();
+
+  @override
+  State<_SettingContent> createState() => _SettingContentState();
+}
+
+class _SettingContentState extends State<_SettingContent> {
+  bool isDarkModeEnabled = false;
+  bool isNotificationsEnabled = true;
+  final controllerThem = ValueNotifier<bool>(false);
+  final controllerNotification = ValueNotifier<bool>(false);
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F5F5),
+      appBar: const CustomAppBar(
+        name: 'Employee',
+        job: 'Senior flutter developer ',
+      ),
+      body: MainBody(
+        header: const SizedBox(
+          height: 10,
+        ),
+        mainView: PageContainer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildSectionTitle('الملف الشخصي'),
+              const SizedBox(height: 16),
+              // Personal Information Section
+              _buildSettingsCard([
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icUser.path,
+                  title: 'بياناتي الشخصية',
+                  subtitle: 'الاسم، البريد، رقم الجوال، الوظيفة...',
+                  onTap: () {
+                    context.router.pushPath(RoutePaths.profile);
+                  },
+                ),
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icScurity.path,
+                  title: 'الخصوصية والأمان',
+                  subtitle: 'تغيير كلمة المرور، سياسة الخصوصية',
+                  onTap: () {
+                    context.router.pushPath(RoutePaths.securityScreen);
+                  },
+                ),
+              ]),
+              // // Preferences Section
+              _buildSectionTitle('التفضيلات'),
+              const SizedBox(height: 16),
+
+              _buildSettingsCard([
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icWorled.path,
+                  title: 'اللغة',
+                  subtitle: 'لغة عرض التطبيق',
+                  onTap: () {
+                    _showLanguageSelection(context);
+                  },
+                ),
+                _buildToggleItem(
+                  iconPath: Assets.svg.icMoon.path,
+                  title: 'الوضع الداكن المظلم',
+                  subtitle: 'تفعيل أو تعطيل الوضع المظلم',
+                  value: isDarkModeEnabled,
+                  onChanged: (value) {
+                    setState(() {
+                      isDarkModeEnabled = value;
+                    });
+                  },
+
+                  controller: controllerThem,
+                ),
+                _buildToggleItem(
+                  iconPath: Assets.svg.icBell.path,
+                  title: 'الإشعارات',
+                  subtitle: 'تفعيل أو تعطيل تنبيهات التطبيق',
+                  value: isNotificationsEnabled,
+                  controller: controllerNotification,
+                  onChanged: (value) {
+                    setState(() {
+                      isNotificationsEnabled = value;
+                    });
+                  },
+                ),
+              ]),
+
+              const SizedBox(height: 24),
+
+              // Help & Support Section
+              _buildSectionTitle('المساعدة والدعم'),
+              const SizedBox(height: 16),
+
+              _buildSettingsCard([
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icQuestion.path,
+                  title: 'الأسئلة الشائعة',
+                  subtitle: 'أكثر الأسئلة تكراراً في التطبيق',
+                  onTap: () {},
+                ),
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icSend.path,
+                  title: 'تواصل معنا / رفع تذكرة',
+                  subtitle: 'بلغ عن مشكلة مباشرة لفريق الدعم',
+                  onTap: () {
+                    context.router.pushPath(RoutePaths.contactUsScreen);
+                  },
+                ),
+                _buildSettingsItem(
+                  iconPath: Assets.svg.icPhone.path,
+                  title: 'أرقام التواصل مع الموارد البشرية',
+                  subtitle: 'وسائل الاتصال المباشرة بفريق الموارد البشرية',
+                  onTap: () {},
+                ),
+              ]),
+              //
+              const SizedBox(height: 24),
+
+              // Logout Section
+              _buildLogoutCard(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showLanguageSelection(BuildContext context) {
+    context.openBottomSheet(
+      child: const ModalSheetWrapper(
+        title: 'App Language',
+        child: LanguageWidget(isFromSetting: true),
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+
+  Widget _buildSettingsCard(List<Widget> children) {
+    return Container(
+      decoration: ShapeDecoration(
+        color: const Color(0xFFFBFBFB),
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: Color(0xCCF3F2F1)),
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      child: Column(children: children),
+    );
+  }
+
+  Widget _buildSettingsItem({
+    required String iconPath,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: ShapeDecoration(
+                color: context.primary.withValues(alpha: 0.08),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(7.43),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: DirectionalSvg(
+                  assetName: iconPath,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 14,
+                      fontFamily: '29LT Bukra',
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: 0.02,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: Color(0xFF878787),
+                      fontSize: 12,
+                      fontFamily: '29LT Bukra',
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: 0.02,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            DirectionalSvg(
+              assetName: Assets.svg.icArrowGo.path,
+              size: 16,
+            ),
+            // Assets.svg.icArrowGo.svg(height: 16, width: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildToggleItem({
+    required String iconPath,
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueNotifier<bool> controller,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: ShapeDecoration(
+              color: context.primary.withValues(alpha: 0.08),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(7.43),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: SvgPicture.asset(
+                iconPath,
+                fit: BoxFit.fill,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            flex: 6,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 14,
+                    fontFamily: '29LT Bukra',
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: 0.02,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: Color(0xFF878787),
+                    fontSize: 12,
+                    fontFamily: '29LT Bukra',
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: 0.02,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Toggle Switch
+          Transform.scale(
+            scale: 0.8,
+            child: AdvancedSwitch(
+              controller: controller,
+              initialValue: value,
+              onChanged: (value) => onChanged,
+              inactiveColor: Colors.grey,
+              activeColor: const Color(0xFFFFBB00),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLogoutCard() {
+    return InkWell(
+      onTap: () {
+        // Handle logout
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: double.infinity,
+
+        padding: const EdgeInsets.all(20.0),
+        child: const Center(
+          child: Text(
+            'تسجيل الخروج',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFFFF4D4D),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

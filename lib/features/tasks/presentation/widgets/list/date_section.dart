@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
+
+class DateSection extends StatelessWidget {
+  const DateSection({
+    required this.data,
+    required this.loading,
+    super.key,
+  });
+  final String data;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          decoration: ShapeDecoration(
+            color: const Color(0xFFEBF6F6),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7.43),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Assets.svg.icAlert.svg(
+              width: 19,
+              height: 19,
+              colorFilter: ColorFilter.mode(
+                loading ? context.shimmerColor : const Color(0xFFF7B327),
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            data,
+            style: context.labelMedium!.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    );
+  }
+}
