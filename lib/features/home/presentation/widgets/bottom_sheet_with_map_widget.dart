@@ -7,8 +7,10 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/ext/snack_bar_ext.dart';
 import 'package:hr_wazen/core/services/location_service.dart';
+import 'package:hr_wazen/features/home/data/models/get_current_attendence_model.dart';
 import 'package:hr_wazen/features/home/presentation/cubits/set_attendence_cubit.dart';
 import 'package:hr_wazen/features/home/presentation/cubits/set_attendence_state.dart';
+import 'package:hr_wazen/features/home/presentation/widgets/time_widget.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:intl/intl.dart';
 
@@ -47,7 +49,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
           state.whenOrNull(
             success: (message) {
               context.showSnackBarSuccess(message);
-              Navigator.pop(context);
+              //Navigator.pop(context);
             },
             error: (message) {
               context.showSnackBarError(message);
@@ -61,6 +63,9 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
             loadingBiometric: () => const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            ),
+            loadingAttendence:() => const Center(
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
             successPosition: (position) {
@@ -145,38 +150,72 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                                 },
                                 child: TimeContainer(
                                   title: context.l10n.startDay,
-                                  time: '--:--',
                                   textColor: Colors.black,
+                                  startTime:context.read<SetAttendenceCubit>().attendenceModelData!.timeB!,
+                                  endTime: '',
                                 ),
                               ),
                             ),
                             const SizedBox(width: 15),
                             Expanded(
-                              child: TimeContainer(
-                                title: context.l10n.endDay,
-                                time: '--:--',
+                              child: InkWell(
+                                onTap: () {
+                                  context
+                                      .read<SetAttendenceCubit>()
+                                      .setAttendenceLogic();
+                                },
+                                child: TimeContainer(
+                                  title: context.l10n.endDay,
+                                  startTime: context.read<SetAttendenceCubit>().attendenceModelData!.timeB!,
+                                  endTime: '',
+                                ),
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TimeContainer(
-                                title: context.l10n.startBreak,
-                                time: '--:--',
-                              ),
-                            ),
-                            const SizedBox(width: 15),
-                            Expanded(
-                              child: TimeContainer(
-                                title: context.l10n.endBreak,
-                                time: '--:--',
-                              ),
-                            ),
-                          ],
-                        ),
+                        // Row(
+                        //   children: [
+                        //     Expanded(
+                        //       child: InkWell(
+                        //         onTap: (){
+                        //           context
+                        //               .read<SetAttendenceCubit>()
+                        //               .setBreaks();
+                        //         },
+                        //         child: TimeContainer(
+                        //           title: 'Break',
+                        //           startTime: '', endTime: '',
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
+                        // BlocBuilder<SetAttendenceCubit, SetAttendenceState>(
+                        //   builder: (context, state) {
+                        //     return state.maybeWhen(
+                        //       breaksLoaded: (data) => Row(
+                        //         crossAxisAlignment: CrossAxisAlignment.start,
+                        //         children: [
+                        //           _buildBreaksSection(
+                        //             context,
+                        //             'First Period Breaks',
+                        //             data?.breaksFirstPeriod ?? [],
+                        //             isFirstPeriod: true,
+                        //           ),
+                        //           const SizedBox(height: 20),
+                        //           _buildBreaksSection(
+                        //             context,
+                        //             'Second Period Breaks',
+                        //             data?.breaksSecondPeriod ?? [],
+                        //             isFirstPeriod: false,
+                        //           ),
+                        //         ],
+                        //       ),
+                        //       orElse: () => const SizedBox(),
+                        //     );
+                        //   },
+                        // ),
                       ],
                     ),
                   ),
@@ -185,64 +224,48 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                 ],
               );
             },
-            orElse: () => SizedBox(),
+            orElse: SizedBox.new,
           );
         },
       ),
     );
   }
-}
 
-class TimeContainer extends StatelessWidget {
-  const TimeContainer({
-    required this.title,
-    required this.time,
-    super.key,
-    this.textColor,
-  });
-  final String title;
-  final String time;
-  final Color? textColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width * 0.38,
-      height: 80,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: AppBorders.borderRadiusXl,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowColor,
-            blurRadius: 25,
-            spreadRadius: 6,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: AppDimens.x8s,
-              color: textColor ?? AppColors.lightGrayColor,
-              fontWeight: FontWeight.w500,
+  Widget _buildBreaksSection(
+    BuildContext context,
+    String title,
+    List<BreakPeriod>? breaks, {
+    required bool isFirstPeriod,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        for (int i = 0; i < breaks!.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              onTap: () {
+                if (i == breaks.length - 1) {
+                  // context
+                  //     .read<SetAttendenceCubit>()
+                  //     .addBreak(isFirstPeriod: isFirstPeriod);
+                }
+              },
+              child: TimeContainer(
+                title: 'Break ${i + 1}',
+                startTime: (breaks[i].start?.isEmpty ?? true)
+                    ? '--:--'
+                    : breaks[i].start!,
+                endTime: (breaks[i].end?.isEmpty ?? true)
+                    ? '--:--'
+                    : breaks[i].end!,
+                textColor: Colors.black,
+              ),
             ),
-            textAlign: TextAlign.center,
           ),
-          Text(
-            time,
-            style: const TextStyle(
-              fontSize: AppDimens.x3s,
-              color: AppColors.lightGrayColor,
-              fontWeight: FontWeight.w400,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
