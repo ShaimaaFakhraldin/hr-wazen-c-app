@@ -54,7 +54,7 @@ class SetAttendenceCubit extends Cubit<SetAttendenceState> {
           position: LatLng(position.latitude, position.longitude),
         ),
       );
-      await getCurrentAttendence();
+    //  await getCurrentAttendence();
       latitude = position.latitude;
       longitude = position.longitude;
     } catch (e) {

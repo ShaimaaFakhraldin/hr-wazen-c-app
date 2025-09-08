@@ -46,27 +46,27 @@ class TimeContainer extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                startTime,
-                style: const TextStyle(
-                  fontSize: AppDimens.x3s,
-                  color: AppColors.lightGrayColor,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const Text(' / ',style: TextStyle(
-                  color: Colors.black
-              ),),
-              Text(
-                endTime,
-                style: const TextStyle(
-                  fontSize: AppDimens.x3s,
-                  color: AppColors.lightGrayColor,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.center,
-              ),
+              // Text(
+              //   startTime,
+              //   style: const TextStyle(
+              //     fontSize: AppDimens.x3s,
+              //     color: AppColors.lightGrayColor,
+              //     fontWeight: FontWeight.w400,
+              //   ),
+              //   textAlign: TextAlign.center,
+              // ),
+              // // const Text(' / ',style: TextStyle(
+              // //     color: Colors.black
+              // // ),),
+              // Text(
+              //   endTime,
+              //   style: const TextStyle(
+              //     fontSize: AppDimens.x3s,
+              //     color: AppColors.lightGrayColor,
+              //     fontWeight: FontWeight.w400,
+              //   ),
+              //   textAlign: TextAlign.center,
+              // ),
             ],
           ),
         ],
