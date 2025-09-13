@@ -271,4 +271,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailsFound => 'No Report Details Found';
+
+  @override
+  String get profile => 'Personal Info';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get nationality => 'Nationality';
+
+  @override
+  String get nationalId => 'National Id';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
 }
