@@ -161,7 +161,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                                 label: context.l10n.nationality,
                                 hint: profileData?.data?.countryNameEn ?? '',
                                 controller: nationalityController,
-                                icon: Assets.svg.icFlagOfSaud.path,
+                                icon: Assets.svg.icNationality.path,
                                 readOnly: true,
                               ),
                               const SizedBox(height: AppDimens.spaceXXL),
