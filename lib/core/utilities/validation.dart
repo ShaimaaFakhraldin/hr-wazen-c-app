@@ -93,7 +93,7 @@ class Validation {
   }
 
   static String? validateEmpty(String? value, String textField) {
-    if (value == null || value.trim().isEmpty) {
+    if (value == null || value.trim().isEmpty || value=='') {
       return "$textField ${"field_is_required"}";
     }
     return null;

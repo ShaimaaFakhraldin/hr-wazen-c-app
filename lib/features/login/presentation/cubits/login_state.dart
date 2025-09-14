@@ -1,10 +1,29 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/login/data/models/login_entity.dart';
 
 part 'login_state.freezed.dart';
 
 @freezed
-abstract class LoginState with _$LoginState {
-  const factory LoginState({
+class LoginState with _$LoginState {
+  const factory LoginState.initial({
     @Default(true) bool isPasswordHidden,
-  }) = _LoginState;
+    @Default(false) bool isChecked,
+  }) = _Initial;
+
+  const factory LoginState.loading({
+    @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+  }) = _Loading;
+
+  const factory LoginState.success({
+    @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+    required LoginEntity data,
+  }) = _Success;
+
+  const factory LoginState.error({
+    @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+    required String message,
+  }) = _Error;
 }
