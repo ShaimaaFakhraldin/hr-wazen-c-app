@@ -1,82 +1,98 @@
 part of 'profile_data_screen.dart';
 
-class _ProfileDataScreenContent extends StatelessWidget {
+// class _ProfileDataScreenContent extends StatelessWidget {
+//   const _ProfileDataScreenContent({super.key});
+//
+//   @override
+
+class _ProfileDataScreenContent extends StatefulWidget {
   const _ProfileDataScreenContent({super.key});
 
   @override
+  State<_ProfileDataScreenContent> createState() => _ProfileDataScreenContentState();
+}
+
+class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
+  late TextEditingController phoneController = TextEditingController();
+ late TextEditingController emailController = TextEditingController();
+ late TextEditingController nationalityController = TextEditingController();
+ late TextEditingController nationalIdController = TextEditingController();
+  @override
+  void initState() {
+    super.initState();
+    phoneController = TextEditingController();
+    emailController = TextEditingController();
+    nationalityController = TextEditingController();
+    nationalIdController = TextEditingController();
+  }
+  @override
   Widget build(BuildContext context) {
-        return Scaffold(
-          backgroundColor: context.primary,
-          body: MainBody(
-            header: const SecondaryAppbar(title: 'Profile'),
-            mainView: mainView(context),
-          ),
-        );
+    return Scaffold(
+      backgroundColor: context.primary,
+      body: MainBody(
+        header: const SecondaryAppbar(title: 'Profile'),
+        mainView: mainView(context),
+      ),
+    );
 
   }
 
   Widget mainView(BuildContext context) {
-    final phoneController = TextEditingController();
-    final emailController = TextEditingController();
-    final nationalityController = TextEditingController();
-    final nationalIdController = TextEditingController();
-    final cubit = context.watch<ProfileDataCubit>();
+
     return BlocConsumer<ProfileDataCubit, ProfileDataState>(
-        listener: (context, state) {
-          state.maybeWhen(
-            loadProfileData: (data) {
-              emailController.text = data.data?.email ?? '';
-              phoneController.text = data.data?.phone ?? '';
-              nationalityController.text = data.data?.countryNameEn ?? '';
-              nationalIdController.text = data.data?.username ?? '';
-            },
-            imageUpdated: (msg) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Center(child: Text(msg)),
-                  backgroundColor: Colors.green,
-                  behavior: SnackBarBehavior.fixed,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(10),
-                      topLeft: Radius.circular(10),
-                    ),
+      listener: (context, state) {
+        state.maybeWhen(
+          loadProfileData: (data) {
+            emailController.text = data.data?.email ?? '';
+            phoneController.text = data.data?.phone ?? '';
+            nationalityController.text = data.data?.countryNameEn ?? '';
+            nationalIdController.text = data.data?.username ?? '';
+          },
+          imageUpdated: (msg) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Center(child: Text(msg)),
+                backgroundColor: Colors.green,
+                behavior: SnackBarBehavior.fixed,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(10),
+                    topLeft: Radius.circular(10),
                   ),
                 ),
-              );
-            },
-            error: (message) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Center(child: Text(message)),
-                  backgroundColor: Colors.red,
-                  behavior: SnackBarBehavior.fixed,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(10),
-                      topLeft: Radius.circular(10),
-                    ),
+              ),
+            );
+          },
+          error: (message) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Center(child: Text(message)),
+                backgroundColor: Colors.red,
+                behavior: SnackBarBehavior.fixed,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(10),
+                    topLeft: Radius.circular(10),
                   ),
                 ),
-              );
-            },
-            orElse: () {},
-          );
-        },
+              ),
+            );
+          },
+          orElse: () {},
+        );
+      },
       builder: (context, state) {
+        final cubit = context.watch<ProfileDataCubit>();
+        final profile = cubit.profile;
         final isLoading = state.maybeWhen(
           loading: (load) => load,
           orElse: () => false,
         );
-
-        final profileData = state.maybeWhen<EmployeeDataEntity?>(
-          loadProfileData: (data) => data,
-          orElse: () => null,
-        );
-        final isImageUpdating = state.maybeWhen(
-          imageUpdateLoading: () => true,
+        final isImageUpdate = state.maybeWhen(
+          imageUpdateLoading: ()=> true,
           orElse: () => false,
         );
+
         return PageContainer(
           child:
           Skeletonizer(
@@ -97,7 +113,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                     ),
                   ),
                 ),
-               // const SizedBox(height: AppDimens.spaceL),
+                // const SizedBox(height: AppDimens.spaceL),
                 Expanded(
                   child: Container(
                     width: double.infinity,
@@ -111,18 +127,19 @@ class _ProfileDataScreenContent extends StatelessWidget {
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppDimens.paddingXL,
-                       // vertical: AppDimens.paddingXXL,
+                        // vertical: AppDimens.paddingXXL,
                       ),
                       child: Column(
                         children: [
                           ProfileAvatar(
-                            avatarUrl: profileData?.data?.image,
-                            localAvatarPath: cubit.localAvatarPath, // لو لسه مختار صورة
+                            avatarUrl:profile?.data?.image,
+                            localAvatarPath: cubit.localAvatarPath,
+                            isLoading:isImageUpdate ,
                           ),
 
                           const SizedBox(height: AppDimens.spaceXL),
                           Text(
-                            profileData?.data?.employeeNameEn ?? '',
+                            profile?.data?.employeeNameEn ?? '',
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               color: Colors.black,
@@ -130,7 +147,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            profileData?.data?.jobNameEn ?? '',
+                            profile?.data?.jobNameEn ?? '',
                             style: const TextStyle(
                               color: Color(0xff5A5858),
                               fontWeight: FontWeight.w500,
@@ -143,7 +160,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                             children: [
                               ProfileInputField(
                                 label: context.l10n.email,
-                                hint: profileData?.data?.email ?? '',
+                                hint: profile?.data?.email ?? '',
                                 controller: emailController,
                                 icon: Assets.svg.icMail.path,
                                 readOnly: true,
@@ -151,7 +168,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                               const SizedBox(height: AppDimens.spaceXXL),
                               ProfileInputField(
                                 label: context.l10n.phone,
-                                hint: profileData?.data?.phone ?? '',
+                                hint: profile?.data?.phone ?? '',
                                 controller: phoneController,
                                 icon: Assets.svg.icCall.path,
                                 readOnly: true,
@@ -159,7 +176,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                               const SizedBox(height: AppDimens.spaceXXL),
                               ProfileInputField(
                                 label: context.l10n.nationality,
-                                hint: profileData?.data?.countryNameEn ?? '',
+                                hint: profile?.data?.countryNameEn ?? '',
                                 controller: nationalityController,
                                 icon: Assets.svg.icNationality.path,
                                 readOnly: true,
@@ -167,7 +184,7 @@ class _ProfileDataScreenContent extends StatelessWidget {
                               const SizedBox(height: AppDimens.spaceXXL),
                               ProfileInputField(
                                 label: context.l10n.nationalId,
-                                hint: profileData?.data?.username ?? '',
+                                hint: profile?.data?.username ?? '',
                                 controller: nationalIdController,
                                 icon: Assets.svg.icMail.path,
                                 readOnly: true,
@@ -186,4 +203,13 @@ class _ProfileDataScreenContent extends StatelessWidget {
       },
     );
   }
+  @override
+  void dispose() {
+    phoneController.dispose();
+    emailController.dispose();
+    nationalityController.dispose();
+    nationalIdController.dispose();
+    super.dispose();
+  }
 }
+

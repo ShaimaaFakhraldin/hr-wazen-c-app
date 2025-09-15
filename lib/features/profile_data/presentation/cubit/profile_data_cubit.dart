@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bloc/bloc.dart';
+import 'package:hr_wazen/features/profile_data/data/model/employee_data_entity.dart';
 import 'package:hr_wazen/features/profile_data/domain/use_cases/edit_employee_image_use_case.dart';
 import 'package:hr_wazen/features/profile_data/domain/use_cases/get_profile_data_use_case.dart';
 import 'package:hr_wazen/features/profile_data/presentation/cubit/profile_data_state.dart';
@@ -15,18 +16,22 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
   final ImagePicker _picker = ImagePicker();
   final GetProfileDataUseCase getProfileDataUseCase;
   final EditEmployeeImageUseCase editEmployeeImageUseCase;
+  EmployeeDataEntity? profile;
   String? localAvatarPath;
 
   Future<void> getProfileData(bool isLoading) async {
-    emit( ProfileDataState.loading(isLoading));
+    if (isLoading) {
+      emit(const ProfileDataState.loading(true));
+    }
   try{
     final response = await getProfileDataUseCase.execute();
     response.fold(
           (failure) {
         emit(ProfileDataState.error(failure.message!));
       },
-          (profile) {
-        emit(ProfileDataState.loadProfileData(profile));
+          (success) {
+            profile=success;
+        emit(ProfileDataState.loadProfileData(success));
       },
     );
   }catch(e){
@@ -39,17 +44,11 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
 
     if (pickedFile != null) {
       final file = File(pickedFile.path);
-      // state.maybeWhen(
-      //   loadProfileData: (profile) {
-      //     final updated = profile.copyWith(
-      //       data: profile.data?.copyWith(image: pickedFile.path),
-      //     );
-      //    // emit(ProfileDataState.loadProfileData(updated));
-      //   },
-      //   orElse: () {},
-      // );
+     // localAvatarPath = file.path; // show immediately
+    //  emit(const ProfileDataState.imageUpdateLoading());
       await updateImage(file);
     }
+
   }
 
 
@@ -60,16 +59,21 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
        localAvatarPath = file.path;
       final response = await editEmployeeImageUseCase.execute(file);
       response.fold(
-            (failure) => emit(ProfileDataState.error(failure.message!)),
+            (failure)  async {emit(ProfileDataState.error(failure.message!));
+            localAvatarPath = null;
+            //await getProfileData(false);
+            },
             (success) async {
-              localAvatarPath = null;
               emit(ProfileDataState.imageUpdated(success.message!));
-              await getProfileData(true);
+              await getProfileData(false);
+              localAvatarPath = null;
             }
       );
     } catch (e) {
+      localAvatarPath = null;
       emit(ProfileDataState.error(e.toString()));
     }
   }
+
 }
 
