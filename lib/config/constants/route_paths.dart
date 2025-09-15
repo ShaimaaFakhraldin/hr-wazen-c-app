@@ -13,6 +13,7 @@ class RoutePaths {
 
   static String reportDetails = '/report_details_route';
   static String reportHolidayDetails = '/report_holiday_details';
+  static String reportPermissionDetails = '/report_permission_details';
   static String profile = '/profile';
   static String securityScreen = '/securityScreen';
   static String contactUsScreen = '/contactUsScreen';

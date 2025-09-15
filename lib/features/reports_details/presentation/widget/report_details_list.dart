@@ -11,8 +11,8 @@ import 'package:hr_wazen/shared/report_details/report_details_model.dart';
 import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:intl/intl.dart';
 
-class ReportDetailsList extends StatelessWidget {
-  const ReportDetailsList({required this.reportModel, super.key});
+class ReportDetailsListScreen extends StatelessWidget {
+  const ReportDetailsListScreen({required this.reportModel, super.key});
   final List<ReportDetailsModel> reportModel;
 
   @override

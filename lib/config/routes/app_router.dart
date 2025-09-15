@@ -12,6 +12,7 @@ import 'package:hr_wazen/features/profile_data/presentation/screens/profile_data
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/holidays/holidays_details_screen.dart';
+import 'package:hr_wazen/features/reports_details/presentation/screen/permission/permission_details_screen.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
 import 'package:hr_wazen/features/security/presentation/screens/security_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/contact_us_screen.dart';
@@ -43,6 +44,9 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.reportHolidayDetails,
       page: HolidaysDetailsRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.reportPermissionDetails, page:PermissionDetailsRoute.page,
     ),
     AutoRoute(path: RoutePaths.contactUsScreen, page: ContactUsRoute.page),
     AutoRoute(path: RoutePaths.securityScreen, page: SecurityRoute.page),

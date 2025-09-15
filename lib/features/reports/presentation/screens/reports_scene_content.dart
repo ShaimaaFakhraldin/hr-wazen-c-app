@@ -108,7 +108,10 @@ class ReportsSceneContent extends StatelessWidget {
     } else if (selectedItem == l10n.overTime) {
       return OverTimeWidget(data: data.cast<MonthAttendanceData>());
     } else if (selectedItem == l10n.permissions) {
-      return PermissionsWidget(data: data.cast<MonthAttendanceData>());
+      return BlocProvider(
+        create: (_) => getIt<AttendenceReportDetailsCubit>(),
+        child: PermissionsWidget(data: data.cast<MonthAttendanceData>()),
+      );
     } else {
       return Center(child: Text(l10n.chooseItem));
     }

@@ -22,7 +22,7 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },
         ),
-        mainView: HolidaysDetailsList(reportModel: reportDetails),
+        mainView: SizedBox(),
       ),
     );
   }

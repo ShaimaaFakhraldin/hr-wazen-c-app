@@ -15,6 +15,7 @@ import 'package:hr_wazen/features/reports/presentation/widgets/finance_widget.da
 import 'package:hr_wazen/features/reports/presentation/widgets/holidays_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/over_time_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/permissions_widget.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_cubit.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/page_container.dart';

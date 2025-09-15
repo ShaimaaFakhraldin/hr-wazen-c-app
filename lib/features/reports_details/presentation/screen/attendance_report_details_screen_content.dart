@@ -8,9 +8,10 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
     final selectedDate = context
         .watch<AttendenceReportDetailsCubit>()
         .selectedDate;
-    final reportDetails = state.maybeWhen(
-      loadReportDetailsList: (list, _) => list,
-      orElse: () => <ReportDetailsModel>[],
+    // Extract date and list from state
+    final List<PermissionDetailsData?>? reportDetails = state.maybeWhen(
+      loadReportDetailsList: (details, _) => details,
+      orElse: () => [],
     );
     return Scaffold(
       backgroundColor: context.surface,
@@ -22,7 +23,7 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },
         ),
-        mainView: ReportDetailsList(reportModel: reportDetails),
+        mainView: SizedBox(),
       ),
     );
   }

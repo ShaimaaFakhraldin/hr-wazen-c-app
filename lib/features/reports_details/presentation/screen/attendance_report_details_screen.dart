@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/eventbus/report_details_event.dart';
+import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/report_details_list.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
