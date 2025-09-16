@@ -25,20 +25,7 @@ class ReportsData{
         ],
 
       ),
-      MonthAttendanceData(
-        month: 'July',
-        year: '2025',
-        delayValue: '4 hours',
-        delayCurrent: 4,
-        delayTotal: 5,
-        absenceValue: '15 days',
-        absenceCurrent: 15,
-        absenceTotal: 20,
-        attendanceTotal: 30,
-        attendanceCurrent: 15,
-        attendanceValue: '15 days', items: [],
 
-      ),
     ];
 
   }
