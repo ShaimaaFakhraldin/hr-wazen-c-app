@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_entity.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -9,7 +10,7 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 
 class HolidaysWidget extends StatelessWidget {
   const HolidaysWidget({required this.data, super.key});
-  final List<MonthAttendanceData> data;
+  final List<ReportsDataDataEntity> data;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class HolidaysWidget extends StatelessWidget {
               children: [
                 // HolidaysReportDetailsScreen
                 DateDetailsRowWidget(
-                  monthData: monthData,
+                  monthData: monthData.yearMonth,
                   onTap: () {
                     context.router.pushPath(RoutePaths.reportHolidayDetails);
                   },
@@ -49,11 +50,13 @@ class HolidaysWidget extends StatelessWidget {
                   child: Column(
                     children: [
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.holidays,
-                        value: monthData.delayValue,
+                        value: '${monthData.vacationsDaysCount}/${monthData.leaveBalance}',
+                       // img:Assets.images.drinkLight.path,
+                        totalSteps: monthData.leaveBalance!,
+                        currentStep: monthData.vacationsDaysCount!,
                         img: Assets.svg.icDrinkLight.path,
-                        totalSteps: monthData.delayTotal,
-                        currentStep: monthData.delayCurrent,
                         progressGradient: const LinearGradient(
                           colors: [Color(0xFF7FDD53), Color(0xFFFFBF1A)],
                         ),

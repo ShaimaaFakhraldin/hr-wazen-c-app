@@ -4,6 +4,7 @@ import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_entity.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
@@ -11,7 +12,7 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 
 class PermissionsWidget extends StatelessWidget {
   const PermissionsWidget({required this.data, super.key});
-  final List<MonthAttendanceData> data;
+  final List<ReportsDataDataEntity> data;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class PermissionsWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DateDetailsRowWidget(
-                  monthData: monthData,
+                  monthData: monthData.yearMonth,
                   onTap: () {
                     context.router.push(const AttendanceReportDetailsRoute());
                   },
@@ -50,11 +51,12 @@ class PermissionsWidget extends StatelessWidget {
                   child: Column(
                     children: [
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.permissions,
-                        value: monthData.delayValue,
+                        value: '${monthData.decisionsHours}/${monthData.decisionsMaxHours}',
                         img: Assets.svg.icFlage.path,
-                        totalSteps: monthData.delayTotal,
-                        currentStep: monthData.delayCurrent,
+                        totalSteps: monthData.decisionsMaxHours!,
+                        currentStep: monthData.decisionsHours!.toInt(),
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                     ],

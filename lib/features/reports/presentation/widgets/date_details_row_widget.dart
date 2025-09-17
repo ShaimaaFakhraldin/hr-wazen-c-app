@@ -9,29 +9,20 @@ class DateDetailsRowWidget extends StatelessWidget {
     required this.onTap,
     super.key,
   });
-  final MonthAttendanceData monthData;
-
+  final String? monthData;
   final GestureTapCallback onTap;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Text(
-          monthData.month,
+          monthData!,
           style: const TextStyle(
             color: Colors.black,
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(width: 8),
-        Text(
-          // '2025',
-          monthData.year,
-          style: const TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+
         const Spacer(),
         InkWell(
           onTap: onTap,

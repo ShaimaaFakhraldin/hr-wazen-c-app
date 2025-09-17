@@ -4,14 +4,16 @@ import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_entity.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 
 class AttendanceDetailsScreen extends StatelessWidget {
   const AttendanceDetailsScreen({required this.data, super.key});
-  final List<MonthAttendanceData> data;
+  final List<ReportsDataDataEntity> data;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DateDetailsRowWidget(
-                  monthData: monthData,
+                  monthData: monthData.yearMonth,
                   onTap: () {
                     context.router.push(const AttendanceReportDetailsRoute());
                   },
@@ -50,27 +52,35 @@ class AttendanceDetailsScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.delay,
-                        value: monthData.delayValue,
                         img: Assets.svg.icLate.path,
-                        totalSteps: monthData.delayTotal,
-                        currentStep: monthData.delayCurrent,
+                        value: '${monthData.delayHours} Hours',
+                        // img: Assets.images.progressIcon.path,
+                        totalSteps: 100,
+                        currentStep: monthData.delayHours!,
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
+                        loading: false,
+
                         label: l10n.absenceTitle,
-                        value: monthData.absenceValue,
                         img: Assets.svg.icAbsent.path,
-                        totalSteps: monthData.absenceTotal,
-                        currentStep: monthData.absenceCurrent,
+                        value: '${monthData.absenceDays} Days',
+                       // img: Assets.images.criticalDuotone.path,
+                        totalSteps: monthData.days!,
+                        currentStep: monthData.absenceDays!,
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
+                        loading: false,
+
                         label: l10n.attendance,
-                        value: monthData.attendanceValue,
-                        img: Assets.svg.icCheck.path,
-                        totalSteps: monthData.absenceTotal,
-                        currentStep: monthData.absenceCurrent,
+                        value: '${monthData.attendAndDeparture} Days',
+                       img: Assets.svg.icCheck.path,
+                       //img: Assets.images.check.path,
+                        totalSteps: monthData.days!,
+                        currentStep: monthData.attendAndDeparture!,
                         progressGradient: const LinearGradient(
                           colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
                         ),
