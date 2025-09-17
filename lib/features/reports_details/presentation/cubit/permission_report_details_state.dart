@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
-import 'package:hr_wazen/shared/report_details/report_details_model.dart';
-part 'attendence_report_details_state.freezed.dart';
+part 'permission_report_details_state.freezed.dart';
 
 @freezed
 class AttendenceReportDetailsState with _$AttendenceReportDetailsState {

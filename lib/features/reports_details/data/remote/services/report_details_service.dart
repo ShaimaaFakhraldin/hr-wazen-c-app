@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/data/remote/endpoints/report_details_endpoint.dart';
 import 'package:injectable/injectable.dart';
@@ -18,5 +19,10 @@ abstract class ReportDetailsService {
       @Query('date') String date,
       );
 
+  @GET(ReportDetailsEndpoint.getReportDetails)
+  Future<HolidayDetails> getHolidayReportDetails(
+  @Query('report_type') int reportId,
+  @Query('date') String date,
+  );
 
 }

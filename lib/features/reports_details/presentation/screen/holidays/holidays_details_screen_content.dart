@@ -4,13 +4,14 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
   const _HolidaysDetailsScreenContent({super.key});
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<AttendenceReportDetailsCubit>().state;
+    final state = context.watch<HolidayReportDetailsCubit>().state;
     final selectedDate = context
-        .watch<AttendenceReportDetailsCubit>()
+        .watch<HolidayReportDetailsCubit>()
         .selectedDate;
-    final reportDetails = state.maybeWhen(
-      loadReportDetailsList: (list, _) => list,
-      orElse: () => <ReportDetailsModel>[],
+    // Extract date and list from state
+    final List<HolidayDetailsData> reportDetails = state.maybeWhen(
+      loadReportDetailsList: (details, _) => details,
+      orElse: () => [],
     );
     return Scaffold(
       backgroundColor: context.surface,
@@ -22,7 +23,7 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },
         ),
-        mainView: SizedBox(),
+        mainView: HolidaysDetailsList(reportModel: reportDetails,),
       ),
     );
   }

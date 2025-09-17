@@ -1,14 +1,11 @@
 import 'dart:async';
-
 import 'package:bloc/bloc.dart';
-import 'package:flutter/services.dart';
-import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
-import 'package:hr_wazen/features/reports_details/domain/usecase/get_permission_report_details.dart';
-import 'package:injectable/injectable.dart';
 import 'package:hr_wazen/core/eventbus/event_bus_manager.dart';
 import 'package:hr_wazen/core/eventbus/report_details_event.dart';
-import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_state.dart';
-import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
+import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
+import 'package:hr_wazen/features/reports_details/domain/usecase/get_permission_report_details.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_state.dart';
+import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 
 @injectable
@@ -27,15 +24,10 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
   List<PermissionDetailsData> allReports = [];
   DateTime selectedDate = DateTime.now();
 
-
-
-
-
   Future<void> fetchReportDetails(int reportId, String date,{bool withLoading = false}) async {
     if (withLoading) {
       emit(const AttendenceReportDetailsState.loading());
     }
-
     try {
       final result = await getPermissionReportDetailsUseCase.execute(reportId, date);
       result.fold(
@@ -44,11 +36,6 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
         ),
             (response) {
           allReports = response.data;
-          // final currentDate = selectedDate.toIso8601String().split("T").first;
-          // final filtered = currentDate.isEmpty
-          //     ? allReports
-          //     : allReports.where((r) => r.transactionDate == currentDate).toList();
-          // emit(AttendenceReportDetailsState.loadReportDetailsList(filtered, selectedDate));
           _emitFilteredData(selectedDate);
         },
       );
@@ -69,7 +56,6 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
       );
       return;
     }
-
     _emitFilteredData(date);
   }
   void _emitFilteredData(DateTime date) {

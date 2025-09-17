@@ -9,7 +9,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
-import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:intl/intl.dart';
 

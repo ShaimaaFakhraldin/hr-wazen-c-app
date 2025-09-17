@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/data/remote/source/report_details_source.dart';
 import 'package:hr_wazen/features/reports_details/data/repository/report_details_repository.dart';
@@ -11,13 +12,33 @@ class ReportDetailsRepositoryImpl implements ReportDetailsRepository {
 
   final ReportDetailsSource _reportDetailsSource;
 
-
   @override
   Future<Either<AppExceptions, PermissionDetails>> getPermissionReportDetails(
-      int reportId, String date) async {
+    int reportId,
+    String date,
+  ) async {
     try {
       final response = await _reportDetailsSource.getPermissionReportDetails(
-          reportId, date);
+        reportId,
+        date,
+      );
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, HolidayDetails>> getHolidayReportDetails(
+    int reportId,
+    String date,
+  ) async {
+    try {
+      final response = await _reportDetailsSource.getHolidayReportDetails(
+        reportId,
+        date,
+      );
       return Right(response);
     } catch (e) {
       final exception = AppExceptions.getDioException(e);
