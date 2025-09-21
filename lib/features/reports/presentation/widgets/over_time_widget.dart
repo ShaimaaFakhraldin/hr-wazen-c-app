@@ -32,7 +32,7 @@ class OverTimeWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 DateDetailsRowWidget(
-                  monthData: monthData,
+                  monthData: 'monthData',
                   onTap: () {
                     context.router.push(const AttendanceReportDetailsRoute());
                   },
@@ -51,6 +51,7 @@ class OverTimeWidget extends StatelessWidget {
                   child: Column(
                     children: [
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.overTimeRate,
                         value: '70%',
                         img: Assets.svg.icFlage.path,
@@ -69,6 +70,7 @@ class OverTimeWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.netOverTime,
                         value: monthData.absenceValue,
                         img: Assets.svg.icFlage.path,
@@ -77,6 +79,7 @@ class OverTimeWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: AppDimens.fontSize16),
                       ProgressbarWidget(
+                        loading: false,
                         label: l10n.totalOverTime,
                         value: monthData.attendanceValue,
                         img: Assets.svg.icFlage.path,
