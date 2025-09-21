@@ -27,7 +27,7 @@ class DevClientConfig extends AppClientConfig {
         ),
       ConnectivityInterceptor(),
       // DefaultInterceptor(),
-      // AuthInterceptor(),
+      AuthInterceptor(),
       // ErrorInterceptor(),
       // DummyInterceptor(),
     ];

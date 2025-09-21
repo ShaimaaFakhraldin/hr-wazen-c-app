@@ -7,17 +7,17 @@ part 'paginated_response.g.dart';
 class PaginatedResponse<T> with _$PaginatedResponse<T> {
   factory PaginatedResponse({
     T? data,
-    @Default(1) int currentPage,
+    @JsonKey(name: 'current_page')@Default(1) int currentPage,
     @Default(0) int endIndex,
     @Default(1) int endPage,
     @Default('') String message,
     @Default(10) int pageSize,
-    @Default([]) List<int> pages,
+    @Default([]) List<int> pagesList,
     @Default(0) int startIndex,
     @Default(1) int startPage,
     @Default(false) bool success,
-    @Default(0) int totalItems,
-    @Default(0) int totalPages,
+    @JsonKey(name: 'total')@Default(0) int totalItems,
+    @JsonKey(name: 'pages')@Default(0) int totalPages,
   }) = _PaginatedResponse;
 
   factory PaginatedResponse.fromJson(

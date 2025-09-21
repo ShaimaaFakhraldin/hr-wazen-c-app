@@ -59,6 +59,7 @@ class MainViewTabBar extends StatelessWidget {
                 ),
                 const Expanded(
                   child: TabBarView(
+                      physics: NeverScrollableScrollPhysics(),
                     children: [
                       AllRequestsWidget(),
                       // ApprovalRequestsWidget(),

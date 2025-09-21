@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hr_wazen/features/requests/presentation/widgets/approval_widget.dart';
+import 'package:hr_wazen/features/requests/requests.dart';
 
 class ApprovalRequestsWidget extends StatelessWidget {
   const ApprovalRequestsWidget({super.key});

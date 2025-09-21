@@ -7,9 +7,13 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
   const AcceptedDeclinedRequestsWidget({
     required this.title,
     required this.image,
+    required this.date,
+    required this.no,
     super.key});
   final String title;
   final String image;
+  final String date;
+  final String no;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +26,7 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
         width: context.screenWidth <=400?
         context.screenWidth*AppDimens.alpha6
             :context.screenWidth*AppDimens.alpha55,
+        height: 100,
         padding: const EdgeInsets.symmetric(
             horizontal: AppDimens.x3s,
             vertical: AppDimens.x6s),
@@ -41,9 +46,7 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
               blurRadius: 5,
               spreadRadius: 1,
             ),
-
           ],
-
         ),
         child: Row(
           children: [
@@ -53,10 +56,10 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   Text(context.l10n.requestType,
+                  Text('#$no',
                     maxLines: 1,
                     style: const TextStyle(
-                        fontSize: AppDimens.fontSize16,
+                        fontSize: AppDimens.fontSize12,
                         color: AppColors.titleReqTypeColor,
                         overflow: TextOverflow.ellipsis
                     ),),
@@ -65,6 +68,14 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: AppDimens.fontSize16,
                         color: AppColors.titleEventsColor,
+                        overflow: TextOverflow.ellipsis,
+                      fontWeight: FontWeight.bold
+                    ),),
+                  Text(date,
+                    maxLines: 1,
+                    style: const TextStyle(
+                        fontSize: AppDimens.fontSize12,
+                        color: AppColors.titleReqTypeColor,
                         overflow: TextOverflow.ellipsis
                     ),),
                 ],

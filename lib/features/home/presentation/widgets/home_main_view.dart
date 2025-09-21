@@ -92,8 +92,9 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 855 ?
-            context.screenHeight*AppDimens.alpha09 :
+            height:
+            // context.screenHeight > 855 ?
+            // context.screenHeight*AppDimens.alpha09 :
             context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
@@ -102,7 +103,38 @@ class HomeMainView extends StatelessWidget {
               itemBuilder:(context,index)=>
                   AcceptedDeclinedRequestsWidget(
                     title: 'زيادة مرتب', // this value from backend
+                    date: '5/9/2025',
+                    no: '125',
                     image: Assets.images.acceptCircle.path,),
+            ),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall20,),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.spaceSmall10,
+            ),
+            child: Text(context.l10n.pendingRequests,
+              style: const TextStyle(
+                  fontSize: AppDimens.fontSize14,
+                  fontWeight: FontWeight.bold
+              ),),
+          ),
+          const SizedBox(height: AppDimens.spaceSmall10,),
+          SizedBox(
+            height:
+            // context.screenHeight > 855 ?
+            // context.screenHeight*AppDimens.alpha09 :
+            context.screenHeight*AppDimens.alpha12,
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: 2,
+              scrollDirection: Axis.horizontal,
+              itemBuilder:(context,index)=>
+                  AcceptedDeclinedRequestsWidget(
+                    title: 'طلب اجازة', // this value from backend
+                    date: '5/9/2025',
+                    no: '124',
+                    image: Assets.images.clock.path,),
             ),
           ),
           const SizedBox(height: AppDimens.spaceSmall20,),
@@ -118,8 +150,9 @@ class HomeMainView extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spaceSmall10,),
           SizedBox(
-            height: context.screenHeight > 855 ?
-            context.screenHeight*AppDimens.alpha09 :
+            height:
+            // context.screenHeight > 855 ?
+            // context.screenHeight*AppDimens.alpha09 :
             context.screenHeight*AppDimens.alpha12,
             child: ListView.builder(
               shrinkWrap: true,
@@ -128,6 +161,8 @@ class HomeMainView extends StatelessWidget {
               itemBuilder:(context,index)=>
                   AcceptedDeclinedRequestsWidget(
                     title: 'رفع التأمين', // this value from backend
+                    date: '5/9/2025',
+                    no: '124',
                     image: Assets.images.declinedCircle.path,),
             ),
           ),

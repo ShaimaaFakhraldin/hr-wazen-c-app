@@ -458,6 +458,24 @@ abstract class AppLocalizations {
   /// **'Create Request'**
   String get createRequest;
 
+  /// No description provided for @noPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no pending requests.'**
+  String get noPendingRequests;
+
+  /// No description provided for @noAcceptedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no accepted requests.'**
+  String get noAcceptedRequests;
+
+  /// No description provided for @noRejectedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rejected requests.'**
+  String get noRejectedRequests;
+
   /// No description provided for @earlyExit.
   ///
   /// In en, this message translates to:

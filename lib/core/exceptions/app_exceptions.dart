@@ -138,7 +138,7 @@ class NetworkException extends AppExceptions with _$NetworkException {
 
   factory NetworkException.unexpectedError() = _UnexpectedError;
 
-  factory NetworkException.businessError(String? error, String? code) =
+  factory NetworkException.businessError(String? message, String? code) =
       _BusinessError;
 }
 
