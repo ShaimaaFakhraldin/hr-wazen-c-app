@@ -64,7 +64,7 @@ class ActionsCubit extends Cubit<ActionsState> {
     emit(const ActionsState.initial());
   }
 
-  loadData() async {
+  Future<void> loadData() async {
     final response = await getDashboardFeedsUseCase.execute(
       dashboardRequest: DashboardFeedsRequest.fromJson({}),
     );
@@ -78,7 +78,7 @@ class ActionsCubit extends Cubit<ActionsState> {
     );
   }
 
-  navigat() {
+  void navigat() {
     emit(const ActionsState.initial());
   }
 
