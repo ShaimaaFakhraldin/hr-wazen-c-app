@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/eventbus/report_details_event.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/report_details_list.dart';
+import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/report_details/report_details_model.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
