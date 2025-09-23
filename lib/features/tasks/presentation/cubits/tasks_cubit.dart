@@ -307,4 +307,16 @@ class TasksCubit extends Cubit<TasksState> {
     if (isClosed) return;
     super.emit(state);
   }
+
+  Map<DateTime, List<TaskModel>> getEventsMap() {
+    final map = <DateTime, List<TaskModel>>{};
+    for (final task in SampleData.getSampleTasks()) {
+      final date = DateTime(task.date.year, task.date.month, task.date.day);
+      if (map[date] == null) {
+        map[date] = [];
+      }
+      map[date]!.add(task);
+    }
+    return map;
+  }
 }
