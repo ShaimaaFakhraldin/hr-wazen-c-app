@@ -51,4 +51,14 @@ class AvatarModel {
   String toString() {
     return 'AvatarModel(id: $id, name: $name, imageUrl: $imageUrl, backgroundColor: $backgroundColor)';
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'imageUrl': imageUrl,
+      'backgroundColor': backgroundColor?.toARGB32().toRadixString(16),
+      // Convert Color to hex string
+    };
+  }
 }
