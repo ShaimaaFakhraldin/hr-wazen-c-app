@@ -1,29 +1,53 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/tasks/data/dummy/sample_data.dart';
-import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
-import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+/// A customizable calendar widget for selecting dates and displaying
+/// event markers.
+///
+/// Features:
+/// - Highlights selected and today dates.
+/// - Shows colored markers for events based on their status.
+/// - Supports single month and multi-month navigation.
+/// - Customizable header, colors, and event mapping.
+///
+/// Parameters:
+/// - [selectedDate]: The initially selected date.
+/// - [onDateSelected]: Callback when a date is selected.
+/// - [mainColor]: Main color for the calendar background.
+/// - [lange]: Locale for month names.
+/// - [events]: List of event maps.
+/// - [statusColors]: Map of status keys to color hex strings.
+/// - [eventDateKey]: Key for event date in event map.
+/// - [statusModelKey]: Key for status in event map.
+/// - [showHeader]: Whether to show the header.
+/// - [isSingleMonth]: Whether to show only a single month.
 class DateSelectorWidget extends StatefulWidget {
   const DateSelectorWidget({
     required this.selectedDate,
     required this.onDateSelected,
+    required this.mainColor,
+    required this.lange,
+    required this.events,
+    required this.statusColors,
+    required this.eventDateKey,
+    required this.statusModelKey,
     this.showHeader = true,
     this.isSingleMonth = false,
     super.key,
   });
+
   final DateTime selectedDate;
   final bool showHeader;
+  final String lange;
+  final Color mainColor;
   final bool isSingleMonth;
-  final void Function(
-    DateTime selectedDay,
-    DateTime focusedDay,
-  )
-  onDateSelected;
+  final List<Map<String, dynamic>> events;
+  final Map<String, String> statusColors;
+  final String eventDateKey;
+  final String statusModelKey;
+  final void Function(DateTime selectedDay, DateTime focusedDay) onDateSelected;
 
   @override
   State<DateSelectorWidget> createState() => _DateSelectorWidgetState();
@@ -32,41 +56,156 @@ class DateSelectorWidget extends StatefulWidget {
 class _DateSelectorWidgetState extends State<DateSelectorWidget> {
   late DateTime _focusedDay;
   late DateTime _selectedDay;
-  late Map<DateTime, List<TaskModel>> _events;
+  late Map<DateTime, Set<Map<String, dynamic>>> _eventsMap;
 
   @override
   void initState() {
     super.initState();
     _selectedDay = widget.selectedDate;
     _focusedDay = widget.selectedDate;
-    _events = _getEventsMap();
+    _eventsMap = _getEventsMap(widget.events);
   }
 
   @override
   void didUpdateWidget(covariant DateSelectorWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!isSameDay(oldWidget.selectedDate, widget.selectedDate)) {
+    if (!isSameDay(oldWidget.selectedDate, widget.selectedDate) ||
+        oldWidget.events != widget.events) {
       setState(() {
         _selectedDay = widget.selectedDate;
         _focusedDay = widget.selectedDate;
+        _eventsMap = _getEventsMap(widget.events);
       });
     }
   }
 
-  Map<DateTime, List<TaskModel>> _getEventsMap() {
-    final map = <DateTime, List<TaskModel>>{};
-    for (final task in SampleData.getSampleTasks()) {
-      final date = DateTime(task.date.year, task.date.month, task.date.day);
-      if (map[date] == null) {
-        map[date] = [];
-      }
-      map[date]!.add(task);
+  Map<DateTime, Set<Map<String, dynamic>>> _getEventsMap(
+    List<Map<String, dynamic>> events,
+  ) {
+    final map = <DateTime, Set<Map<String, dynamic>>>{};
+    for (final item in events) {
+      final eventDate = DateTime.parse(item[widget.eventDateKey] as String);
+      final date = DateTime(eventDate.year, eventDate.month, eventDate.day);
+      map.putIfAbsent(date, () => <Map<String, dynamic>>{}).add(item);
     }
     return map;
   }
 
-  List<TaskModel> _getEventsForDay(DateTime day) {
-    return _events[DateTime(day.year, day.month, day.day)] ?? [];
+  List<Map<String, dynamic>> _getEventsForDay(DateTime day) {
+    return _eventsMap[DateTime(day.year, day.month, day.day)]?.toList() ?? [];
+  }
+
+  static Color _colorFromHex(String hexColor) {
+    var hex = hexColor.replaceAll('#', '');
+    if (hex.length == 6) hex = 'FF$hex';
+    return Color(int.parse(hex, radix: 16));
+  }
+
+
+  List<Color> _extractStatusColors(List<Map<String, dynamic>> events) {
+    final statusColors = <Color>{};
+    for (final task in events) {
+      final status = task[widget.statusModelKey]?.toString();
+      widget.statusColors.forEach((key, color) {
+        if (key.contains(status ?? '')) {
+          statusColors.add(_colorFromHex(color));
+        }
+      });
+    }
+    return statusColors.take(3).toList();
+  }
+
+  Widget _buildEventsMarker(
+    List<Map<String, dynamic>> events, {
+    bool isSelected = false,
+    bool isOutside = false,
+  }) {
+    final colors = _extractStatusColors(events);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: colors
+          .map(
+            (color) => Container(
+              width: 4,
+              height: 4,
+              margin: const EdgeInsets.symmetric(horizontal: 1),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? color
+                    : (isOutside ? color.withValues(alpha: 0.5) : color),
+                shape: BoxShape.circle,
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          _buildNavButton(Icons.chevron_left, () {
+            setState(() {
+              _focusedDay = DateTime(_focusedDay.year, _focusedDay.month - 1);
+            });
+          }),
+          Column(
+            children: [
+              Text(
+                getMonthName(_focusedDay, widget.lange),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontFamily: 'Bahij TheSansArabic',
+                  fontWeight: FontWeight.w500,
+                  height: 0.80,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                '${_focusedDay.year}',
+                style: const TextStyle(
+                  color: Color(0xFFE3E3E3),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  height: 1.33,
+                ),
+              ),
+            ],
+          ),
+          _buildNavButton(Icons.chevron_right, () {
+            setState(() {
+              _focusedDay = DateTime(_focusedDay.year, _focusedDay.month + 1);
+            });
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNavButton(IconData icon, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        width: 34,
+        height: 34,
+        decoration: ShapeDecoration(
+          shape: RoundedRectangleBorder(
+            side: const BorderSide(color: Color(0x59E4E4FA)),
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+        child: Icon(icon, color: Colors.white, size: 28),
+      ),
+    );
+  }
+
+  String getMonthName(DateTime date, String locale) {
+    return DateFormat.MMMM(locale).format(date);
   }
 
   @override
@@ -77,18 +216,15 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            context.primary,
-            context.primary.withValues(alpha: 0.9),
+            widget.mainColor,
+            widget.mainColor.withValues(alpha: 0.9),
           ],
         ),
       ),
       child: SafeArea(
         child: Column(
           children: [
-            if (widget.isSingleMonth) ...[
-              const SizedBox(
-                height: 10,
-              ),
+            if (widget.isSingleMonth)
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -98,15 +234,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     InkWell(
-                      onTap: () {
-                        context.router.back();
-                      },
+                      onTap: () => context.router.back(),
                       child: const SizedBox(
                         width: 34,
                         height: 34,
                         child: Icon(
                           Icons.arrow_back,
-                          color: AppColors.white,
+                          color: Colors.white,
                           size: 28,
                         ),
                       ),
@@ -114,10 +248,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                     Column(
                       children: [
                         Text(
-                          getMonthName(
-                            _focusedDay,
-                            context.l10n.localeName,
-                          ),
+                          getMonthName(_focusedDay, widget.lange),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 20,
@@ -138,129 +269,26 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                         ),
                       ],
                     ),
-                    const SizedBox(
-                      width: 34,
-                      height: 34,
-                    ),
+                    const SizedBox(width: 34, height: 34),
                   ],
                 ),
               ),
-            ],
-            // Custom header to match PDF design
             if (widget.showHeader && !widget.isSingleMonth)
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 10,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          _focusedDay = DateTime(
-                            _focusedDay.year,
-                            _focusedDay.month - 1,
-                          );
-                        });
-                      },
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: ShapeDecoration(
-                          shape: RoundedRectangleBorder(
-                            side: const BorderSide(
-                              color: Color(0x59E4E4FA),
-                            ),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.chevron_left,
-                          color: AppColors.white,
-                          size: 28,
-                        ),
-                      ),
-                    ),
-                    Column(
-                      children: [
-                        Text(
-                          getMonthName(
-                            _focusedDay,
-                            context.l10n.localeName,
-                          ),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontFamily: 'Bahij TheSansArabic',
-                            fontWeight: FontWeight.w500,
-                            height: 0.80,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${_focusedDay.year}',
-                          style: const TextStyle(
-                            color: Color(0xFFE3E3E3),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            height: 1.33,
-                          ),
-                        ),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          _focusedDay = DateTime(
-                            _focusedDay.year,
-                            _focusedDay.month + 1,
-                          );
-                        });
-                      },
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: ShapeDecoration(
-                          shape: RoundedRectangleBorder(
-                            side: const BorderSide(
-                              color: Color(0x59E4E4FA),
-                            ),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.chevron_right,
-                          color: AppColors.white,
-                          size: 28,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )
+              _buildHeader()
             else
-              const SizedBox(
-                height: 20,
-              ),
-
-            // Calendar
+              const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TableCalendar(
                 firstDay: DateTime.utc(2020),
                 lastDay: DateTime.utc(2030, 12, 31),
                 focusedDay: _focusedDay,
-                selectedDayPredicate: (day) {
-                  return isSameDay(_selectedDay, day);
-                },
+                selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
                 onDaySelected: (selectedDay, focusedDay) {
                   setState(() {
                     _selectedDay = selectedDay;
                     _focusedDay = focusedDay;
                   });
-
                   widget.onDateSelected(selectedDay, focusedDay);
                 },
                 onPageChanged: (focusedDay) {
@@ -268,20 +296,20 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                     _focusedDay = focusedDay;
                   });
                 },
-                headerVisible: false, // We use custom header
+                headerVisible: false,
                 calendarStyle: CalendarStyle(
                   weekendTextStyle: const TextStyle(
-                    color: AppColors.white,
+                    color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                   ),
                   defaultTextStyle: const TextStyle(
-                    color: AppColors.white,
+                    color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                   ),
                   outsideTextStyle: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                   ),
@@ -305,13 +333,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                       borderRadius: BorderRadius.circular(9),
                     ),
                   ),
-                  selectedTextStyle: const TextStyle(
-                    color: AppColors.lightPrimary,
+                  selectedTextStyle: TextStyle(
+                    color: widget.mainColor,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                   todayTextStyle: const TextStyle(
-                    color: AppColors.white,
+                    color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
@@ -336,8 +364,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                       return Positioned(
                         bottom: 4,
                         child: _buildEventsMarker(
-                          date,
-                          events.cast<TaskModel>(),
+                          events.cast<Map<String, dynamic>>(),
                         ),
                       );
                     }
@@ -354,14 +381,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                           Text(
                             '${date.day}',
                             style: const TextStyle(
-                              color: AppColors.white,
+                              color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                           if (events.isNotEmpty) const SizedBox(height: 2),
-                          if (events.isNotEmpty)
-                            _buildEventsMarker(date, events),
+                          if (events.isNotEmpty) _buildEventsMarker(events),
                         ],
                       ),
                     );
@@ -390,7 +416,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                           ),
                           if (events.isNotEmpty) const SizedBox(height: 2),
                           if (events.isNotEmpty)
-                            _buildEventsMarker(date, events, isSelected: true),
+                            _buildEventsMarker(events, isSelected: true),
                         ],
                       ),
                     );
@@ -401,7 +427,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                       margin: const EdgeInsets.all(6),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                       ),
                       child: Column(
@@ -410,14 +436,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                           Text(
                             '${date.day}',
                             style: const TextStyle(
-                              color: AppColors.white,
+                              color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           if (events.isNotEmpty) const SizedBox(height: 2),
-                          if (events.isNotEmpty)
-                            _buildEventsMarker(date, events),
+                          if (events.isNotEmpty) _buildEventsMarker(events),
                         ],
                       ),
                     );
@@ -433,76 +458,50 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                           Text(
                             '${date.day}',
                             style: TextStyle(
-                              color: AppColors.white.withValues(alpha: 0.5),
+                              color: Colors.white.withValues(alpha: 0.5),
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                           if (events.isNotEmpty) const SizedBox(height: 2),
                           if (events.isNotEmpty)
-                            _buildEventsMarker(date, events, isOutside: true),
+                            _buildEventsMarker(events, isOutside: true),
                         ],
                       ),
                     );
                   },
                 ),
-                eventLoader: _getEventsForDay,
               ),
             ),
-
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
+            if (!widget.isSingleMonth)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _buildNavButton(Icons.chevron_left, () {
+                      setState(() {
+                        _focusedDay = DateTime(
+                          _focusedDay.year,
+                          _focusedDay.month - 1,
+                        );
+                      });
+                    }),
+                    _buildNavButton(Icons.chevron_right, () {
+                      setState(() {
+                        _focusedDay = DateTime(
+                          _focusedDay.year,
+                          _focusedDay.month + 1,
+                        );
+                      });
+                    }),
+                  ],
+                ),
+              ),
           ],
         ),
       ),
     );
-  }
-
-  Widget _buildEventsMarker(
-    DateTime date,
-    List<TaskModel> events, {
-    bool isSelected = false,
-    bool isOutside = false,
-  }) {
-    final statusColors = <Color>{};
-    for (final task in events) {
-      switch (task.status) {
-        case TaskStatusEnum.pending:
-          statusColors.add(AppColors.warningOrange);
-        case TaskStatusEnum.inProgress:
-          statusColors.add(AppColors.warningOrange);
-        case TaskStatusEnum.completed:
-          statusColors.add(AppColors.successGreen);
-        case TaskStatusEnum.cancelled:
-          statusColors.add(AppColors.errorLight);
-        case TaskStatusEnum.other:
-          statusColors.add(AppColors.warningOrange);
-      }
-    }
-
-    final colors = statusColors.take(3).toList(); // Show max 3 indicators
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: colors
-          .map(
-            (color) => Container(
-              width: 4,
-              height: 4,
-              margin: const EdgeInsets.symmetric(horizontal: 1),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? color
-                    : (isOutside ? color.withValues(alpha: 0.5) : color),
-                shape: BoxShape.circle,
-              ),
-            ),
-          )
-          .toList(),
-    );
-  }
-
-  String getMonthName(DateTime date, String locale) {
-    return DateFormat.MMMM(locale).format(date);
   }
 }
