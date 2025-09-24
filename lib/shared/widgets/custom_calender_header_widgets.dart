@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:intl/intl.dart';
 
@@ -98,6 +99,12 @@ class _ExpandableCalendarHeaderWidgetState
 
   Widget _buildFullWidthCalendar() {
     return DateSelectorWidget(
+      mainColor: context.primary,
+      lange: context.l10n.localeName,
+      events: const [],
+      eventDateKey: '',
+      statusColors: TaskStatusEnum.getTaskStatusColorMap(),
+      statusModelKey: 'status',
       selectedDate: _selectedDay ?? DateTime.now(),
       onDateSelected: (date, focusedDay) {
         setState(() {

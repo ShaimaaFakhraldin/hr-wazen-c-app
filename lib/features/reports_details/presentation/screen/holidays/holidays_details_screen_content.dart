@@ -18,6 +18,12 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
         header: DateSelectorWidget(
           isSingleMonth: true,
           selectedDate: selectedDate,
+          mainColor: context.primary,
+          lange: context.l10n.localeName,
+          events: const [],
+          statusColors: TaskStatusEnum.getTaskStatusColorMap(),
+          statusModelKey: 'status',
+          eventDateKey: 'startTime',
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },

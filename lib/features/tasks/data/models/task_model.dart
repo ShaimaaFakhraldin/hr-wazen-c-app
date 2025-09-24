@@ -127,4 +127,22 @@ class TaskModel {
   String toString() {
     return 'TaskModel(id: $id, title: $title, status: $status, date: $date)';
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'status': status.toString(),
+      // Convert enum to string
+      'startTime': startTime.toIso8601String(),
+      // Convert DateTime to ISO 8601 string
+      'endTime': endTime.toIso8601String(),
+      'date': date.toIso8601String(),
+      'hasAttachment': hasAttachment,
+      'canAdd': canAdd,
+      'assignedUsers': assignedUsers.map((e) => e.toMap()).toList(),
+      // Assuming AvatarModel also has a toMap method
+    };
+  }
 }

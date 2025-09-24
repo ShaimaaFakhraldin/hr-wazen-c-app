@@ -33,4 +33,26 @@ enum TaskStatusEnum {
         return 'Other';
     }
   }
+
+  String getColor() {
+    switch (this) {
+      case pending:
+        return '#E65100';
+      case inProgress:
+        return '#3D54AD';
+      case completed:
+        return '#1B5E20';
+      case cancelled:
+        return '#B71C1C';
+      case other:
+        return '#CCCCCC';
+    }
+  }
+
+  static Map<String, String> getTaskStatusColorMap() {
+    return {
+      for (final status in TaskStatusEnum.values)
+        status.toString(): status.getColor(),
+    };
+  }
 }
