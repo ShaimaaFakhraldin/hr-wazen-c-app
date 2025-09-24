@@ -15,6 +15,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email => 'Email';
 
   @override
+  String get loginTitle => 'LogIn';
+
+  @override
+  String get loginSuccess => 'Login Success';
+
+  @override
   String get password => 'password';
 
   @override

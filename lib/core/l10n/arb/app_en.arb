@@ -3,6 +3,8 @@
   "@@Login": "*****************************************************",
   "welcomMsg":"Welcome to Wazen",
   "email":"Email",
+  "loginTitle":"LogIn",
+  "loginSuccess":"Login Success",
   "password":"password",
   "attendance":"Attendance",
   "permissions":"Permissions",

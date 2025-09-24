@@ -107,7 +107,7 @@ class ReportsSceneContent extends StatelessWidget {
       return Center(child: Text(l10n.chooseItem));
     }
 
-    if (data!.isEmpty||data==null) {
+    if (data==null||data.isEmpty) {
       return Center(child: Text(l10n.detailsFound));
     }else{
       if (selectedItem == l10n.attendance) {

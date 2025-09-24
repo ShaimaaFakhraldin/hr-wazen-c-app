@@ -22,27 +22,22 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
   }
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
         body: BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
               state.maybeWhen(
                 success: (isPasswordHidden, isChecked, data) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Login successful')),
-                  );
-                  //   navigation
                   context.router.replace(const HomeRoute());
+                  _showMessage(context, l10n.loginSuccess);
                 },
                 error: (isPasswordHidden, isChecked, message) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(message)),
-                  );
+                  _showMessage(context, message);
                 },
                 orElse: () {},
               );
             },
             builder: (context, state) {
-              final cubit = context.read<LoginCubit>();
               final isLoading = state.maybeWhen(
                 loading: (_, _) => true,
                 orElse: () => false,
@@ -125,7 +120,12 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
                                       const SizedBox(
                                           height: AppDimens.padding20),
-                                      loginButton(cubit, isLoading)
+                                      Center(
+                                      child: isLoading
+                                      ? const CircularProgressIndicator()
+                                      : AppButton(
+                                      onPressed: () =>_onLoginPressed(context),
+                                      title: l10n.loginTitle,),)
                                     ],
                                   ),
                                 ),
@@ -141,25 +141,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
     );
   }
 
-
-  Widget loginButton(LoginCubit cubit, bool isLoading) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (isLoading) const CircularProgressIndicator() else AppButton(
-            key: UniqueKey(),
-            onPressed: validateForm,
-            title: 'LogIn',
-          ),
-        ],
-      ),
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
     );
   }
-  Future<void> validateForm() async {
-    if (formKey.currentState!.validate()) {
+  Future<void> _onLoginPressed(BuildContext context) async {
+    if (formKey.currentState?.validate() ?? false) {
       final email = emailController.text.trim();
       final password = passwordController.text.trim();
 
@@ -170,3 +158,5 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
   }
 
 }
+
+
