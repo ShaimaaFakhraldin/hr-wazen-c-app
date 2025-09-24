@@ -192,6 +192,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createRequest => 'إنشاء طلب';
 
   @override
+  String get noPendingRequests => 'لا يوجد طلبات معلقة';
+
+  @override
+  String get noAcceptedRequests => 'لا يوجد طلبات مقبولة';
+
+  @override
+  String get noRejectedRequests => 'لا يوجد طلبات مرفوضة';
+
+  @override
   String get earlyExit => 'خروج مبكر';
 
   @override
@@ -270,6 +279,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailsFound => 'لا يوجد تقربر';
 
   @override
+  String get contactUsCreateTicket => 'تواصل معنا / رفع تذكرة';
+
+  @override
+  String get followSocialMedia => 'تابعنا علي صفحاتنا الاجتماعية';
+
+  @override
+  String get sendEmailToUs => 'راسلنا علي البريد الالكتروني الرسمي';
+
+  @override
+  String get wazenSystemDesc =>
+      'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
+
+  @override
   String get profile => 'بياناتي الشخصية';
 
   @override
@@ -286,4 +308,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gallery => 'المعرض';
+
+  @override
+  String get privacySecurity => 'الخصوصية والأمان';
 }

@@ -195,6 +195,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createRequest => 'Create Request';
 
   @override
+  String get noPendingRequests => 'There are no pending requests.';
+
+  @override
+  String get noAcceptedRequests => 'There are no accepted requests.';
+
+  @override
+  String get noRejectedRequests => 'There are no rejected requests.';
+
+  @override
   String get earlyExit => 'Early Exit';
 
   @override
@@ -273,6 +282,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailsFound => 'No Report Details Found';
 
   @override
+  String get contactUsCreateTicket => 'Contact Us / Create Ticket';
+
+  @override
+  String get followSocialMedia => 'Follow Our Social Media';
+
+  @override
+  String get sendEmailToUs => 'Contact us on our Official Email';
+
+  @override
+  String get wazenSystemDesc =>
+      'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
+
+  @override
   String get profile => 'Personal Info';
 
   @override
@@ -289,4 +311,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
+  String get privacySecurity => 'Privacy and Security';
 }

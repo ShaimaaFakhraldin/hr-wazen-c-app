@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/contact_us_create_task/presentation/screens/contact_us_create_task_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
@@ -18,8 +19,9 @@ import 'package:hr_wazen/features/security/presentation/screens/security_screen.
 import 'package:hr_wazen/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
+import 'package:hr_wazen/features/tasks/presentation/screens/request_details_screen.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
-import 'package:hr_wazen/features/vacation_loan/presentation/screens/vacation_loan_screen.dart';
+import 'package:hr_wazen/features/vacation_loan_request/presentation/screens/vacation_loan_screen.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:injectable/injectable.dart';
 
@@ -65,6 +67,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
 
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
+
+    AutoRoute(
+      path: RoutePaths.contactUsCreateTask,
+      page: ContactUsCreateTaskRoute.page,
+    ),
   ];
 
   @override

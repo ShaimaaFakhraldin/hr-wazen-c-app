@@ -21,15 +21,16 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Scaffold(
+    return const Scaffold(
       backgroundColor: AppColors.lightPrimary,
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         name: 'Employee',
         job: 'Senior flutter developer ',
         image: '',
       ),
       body: MainBody(
-        header: const PageContainer(
+        maxHeight: AppDimens.alpha2,
+        header: PageContainer(
           verticalPadding: 0,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +51,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             ],
           ),
         ),
-        mainView: const HomeMainView(),
+        mainView: HomeMainView(),
       ),
     );
   }

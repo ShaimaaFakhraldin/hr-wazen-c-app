@@ -4,22 +4,24 @@ import 'package:hr_wazen/core/core.dart';
 
 class MainBody extends StatelessWidget {
    const MainBody({required this.header, required this.mainView,
-     this.scroll=true ,super.key});
+     this.isScrollable=true,this.maxHeight=0.5 ,super.key});
   final Widget header;
   final Widget mainView;
-  final bool scroll;
+  final bool isScrollable;
+  final double maxHeight;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
       body: SingleChildScrollView(
-        physics:scroll
+        physics:isScrollable
             ? const BouncingScrollPhysics()
             : const NeverScrollableScrollPhysics(),
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxHeight: context.screenHeight + (context.screenHeight * .5),
+            maxHeight: context.screenHeight +
+                (context.screenHeight * maxHeight),
           ),
           child: Column(
             children: [
@@ -30,11 +32,9 @@ class MainBody extends StatelessWidget {
                     topLeft: Radius.circular(AppDimens.spaceLarge),
                     topRight: Radius.circular(AppDimens.spaceLarge),
                   ),
-
                   child: Container(
                     color: Colors.white,
                     width: context.screenWidth,
-
                     child: Container(
                       decoration: BoxDecoration(
                         color: context.surface,

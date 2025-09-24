@@ -458,6 +458,24 @@ abstract class AppLocalizations {
   /// **'Create Request'**
   String get createRequest;
 
+  /// No description provided for @noPendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no pending requests.'**
+  String get noPendingRequests;
+
+  /// No description provided for @noAcceptedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no accepted requests.'**
+  String get noAcceptedRequests;
+
+  /// No description provided for @noRejectedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no rejected requests.'**
+  String get noRejectedRequests;
+
   /// No description provided for @earlyExit.
   ///
   /// In en, this message translates to:
@@ -614,6 +632,30 @@ abstract class AppLocalizations {
   /// **'No Report Details Found'**
   String get detailsFound;
 
+  /// No description provided for @contactUsCreateTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us / Create Ticket'**
+  String get contactUsCreateTicket;
+
+  /// No description provided for @followSocialMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Our Social Media'**
+  String get followSocialMedia;
+
+  /// No description provided for @sendEmailToUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us on our Official Email'**
+  String get sendEmailToUs;
+
+  /// No description provided for @wazenSystemDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.'**
+  String get wazenSystemDesc;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:
@@ -649,6 +691,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Security'**
+  String get privacySecurity;
 }
 
 class _AppLocalizationsDelegate

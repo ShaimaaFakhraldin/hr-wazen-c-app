@@ -87,7 +87,7 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
           DropdownButtonFormField<T>(
             value: _selectedItem,
             enableFeedback: false,
-            dropdownColor: AppColors.lightPrimary,
+            dropdownColor: AppColors.white,
             decoration: InputDecoration(
               fillColor: AppColors.lightPrimary.withValues(alpha: 0.2),
               // focusColor: AppColors.lightPrimary,

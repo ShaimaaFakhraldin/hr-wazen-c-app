@@ -77,6 +77,7 @@ class AppDimens {
   static const double padding20 = 20;
   static const double padding40 = 40;
   static const double padding50 = 50;
+  static const double padding100 = 100;
   static const double padding10 = 10;
   static const double alpha35 = 0.35;
   static const double alpha45 = 0.45;
@@ -95,6 +96,9 @@ class AppDimens {
   static const double alpha5 = 0.5;
   static const double alpha55 = 0.55;
   static const double alpha6 = 0.6;
+  static const double alpha8 = 0.8;
+  static const double alpha9 = 0.9;
+
 
   // Padding and Margins
   static const double paddingXS = 4.0;
@@ -111,6 +115,7 @@ class AppDimens {
   static const double radiusL = 12.0;
   static const double radiusXL = 16.0;
   static const double radiusXXL = 20.0;
+  static const double radius24 = 24.0;
   static const double radiusXXXL = 30.0;
   static const double radiusXXXXL =32.0;
 
@@ -149,6 +154,7 @@ class AppDimens {
   static const double spaceS = 4.0;
   static const double spaceM = 8.0;
   static const double spaceL = 12.0;
+  static const double space15 = 15.0;
   static const double spaceXL = 16.0;
   static const double spaceXXL = 20.0;
   static const double spaceXXXL = 24.0;

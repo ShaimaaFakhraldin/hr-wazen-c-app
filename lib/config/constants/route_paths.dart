@@ -17,4 +17,5 @@ class RoutePaths {
   static String profile = '/profile';
   static String securityScreen = '/securityScreen';
   static String contactUsScreen = '/contactUsScreen';
+  static String contactUsCreateTask = '/contact_us_create_task_route';
 }
