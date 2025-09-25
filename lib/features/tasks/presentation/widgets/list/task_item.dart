@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/constants/app_constants.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
-import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
+
+import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
-import 'package:hr_wazen/shared/avatar/avatar_model.dart';
 import 'package:hr_wazen/shared/avatar/avatar_section_widget.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
@@ -16,48 +17,59 @@ class TaskItem extends StatefulWidget {
     super.key,
     this.onStatusChanged,
   });
+
   final TaskModel task;
   final bool loading;
-  final void Function(TaskStatusEnum)? onStatusChanged;
+  final void Function(AssignedUsersModel)? onStatusChanged;
 
   @override
   State<TaskItem> createState() => _TaskItemState();
 }
 
 class _TaskItemState extends State<TaskItem> {
-  late TaskStatusEnum _currentStatus;
+  late StagesTaskModel _currentStatus;
 
   @override
   void initState() {
     super.initState();
-    _currentStatus = widget.task.status;
+    _currentStatus = widget.task.project!.stages.firstWhere((stage) {
+      return stage.id == widget.task.stageId;
+    }, orElse: () => widget.task.project!.stages.first);
   }
 
   @override
   Widget build(BuildContext context) {
     return MainCardWidget(
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppDimens.x3s),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(child: _buildDateSection('15, اغسطس 2025')),
                 Expanded(
-                  child: GenericDropdownWidget<TaskStatusEnum>(
-                    label: 'Status',
+                  flex: 2,
+                  child: DateSection(
+                    data: widget.task.startDate.toFormattedDate(
+                      AppConstants.timeDateFormatPattern,
+                    ),
+                    loading: widget.loading,
+                  ),
+                ),
+                Expanded(
+                  child: GenericDropdownWidget<StagesTaskModel>(
+                    label: context.l10n.status,
                     currentValue: _currentStatus,
-                    items: TaskStatusEnum.values,
+                    items: widget.task.project!.stages,
                     showLabel: false,
-                    hint: 'Choose a status',
-                    backgroundColor: const Color(0xFFF7B327),
+                    hint: context.l10n.chooseAStatus,
+                    backgroundColor: colorFromHex(_currentStatus.color),
                     textColorOnBackground: Colors.white,
-                    labelIcon: const Icon(Icons.flag, size: 16),
-                    itemBuilder: (TaskStatusEnum status) {
+                    labelIcon: const Icon(Icons.flag, size: AppDimens.x3s),
+                    itemBuilder: (StagesTaskModel status) {
                       return Text(
-                        status.getLocalizedTitle(context),
+                        status.name,
                         style: const TextStyle(
                           color: Color(0xFF666666),
                           fontSize: 13,
@@ -67,9 +79,9 @@ class _TaskItemState extends State<TaskItem> {
                         ),
                       );
                     },
-                    selectedItemBuilder: (TaskStatusEnum status) {
+                    selectedItemBuilder: (StagesTaskModel status) {
                       return Text(
-                        status.getLocalizedTitle(context),
+                        status.name,
                         style: const TextStyle(
                           color: Color(0xFFFFFFFF),
                           fontSize: 13,
@@ -79,21 +91,26 @@ class _TaskItemState extends State<TaskItem> {
                         ),
                       );
                     },
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      ///TODO send to backEnd
+                      setState(() {
+                        _currentStatus = value!;
+                      });
+                    },
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppDimens.x5s),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(
-                    start: 2,
-                    top: 8,
-                    end: 8,
+                    start: AppDimens.x6s,
+                    top: AppDimens.x5s,
+                    end: AppDimens.x5s,
                   ),
                   child: DirectionalSvg(
                     assetName: Assets.svg.icHighLight.path,
@@ -111,10 +128,10 @@ class _TaskItemState extends State<TaskItem> {
                 Expanded(
                   child: Container(
                     alignment: AlignmentDirectional.centerStart,
-                    child: const Text(
-                      'تصميم شاشة "تفاصيل الطلب" الموارد البشرية',
+                    child: Text(
+                      widget.task.name,
                       textAlign: TextAlign.start,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 14,
                         fontFamily: 'Bahij TheSansArabic',
@@ -127,14 +144,14 @@ class _TaskItemState extends State<TaskItem> {
               ],
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppDimens.x5s),
 
-            const Text(
-              'إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.',
+            Text(
+              widget.task.description ?? context.l10n.noDescription,
               textAlign: TextAlign.start,
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.black,
                 fontSize: 10,
                 fontFamily: 'Bahij TheSansArabic',
@@ -143,7 +160,7 @@ class _TaskItemState extends State<TaskItem> {
               ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppDimens.x5s),
 
             Row(
               children: [
@@ -155,9 +172,10 @@ class _TaskItemState extends State<TaskItem> {
                   moreAvatarColor: context.primary,
                   moreBorderColor: context.primary,
                   userBorderColor: Colors.transparent,
-                  avatars: _convertUsersToAvatars(widget.task.assignedUsers),
+                  avatars: AssignedUsersModel.convertUsersToAvatars(
+                    widget.task.assignedUsers,
+                  ),
                   onAddUser: () {},
-
                   onMoreAvatarTap: () {},
                 ),
                 const Spacer(),
@@ -165,8 +183,8 @@ class _TaskItemState extends State<TaskItem> {
                 Row(
                   children: [
                     Assets.svg.icLink.svg(
-                      width: 19,
-                      height: 19,
+                      width: AppDimens.x8s,
+                      height: AppDimens.x8s,
                       colorFilter: widget.loading
                           ? ColorFilter.mode(
                               context.shimmerColor,
@@ -174,9 +192,9 @@ class _TaskItemState extends State<TaskItem> {
                             )
                           : null,
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: AppDimens.x5s),
                     Text(
-                      '1',
+                      widget.task.attachments.length.toString(),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey[600],
@@ -185,12 +203,12 @@ class _TaskItemState extends State<TaskItem> {
                     ),
                   ],
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: AppDimens.x6s),
                 Row(
                   children: [
                     Assets.svg.icChat.svg(
-                      width: 19,
-                      height: 19,
+                      width: AppDimens.x8s,
+                      height: AppDimens.x8s,
                       colorFilter: widget.loading
                           ? ColorFilter.mode(
                               context.shimmerColor,
@@ -198,9 +216,9 @@ class _TaskItemState extends State<TaskItem> {
                             )
                           : null,
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: AppDimens.x5s),
                     Text(
-                      '5',
+                      widget.task.comments.length.toString(),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey[600],
@@ -217,50 +235,5 @@ class _TaskItemState extends State<TaskItem> {
     );
   }
 
-  /// Convert UserModel list to AvatarModel list
-  List<AvatarModel> _convertUsersToAvatars(List<AvatarModel> users) {
-    return users
-        .map(
-          (user) => AvatarModel(
-            id: user.id,
-            name: user.name,
-            imageUrl: user.imageUrl,
-            backgroundColor: user.backgroundColor,
-          ),
-        )
-        .toList();
-  }
 
-  Widget _buildDateSection(String data) {
-    return Row(
-      children: [
-        Container(
-          decoration: ShapeDecoration(
-            color: const Color(0xFFEBF6F6),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7.43),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Assets.svg.icAlert.svg(
-              width: 19,
-              height: 19,
-              colorFilter: ColorFilter.mode(
-                widget.loading ? context.shimmerColor : const Color(0xFFF7B327),
-                BlendMode.srcIn,
-              ),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            data,
-            style: context.labelMedium!.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ),
-      ],
-    );
-  }
 }
