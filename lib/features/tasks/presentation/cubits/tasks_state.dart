@@ -9,13 +9,16 @@ class TasksState with _$TasksState {
   const factory TasksState.initial() = _Initial;
   const factory TasksState.openTask() = _OpenTask;
 
-  const factory TasksState.loading() = _Loading;
+  const factory TasksState.loadingList() = _LoadingList;
   const factory TasksState.onDateSelectedChange(DateTime date) =
       _OnDateSelectedChange;
 
   const factory TasksState.emptyList() = _EmptyList;
   const factory TasksState.loadTasksList(List<TaskModel> tasks) =
       _LoadTasksList;
+
+  const factory TasksState.loadTasksDayList(List<TaskModel> tasks) =
+      _LoadTasksDayList;
 
   const factory TasksState.loadCommentsList(List<CommentModel> comments) =
       _LoadCommentsList;
