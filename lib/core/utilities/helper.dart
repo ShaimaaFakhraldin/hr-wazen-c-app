@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 String formatTimestamp(DateTime timestamp) {
   final now = DateTime.now();
   final difference = now.difference(timestamp);
@@ -36,4 +38,14 @@ String formatUpdateTimestamp(DateTime timestamp) {
   final minute = timestamp.minute.toString().padLeft(2, '0');
 
   return '$day $month $year - $hour:$minute';
+}
+
+Color colorFromHex(String hexColor) {
+  var hex = hexColor.replaceAll('#', '');
+  if (hex.length == 6) hex = 'FF$hex';
+  return Color(int.parse(hex, radix: 16));
+}
+
+String colorToHexString(Color color) {
+  return '#${color.value.toRadixString(16).substring(2).toUpperCase()}';
 }
