@@ -1,7 +1,7 @@
 part of 'tasks_screen.dart';
 
 class _TasksContent extends StatelessWidget {
-  const _TasksContent({required this.tasks, super.key});
+  const _TasksContent({required this.tasks});
 
   final List<TaskModel> tasks;
 
@@ -16,28 +16,15 @@ class _TasksContent extends StatelessWidget {
         },
         mainColor: context.primary,
         lange: context.l10n.localeName,
-        events: _getEventsMap(),
-        statusColors: TaskStatusEnum.getTaskStatusColorMap(),
-        eventDateKey: 'startTime',
-        statusModelKey: 'status',
+        events: TaskModel.getEventsMap(tasksCubit.allTasks),
+        eventDateKey: 'startDate',
+        eventsColorList: TaskModel.getStatusColorList(tasksCubit.allTasks),
       ),
       mainView: PageContainer(
         verticalPadding: 0,
 
-        child: TasksList(tasks: tasks, onTaskTap: (task) {}),
+        child: TasksList(tasks: tasksCubit.tasksDay),
       ),
     );
-  }
-
-  List<Map<String, dynamic>> _getEventsMap() {
-    final List<Map<String, dynamic>> eventsList = [];
-    for (final task in SampleData.getSampleTasks()) {
-      eventsList.add(task.toMap());
-    }
-    return eventsList;
-  }
-
-  static String _colorToHexString(Color color) {
-    return '#${color.value.toRadixString(16).substring(2).toUpperCase()}';
   }
 }
