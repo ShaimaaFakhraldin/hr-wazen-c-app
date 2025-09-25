@@ -224,17 +224,17 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   }
 
   void _addNewComment(TasksCubit tasksCubit, String content) {
-    final newComment = CommentModel(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      userId: _currentUserId,
-      userName: _currentUserName,
-      userTitle: _currentUserTitle,
-      avatarUrl: _currentUserAvatarUrl,
-      content: content,
-      timestamp: DateTime.now(),
-      replies: [],
-    );
-    tasksCubit.addNewComment(newComment);
+    // final newComment = CommentModel(
+    //   id: DateTime.now().millisecondsSinceEpoch.toString(),
+    //   userId: _currentUserId,
+    //   userName: _currentUserName,
+    //   userTitle: _currentUserTitle,
+    //   avatarUrl: _currentUserAvatarUrl,
+    //   content: content,
+    //   timestamp: DateTime.now(),
+    //   replies: [],
+    // );
+    // tasksCubit.addNewComment(newComment);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
