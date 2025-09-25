@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
@@ -23,10 +24,10 @@ class DateSection extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppDimens.x5s),
             child: Assets.svg.icAlert.svg(
-              width: 19,
-              height: 19,
+              width: AppDimens.x8s,
+              height: AppDimens.x8s,
               colorFilter: ColorFilter.mode(
                 loading ? context.shimmerColor : const Color(0xFFF7B327),
                 BlendMode.srcIn,
@@ -35,7 +36,7 @@ class DateSection extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.x5s),
           child: Text(
             data,
             style: context.labelMedium!.copyWith(fontWeight: FontWeight.w700),
