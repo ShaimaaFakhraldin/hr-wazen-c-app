@@ -18,6 +18,7 @@ class AttachmentItemWidget extends StatefulWidget {
     required this.onDownload,
     super.key,
   });
+
   final AttachmentModel attachment;
   final void Function(AttachmentModel) onDownload;
 
@@ -61,7 +62,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
       final status = DownloadTaskStatus.fromInt(data[1] as int);
       final progress = data[2] as int;
 
-      if (widget.attachment.downloadUrl.contains(id)) {
+      if (widget.attachment.filePath.contains(id)) {
         _downloadProgress.value = progress;
 
         if (status == DownloadTaskStatus.running) {
@@ -145,7 +146,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               ),
               const SizedBox(height: 8),
               Text(
-                'حجم الملف: ${attachment.fileSize} ${attachment.fileSizeUnit}',
+                'حجم الملف: ${attachment.fileSize} ${attachment.fileSize}',
                 textAlign: TextAlign.right,
                 style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
@@ -369,7 +370,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
       final externalDir = await getExternalStorageDirectory();
       if (externalDir != null) {
         await FlutterDownloader.enqueue(
-          url: attachment.downloadUrl,
+          url: attachment.filePath,
           savedDir: externalDir.path,
           fileName: attachment.fileName,
           showNotification: true,
@@ -440,7 +441,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                   children: [
                     Positioned.fill(
                       child: SvgPicture.asset(
-                        _getFileTypeColor(widget.attachment.fileType),
+                        _getFileTypeColor(widget.attachment.mimeType),
                       ),
                     ),
                     Positioned(
@@ -449,7 +450,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                       right: 0,
                       child: Center(
                         child: Text(
-                          widget.attachment.fileType,
+                          widget.attachment.mimeType,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -514,7 +515,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${widget.attachment.fileSize} ${widget.attachment.fileSizeUnit}',
+                          '${widget.attachment.fileSize} ${widget.attachment.fileSize}',
                           textAlign: TextAlign.right,
                           style: const TextStyle(
                             color: const Color(0xFF4F4F4F),
