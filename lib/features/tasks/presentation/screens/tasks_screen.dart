@@ -45,24 +45,26 @@ class _TasksView extends StatelessWidget {
 
       buildWhen: (previous, current) => current.maybeWhen(
         emptyList: () => true,
-        loading: () => true,
+        loadingList: () => true,
         loadTasksList: (list) => true,
+        loadTasksDayList: (list) => true,
         orElse: () => false,
       ),
       builder: (context, state) {
+        final model = TaskModel.mock();
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          loading: () => LoadingListView(
+          loadingList: () => LoadingListView(
             child: TaskItem(
               loading: true,
-              task: SampleData.getTasksForDate(DateTime.now())[0],
+              task: model,
             ),
           ),
           emptyList: () {
             return const _TasksContent(tasks: []);
           },
           loadTasksList: (list) => _TasksContent(tasks: list),
-
+          loadTasksDayList: (list) => _TasksContent(tasks: list),
           orElse: () {
             return const SizedBox.shrink();
           },
