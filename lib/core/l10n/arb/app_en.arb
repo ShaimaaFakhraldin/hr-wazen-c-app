@@ -22,6 +22,8 @@
   "totalOverTime":"Total overtime",
   "@@taskScreen":  "*****************************************************",
   "appTitle": "Tasks",
+  "chooseAStatus": "Choose a status",
+  "noDescription": "There is no description",
   "@appTitle": {
     "description": "The title of the application"
   },
