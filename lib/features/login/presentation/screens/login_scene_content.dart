@@ -29,10 +29,10 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
               state.maybeWhen(
                 success: (isPasswordHidden, isChecked, data) {
                   context.router.replace(const HomeRoute());
-                  _showMessage(context, l10n.loginSuccess);
+                  context.successToast(message:  l10n.loginSuccess);
                 },
                 error: (isPasswordHidden, isChecked, message) {
-                  _showMessage(context, message);
+                  context.errorToast(message: message);
                 },
                 orElse: () {},
               );
@@ -121,11 +121,11 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       const SizedBox(
                                           height: AppDimens.padding20),
                                       Center(
-                                      child: isLoading
-                                      ? const CircularProgressIndicator()
-                                      : AppButton(
+                                      child:PrimaryButton(
                                       onPressed: () =>_onLoginPressed(context),
-                                      title: l10n.loginTitle,),)
+                                      text: context.l10n.loginTitle,
+                                      isLoading: isLoading
+                                      ),)
                                     ],
                                   ),
                                 ),
@@ -141,18 +141,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
     );
   }
 
-  void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-  }
   Future<void> _onLoginPressed(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       final email = emailController.text.trim();
       final password = passwordController.text.trim();
 
       await context.read<LoginCubit>().login(
-        LoginFormEntity(username: email, password: password),
+        LoginFormModel(username: email, password: password),
       );
     }
   }
