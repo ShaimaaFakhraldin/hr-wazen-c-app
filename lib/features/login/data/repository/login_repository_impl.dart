@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
-import 'package:hr_wazen/features/login/data/models/login_entity.dart';
-import 'package:hr_wazen/features/login/data/models/login_form_entity.dart';
+import 'package:hr_wazen/features/login/data/models/login_form_model.dart';
+import 'package:hr_wazen/features/login/data/models/login_model.dart';
 import 'package:hr_wazen/features/login/data/remote/source/login_source.dart';
 import 'package:hr_wazen/features/login/data/repository/login_repository.dart';
 import 'package:injectable/injectable.dart';
@@ -13,8 +13,8 @@ class LoginRepositoryImpl implements LoginRepository{
 
 
  @override
- Future<Either<AppExceptions, LoginEntity>>
- login(LoginFormEntity loginFormEntity) async{
+ Future<Either<AppExceptions, LoginModel>>
+ login(LoginFormModel loginFormEntity) async{
    try
    {
      final response = await _loginSource.login(loginFormEntity);

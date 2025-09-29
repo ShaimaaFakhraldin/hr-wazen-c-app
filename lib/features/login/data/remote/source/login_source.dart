@@ -1,8 +1,8 @@
-import 'package:hr_wazen/features/login/data/models/login_entity.dart';
-import 'package:hr_wazen/features/login/data/models/login_form_entity.dart';
+import 'package:hr_wazen/features/login/data/models/login_form_model.dart';
+import 'package:hr_wazen/features/login/data/models/login_model.dart';
 
 abstract class LoginSource {
-  Future<LoginEntity> login(
-      LoginFormEntity loginFormEntity,
+  Future<LoginModel> login(
+      LoginFormModel loginFormEntity,
       );
 }

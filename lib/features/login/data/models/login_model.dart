@@ -1,26 +1,26 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'login_entity.freezed.dart';
+part 'login_model.freezed.dart';
 
-part 'login_entity.g.dart';
+part 'login_model.g.dart';
 
 @freezed
-class LoginEntity with _$LoginEntity {
-  const factory LoginEntity({
+class LoginModel with _$LoginModel {
+  const factory LoginModel({
     int? status,
     String? messages,
     @JsonKey(name: 'access_token') String? accessToken,
     @JsonKey(name: 'token_type') String? tokenType,
-    LoginDataEntity? data,
-  }) = _LoginEntity;
+    LoginDataModel? data,
+  }) = _LoginModel;
 
-  factory LoginEntity.fromJson(Map<String, dynamic> json) =>
-      _$LoginEntityFromJson(json);
+  factory LoginModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginModelFromJson(json);
 }
 
 @freezed
-class LoginDataEntity with _$LoginDataEntity {
-  const factory LoginDataEntity({
+class LoginDataModel with _$LoginDataModel {
+  const factory LoginDataModel({
     int? id,
     String? nameAr,
     String? nameEn,
@@ -42,8 +42,8 @@ class LoginDataEntity with _$LoginDataEntity {
     int? allowFingerprintVerification,
     int? allowChangeLocations,
     dynamic deviceIp,
-  }) = _LoginDataEntity;
+  }) = _LoginDataModel;
 
-  factory LoginDataEntity.fromJson(Map<String, dynamic> json) =>
-      _$LoginDataEntityFromJson(json);
+  factory LoginDataModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginDataModelFromJson(json);
 }

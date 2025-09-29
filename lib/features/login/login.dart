@@ -1,5 +1,5 @@
-export './data/models/login_entity.dart';
-export './data/models/login_form_entity.dart';
+export './data/models/login_form_model.dart';
+export './data/models/login_model.dart';
 export './data/remote/endPoints/login_endpoints.dart';
 export './data/remote/services/login_service.dart';
 export './data/remote/source/login_source.dart';

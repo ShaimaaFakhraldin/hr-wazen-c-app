@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:hr_wazen/core/local/local_storage.dart';
 import 'package:hr_wazen/core/local/storage_keys.dart';
-import 'package:hr_wazen/features/login/data/models/login_entity.dart';
-import 'package:hr_wazen/features/login/data/models/login_form_entity.dart';
+import 'package:hr_wazen/features/login/data/models/login_form_model.dart';
+import 'package:hr_wazen/features/login/data/models/login_model.dart';
 import 'package:hr_wazen/features/login/domain/use_cases/login_use_case.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 import 'package:injectable/injectable.dart';
@@ -21,7 +21,7 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isChecked: !state.isChecked));
   }
 
-  Future<void> login(LoginFormEntity loginForm) async {
+  Future<void> login(LoginFormModel loginForm) async {
     emit(LoginState.loading(
       isPasswordHidden: state.isPasswordHidden,
       isChecked: state.isChecked,
@@ -56,7 +56,7 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> saveToken(LoginEntity data) async {
+  Future<void> saveToken(LoginModel data) async {
     await localStorage.save(StorageKeys.token, data.accessToken);
 
   }}
