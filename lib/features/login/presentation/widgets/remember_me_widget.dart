@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 
@@ -17,7 +18,7 @@ class RememberMe extends StatelessWidget {
                 onChanged: (_) {
                   context.read<LoginCubit>().toggleRememberMe();
                 } ),
-            const Text('Remember me'),
+             Text(context.l10n.rememberMe),
           ],
         );
       },

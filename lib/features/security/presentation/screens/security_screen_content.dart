@@ -126,7 +126,7 @@ class PasswordCurrentField extends StatelessWidget {
           obscuringCharacter: '*',
           validator: (value) => Validation.validateEmpty(
             passwordCurrentController.text,
-            'password',
+            'password',context
           ),
           focusNode: passwordCurrentFocusNode,
           icon: const Icon(
@@ -178,7 +178,8 @@ class PasswordNewField extends StatelessWidget {
           controller: passwordNewController,
           obscuringCharacter: '*',
           validator: (value) =>
-              Validation.validateEmpty(passwordNewController.text, 'password'),
+              Validation.validateEmpty(passwordNewController.text, 'password'
+              ,context),
           focusNode: passwordNewFocusNode,
           icon: const Icon(
             Icons.lock,
@@ -230,7 +231,7 @@ class PasswordConfirmField extends StatelessWidget {
           obscuringCharacter: '*',
           validator: (value) => Validation.validateEmpty(
             passwordConfirmController.text,
-            'password',
+            'password',context
           ),
           focusNode: passwordConfirmFocusNode,
           icon: const Icon(

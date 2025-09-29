@@ -24,6 +24,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get password => 'كلمة المرور';
 
   @override
+  String get emailValidation => 'حقل البريد الإلكتروني مطلوب';
+
+  @override
+  String get passwordValidation => 'الحقل مطلوب';
+
+  @override
+  String get rememberMe => 'تذكرني';
+
+  @override
+  String get forgetPassword => 'نسيت كلمة المرور';
+
+  @override
+  String get enterYourPassword => 'ادخل كلمة المرور';
+
+  @override
+  String get enterYourEmail => 'ادخل البريد الإلكتروني';
+
+  @override
   String get attendance => 'الحضور';
 
   @override

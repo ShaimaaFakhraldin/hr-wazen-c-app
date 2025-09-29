@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/validation.dart';
 import 'package:hr_wazen/shared/widgets/app_textfield.dart';
 class EmailField extends StatelessWidget {
@@ -13,7 +14,7 @@ class EmailField extends StatelessWidget {
   Widget build(BuildContext context) {
     return appTextField(
       paddingIcon: 13,
-      hint: 'Enter your email',
+      hint: context.l10n.enterYourEmail,
       validator: (email) => Validation.validateEmail(value: email, context: context),
 
       floatingLabelBehavior: FloatingLabelBehavior.always,

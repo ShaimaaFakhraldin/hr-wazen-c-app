@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/validation.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
@@ -18,7 +19,7 @@ class PasswordField extends StatelessWidget {
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, state) {
         return appTextField(
-          hint: 'Enter your password',
+          hint: context.l10n.enterYourPassword,
           maxLines: 1,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           paddingIcon: AppDimens.x4s,
@@ -26,7 +27,7 @@ class PasswordField extends StatelessWidget {
           controller: controller,
           obscuringCharacter: '*',
           validator: (value) => Validation.validateEmpty(
-              controller.text, 'password'),
+              controller.text, '',context),
           focusNode: passwordFocusNode,
           endSuffix: state.isPasswordHidden
               ? const Icon(Icons.remove_red_eye_outlined, size:AppDimens.padding20)
