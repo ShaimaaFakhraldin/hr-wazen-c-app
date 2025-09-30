@@ -7,7 +7,6 @@ import 'package:hr_wazen/core/utilities/validation.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 import 'package:hr_wazen/shared/shared.dart';
-import 'package:hr_wazen/shared/widgets/app_textfield.dart';
 
 class PasswordField extends StatelessWidget {
   PasswordField({required this.controller, super.key});
