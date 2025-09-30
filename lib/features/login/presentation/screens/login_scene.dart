@@ -6,7 +6,6 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
-import 'package:hr_wazen/shared/widgets/app_button.dart';
 
 part 'login_scene_content.dart';
 

@@ -1,7 +1,5 @@
-export './data/dummy/reports_sample_data.dart';
 export './data/enums/reports_type.dart';
 export './data/models/reports_data_model.dart';
-export './data/models/reports_model.dart';
 export './data/remote/endPoints/reports_endpoints.dart';
 export './data/remote/services/reports_service.dart';
 export './data/remote/source/reports_sourse.dart';

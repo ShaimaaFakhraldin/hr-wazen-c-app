@@ -9,13 +9,12 @@ class ForgetPasswordTxt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      // alignment: AlignmentDirectional.centerEnd,
       child: GestureDetector(
         onTap: () {
         },
         child:  Text(
           context.l10n.forgetPassword,
-          style: TextStyle(
+          style: const TextStyle(
             color: AppColors.lightPrimary,
             fontSize: AppDimens.x4s,
           ),

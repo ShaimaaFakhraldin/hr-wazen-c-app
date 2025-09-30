@@ -9,9 +9,6 @@ class _LoginSceneContent extends StatefulWidget {
 
 class _LoginSceneContentState extends State<_LoginSceneContent> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  dynamic phoneValidation;
-  int counterLoginTime = 0;
-  String? language;
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   @override
@@ -100,14 +97,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       Text(
                                         context.l10n.password,
                                         style: const TextStyle(
-                                          //color: AppColors.subTitleGray,
                                             fontWeight: FontWeight.w500,
                                             fontStyle: FontStyle.normal,
                                             fontSize: 15),
                                       ),
                                       const SizedBox(height: AppDimens.x5s),
-                                      PasswordField
-                                        (controller:passwordController),
+                                      // PasswordField
+                                      //   (controller:passwordController),
                                       const SizedBox(height: AppDimens.x4s),
                                       const Row(
                                         mainAxisAlignment: MainAxisAlignment
@@ -120,6 +116,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
                                       const SizedBox(
                                           height: AppDimens.padding20),
+                                      /// Todo  create  stateless widget
                                       Center(
                                       child:PrimaryButton(
                                       onPressed: () =>_onLoginPressed(context),
@@ -140,7 +137,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
     );
   }
-
+/// Todo moved with  button
   Future<void> _onLoginPressed(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       final email = emailController.text.trim();
@@ -153,5 +150,3 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
   }
 
 }
-
-
