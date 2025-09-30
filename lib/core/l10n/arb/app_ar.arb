@@ -105,5 +105,6 @@
   "declinedRequests":"الطلبات المرفوضة",
   "requestType":"نوع الطلب",
   "@@ReportDetails":"*****************************************************",
-  "detailsFound" :"لا يوجد تقربر"
+  "detailsFound" :"لا يوجد تقربر",
+  "details":"التفاصيل"
 }

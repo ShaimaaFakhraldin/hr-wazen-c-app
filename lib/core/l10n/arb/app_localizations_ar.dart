@@ -60,7 +60,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get holidays => 'الإجازات';
 
   @override
-  String get details => 'Details';
+  String get details => 'التفاصيل';
 
   @override
   String get chooseItem => 'يرجى اختيار عنصر';
