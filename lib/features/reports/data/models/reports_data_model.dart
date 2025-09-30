@@ -1,11 +1,10 @@
 import 'dart:ffi';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hr_wazen/features/reports/data/models/report_item_interface.dart';
 
-part 'reports_data_entity.freezed.dart';
+part 'reports_data_model.freezed.dart';
 
-part 'reports_data_entity.g.dart';
+part 'reports_data_model.g.dart';
 
 @freezed
 class ReportsDataEntity with _$ReportsDataEntity {
@@ -47,6 +46,8 @@ abstract class ReportsDataDataEntity with _$ReportsDataDataEntity   {
     @JsonKey(name: 'net_salary') int? netSalary,
     @JsonKey(name: 'decisions_max_hours') int? decisionsMaxHours,
     @JsonKey(name: 'decisions_hours') double? decisionsHours,
+    @JsonKey(name: 'overtimes_hours') double? overtimesHours,
+    @JsonKey(name: 'total_overtime') double? totalOvertime,
 
 
     dynamic notes,
@@ -57,15 +58,3 @@ abstract class ReportsDataDataEntity with _$ReportsDataDataEntity   {
 
 
 }
-// extension ReportsDataDataEntityX on ReportsDataDataEntity {
-//   @override
-//   Map<String, dynamic> toMap() {
-//     return {
-//       "Year/Month": yearMonthTranslated ?? yearMonth ?? "-",
-//       "Attend & Departure": attendAndDeparture?.toString() ?? "-",
-//       "Absence Days": absenceDays?.toString() ?? "-",
-//       "Days": days?.toString() ?? "-",
-//       "Delay Hours": delayHours?.toString() ?? "-",
-//     };
-//   }
-// }

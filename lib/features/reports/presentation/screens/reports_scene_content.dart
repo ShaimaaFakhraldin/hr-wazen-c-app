@@ -119,7 +119,7 @@ class ReportsSceneContent extends StatelessWidget {
       } else if (selectedItem == l10n.finance) {
         return FinanceWidget(data: data);
       } else if (selectedItem == l10n.overTime) {
-        return FinanceWidget(data: data);
+        return OverTimeWidget(data: data);
       } else if (selectedItem == l10n.permissions) {
         return PermissionsWidget(data: data);
       } else {

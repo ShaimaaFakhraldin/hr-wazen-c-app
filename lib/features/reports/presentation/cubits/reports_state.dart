@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hr_wazen/features/reports/data/models/reports_data_entity.dart';
-import 'package:hr_wazen/features/reports/data/models/reports_model.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
 
 part 'reports_state.freezed.dart';
 

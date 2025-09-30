@@ -1,4 +1,4 @@
-import 'package:hr_wazen/features/reports/data/models/reports_data_entity.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
 
 abstract class ReportsSource {
   Future<ReportsDataEntity> getReports(
