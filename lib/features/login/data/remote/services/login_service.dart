@@ -1,7 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:hr_wazen/features/login/data/models/login_form_model.dart';
-import 'package:hr_wazen/features/login/data/models/login_model.dart';
-import 'package:hr_wazen/features/login/data/remote/endPoints/login_endpoints.dart';
+import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
