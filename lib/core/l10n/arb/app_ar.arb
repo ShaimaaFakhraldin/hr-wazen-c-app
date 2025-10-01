@@ -13,6 +13,7 @@
   "forgetPassword":"نسيت كلمة المرور",
   "enterYourPassword":"ادخل كلمة المرور",
   "enterYourEmail":"ادخل البريد الإلكتروني",
+  "unexpectedError":"خطأ غير متوقع",
    "attendance":"الحضور",
   "buttonProcessingText": "جاري التحميل...",
    "permissions":"الأذونات",

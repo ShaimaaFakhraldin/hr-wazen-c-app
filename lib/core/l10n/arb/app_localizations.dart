@@ -170,6 +170,12 @@ abstract class AppLocalizations {
   /// **'Enter your email'**
   String get enterYourEmail;
 
+  /// No description provided for @unexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error'**
+  String get unexpectedError;
+
   /// No description provided for @attendance.
   ///
   /// In en, this message translates to:

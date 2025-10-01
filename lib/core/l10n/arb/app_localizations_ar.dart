@@ -45,6 +45,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterYourEmail => 'ادخل البريد الإلكتروني';
 
   @override
+  String get unexpectedError => 'خطأ غير متوقع';
+
+  @override
   String get attendance => 'الحضور';
 
   @override

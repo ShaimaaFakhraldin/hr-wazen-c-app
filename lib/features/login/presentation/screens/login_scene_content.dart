@@ -116,13 +116,11 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
                                       const SizedBox(
                                           height: AppDimens.padding20),
-                                      /// Todo  create  stateless widget
-                                      Center(
-                                      child:PrimaryButton(
-                                      onPressed: () =>_onLoginPressed(context),
-                                      text: context.l10n.loginTitle,
-                                      isLoading: isLoading
-                                      ),)
+
+                                       LoginButtonWidget(isLoading:isLoading,
+                                          emailController:emailController,
+                                          passwordController:passwordController,
+                                          formKey:formKey)
                                     ],
                                   ),
                                 ),
@@ -137,16 +135,6 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
 
     );
   }
-/// Todo moved with  button
-  Future<void> _onLoginPressed(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {
-      final email = emailController.text.trim();
-      final password = passwordController.text.trim();
 
-      await context.read<LoginCubit>().login(
-        LoginFormModel(username: email, password: password),
-      );
-    }
-  }
 
 }

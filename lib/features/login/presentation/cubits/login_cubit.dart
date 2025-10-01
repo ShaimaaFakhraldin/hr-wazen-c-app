@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:hr_wazen/core/local/local_storage.dart';
-import 'package:hr_wazen/core/local/storage_keys.dart';
+import 'package:flutter/material.dart' show BuildContext;
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 
@@ -19,7 +19,7 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isChecked: !state.isChecked));
   }
 
-  Future<void> login(LoginFormModel loginForm) async {
+  Future<void> login(LoginFormModel loginForm,BuildContext context) async {
     emit(
       LoginState.loading(
         isPasswordHidden: state.isPasswordHidden,
@@ -34,8 +34,7 @@ class LoginCubit extends Cubit<LoginState> {
         (failure) {
           emit(
             LoginState.error(
-/// TODO send key of translation only  to use in UI to support multi languages
-              message: failure.message ?? 'Unexpected error',
+              message: failure.message ?? context.l10n.unexpectedError,
               isPasswordHidden: state.isPasswordHidden,
               isChecked: state.isChecked,
             ),

@@ -4,8 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/login.dart';
+import 'package:hr_wazen/features/login/presentation/widgets/login_button_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
-import 'package:hr_wazen/shared/buttons/primary_button.dart';
 
 part 'login_scene_content.dart';
 

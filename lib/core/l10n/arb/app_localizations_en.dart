@@ -45,6 +45,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourEmail => 'Enter your email';
 
   @override
+  String get unexpectedError => 'Unexpected error';
+
+  @override
   String get attendance => 'Attendance';
 
   @override
