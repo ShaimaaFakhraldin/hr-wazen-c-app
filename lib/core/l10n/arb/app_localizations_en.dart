@@ -24,13 +24,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'password';
 
   @override
-  String get emailValidation => 'email_field_is_required';
+  String get emailValidation => 'Email field is required';
 
   @override
-  String get passwordValidation => 'password_field_is_required';
+  String get passwordValidation => 'Password field is required';
 
   @override
   String get rememberMe => 'Remember me';
+
+  @override
+  String get buttonProcessingText => 'Processing...';
 
   @override
   String get forgetPassword => 'Forget Password';

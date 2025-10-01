@@ -131,13 +131,13 @@ abstract class AppLocalizations {
   /// No description provided for @emailValidation.
   ///
   /// In en, this message translates to:
-  /// **'email_field_is_required'**
+  /// **'Email field is required'**
   String get emailValidation;
 
   /// No description provided for @passwordValidation.
   ///
   /// In en, this message translates to:
-  /// **'password_field_is_required'**
+  /// **'Password field is required'**
   String get passwordValidation;
 
   /// No description provided for @rememberMe.
@@ -145,6 +145,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remember me'**
   String get rememberMe;
+
+  /// No description provided for @buttonProcessingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing...'**
+  String get buttonProcessingText;
 
   /// No description provided for @forgetPassword.
   ///

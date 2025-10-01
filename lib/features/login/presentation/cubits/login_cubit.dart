@@ -43,15 +43,15 @@ class LoginCubit extends Cubit<LoginState> {
             ),
           );
         },
-        (data) {
+        (success) {
           emit(
             LoginState.success(
-              data: data,
+              data: success,
               isPasswordHidden: state.isPasswordHidden,
               isChecked: state.isChecked,
             ),
           );
-          saveToken(data);
+          saveToken(success);
         },
       );
     } catch (e) {
@@ -66,6 +66,8 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   Future<void> saveToken(LoginModel data) async {
-    await localStorage.save(StorageKeys.token, data.accessToken);
+    if (state.isChecked) {
+      await localStorage.save(StorageKeys.token, data.accessToken);
+    }
   }
 }

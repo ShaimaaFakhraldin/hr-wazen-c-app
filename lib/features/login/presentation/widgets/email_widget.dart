@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/core/utilities/validation.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
 class EmailField extends StatelessWidget {

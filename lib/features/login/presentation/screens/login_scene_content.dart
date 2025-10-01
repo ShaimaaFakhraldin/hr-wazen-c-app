@@ -102,8 +102,8 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                             fontSize: 15),
                                       ),
                                       const SizedBox(height: AppDimens.x5s),
-                                      // PasswordField
-                                      //   (controller:passwordController),
+                                      PasswordField
+                                        (controller:passwordController),
                                       const SizedBox(height: AppDimens.x4s),
                                       const Row(
                                         mainAxisAlignment: MainAxisAlignment

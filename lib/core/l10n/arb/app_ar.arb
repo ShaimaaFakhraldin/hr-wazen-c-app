@@ -14,6 +14,7 @@
   "enterYourPassword":"ادخل كلمة المرور",
   "enterYourEmail":"ادخل البريد الإلكتروني",
    "attendance":"الحضور",
+  "buttonProcessingText": "جاري التحميل...",
    "permissions":"الأذونات",
    "files":"الملفات",
    "overTime":"الوقت الإضافي",
