@@ -310,8 +310,9 @@ class _SettingContentState extends State<_SettingContent> {
 
   Widget _buildLogoutCard() {
     return InkWell(
-      onTap: () {
+      onTap: () async {
         // Handle logout
+        await context.read<SettingCubit>().logout();
       },
       borderRadius: BorderRadius.circular(16),
       child: Container(
