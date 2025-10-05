@@ -13,6 +13,7 @@ class ReportsSceneContent extends StatelessWidget {
         job: 'Mobile Developer',
       ),
       body: MainBody(
+        scroll: false,
         header: Container(
           height: context.screenHeight < 750
               ? context.screenHeight * .3
@@ -59,30 +60,26 @@ class ReportsSceneContent extends StatelessWidget {
               BlocBuilder<ReportsCubit, ReportsState>(
                 builder: (context, state) {
                   return state.when(
-                    initial: () =>
-                        const Center(child: CircularProgressIndicator()),
+                    initial: () =>  Center(child: Text(l10n.chooseItem)),
                     attendanceLoaded: (data) =>
-                        _buildBottomContent(context, l10n.attendance, data),
-
+                       _buildBottomContent(context, data,false
+                        ),
                     holidaysLoaded: (data) =>
-                        _buildBottomContent(context, l10n.holidays, data),
+                      _buildBottomContent(context, data,false),
                     filesLoaded: (data) =>
-                        _buildBottomContent(context, l10n.files, data),
+                     _buildBottomContent(context, data,false),
                     financeLoaded: (data) =>
-                        _buildBottomContent(context, l10n.finance, data),
+                      _buildBottomContent(context, data,false),
                     overTimeLoaded: (data) =>
-                        _buildBottomContent(context, l10n.overTime, data),
-                    permissionsLoaded: (data) => _buildBottomContent(
-                      context,
-                      l10n.permissions,
-                      data,
-                    ),
-                    loading: () => _buildBottomContent(
-                      context,
-                      l10n.attendance,
-                      ReportsData.getReportsData(),
-                    ),
-                    error: (String message) => const Center(),
+                      _buildBottomContent(context, data,false),
+                    permissionsLoaded: (data) =>
+                      _buildBottomContent(context,data,false),
+                    loading: () =>
+                    //const Center(child: CircularProgressIndicator()),
+                     _buildBottomContent(context, const [],true
+                           ),
+                    error: (String message) =>
+                        Center(child: Text(message)),
                   );
                 },
               ),
@@ -91,26 +88,44 @@ class ReportsSceneContent extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomContent<T>(
+  Widget _buildBottomContent(
     BuildContext context,
-    String selectedItem,
-    List<T> data,
+    List<ReportsDataDataEntity>? data,
+     bool loading
   ) {
     final l10n = context.l10n;
-    if (selectedItem == l10n.attendance) {
-      return AttendanceDetailsScreen(data: data.cast<MonthAttendanceData>());
-    } else if (selectedItem == l10n.holidays) {
-      return HolidaysWidget(data: data.cast<MonthAttendanceData>());
-    } else if (selectedItem == l10n.files) {
-      return FilesWidgets(data: data.cast<MonthAttendanceData>());
-    } else if (selectedItem == l10n.finance) {
-      return FinanceWidget(data: data.cast<MonthAttendanceData>());
-    } else if (selectedItem == l10n.overTime) {
-      return OverTimeWidget(data: data.cast<MonthAttendanceData>());
-    } else if (selectedItem == l10n.permissions) {
-      return PermissionsWidget(data: data.cast<MonthAttendanceData>());
-    } else {
+    final selectedItem = context.read<ReportsCubit>().selectedItem;
+    if (loading) {
+      return LoadingReportWidget(
+        loading: true,
+        data: const [],
+        type: selectedItem ?? '',
+      );
+    }
+
+    if (selectedItem == null) {
       return Center(child: Text(l10n.chooseItem));
     }
+
+    if (data==null||data.isEmpty) {
+      return Center(child: Text(l10n.detailsFound));
+    }else{
+      if (selectedItem == l10n.attendance) {
+       return AttendanceDetailsScreen(data: data);
+      } else if (selectedItem == l10n.holidays) {
+        return HolidaysWidget(data: data);
+      } else if (selectedItem == l10n.files) {
+        return FilesWidgets(data: data);
+      } else if (selectedItem == l10n.finance) {
+        return FinanceWidget(data: data);
+      } else if (selectedItem == l10n.overTime) {
+        return OverTimeWidget(data: data);
+      } else if (selectedItem == l10n.permissions) {
+        return PermissionsWidget(data: data);
+      } else {
+        return Center(child: Text(l10n.chooseItem));
+      }
+    }
+
   }
 }

@@ -12,7 +12,7 @@ class AuthInterceptor extends Interceptor {
         await getIt<LocalStorage>().get(StorageKeys.refreshToken);
     options.headers.addAll({
       'Authorization': 'Bearer $token',
-      'RefreshToken': refreshToken,
+      //'RefreshToken': refreshToken,
     });
     handler.next(options);
   }

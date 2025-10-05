@@ -15,7 +15,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get email => 'البريد الإلكتروني';
 
   @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get loginSuccess => 'تم تسجيل الدخول بنجاح';
+
+  @override
   String get password => 'كلمة المرور';
+
+  @override
+  String get emailValidation => 'حقل البريد الإلكتروني مطلوب';
+
+  @override
+  String get passwordValidation => 'الحقل مطلوب';
+
+  @override
+  String get rememberMe => 'تذكرني';
+
+  @override
+  String get buttonProcessingText => 'جاري التحميل...';
+
+  @override
+  String get forgetPassword => 'نسيت كلمة المرور';
+
+  @override
+  String get enterYourPassword => 'ادخل كلمة المرور';
+
+  @override
+  String get enterYourEmail => 'ادخل البريد الإلكتروني';
+
+  @override
+  String get unexpectedError => 'خطأ غير متوقع';
 
   @override
   String get attendance => 'الحضور';
@@ -36,7 +66,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get holidays => 'الإجازات';
 
   @override
-  String get details => 'Details';
+  String get details => 'التفاصيل';
 
   @override
   String get chooseItem => 'يرجى اختيار عنصر';

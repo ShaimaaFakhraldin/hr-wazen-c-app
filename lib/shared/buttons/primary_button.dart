@@ -96,7 +96,7 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loadingText = this.loadingText ?? context.l10n.english;
+    final loadingText = this.loadingText ?? context.l10n.buttonProcessingText;
     return IgnorePointer(
       ignoring: isLoading,
       child: SizedBox(

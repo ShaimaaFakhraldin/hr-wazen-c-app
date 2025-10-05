@@ -15,7 +15,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email => 'Email';
 
   @override
+  String get loginTitle => 'LogIn';
+
+  @override
+  String get loginSuccess => 'Login Success';
+
+  @override
   String get password => 'password';
+
+  @override
+  String get emailValidation => 'Email field is required';
+
+  @override
+  String get passwordValidation => 'Password field is required';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get buttonProcessingText => 'Processing...';
+
+  @override
+  String get forgetPassword => 'Forget Password';
+
+  @override
+  String get enterYourPassword => 'Enter your password';
+
+  @override
+  String get enterYourEmail => 'Enter your email';
+
+  @override
+  String get unexpectedError => 'Unexpected error';
 
   @override
   String get attendance => 'Attendance';

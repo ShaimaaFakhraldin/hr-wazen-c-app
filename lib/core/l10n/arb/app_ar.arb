@@ -3,9 +3,19 @@
   "@@Login": "*****************************************************",
   "search": "search",
   "welcomMsg":"مرحبا بك في وازن",
+  "loginTitle":"تسجيل الدخول",
+  "loginSuccess":"تم تسجيل الدخول بنجاح",
   "email":"البريد الإلكتروني",
   "password":"كلمة المرور",
+  "emailValidation":"حقل البريد الإلكتروني مطلوب",
+  "passwordValidation":"الحقل مطلوب",
+  "rememberMe":"تذكرني",
+  "forgetPassword":"نسيت كلمة المرور",
+  "enterYourPassword":"ادخل كلمة المرور",
+  "enterYourEmail":"ادخل البريد الإلكتروني",
+  "unexpectedError":"خطأ غير متوقع",
    "attendance":"الحضور",
+  "buttonProcessingText": "جاري التحميل...",
    "permissions":"الأذونات",
    "files":"الملفات",
    "overTime":"الوقت الإضافي",
@@ -97,5 +107,6 @@
   "declinedRequests":"الطلبات المرفوضة",
   "requestType":"نوع الطلب",
   "@@ReportDetails":"*****************************************************",
-  "detailsFound" :"لا يوجد تقربر"
+  "detailsFound" :"لا يوجد تقربر",
+  "details":"التفاصيل"
 }

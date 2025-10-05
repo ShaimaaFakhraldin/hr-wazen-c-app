@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
 
@@ -65,7 +67,7 @@ class Validation {
     required BuildContext context,
   }) {
     if (value == null || value.trim().isEmpty) {
-      return "email_field_is_required";
+      return context.l10n.emailValidation;
     }
 
     final emailRegExp = RegExp(
@@ -73,7 +75,7 @@ class Validation {
     );
 
     if (value.trim().isNotEmpty && !emailRegExp.hasMatch(value)) {
-      return "email_field_is_required";
+      return context.l10n.emailValidation;
     }
     return null;
   }
@@ -92,9 +94,9 @@ class Validation {
     );
   }
 
-  static String? validateEmpty(String? value, String textField) {
-    if (value == null || value.trim().isEmpty) {
-      return "$textField ${"field_is_required"}";
+  static String? validateEmpty(String? value, String textField,BuildContext context) {
+    if (value == null || value.trim().isEmpty || value=='') {
+      return '$textField ${context.l10n.passwordValidation}';
     }
     return null;
   }
