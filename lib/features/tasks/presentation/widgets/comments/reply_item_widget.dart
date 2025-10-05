@@ -345,30 +345,30 @@ class ReplyItemWidget extends StatelessWidget {
   }
 
   void _editReply(String replyId, String newContent, BuildContext context) {
-    context.read<TasksCubit>().onEditReplay(replyId, newContent);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم تعديل الرد بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: AppColors.accentColor,
-      ),
-    );
+    // context.read<TasksCubit>().onEditReplay(replyId, newContent);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم تعديل الرد بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: AppColors.accentColor,
+    //   ),
+    // );
   }
 
   void _deleteReply(String replyId, BuildContext context) {
-    context.read<TasksCubit>().onDeleteReplay(replyId);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم حذف الرد بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: Color(0xFFFF6B6B),
-      ),
-    );
+    // context.read<TasksCubit>().onDeleteReplay(replyId);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم حذف الرد بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: Color(0xFFFF6B6B),
+    //   ),
+    // );
   }
 }

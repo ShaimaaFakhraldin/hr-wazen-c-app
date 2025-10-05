@@ -278,6 +278,18 @@ abstract class AppLocalizations {
   /// **'Tasks'**
   String get appTitle;
 
+  /// No description provided for @chooseAStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a status'**
+  String get chooseAStatus;
+
+  /// No description provided for @noDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no description'**
+  String get noDescription;
+
   /// Tasks label
   ///
   /// In en, this message translates to:

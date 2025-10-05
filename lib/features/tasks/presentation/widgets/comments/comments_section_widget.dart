@@ -41,7 +41,7 @@ class CommentsSectionWidget extends StatelessWidget {
                   final comment = comments[index];
                   return CommentItemWidget(
                     comment: comment,
-                    currentUserId: currentUserId,
+                    currentUserId: 0,
                   );
                 },
               ),

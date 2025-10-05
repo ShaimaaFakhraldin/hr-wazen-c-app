@@ -7,4 +7,5 @@ class AppConstants {
 
   static const String serverDateFormatPattern = 'yyyy-MM-dd';
   static const String clientDateFormatPattern = 'dd/MM/yyyy';
+  static const String timeDateFormatPattern = 'dd/MM/yyyy hh:mm:ss a';
 }

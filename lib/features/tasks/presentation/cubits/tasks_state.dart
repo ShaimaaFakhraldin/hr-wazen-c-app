@@ -7,39 +7,61 @@ part 'tasks_state.freezed.dart';
 @freezed
 class TasksState with _$TasksState {
   const factory TasksState.initial() = _Initial;
-  const factory TasksState.openTask() = _OpenTask;
 
-  const factory TasksState.loading() = _Loading;
-  const factory TasksState.onDateSelectedChange(DateTime date) =
-      _OnDateSelectedChange;
+  const factory TasksState.taskOpened() = _TaskOpened;
 
-  const factory TasksState.emptyList() = _EmptyList;
-  const factory TasksState.loadTasksList(List<TaskModel> tasks) =
-      _LoadTasksList;
+  const factory TasksState.tasksLoading() = _TasksLoading;
 
-  const factory TasksState.loadCommentsList(List<CommentModel> comments) =
-      _LoadCommentsList;
-  const factory TasksState.onAddNewComment(CommentModel comment) =
-      _OnAddNewComment;
-  const factory TasksState.onUpdateComment(CommentModel comment) =
-      _OnUpdateComment;
+  const factory TasksState.dateSelected(DateTime date) = _DateSelected;
 
-  const factory TasksState.onDeleteComment(CommentModel comment) =
-      _OnDeleteComment;
-  const factory TasksState.onDeleteReplay() = _OnDeleteReplay;
-  const factory TasksState.onEditReplay() = _OnEditReplay;
-  const factory TasksState.onReplyComment(CommentModel comment) =
-      _OnReplyComment;
-  const factory TasksState.emptyCommentsList() = _EmptyCommentsList;
+  const factory TasksState.tasksEmpty() = _TasksEmpty;
 
-  const factory TasksState.loadUpdatesList(List<UpdateModel> updates) =
-      _LadUpdatesList;
-  const factory TasksState.emptyUpdatesList() = _EmptyUpdatesList;
+  const factory TasksState.tasksLoaded(List<TaskModel> tasks) = _TasksLoaded;
 
-  const factory TasksState.loadAttachmentsList(
+  const factory TasksState.tasksDayLoaded(List<TaskModel> tasks) =
+      _TasksDayLoaded;
+
+  const factory TasksState.commentsLoaded(List<CommentModel> comments) =
+      _CommentsLoaded;
+
+  const factory TasksState.commentAdded(CommentModel comment) = _CommentAdded;
+
+  const factory TasksState.commentUpdated(CommentModel comment) =
+      _CommentUpdated;
+
+  const factory TasksState.commentDeleted(CommentModel comment) =
+      _CommentDeleted;
+
+  const factory TasksState.replyDeleted() = _ReplyDeleted;
+
+  const factory TasksState.replyEdited() = _ReplyEdited;
+
+  const factory TasksState.commentReplied(CommentModel comment) =
+      _CommentReplied;
+
+  const factory TasksState.commentsEmpty() = _CommentsEmpty;
+
+  const factory TasksState.updatesLoaded(List<UpdateModel> updates) =
+      _UpdatesLoaded;
+
+  const factory TasksState.updatesEmpty() = _UpdatesEmpty;
+
+  const factory TasksState.attachmentsLoaded(
     List<AttachmentModel> attachments,
   ) = _LoadAttachmentsList;
-  const factory TasksState.emptyAttachmentsList() = _EmptyAttachmentsList;
+
+  const factory TasksState.attachmentsEmpty() = _AattachmentsEmpty;
 
   const factory TasksState.error(AppExceptions error) = _Error;
+
+  const factory TasksState.taskStatusUpdateError(AppExceptions error) =
+      _TaskStatusUpdateError;
+
+  const factory TasksState.taskStatusUpdating() = _TaskStatusUpdating;
+
+  const factory TasksState.taskStatusUpdated(TaskModel taskModel) =
+      _TaskStatusUpdated;
+
+  const factory TasksState.selectedTaskChanged(TaskModel taskModel) =
+      _SelectedTaskChanged;
 }

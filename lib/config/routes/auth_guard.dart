@@ -32,7 +32,6 @@ class AuthGuard extends AutoRouteGuard {
 
   Future<bool> _hasValidTokens() async {
     final token = await _localStorage.get(StorageKeys.token);
-    final refreshToken = await _localStorage.get(StorageKeys.refreshToken);
-    return token != null && refreshToken != null;
+    return token != null;
   }
 }

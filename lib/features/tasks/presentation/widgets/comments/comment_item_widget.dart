@@ -21,7 +21,7 @@ class CommentItemWidget extends StatelessWidget {
   });
 
   final CommentModel comment;
-  final String currentUserId;
+  final int currentUserId;
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +53,14 @@ class CommentItemWidget extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      UserAvatarWidget(avatarUrl: comment.avatarUrl, size: 40),
+                      UserAvatarWidget(
+                          avatarUrl: comment.auther?.avatarUrl ?? "", size: 40),
                       const SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            comment.userName,
+                            comment.auther?.username ?? '',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -69,7 +70,7 @@ class CommentItemWidget extends StatelessWidget {
                             textAlign: TextAlign.right,
                           ),
                           Text(
-                            comment.userTitle,
+                            comment.comment,
                             style: TextStyle(
                               fontWeight: FontWeight.normal,
                               fontSize: 12,
@@ -82,7 +83,7 @@ class CommentItemWidget extends StatelessWidget {
                       ),
                       const Spacer(),
                       // Action Icons (Edit and Delete) - Only for current user
-                      if (comment.userId == currentUserId)
+                      if (comment.id == currentUserId)
                         Row(
                           children: [
                             Container(
@@ -167,7 +168,7 @@ class CommentItemWidget extends StatelessWidget {
                       // const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          comment.content,
+                          comment.comment,
                           textAlign: TextAlign.start,
                           style: const TextStyle(
                             color: Colors.black,
@@ -188,7 +189,8 @@ class CommentItemWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        formatTimestamp(comment.timestamp),
+                        comment.createdAt,
+                        // formatTimestamp(comment.createdAt.toFormattedDate()),
                         style: const TextStyle(
                           color: Color(0xFF636E72) /* Neutral- */,
                           fontSize: 12,
@@ -245,16 +247,16 @@ class CommentItemWidget extends StatelessWidget {
                     margin: const EdgeInsets.only(right: 16, left: 16),
                     child: Column(
                       children: [
-                        ...comment.replies.asMap().entries.map((entry) {
-                          final i = entry.key;
-                          final reply = entry.value;
-                          return ReplyItemWidget(
-                            reply: reply,
-                            isFirst: i == 0,
-                            isLast: i != comment.replies.length - 1,
-                            currentUserId: currentUserId,
-                          );
-                        }),
+                        // ...comment.replies.asMap().entries.map((entry) {
+                        //   final i = entry.key;
+                        //   final reply = entry.value;
+                        //   return ReplyItemWidget(
+                        //     reply: reply,
+                        //     isFirst: i == 0,
+                        //     isLast: i != comment.replies.length - 1,
+                        //     currentUserId: currentUserId,
+                        //   );
+                        // }),
                       ],
                     ),
                   ),
@@ -272,7 +274,7 @@ class CommentItemWidget extends StatelessWidget {
     void Function(String commentId, String newContent, BuildContext context)
     action,
   ) {
-    final editController = TextEditingController(text: comment.content);
+    final editController = TextEditingController(text: comment.comment);
 
     showDialog<void>(
       context: context,
@@ -328,7 +330,7 @@ class CommentItemWidget extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 if (editController.text.trim().isNotEmpty) {
-                  action(comment.id, editController.text.trim(), context);
+                  // action(comment.id, editController.text.trim(), context);
                 }
                 Navigator.of(context).pop();
                 // editController.dispose();
@@ -348,8 +350,7 @@ class CommentItemWidget extends StatelessWidget {
     );
   }
 
-  void _showDeleteCommentDialog(
-    String commentId,
+  void _showDeleteCommentDialog(int commentId,
     BuildContext context,
     void Function() action,
   ) {
@@ -405,31 +406,31 @@ class CommentItemWidget extends StatelessWidget {
   }
 
   void _editComment(String commentId, String newContent, BuildContext context) {
-    context.read<TasksCubit>().onUpdateComment(comment, newContent);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم تعديل التعليق بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: AppColors.accentColor,
-      ),
-    );
+    // context.read<TasksCubit>().onUpdateComment(comment, newContent);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم تعديل التعليق بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: AppColors.accentColor,
+    //   ),
+    // );
   }
 
-  void _deleteComment(String commentId, BuildContext context) {
-    context.read<TasksCubit>().onDeleteComment(comment);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم حذف التعليق بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: Color(0xFFFF6B6B),
-      ),
-    );
+  void _deleteComment(int commentId, BuildContext context) {
+    // context.read<TasksCubit>().onDeleteComment(comment);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم حذف التعليق بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: Color(0xFFFF6B6B),
+    //   ),
+    // );
   }
 
   Widget _buildReplyButton(CommentModel commentId, BuildContext context) {
@@ -527,25 +528,25 @@ class CommentItemWidget extends StatelessWidget {
     String content,
     BuildContext context,
   ) {
-    final newReply = CommentReply(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      userId: currentUserId,
-      userName: 'حسام محمد عبد العزيز',
-      userTitle: 'مصمم تجربة المستخدم',
-      avatarUrl: 'https://randomuser.me/api/portraits/men/1.jpg',
-      content: content,
-      timestamp: DateTime.now(),
-    );
-    context.read<TasksCubit>().onReplyComment(commentId, newReply);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم إضافة الرد بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: AppColors.accentColor,
-      ),
-    );
+    // final newReply = CommentReply(
+    //   id: DateTime.now().millisecondsSinceEpoch.toString(),
+    //   userId: currentUserId,
+    //   userName: 'حسام محمد عبد العزيز',
+    //   userTitle: 'مصمم تجربة المستخدم',
+    //   avatarUrl: 'https://randomuser.me/api/portraits/men/1.jpg',
+    //   content: content,
+    //   timestamp: DateTime.now(),
+    // );
+    // context.read<TasksCubit>().onReplyComment(commentId, newReply);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم إضافة الرد بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: AppColors.accentColor,
+    //   ),
+    // );
   }
 }

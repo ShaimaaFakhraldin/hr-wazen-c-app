@@ -1,0 +1,35 @@
+import 'package:hr_wazen/core/core.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
+import 'package:hr_wazen/features/tasks/tasks.dart';
+
+/// Repository interface for Tasks domain
+/// Wraps [TasksDataSource] and returns results as Either<AppExceptions, ApiResponse<T>>
+abstract class TasksRepository {
+  // ───── Tasks ─────
+  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> getTasksList(
+    bool withComments,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<TaskModel>>> updateTaskStatus(
+    TaskFormRequestModel request,
+  );
+
+  // ───── Comments ─────
+  Future<Either<AppExceptions, ApiResponse<List<CommentModel>>>>
+  getCommentsList(
+    String taskId,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<CommentModel>>> addComment(
+    AddCommentForm addCommentForm,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<CommentModel>>> updateComment(
+    AddCommentForm addCommentForm,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> deleteComment(
+    AddCommentForm addCommentForm,
+  );
+}

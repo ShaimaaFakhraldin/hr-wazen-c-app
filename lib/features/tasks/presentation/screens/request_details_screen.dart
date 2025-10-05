@@ -8,21 +8,10 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secandery_appBar.dart';
 
-const String _currentUserId = 'user_1';
-const String _currentUserName = 'حسام محمد عبد العزيز';
-const String _currentUserTitle = 'مصمم تجربة المستخدم';
-const String _currentUserAvatarUrl =
-    'https://randomuser.me/api/portraits/men/1.jpg';
-const String _taskTitle = 'مهمة';
-const String _addCommentTitle = 'إضافة تعليق';
-const String _addCommentHint = 'اكتب تعليقك هنا...';
-const String _cancelText = 'إلغاء';
-const String _sendText = 'إرسال';
-const String _commentAddedText = 'تم إضافة التعليق بنجاح';
-
-@RoutePage()
 class RequestDetailsScreen extends StatefulWidget {
-  const RequestDetailsScreen({super.key});
+  const RequestDetailsScreen({required this.taskModel, super.key});
+
+  final TaskModel taskModel;
 
   @override
   State<RequestDetailsScreen> createState() => _RequestDetailsScreenState();
@@ -35,11 +24,8 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
 
   @override
   void initState() {
-    context.read<TasksCubit>()
-      ..initializeMockComments()
-      ..initializeMockUpdates()
-      ..initializeMockAttachments();
     super.initState();
+    context.read<TasksCubit>().onSelectedTask(widget.taskModel);
     _tabController = TabController(length: 3, vsync: this);
   }
 
@@ -60,7 +46,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
           : null,
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: MainBody(
-        header: const SecondaryAppbar(title: _taskTitle, withMore: true),
+        header: const SecondaryAppbar(title: 'مهمة', withMore: true),
         mainView: _buildMainContent(tasksCubit, context),
       ),
     );
@@ -71,22 +57,49 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 20),
-        const TaskTitleSectionWidget(),
+        TaskTitleSectionWidget(
+          taskModel: widget.taskModel,
+        ),
         const SizedBox(height: 20),
-        const TaskDescriptionSectionWidget(),
+        TaskDescriptionSectionWidget(
+          taskModel: widget.taskModel,
+        ),
         const SizedBox(height: 20),
         TaskStatusSectionWidget(
-          currentStatus: TaskStatusEnum.inProgress,
-          currentPriority: TaskPriorityEnum.high,
+          taskModel: widget.taskModel,
           onStatusChanged: (TaskStatusEnum? p1) {},
           onPriorityChanged: (TaskPriorityEnum? p1) {},
         ),
         const SizedBox(height: 20),
         TaskDurationSectionWidget(
-          onEndDateSelected: (AwesomeDateTime value) {},
-          onStartDateSelected: (AwesomeDateTime value) {},
-          selectedStartDate: '1 يونيو,2026',
-          selectedEndDate: '1 أكتوبر,2026',
+          onEndDateSelected: (DateTime value) {
+            print("shaimaaa");
+            print(value.toIso8601String());
+            context.read<TasksCubit>().updateTaskStatus(
+              TaskFormRequestModel(
+                endDate: value.toString(),
+                taskId: widget.taskModel.id,
+              ),
+            );
+          },
+          onStartDateSelected: (DateTime value) {
+            context.read<TasksCubit>().updateTaskStatus(
+              TaskFormRequestModel(
+                startDate: value.toString(),
+                taskId: widget.taskModel.id,
+              ),
+            );
+          },
+          selectedStartDate: widget.taskModel.startDate.isNotEmpty
+              ? parseFlexibleDate(
+                  widget.taskModel.startDate,
+                ).toString().toFormattedDate()
+              : '',
+          selectedEndDate: widget.taskModel.endDate.isNotEmpty
+              ? parseFlexibleDate(
+                  widget.taskModel.endDate,
+                )!.toString().toFormattedDate()
+              : '',
         ),
         BlocConsumer<TasksCubit, TasksState>(
           builder: (context, state) {
@@ -96,32 +109,32 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
               commentsSection: BlocBuilder<TasksCubit, TasksState>(
                 builder: (context, state) {
                   return CommentsSectionWidget(
-                    comments: tasksCubit.comments,
-                    currentUserId: _currentUserId,
+                    comments: const [],
+                    currentUserId: 'اكتب تعليقك هنا...',
                     onUpdate: (updatedComments, status) {},
                   );
                 },
               ),
               updatesSection: BlocBuilder<TasksCubit, TasksState>(
                 buildWhen: (previous, current) => current.maybeWhen(
-                  emptyUpdatesList: () => true,
-                  loadUpdatesList: (list) => true,
+                  updatesEmpty: () => true,
+                  updatesLoaded: (list) => true,
                   orElse: () => false,
                 ),
                 builder: (context, state) {
-                  return UpdatesSectionWidget(updates: tasksCubit.updates);
+                  return const UpdatesSectionWidget(updates: []);
                 },
               ),
               attachmentsSection: BlocBuilder<TasksCubit, TasksState>(
                 buildWhen: (previous, current) => current.maybeWhen(
-                  emptyAttachmentsList: () => true,
-                  loadAttachmentsList: (list) => true,
+                  attachmentsEmpty: () => true,
+                  attachmentsLoaded: (list) => true,
                   orElse: () => false,
                 ),
                 builder: (context, state) {
                   return AttachmentsSectionWidget(
                     onDownload: (file) {},
-                    attachments: tasksCubit.attachments,
+                    attachments: const [],
                   );
                 },
               ),
@@ -156,7 +169,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
         return AlertDialog(
           backgroundColor: AppColors.cardBackground,
           title: const Text(
-            _addCommentTitle,
+            'إضافة تعليق',
             style: TextStyle(
               fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
@@ -167,7 +180,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             controller: _commentController,
             maxLines: 4,
             decoration: InputDecoration(
-              hintText: _addCommentHint,
+              hintText: 'إلغاء',
               hintStyle: const TextStyle(
                 fontFamily: 'Bahij TheSansArabic',
                 color: AppColors.secondaryText,
@@ -193,7 +206,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                 _commentController.clear();
               },
               child: const Text(
-                _cancelText,
+                'إلغاء',
                 style: TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
@@ -213,7 +226,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                 foregroundColor: Colors.white,
               ),
               child: const Text(
-                _sendText,
+                'Send',
                 style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
@@ -224,22 +237,22 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   }
 
   void _addNewComment(TasksCubit tasksCubit, String content) {
-    final newComment = CommentModel(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      userId: _currentUserId,
-      userName: _currentUserName,
-      userTitle: _currentUserTitle,
-      avatarUrl: _currentUserAvatarUrl,
-      content: content,
-      timestamp: DateTime.now(),
-      replies: [],
-    );
-    tasksCubit.addNewComment(newComment);
+    // final newComment = CommentModel(
+    //   id: DateTime.now().millisecondsSinceEpoch.toString(),
+    //   userId: _currentUserId,
+    //   userName: _currentUserName,
+    //   userTitle: _currentUserTitle,
+    //   avatarUrl: _currentUserAvatarUrl,
+    //   content: content,
+    //   timestamp: DateTime.now(),
+    //   replies: [],
+    // );
+    // tasksCubit.addNewComment(newComment);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            _commentAddedText,
+            'تم إضافة التعليق بنجاح',
             style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
           ),
           backgroundColor: AppColors.accentColor,

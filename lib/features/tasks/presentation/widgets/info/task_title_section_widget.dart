@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
+import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/section_builder_card_widget.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/task_section_header_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_description_widget.dart';
 
 class TaskTitleSectionWidget extends StatelessWidget {
-  const TaskTitleSectionWidget({super.key});
+  const TaskTitleSectionWidget({required this.taskModel, super.key});
+
+  final TaskModel taskModel;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +26,10 @@ class TaskTitleSectionWidget extends StatelessWidget {
           const SizedBox(
             height: 5,
           ),
-          const MainDescriptionWidget(
+          MainDescriptionWidget(
             child: Text(
-              'تصميم شاشة "تفاصيل الطلب" للموارد البشرية',
-              style: TextStyle(
+              taskModel.name,
+              style: const TextStyle(
                 color: Colors.black,
                 fontSize: 13,
                 fontFamily: 'Bahij TheSansArabic',

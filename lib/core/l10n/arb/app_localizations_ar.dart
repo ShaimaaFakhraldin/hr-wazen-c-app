@@ -99,6 +99,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'المهام';
 
   @override
+  String get chooseAStatus => 'اختر الحالة';
+
+  @override
+  String get noDescription => 'لا يوجد وصف';
+
+  @override
   String get tasks => 'المهام';
 
   @override
@@ -129,7 +135,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get time => 'الوقت:';
 
   @override
-  String get status => 'الحالة:';
+  String get status => 'Status';
 
   @override
   String get pending => 'معلقة';

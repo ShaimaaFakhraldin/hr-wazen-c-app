@@ -1,148 +1,127 @@
-import 'package:flutter/material.dart';
-import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
-import 'package:hr_wazen/shared/avatar/avatar_model.dart';
+import 'dart:ui';
 
-/// Enum representing the status of a task
-enum TaskStatus { pending, inProgress, done }
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
+import 'package:hr_wazen/features/tasks/data/models/assigned_users_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/attachment_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/created_by_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/project_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/stages_task_model.dart';
 
-/// Extension to get localized text for TaskStatus
-extension TaskStatusExtension on TaskStatus {
-  String getLocalizedText(BuildContext context) {
-    switch (this) {
-      case TaskStatus.pending:
-        return 'في الانتظار';
-      case TaskStatus.inProgress:
-        return 'قيد التنفيذ';
-      case TaskStatus.done:
-        return 'مكتمل';
-    }
-  }
+part 'task_model.freezed.dart';
 
-  Color getColor() {
-    switch (this) {
-      case TaskStatus.pending:
-        return const Color(0xFFFF9800);
-      case TaskStatus.inProgress:
-        return const Color(0xFF2196F3);
-      case TaskStatus.done:
-        return const Color(0xFF4CAF50);
-    }
-  }
-}
+part 'task_model.g.dart';
 
-/// Model representing a task
-class TaskModel {
-  const TaskModel({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.status,
-    required this.startTime,
-    required this.endTime,
-    required this.date,
-    this.hasAttachment = false,
-    this.canAdd = false,
-    this.assignedUsers = const [],
+@freezed
+abstract class TaskModel with _$TaskModel {
+  const factory TaskModel({
+    @JsonKey(name: 'assignedUsers')
+    @Default([])
+    List<AssignedUsersModel> assignedUsers,
+    @JsonKey(name: 'id') @Default(0) int id,
+    @JsonKey(name: 'companyId') @Default(0) int companyId,
+    @JsonKey(name: 'stageId') @Default(0) int stageId,
+    @JsonKey(name: 'stage') StagesTaskModel? stage,
+    @JsonKey(name: 'name') @Default('') String name,
+    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'startDate') @Default('') String startDate,
+    @JsonKey(name: 'endDate') @Default('') String endDate,
+    @JsonKey(name: 'priority') @Default('') String priority,
+    @JsonKey(name: 'createdBy') CreatedByModel? createdBy,
+    @JsonKey(name: 'position') @Default(0) int position,
+    @JsonKey(name: 'createdAt') @Default('') String createdAt,
+    @JsonKey(name: 'project') ProjectModel? project,
+    @JsonKey(name: 'comments') @Default([]) List<CommentModel> comments,
+    @JsonKey(name: 'attachments')
+    @Default([])
+    List<AttachmentModel> attachments,
+  }) = _TaskModel;
+
+  factory TaskModel.fromJson(Map<String, Object?> json) =>
+      _$TaskModelFromJson(json);
+
+  factory TaskModel.mock() => TaskModel.fromJson({
+    'assignedUsers': [
+      {
+        'id': '1',
+        'name': 'John Doe',
+        'imageUrl': 'https://example.com/image.jpg',
+        'backgroundColor': '#FFFFFF',
+      },
+    ],
+    'id': 101,
+    'companyId': 1,
+    'stageId': 5,
+    'stage': {
+      'id': 5,
+      'companyId': 1,
+      'category': 'Development',
+      'name': 'In Progress',
+      'description': 'Task is being worked on',
+      'isDefault': 0,
+      'position': 2,
+      'color': '#00FF00',
+      'percentage': 50,
+      'collapsed': false,
+    },
+    'name': 'Mock Task',
+    'startDate': '2025-04-01',
+    'endDate': '2025-04-10',
+    'priority': 'High',
+    'createdBy': {
+      'id': 10,
+      'username': 'creator',
+      'email': 'creator@example.com',
+    },
+    'position': 1,
+    'createdAt': '2025-04-01T10:00:00',
+    'project': {
+      'id': 20,
+      'companyId': 1,
+      'name': 'Mock Project',
+      'private': false,
+      'stages': [
+        {
+          'id': 5,
+          'companyId': 1,
+          'category': 'Development',
+          'name': 'In Progress',
+          'description': 'Task is being worked on',
+          'isDefault': 0,
+          'position': 2,
+          'color': '#00FF00',
+          'percentage': 50,
+          'collapsed': false,
+        },
+      ],
+    },
   });
-  final String id;
-  final String title;
-  final String description;
-  final TaskStatusEnum status;
-  final DateTime startTime;
-  final DateTime endTime;
-  final DateTime date;
-  final bool hasAttachment;
-  final bool canAdd;
-  final List<AvatarModel> assignedUsers;
 
-  /// Create a copy of this task with updated fields
-  TaskModel copyWith({
-    String? id,
-    String? title,
-    String? description,
-    TaskStatusEnum? status,
-    DateTime? startTime,
-    DateTime? endTime,
-    DateTime? date,
-    bool? hasAttachment,
-    bool? canAdd,
-    List<AvatarModel>? assignedUsers,
-  }) {
-    return TaskModel(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      description: description ?? this.description,
-      status: status ?? this.status,
-      startTime: startTime ?? this.startTime,
-      endTime: endTime ?? this.endTime,
-      canAdd: canAdd ?? this.canAdd,
-      date: date ?? this.date,
-      hasAttachment: hasAttachment ?? this.hasAttachment,
-      assignedUsers: assignedUsers ?? this.assignedUsers,
-    );
+  static List<Map<String, dynamic>> getEventsMap(List<TaskModel> tasks) {
+    final eventsList = <Map<String, dynamic>>[];
+    for (final task in tasks) {
+      eventsList.add(task.toJson());
+    }
+    return eventsList;
   }
 
-  /// Get formatted time range string
-  String getTimeRange() {
-    final startHour = startTime.hour.toString().padLeft(2, '0');
-    final startMinute = startTime.minute.toString().padLeft(2, '0');
-    final endHour = endTime.hour.toString().padLeft(2, '0');
-    final endMinute = endTime.minute.toString().padLeft(2, '0');
+  static List<Color> getStatusColorList(List<TaskModel> tasks) {
+    var colors = <Color>[];
 
-    return '$startHour:$startMinute - $endHour:$endMinute';
-  }
-
-  /// Get formatted time range
-  String get timeRange {
-    final startTimeFormatted = _formatTime(startTime);
-    final endTimeFormatted = _formatTime(endTime);
-    return '$startTimeFormatted - $endTimeFormatted';
-  }
-
-  /// Format time to AM/PM format
-  String _formatTime(DateTime time) {
-    final hour = time.hour;
-    final minute = time.minute;
-    final period = hour >= 12 ? 'PM' : 'AM';
-    final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
-    final displayMinute = minute.toString().padLeft(2, '0');
-    return '$displayHour:$displayMinute $period';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is TaskModel &&
-        other.id == id &&
-        other.title == title &&
-        other.description == description &&
-        other.status == status &&
-        other.startTime == startTime &&
-        other.endTime == endTime &&
-        other.date == date &&
-        other.hasAttachment == hasAttachment;
-  }
-
-  @override
-  String toString() {
-    return 'TaskModel(id: $id, title: $title, status: $status, date: $date)';
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'title': title,
-      'description': description,
-      'status': status.toString(),
-      // Convert enum to string
-      'startTime': startTime.toIso8601String(),
-      // Convert DateTime to ISO 8601 string
-      'endTime': endTime.toIso8601String(),
-      'date': date.toIso8601String(),
-      'hasAttachment': hasAttachment,
-      'canAdd': canAdd,
-      'assignedUsers': assignedUsers.map((e) => e.toMap()).toList(),
-      // Assuming AvatarModel also has a toMap method
-    };
+    if (tasks.isNotEmpty) {
+      tasks.first.project?.stages.forEach((stage) {
+        colors.add(colorFromHex(stage.color));
+      });
+    } else {
+      colors = const [
+        Color(0xFFE65100),
+        Color(0xFF3D54AD),
+        Color(0xFF1B5E20),
+        Color(0xFFB71C1C),
+        Color(0xFFCCCCCC),
+      ];
+    }
+    return colors;
   }
 }

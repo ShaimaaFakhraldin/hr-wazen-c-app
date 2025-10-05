@@ -99,6 +99,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Tasks';
 
   @override
+  String get chooseAStatus => 'Choose a status';
+
+  @override
+  String get noDescription => 'There is no description';
+
+  @override
   String get tasks => 'Tasks';
 
   @override

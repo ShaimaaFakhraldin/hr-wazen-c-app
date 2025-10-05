@@ -5,9 +5,11 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/shared/widgets/custom_open_container.dart';
 
 class TasksList extends StatelessWidget {
-  const TasksList({required this.tasks, super.key, this.onTaskTap});
+  const TasksList({
+    required this.tasks,
+    super.key,
+  });
   final List<TaskModel> tasks;
-  final void Function(TaskModel)? onTaskTap;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,9 @@ class TasksList extends StatelessWidget {
           ),
           openChild: BlocProvider<TasksCubit>.value(
             value: tasksCubit,
-            child: const RequestDetailsScreen(),
+            child: RequestDetailsScreen(
+              taskModel: task,
+            ),
           ),
         );
       },

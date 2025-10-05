@@ -32,7 +32,7 @@ class HomeMainView extends StatelessWidget {
             height: AppDimens.spaceSmall10,
           ),
           TaskItem(
-            task: SampleData.getTasksForDate(DateTime.now())[0],
+            task: TaskModel.mock(),
           ),
           const SizedBox(
             height: AppDimens.spaceSmall20,

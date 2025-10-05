@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -30,13 +31,23 @@ class DateSelectorWidget extends StatefulWidget {
     required this.mainColor,
     required this.lange,
     required this.events,
-    required this.statusColors,
     required this.eventDateKey,
-    required this.statusModelKey,
+    this.statusColors,
+    this.statusModelKey,
     this.showHeader = true,
     this.isSingleMonth = false,
+    this.eventsColorList,
     super.key,
-  });
+  }) : assert(
+         (eventsColorList == null &&
+                 statusColors != null &&
+                 statusModelKey != null) ||
+             (eventsColorList != null &&
+                 statusColors == null &&
+                 statusModelKey == null),
+         'Either eventsColorList must be provided, or statusColors and '
+         'statusModelKey must be provided, but not both.',
+       );
 
   final DateTime selectedDate;
   final bool showHeader;
@@ -44,9 +55,11 @@ class DateSelectorWidget extends StatefulWidget {
   final Color mainColor;
   final bool isSingleMonth;
   final List<Map<String, dynamic>> events;
-  final Map<String, String> statusColors;
+  final List<Color>? eventsColorList;
+
+  final Map<String, String>? statusColors;
   final String eventDateKey;
-  final String statusModelKey;
+  final String? statusModelKey;
   final void Function(DateTime selectedDay, DateTime focusedDay) onDateSelected;
 
   @override
@@ -95,45 +108,45 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
     return _eventsMap[DateTime(day.year, day.month, day.day)]?.toList() ?? [];
   }
 
-  static Color _colorFromHex(String hexColor) {
-    var hex = hexColor.replaceAll('#', '');
-    if (hex.length == 6) hex = 'FF$hex';
-    return Color(int.parse(hex, radix: 16));
-  }
 
 
   List<Color> _extractStatusColors(List<Map<String, dynamic>> events) {
-    final statusColors = <Color>{};
-    for (final task in events) {
-      final status = task[widget.statusModelKey]?.toString();
-      widget.statusColors.forEach((key, color) {
-        if (key.contains(status ?? '')) {
-          statusColors.add(_colorFromHex(color));
-        }
-      });
+    if (widget.eventsColorList != null) {
+      return widget.eventsColorList!;
+    } else {
+      final statusColors = <Color>{};
+      for (final task in events) {
+        final status = task[widget.statusModelKey]?.toString();
+        widget.statusColors?.forEach((key, color) {
+          if (key.contains(status ?? '')) {
+            statusColors.add(colorFromHex(color));
+          }
+        });
+      }
+      return statusColors.toList();
     }
-    return statusColors.take(3).toList();
   }
 
-  Widget _buildEventsMarker(
-    List<Map<String, dynamic>> events, {
+  Widget _buildEventsMarker(List<Map<String, dynamic>> events, {
     bool isSelected = false,
     bool isOutside = false,
   }) {
-    final colors = _extractStatusColors(events);
+    final colors = widget.eventsColorList != null
+        ? widget.eventsColorList!.take(3).toList()
+        : _extractStatusColors(events).take(3).toList();
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: colors
           .map(
             (color) => Container(
-              width: 4,
-              height: 4,
+              width: 5,
+              height: 5,
               margin: const EdgeInsets.symmetric(horizontal: 1),
               decoration: BoxDecoration(
                 color: isSelected
                     ? color
-                    : (isOutside ? color.withValues(alpha: 0.5) : color),
+                    : (isOutside ? color.withOpacity(0.5) : color),
                 shape: BoxShape.circle,
               ),
             ),
@@ -474,31 +487,6 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
               ),
             ),
             const SizedBox(height: 10),
-            if (!widget.isSingleMonth)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildNavButton(Icons.chevron_left, () {
-                      setState(() {
-                        _focusedDay = DateTime(
-                          _focusedDay.year,
-                          _focusedDay.month - 1,
-                        );
-                      });
-                    }),
-                    _buildNavButton(Icons.chevron_right, () {
-                      setState(() {
-                        _focusedDay = DateTime(
-                          _focusedDay.year,
-                          _focusedDay.month + 1,
-                        );
-                      });
-                    }),
-                  ],
-                ),
-              ),
           ],
         ),
       ),
