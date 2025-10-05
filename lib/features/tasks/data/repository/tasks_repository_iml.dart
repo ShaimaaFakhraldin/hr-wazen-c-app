@@ -1,24 +1,87 @@
-import 'package:fpdart/fpdart.dart';
-import 'package:hr_wazen/core/data/models/api_response.dart';
-import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
-import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:injectable/injectable.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/tasks.dart';
 
 @Injectable(as: TasksRepository)
-class TasksRepositoryIml implements TasksRepository {
-  const TasksRepositoryIml(this._dataSource);
+class TasksRepositoryImpl implements TasksRepository {
+  const TasksRepositoryImpl(this._dataSource);
 
   final TasksDataSource _dataSource;
 
+  // ───── Tasks ─────
   @override
-  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>>
-  getTasksList() async {
+  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> getTasksList(
+    bool withComments,
+  ) async {
     try {
-      final response = await _dataSource.getTasksList();
+      final response = await _dataSource.getTasksList(withComments);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
-      return Left(exception);
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<TaskModel>>> updateTaskStatus(
+    TaskFormRequestModel request,
+  ) async {
+    try {
+      final response = await _dataSource.updateTaskStatus(request);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  // ───── Comments ─────
+  @override
+  Future<Either<AppExceptions, ApiResponse<List<CommentModel>>>>
+  getCommentsList(
+    String taskId,
+  ) async {
+    try {
+      final response = await _dataSource.getCommentsList(taskId);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<CommentModel>>> addComment(
+    AddCommentForm addCommentForm,
+  ) async {
+    try {
+      final response = await _dataSource.addComment(addCommentForm);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<CommentModel>>> updateComment(
+    AddCommentForm addCommentForm,
+  ) async {
+    try {
+      final response = await _dataSource.updateComment(addCommentForm);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> deleteComment(
+    AddCommentForm addCommentForm,
+  ) async {
+    try {
+      final response = await _dataSource.deleteComment(addCommentForm);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
     }
   }
 }

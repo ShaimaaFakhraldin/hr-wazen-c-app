@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_constants.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -10,7 +11,7 @@ import 'package:hr_wazen/shared/project/directional_svg.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 
-class TaskItem extends StatefulWidget {
+class TaskItem extends StatelessWidget {
   const TaskItem({
     required this.task,
     this.loading = false,
@@ -22,23 +23,11 @@ class TaskItem extends StatefulWidget {
   final bool loading;
   final void Function(AssignedUsersModel)? onStatusChanged;
 
-  @override
-  State<TaskItem> createState() => _TaskItemState();
-}
-
-class _TaskItemState extends State<TaskItem> {
-  late StagesTaskModel _currentStatus;
-
-  @override
-  void initState() {
-    super.initState();
-    _currentStatus = widget.task.project!.stages.firstWhere((stage) {
-      return stage.id == widget.task.stageId;
-    }, orElse: () => widget.task.project!.stages.first);
-  }
 
   @override
   Widget build(BuildContext context) {
+    print("shaimaaaaaaa");
+    print(task.comments.length);
     return MainCardWidget(
       child: InkWell(
         borderRadius: BorderRadius.circular(AppDimens.x3s),
@@ -51,20 +40,20 @@ class _TaskItemState extends State<TaskItem> {
                 Expanded(
                   flex: 2,
                   child: DateSection(
-                    data: widget.task.startDate.toFormattedDate(
+                    data: task.startDate.toFormattedDate(
                       AppConstants.timeDateFormatPattern,
                     ),
-                    loading: widget.loading,
+                    loading: loading,
                   ),
                 ),
                 Expanded(
                   child: GenericDropdownWidget<StagesTaskModel>(
                     label: context.l10n.status,
-                    currentValue: _currentStatus,
-                    items: widget.task.project!.stages,
+                    currentValue: task.stage,
+                    items: task.project!.stages,
                     showLabel: false,
                     hint: context.l10n.chooseAStatus,
-                    backgroundColor: colorFromHex(_currentStatus.color),
+                    backgroundColor: colorFromHex(task.stage!.color),
                     textColorOnBackground: Colors.white,
                     labelIcon: const Icon(Icons.flag, size: AppDimens.x3s),
                     itemBuilder: (StagesTaskModel status) {
@@ -92,10 +81,12 @@ class _TaskItemState extends State<TaskItem> {
                       );
                     },
                     onChanged: (value) {
-                      ///TODO send to backEnd
-                      setState(() {
-                        _currentStatus = value!;
-                      });
+                      context.read<TasksCubit>().updateTaskStatus(
+                        TaskFormRequestModel(
+                          stageId: value!.id,
+                          taskId: task.id,
+                        ),
+                      );
                     },
                   ),
                 ),
@@ -115,7 +106,7 @@ class _TaskItemState extends State<TaskItem> {
                   child: DirectionalSvg(
                     assetName: Assets.svg.icHighLight.path,
                     size: 19,
-                    colorFilter: widget.loading
+                    colorFilter: loading
                         ? ColorFilter.mode(
                             context.shimmerColor,
                             BlendMode.srcIn,
@@ -129,7 +120,7 @@ class _TaskItemState extends State<TaskItem> {
                   child: Container(
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      widget.task.name,
+                      task.name,
                       textAlign: TextAlign.start,
                       style: const TextStyle(
                         color: Colors.black,
@@ -147,7 +138,7 @@ class _TaskItemState extends State<TaskItem> {
             const SizedBox(height: AppDimens.x5s),
 
             Text(
-              widget.task.description ?? context.l10n.noDescription,
+              task.description ?? context.l10n.noDescription,
               textAlign: TextAlign.start,
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
@@ -172,8 +163,8 @@ class _TaskItemState extends State<TaskItem> {
                   moreAvatarColor: context.primary,
                   moreBorderColor: context.primary,
                   userBorderColor: Colors.transparent,
-                  avatars: AssignedUsersModel.convertUsersToAvatars(
-                    widget.task.assignedUsers,
+                  avatars: CommentModel.convertUsersToAvatars(
+                    task.comments,
                   ),
                   onAddUser: () {},
                   onMoreAvatarTap: () {},
@@ -185,7 +176,7 @@ class _TaskItemState extends State<TaskItem> {
                     Assets.svg.icLink.svg(
                       width: AppDimens.x8s,
                       height: AppDimens.x8s,
-                      colorFilter: widget.loading
+                      colorFilter: loading
                           ? ColorFilter.mode(
                               context.shimmerColor,
                               BlendMode.srcIn,
@@ -194,7 +185,7 @@ class _TaskItemState extends State<TaskItem> {
                     ),
                     const SizedBox(width: AppDimens.x5s),
                     Text(
-                      widget.task.attachments.length.toString(),
+                      task.attachments.length.toString(),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey[600],
@@ -209,7 +200,7 @@ class _TaskItemState extends State<TaskItem> {
                     Assets.svg.icChat.svg(
                       width: AppDimens.x8s,
                       height: AppDimens.x8s,
-                      colorFilter: widget.loading
+                      colorFilter: loading
                           ? ColorFilter.mode(
                               context.shimmerColor,
                               BlendMode.srcIn,
@@ -218,7 +209,7 @@ class _TaskItemState extends State<TaskItem> {
                     ),
                     const SizedBox(width: AppDimens.x5s),
                     Text(
-                      widget.task.comments.length.toString(),
+                      task.comments.length.toString(),
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey[600],
@@ -234,6 +225,4 @@ class _TaskItemState extends State<TaskItem> {
       ),
     );
   }
-
-
 }

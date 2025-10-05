@@ -1,5 +1,6 @@
 import 'package:awesome_datetime_picker/awesome_datetime_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/section_builder_card_widget.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/task_section_header_widget.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/duration/date_field_widget.dart';
@@ -17,8 +18,8 @@ class TaskDurationSectionWidget extends StatefulWidget {
 
   final String selectedStartDate;
   final String selectedEndDate;
-  final ValueChanged<AwesomeDateTime>? onStartDateSelected;
-  final ValueChanged<AwesomeDateTime>? onEndDateSelected;
+  final ValueChanged<DateTime>? onStartDateSelected;
+  final ValueChanged<DateTime>? onEndDateSelected;
 
   @override
   State<TaskDurationSectionWidget> createState() =>
@@ -61,10 +62,12 @@ class _TaskDurationSectionWidgetState extends State<TaskDurationSectionWidget> {
                     onTap: () => _pickDate(
                       context,
                       (date) {
+                        final da = convertAwesomeDateTime(date);
                         setState(() {
-                          selectedStartDate = _formatDate(date);
+                          selectedStartDate = da.toString().toFormattedDate();
                         });
-                        widget.onStartDateSelected?.call(date);
+                        print(_formatDate(date));
+                        widget.onStartDateSelected?.call(da);
                       },
                     ),
                   ),
@@ -77,10 +80,11 @@ class _TaskDurationSectionWidgetState extends State<TaskDurationSectionWidget> {
                     onTap: () => _pickDate(
                       context,
                       (date) {
+                        final da = convertAwesomeDateTime(date);
                         setState(() {
-                          selectedEndDate = _formatDate(date);
+                          selectedEndDate = da.toString().toFormattedDate();
                         });
-                        widget.onEndDateSelected?.call(date);
+                        widget.onEndDateSelected?.call(da);
                       },
                     ),
                   ),
@@ -104,6 +108,22 @@ class _TaskDurationSectionWidgetState extends State<TaskDurationSectionWidget> {
           onSelected(awesomeDateTime);
         },
       ),
+    );
+  }
+
+  DateTime convertAwesomeDateTime(AwesomeDateTime awesome) {
+    final year = awesome.date.year;
+    final month = awesome.date.month;
+    final day = awesome.date.day;
+    final hour = awesome.time.hour;
+    final minute = awesome.time.minute;
+
+    return DateTime(
+      year,
+      month,
+      day,
+      hour,
+      minute,
     );
   }
 

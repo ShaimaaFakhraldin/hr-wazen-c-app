@@ -4,6 +4,7 @@ export 'package:hr_wazen/core/utilities/helper.dart';
 export './data/models/assigned_users_model.dart';
 export './data/models/attachment_model.dart';
 export './data/models/comment_model.dart';
+export './data/models/task_form_request_model.dart';
 export './data/models/comment_reply.dart';
 export './data/models/created_by_model.dart';
 export './data/models/project_model.dart';

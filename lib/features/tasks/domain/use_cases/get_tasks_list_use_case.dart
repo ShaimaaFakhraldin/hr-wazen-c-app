@@ -5,12 +5,16 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
-class TaskGetStationeryRequestListUseCase {
-  TaskGetStationeryRequestListUseCase(this._repository);
+class GetTasksListUseCase {
+  GetTasksListUseCase(this._repository);
 
   final TasksRepository _repository;
 
-  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> execute() {
-    return _repository.getTasksList();
+  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> execute(
+    bool withComments,
+  ) {
+    return _repository.getTasksList(
+      withComments,
+    );
   }
 }

@@ -406,31 +406,31 @@ class CommentItemWidget extends StatelessWidget {
   }
 
   void _editComment(String commentId, String newContent, BuildContext context) {
-    context.read<TasksCubit>().onUpdateComment(comment, newContent);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم تعديل التعليق بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: AppColors.accentColor,
-      ),
-    );
+    // context.read<TasksCubit>().onUpdateComment(comment, newContent);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم تعديل التعليق بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: AppColors.accentColor,
+    //   ),
+    // );
   }
 
   void _deleteComment(int commentId, BuildContext context) {
-    context.read<TasksCubit>().onDeleteComment(comment);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'تم حذف التعليق بنجاح',
-          style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-        ),
-        backgroundColor: Color(0xFFFF6B6B),
-      ),
-    );
+    // context.read<TasksCubit>().onDeleteComment(comment);
+    //
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   const SnackBar(
+    //     content: Text(
+    //       'تم حذف التعليق بنجاح',
+    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+    //     ),
+    //     backgroundColor: Color(0xFFFF6B6B),
+    //   ),
+    // );
   }
 
   Widget _buildReplyButton(CommentModel commentId, BuildContext context) {

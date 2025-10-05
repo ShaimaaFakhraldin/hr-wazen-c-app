@@ -1,4 +1,5 @@
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
 
@@ -9,7 +10,38 @@ class TasksSourceImp implements TasksDataSource {
   final TasksApiService _tasksApiService;
 
   @override
-  Future<ApiResponse<List<TaskModel>>> getTasksList() {
-    return _tasksApiService.getTasksList();
+  Future<ApiResponse<List<TaskModel>>> getTasksList(
+    bool withComments,
+  ) {
+    return _tasksApiService.getTasksList(withComments);
+  }
+
+  @override
+  Future<ApiResponse<TaskModel>> updateTaskStatus(
+    TaskFormRequestModel request,
+  ) {
+    return _tasksApiService.updateTaskStatus(request);
+  }
+
+  @override
+  Future<ApiResponse<CommentModel>> addComment(AddCommentForm addCommentForm) {
+    return _tasksApiService.addComment(addCommentForm);
+  }
+
+  @override
+  Future<ApiResponse<dynamic>> deleteComment(AddCommentForm addCommentForm) {
+    return _tasksApiService.deleteComment(addCommentForm);
+  }
+
+  @override
+  Future<ApiResponse<List<CommentModel>>> getCommentsList(String taskId) {
+    return _tasksApiService.getCommentsList(taskId);
+  }
+
+  @override
+  Future<ApiResponse<CommentModel>> updateComment(
+    AddCommentForm addCommentForm,
+  ) {
+    return _tasksApiService.updateComment(addCommentForm);
   }
 }

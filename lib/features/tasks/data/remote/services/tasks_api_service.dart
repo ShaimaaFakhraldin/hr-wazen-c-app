@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -12,6 +13,33 @@ abstract class TasksApiService {
   @factoryMethod
   factory TasksApiService(Dio dio) = _TasksApiService;
 
-  @GET(TasksEndpoints.getTasks)
-  Future<ApiResponse<List<TaskModel>>> getTasksList();
+  @GET(TasksEndpoints.list)
+  Future<ApiResponse<List<TaskModel>>> getTasksList(
+    @Query('with_comments') bool withComments,
+  );
+
+  @POST(TasksEndpoints.updateStatus)
+  Future<ApiResponse<TaskModel>> updateTaskStatus(
+    @Body() TaskFormRequestModel request,
+  );
+
+  @POST(TasksEndpoints.commentsList)
+  Future<ApiResponse<List<CommentModel>>> getCommentsList(
+    @Query('task_id') String taskId,
+  );
+
+  @POST(TasksEndpoints.addComment)
+  Future<ApiResponse<CommentModel>> addComment(
+    @Body() AddCommentForm addCommentForm,
+  );
+
+  @POST(TasksEndpoints.updateComment)
+  Future<ApiResponse<CommentModel>> updateComment(
+    @Body() AddCommentForm addCommentForm,
+  );
+
+  @POST(TasksEndpoints.deleteComment)
+  Future<ApiResponse<dynamic>> deleteComment(
+    @Body() AddCommentForm addCommentForm,
+  );
 }

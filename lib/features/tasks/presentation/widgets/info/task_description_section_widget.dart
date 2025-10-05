@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/section_builder_card_widget.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/builder/task_section_header_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/scrollable_text_view.dart';
 
 class TaskDescriptionSectionWidget extends StatelessWidget {
-  const TaskDescriptionSectionWidget({super.key});
+  const TaskDescriptionSectionWidget({required this.taskModel, super.key});
+
+  final TaskModel taskModel;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +51,7 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
               height: 1.60,
             ),
             text:
-                '''إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.
-تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.
-إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب،
-تشمل: نوع الطلب،
-إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء
-تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.''',
+            taskModel.description ?? ''
           ),
         ],
       ),

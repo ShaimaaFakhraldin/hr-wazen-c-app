@@ -35,7 +35,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: RoutePaths.splash, page: SplashRoute.page, initial: true),
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
     AutoRoute(path: RoutePaths.language, page: LanguageRoute.page),
-    AutoRoute(path: RoutePaths.requestDetails, page: RequestDetailsRoute.page),
     AutoRoute(
       path: RoutePaths.reportDetails,
       page: AttendanceReportDetailsRoute.page,

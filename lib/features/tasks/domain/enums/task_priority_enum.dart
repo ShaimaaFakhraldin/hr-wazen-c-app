@@ -3,12 +3,13 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 
+// low,normal,medium,high,critical
 enum TaskPriorityEnum {
   low(value: 'low'),
+  normal(value: 'normal'),
   medium(value: 'medium'),
   high(value: 'high'),
-  urgent(value: 'urgent'),
-  other(value: 'other');
+  critical(value: 'critical');
 
   const TaskPriorityEnum({required this.value});
 
@@ -18,7 +19,7 @@ enum TaskPriorityEnum {
     final value = values.firstWhereOrNull((e) {
       return e.value == priority?.toLowerCase();
     });
-    return value ?? other;
+    return value ?? low;
   }
 
   String getLocalizedTitle(BuildContext context) {
@@ -29,10 +30,10 @@ enum TaskPriorityEnum {
         return 'Medium';
       case high:
         return 'High';
-      case urgent:
-        return 'Urgent';
-      case other:
-        return 'Other';
+      case critical:
+        return 'Critical';
+      case normal:
+        return 'Normal';
     }
   }
 }

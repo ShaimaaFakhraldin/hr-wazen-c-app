@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:hr_wazen/features/tasks/data/models/created_by_model.dart';
+import 'package:hr_wazen/shared/avatar/avatar_model.dart';
 
 part 'comment_model.freezed.dart';
 
@@ -21,6 +23,20 @@ abstract class CommentModel with _$CommentModel {
 
   factory CommentModel.fromJson(Map<String, Object?> json) =>
       _$CommentModelFromJson(json);
+
+  static List<AvatarModel> convertUsersToAvatars(
+    List<CommentModel> users,
+  ) {
+    return users
+        .map(
+          (user) => AvatarModel(
+            id: '${user.auther?.id}',
+            name: user.auther?.username ?? 'Wazen',
+            imageUrl: user.auther?.avatarUrl,
+          ),
+        )
+        .toList();
+  }
 }
 
 @freezed

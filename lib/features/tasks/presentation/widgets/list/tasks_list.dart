@@ -33,7 +33,9 @@ class TasksList extends StatelessWidget {
           ),
           openChild: BlocProvider<TasksCubit>.value(
             value: tasksCubit,
-            child: const RequestDetailsScreen(),
+            child: RequestDetailsScreen(
+              taskModel: task,
+            ),
           ),
         );
       },
