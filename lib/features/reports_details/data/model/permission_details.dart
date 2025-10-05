@@ -1,0 +1,56 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'permission_details.freezed.dart';
+
+part 'permission_details.g.dart';
+
+@freezed
+class PermissionDetails with _$PermissionDetails {
+  const factory PermissionDetails({
+    int? status,
+    @Default([]) List<PermissionDetailsData> data,
+  }) = _PermissionDetails;
+
+  factory PermissionDetails.fromJson(Map<String, dynamic> json) =>
+      _$PermissionDetailsFromJson(json);
+}
+
+@freezed
+class PermissionDetailsData with _$PermissionDetailsData {
+  const factory PermissionDetailsData({
+    int? id,
+    String? name,
+    @JsonKey(name: 'employee_no') int? employeeNo,
+    @JsonKey(name: 'company_id') int? companyId,
+    @JsonKey(name: 'company_no') int? companyNo,
+    int? type,
+    @JsonKey(name: 'type_name') String? typeName,
+    @JsonKey(name: 'transaction_date') String? transactionDate,
+    @JsonKey(name: 'transaction_type') int? transactionType,
+    @JsonKey(name: 'start_date') String? startDate,
+    @JsonKey(name: 'end_date') dynamic endDate,
+    @JsonKey(name: 'start_time') String? startTime,
+    @JsonKey(name: 'end_time') String? endTime,
+    @JsonKey(name: 'note_ar') String? noteAr,
+    @JsonKey(name: 'username_implement') dynamic usernameImplement,
+    @JsonKey(name: 'request_progress') int? requestProgress,
+    @JsonKey(name: 'request_progress_name') String? requestProgressName,
+    @JsonKey(name: 'replied_date') dynamic repliedDate,
+    @JsonKey(name: 'replied_time') dynamic repliedTime,
+    @JsonKey(name: 'created_at') String? createdAt,
+  }) = _PermissionDetailsData;
+
+  factory PermissionDetailsData.dummy() {
+    return const PermissionDetailsData(
+      id: 0,
+      name: '',
+      typeName: '',
+      startTime: '',
+      endTime: '',
+      noteAr: '',
+      transactionDate: '',
+    );
+  }
+  factory PermissionDetailsData.fromJson(Map<String, dynamic> json) =>
+      _$PermissionDetailsDataFromJson(json);
+}

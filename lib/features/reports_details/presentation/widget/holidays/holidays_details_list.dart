@@ -3,79 +3,83 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
-import 'package:hr_wazen/features/reports_details/presentation/cubit/attendence_report_details_cubit.dart';
-import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
+import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_report_details_state.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/holidays/empty_holidays_report_view.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/holidays/holidays_details_card.dart';
-import 'package:hr_wazen/shared/report_details/report_details_model.dart';
 import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:intl/intl.dart';
 
 class HolidaysDetailsList extends StatelessWidget {
   const HolidaysDetailsList({required this.reportModel, super.key});
-  final List<ReportDetailsModel> reportModel;
+  final List<HolidayDetailsData> reportModel;
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<AttendenceReportDetailsCubit>().state;
-    final isLoading = state.maybeWhen(
-      loading: () => true,
-      orElse: () => false,
-    );
+    return BlocBuilder<HolidayReportDetailsCubit, HolidayReportDetailsState>(
+      builder: (context, state) {
+        final cubit = context.watch<HolidayReportDetailsCubit>();
+        final isLoading = state.maybeWhen(
+          loading: () => true,
+          orElse: () => false,
+        );
 
-    final selectedDate = context
-        .watch<AttendenceReportDetailsCubit>()
-        .selectedDate;
-    final currentLanguage = context.read<LanguageCubit>().appLanguage;
+        final selectedDate = cubit.selectedDate;
+        final currentLanguage = context.read<LanguageCubit>().appLanguage;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 20),
-        Center(
-          child: Text(
-            DateFormat(
-              ' d MMMM yyyy ',
-              currentLanguage.toString(),
-            ).format(selectedDate),
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-              fontSize: AppDimens.fontM,
-            ),
-          ),
-        ),
-        // const SizedBox(height: 16),
-        Expanded(
-          child: isLoading
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppDimens.paddingL,
-                  ),
-                  child: LoadingListView(
-                    child: HolidaysDetailsCard(
-                      loading: true,
-                      detailsModel: DetailsData.getReportDetailsForDate(
-                        DateTime.now(),
-                      )[0],
-                    ),
-                  ),
-                )
-              : reportModel.isEmpty
-              ? const EmptyHolidaysReportView()
-              : ListView.builder(
-                  padding: const EdgeInsets.all(AppDimens.paddingL),
-                  itemCount: reportModel.length,
-                  itemBuilder: (context, index) {
-                    final detail = reportModel[index];
-                    return HolidaysDetailsCard(
-                      detailsModel: detail,
-                      loading: isLoading,
-                    );
-                  },
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20),
+            Center(
+              child: Text(
+                DateFormat(' d MMMM yyyy ', currentLanguage.toString())
+                    .format(selectedDate),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black,
+                  fontSize: AppDimens.fontM,
                 ),
-        ),
-      ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppDimens.paddingL),
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    if (isLoading)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8.0),
+                        child: HolidaysDetailsCard(
+                          loading: true,
+                          detailsModel: HolidayDetailsData(
+                            typeName: '',
+                           noteAr: '',
+                          ),
+                        ),
+                      )
+                    else if (reportModel.isEmpty)
+                      const EmptyHolidaysReportView()
+                    else
+                      ...reportModel.map((detail) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: HolidaysDetailsCard(
+                          detailsModel: detail,
+                          loading: isLoading,
+                        ),
+                      )),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
+

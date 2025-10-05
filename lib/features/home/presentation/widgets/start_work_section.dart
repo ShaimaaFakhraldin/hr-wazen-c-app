@@ -1,8 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/home/home.dart';
+import 'package:hr_wazen/features/home/presentation/cubits/set_attendence_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class StartWorkSection extends StatelessWidget {
@@ -22,7 +24,20 @@ class StartWorkSection extends StatelessWidget {
 
               title: context.l10n.startWork,
               image: Assets.images.signInCircle.path,
-              onTap: () {},
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) {
+                    return BlocProvider(
+                      create: (_) => getIt<SetAttendenceCubit>()
+                        ..getCurrentLocation()
+                        ,
+                      child: const BottomSheetWithMapScreen(),
+                    );
+                  },
+                );
+              },
             ),
           ),
           const SizedBox(
