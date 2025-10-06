@@ -64,7 +64,7 @@ class TasksCubit extends Cubit<TasksState> {
 
   /// Load tasks for the selected date
   Future<void> loadTasksForSelectedDate(bool withLoading) async {
-    final response = await getTasksListUseCase.execute(true);
+    final response = await getTasksListUseCase.execute(true, true);
     await response.fold(
       (failure) {
         emit(TasksState.error(failure));

@@ -5,6 +5,7 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 abstract class TasksDataSource {
   Future<ApiResponse<List<TaskModel>>> getTasksList(
     bool withComments,
+    bool withFiles,
   );
 
   Future<ApiResponse<TaskModel>> updateTaskStatus(

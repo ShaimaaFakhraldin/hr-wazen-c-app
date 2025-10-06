@@ -9,6 +9,7 @@ abstract class TasksRepository {
   // ───── Tasks ─────
   Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> getTasksList(
     bool withComments,
+    bool withFiles,
   );
 
   Future<Either<AppExceptions, ApiResponse<TaskModel>>> updateTaskStatus(

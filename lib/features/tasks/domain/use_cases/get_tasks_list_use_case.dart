@@ -12,9 +12,11 @@ class GetTasksListUseCase {
 
   Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> execute(
     bool withComments,
+    bool withFiles,
   ) {
     return _repository.getTasksList(
       withComments,
+      withFiles,
     );
   }
 }

@@ -1,8 +1,8 @@
-import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
-import 'package:injectable/injectable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:injectable/injectable.dart';
 
 @Injectable(as: TasksRepository)
 class TasksRepositoryImpl implements TasksRepository {
@@ -14,9 +14,10 @@ class TasksRepositoryImpl implements TasksRepository {
   @override
   Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> getTasksList(
     bool withComments,
+    bool withFiles,
   ) async {
     try {
-      final response = await _dataSource.getTasksList(withComments);
+      final response = await _dataSource.getTasksList(withComments, withFiles);
       return Right(response);
     } catch (e) {
       return Left(AppExceptions.getDioException(e));

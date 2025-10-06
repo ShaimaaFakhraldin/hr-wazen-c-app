@@ -12,8 +12,9 @@ class TasksSourceImp implements TasksDataSource {
   @override
   Future<ApiResponse<List<TaskModel>>> getTasksList(
     bool withComments,
+    bool withFiles,
   ) {
-    return _tasksApiService.getTasksList(withComments);
+    return _tasksApiService.getTasksList(withComments, withFiles);
   }
 
   @override

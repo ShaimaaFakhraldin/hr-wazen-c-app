@@ -39,14 +39,10 @@ class SplashCubit extends Cubit<SplashState> {
     final isViewOnboarding =
         viewOnboarding != null && viewOnboarding.isNotEmpty;
     final isLogged = await localStorage.get(StorageKeys.isLogged);
-    final currentLanguage = await localStorage.get(StorageKeys.currentLanguage);
-    final hasLanguage = currentLanguage != null && currentLanguage.isNotEmpty;
     final isLogged0 = isLogged != null;
     if (!isViewOnboarding) {
       await localStorage.save(StorageKeys.viewOnboarding, 'viewOnboarding');
       return RoutePaths.onBoardingRoute;
-    } else if (!hasLanguage) {
-      return RoutePaths.language;
     } else if (!isLogged0) {
       return RoutePaths.loginRoute;
     } else {

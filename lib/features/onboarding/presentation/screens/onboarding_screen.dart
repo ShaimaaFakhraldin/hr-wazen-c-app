@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/onboarding/presentation/cubit/onboarding_cubit
 import 'package:hr_wazen/features/onboarding/presentation/cubit/onboarding_state.dart';
 import 'package:hr_wazen/features/onboarding/presentation/widgets/boarding_content_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:lottie/lottie.dart';
 
 part 'onboarding_screen_content.dart';
 
@@ -18,7 +19,7 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<OnboardingCubit>(),
+      create: (_) => getIt<OnboardingCubit>()..loadPages(context),
       child: const _OnBoardingSceneContent(),
     );
   }

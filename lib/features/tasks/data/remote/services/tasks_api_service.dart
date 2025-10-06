@@ -16,6 +16,7 @@ abstract class TasksApiService {
   @GET(TasksEndpoints.list)
   Future<ApiResponse<List<TaskModel>>> getTasksList(
     @Query('with_comments') bool withComments,
+    @Query('with_files') bool withFiles,
   );
 
   @POST(TasksEndpoints.updateStatus)
