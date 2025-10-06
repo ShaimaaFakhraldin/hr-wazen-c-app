@@ -183,4 +183,11 @@ class AppColors {
     blurRadius: 4,
     offset: Offset(0, 2),
   );
+  static const eventColors= [
+    Color(0xFFE65100),
+    Color(0xFF3D54AD),
+    Color(0xFF1B5E20),
+    Color(0xFFB71C1C),
+    Color(0xFFCCCCCC),
+  ];
 }

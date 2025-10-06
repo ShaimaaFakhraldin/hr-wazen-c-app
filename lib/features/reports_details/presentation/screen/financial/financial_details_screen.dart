@@ -1,8 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/eventbus/report_details_event.dart';
+import 'package:hr_wazen/features/reports/data/enums/reports_type.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/financial_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/finance/financial_details_card.dart';
@@ -24,7 +27,7 @@ class FinancialDetailsScreen extends StatelessWidget {
     print('MONTHHHH:$newMonth');
     return BlocProvider<FinancialReportDetailsCubit>(
       create: (context) =>
-      getIt<FinancialReportDetailsCubit>()..fetchReportDetails(4,newMonth.toString(),withLoading: true),
+      getIt<FinancialReportDetailsCubit>()..fetchReportDetails(ReportType.finance.value,newMonth.toString(),withLoading: true),
       child: const Scaffold(body: _FinancialDetailsScreenContent()),
     );
   }

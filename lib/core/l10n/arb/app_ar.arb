@@ -115,5 +115,20 @@
       "nationality" :"الجنسية",
       "nationalId" :"رقم الهوية",
       "camera" :"الكاميرا",
-      "gallery" :"المعرض"
+      "gallery" :"المعرض",
+       "@@FinanceReportDetails":"*****************************************************",
+       "monthJanuary": "يناير",
+      "monthFebruary": "فبراير",
+      "monthMarch": "مارس",
+      "monthApril": "إبريل",
+      "monthMay": "مايو",
+      "monthJune": "يونيو",
+      "monthJuly": "يوليو",
+      "monthAugust": "أغسطس",
+      "monthSeptember": "سبتمبر",
+      "monthOctober": "أكتوبر",
+      "monthNovember": "نوفمبر",
+      "monthDecember": "ديسمبر"
+
+
 }

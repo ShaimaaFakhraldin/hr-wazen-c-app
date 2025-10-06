@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/config/constants/app_colors.dart';
 
 part 'over_time_details.freezed.dart';
 
@@ -35,27 +36,8 @@ class OverTimeDetailsData with _$OverTimeDetailsData {
     }
     return eventsList;
   }
-  static List<Color> getStatusColorList(List<OverTimeDetailsData> permissionModel) {
-    var colors = <Color>[];
-
-    if (permissionModel.isNotEmpty) {
-      colors = const [
-        Color(0xFFE65100),
-        Color(0xFF3D54AD),
-        Color(0xFF1B5E20),
-        Color(0xFFB71C1C),
-        Color(0xFFCCCCCC),
-      ];
-    } else {
-      colors = const [
-        Color(0xFFE65100),
-        Color(0xFF3D54AD),
-        Color(0xFF1B5E20),
-        Color(0xFFB71C1C),
-        Color(0xFFCCCCCC),
-      ];
-    }
-    return colors;
+  static List<Color> getStatusColorList() {
+    return AppColors.eventColors;
   }
 }
 

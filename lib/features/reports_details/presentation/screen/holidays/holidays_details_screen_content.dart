@@ -23,7 +23,7 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
           mainColor: context.primary,
           lange: context.l10n.localeName,
           events: HolidayDetailsData.getEventsMap(cubit.allReports),
-          eventsColorList: HolidayDetailsData.getStatusColorList(cubit.allReports),
+          eventsColorList: HolidayDetailsData.getStatusColorList(),
           eventDateKey: 'vacation_start_date',
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));

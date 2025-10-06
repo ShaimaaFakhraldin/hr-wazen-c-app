@@ -27,7 +27,7 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
             lange: context.l10n.localeName,
             events: PermissionDetailsData.getEventsMap(tasksCubit.allReports),
             eventDateKey: 'transaction_date',
-            eventsColorList: PermissionDetailsData.getStatusColorList(tasksCubit.allReports),
+            eventsColorList: PermissionDetailsData.getStatusColorList(),
         ),
         mainView: PermissionDetailsList(reportModel: reportDetails,),
       ),
