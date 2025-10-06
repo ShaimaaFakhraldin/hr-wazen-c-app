@@ -186,4 +186,14 @@
   "validationMsg5":"The presence of a special symbol: such as !@#%^&*()_+.",
   "validationMsg6":"Password match"
 
+  "requestType":"Request Type",
+   "@@ReportDetails":"*****************************************************",
+    "detailsFound" :"No Report Details Found",
+     "@@ProfileData":"*****************************************************",
+      "profile" :"Personal Info",
+       "phone" :"Phone",
+        "nationality" :"Nationality",
+           "nationalId" :"National Id",
+           "camera" :"Camera",
+             "gallery" :"Gallery"
 }

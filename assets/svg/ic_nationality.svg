@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Country">
+  <title>Country (generic globe white scale)</title>
+  <!-- White background -->
+  <rect width="64" height="64" fill="#ffffff"/>
+  <!-- Globe -->
+  <circle cx="32" cy="32" r="28" fill="#f9f9f9" stroke="#bbb" stroke-width="3"/>
+  <!-- Latitude / longitude lines -->
+  <path d="M32 4a28 28 0 0 1 0 56M4 32h56M32 4c6 0 12 8 12 28s-6 28-12 28-12-8-12-28 6-28 12-28z"
+        fill="none" stroke="#aaa" stroke-width="3"/>
+</svg>

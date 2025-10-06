@@ -112,6 +112,7 @@ class AppDimens {
   static const double radiusXL = 16.0;
   static const double radiusXXL = 20.0;
   static const double radiusXXXL = 30.0;
+  static const double radiusXXXXL =32.0;
 
   // Elevation
   static const double elevationS = 1.0;

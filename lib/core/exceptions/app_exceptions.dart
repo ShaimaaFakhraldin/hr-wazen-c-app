@@ -66,7 +66,7 @@ class AppExceptions implements Exception {
               networkExceptions = NetworkException.businessError(
                 message,
                 errorObject?['category'] as String? ?? '',
-              );
+              )..message = message;
             default:
               final messageObject =
                   error.response?.data as Map<String, dynamic>?;
