@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
-import 'package:hr_wazen/features/reports/presentation/widgets/flies_list_widget.dart';
+import 'package:hr_wazen/features/reports/reports.dart';
 import 'package:hr_wazen/shared/widgets/custom_calender_header_widgets.dart';
 
 class FilesWidgets extends StatelessWidget {
@@ -15,9 +14,17 @@ class FilesWidgets extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ExpandableCalendarHeaderWidget(
-          title: 'files',
-          backgroundColor: AppColors.lightPrimary,
+        // const ExpandableCalendarHeaderWidget(
+        //   title: 'files',
+        //   backgroundColor: AppColors.lightPrimary,
+        // ),
+        const SizedBox(height: AppDimens.fontSize18),
+        const Text(
+         'Files',
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: AppDimens.fontSize18),
         SizedBox(

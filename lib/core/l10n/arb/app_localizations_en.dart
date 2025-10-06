@@ -309,6 +309,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailsFound => 'No Report Details Found';
 
   @override
+  String get enterCurrentPassword => 'Enter your current password';
+
+  @override
+  String get enterNewPassword => 'Enter your new password';
+
+  @override
+  String get enterConfirmPassword => 'Confirm your new password';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get validationMsg1 => 'Length: 8 characters or more.';
+
+  @override
+  String get validationMsg2 => 'At least one capital letter (A–Z).';
+
+  @override
+  String get validationMsg3 => 'At least one lowercase English letter (a–z).';
+
+  @override
+  String get validationMsg4 => 'Number presence: At least one number (0–9).';
+
+  @override
+  String get validationMsg5 =>
+      'The presence of a special symbol: such as !@#%^&*()_+.';
+
+  @override
+  String get validationMsg6 => 'Password match';
   String get profile => 'Personal Info';
 
   @override

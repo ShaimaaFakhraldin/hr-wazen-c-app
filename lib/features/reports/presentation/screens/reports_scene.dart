@@ -2,8 +2,6 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
-import 'package:hr_wazen/features/reports/presentation/widgets/loading_widget.dart';
 import 'package:hr_wazen/features/reports/reports.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';

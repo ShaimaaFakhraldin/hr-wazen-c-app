@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/reports/reports.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
+import 'package:injectable/injectable.dart';
+
 
 class FilesListWidget extends StatelessWidget {
   const FilesListWidget({super.key, required this.docModel});
-  final List<dynamic> docModel;
+  final List<ReportsDataDataEntity> docModel;
 
   @override
   Widget build(BuildContext context) {
@@ -14,8 +17,9 @@ class FilesListWidget extends StatelessWidget {
       physics: const BouncingScrollPhysics(),
       separatorBuilder: (context, index) =>
           const SizedBox(height: AppDimens.spaceSmall10),
-      itemCount: 9,
+      itemCount: docModel.length,
       itemBuilder: (context, index) {
+        final data = docModel[index];
         return InkWell(
           onTap: () {},
           child: MainCardWidget(
@@ -30,50 +34,50 @@ class FilesListWidget extends StatelessWidget {
                       child: Stack(
                         children: [
                           Positioned.fill(
-                            child: SvgPicture.asset(
-                              Assets.svg.icAttachmentPdf.path,
-                            ),
+                            child:data.path == ''
+                            ?SvgPicture.asset(Assets.svg.icAttachmentPdf.path,)
+                            :Image.network(data.path ??''),
                           ),
-                          const Positioned(
-                            bottom: 3,
-                            left: 0,
-                            right: 0,
-                            child: Center(
-                              child: Text(
-                                'PDF',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                  fontFamily: 'Bahij TheSansArabic',
-                                ),
-                              ),
-                            ),
-                          ),
+                          // Positioned(
+                          //   bottom: 3,
+                          //   left: 0,
+                          //   right: 0,
+                          //   child: Center(
+                          //     child: Text(
+                          //       '${data.attachableType}',
+                          //       style: const TextStyle(
+                          //         fontSize: 12,
+                          //         fontWeight: FontWeight.w600,
+                          //         color: Colors.white,
+                          //         fontFamily: 'Bahij TheSansArabic',
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 5),
-                    const Expanded(
+                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'شهادة حضور دورة الوظيفة و الموظف',
-                            style: TextStyle(
-                              color: const Color(0xFF333333),
+                            '${data.attachableType}',
+                            style: const TextStyle(
+                              color: Color(0xFF333333),
                               fontSize: 14,
                               fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Text(
-                            'هذه الصورة تنص علي اثبات حضورك لدورة الموظف و الوظيفة',
-                            style: TextStyle(
-                              color: const Color(0xFF656565),
+                            '${data.description}',
+                             style: const TextStyle(
+                              color: Color(0xFF656565),
                               fontSize: 12,
                               fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
@@ -86,9 +90,9 @@ class FilesListWidget extends StatelessWidget {
                 ),
                 Container(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: const Text(
-                    '34 MB',
-                    style: TextStyle(
+                  child:  Text(
+                    '${data.sizeInMb}',
+                    style: const TextStyle(
                       color: Color(0xFF4F4F4F),
                       fontSize: 12,
                       fontFamily: 'Bahij TheSansArabic',
