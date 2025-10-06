@@ -3,14 +3,27 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/eventbus/report_details_event.dart';
+import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/over_time_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/widget/over_time/over_time_details_list.dart';
+import 'package:hr_wazen/shared/project/main_body.dart';
+import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 part 'over_time_details_screen_content.dart';
 
 @RoutePage()
 class OverTimeDetailsScreen extends StatelessWidget {
-  const OverTimeDetailsScreen({super.key});
+  const OverTimeDetailsScreen({super.key, this.month});
+  final String?  month;
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final queryParams = context.routeData.queryParams;
+    final newMonth = queryParams.get('month');
+    return BlocProvider<OverTimeReportDetailsCubit>(
+      create: (context) =>
+      getIt<OverTimeReportDetailsCubit>()..fetchReportDetails(5,newMonth.toString(),withLoading: true),
+      child: const Scaffold(body: _OverTimeDetailsScreenContent()),
+    );
   }
 }
