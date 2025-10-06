@@ -3,19 +3,19 @@ import 'package:hr_wazen/features/reports_details/data/model/permission_details.
 part 'permission_report_details_state.freezed.dart';
 
 @freezed
-class AttendenceReportDetailsState with _$AttendenceReportDetailsState {
-  const factory AttendenceReportDetailsState.initial() = _Initial;
-  const factory AttendenceReportDetailsState.onDateSelected(DateTime date) =
+class PermissionReportDetailsState with _$PermissionReportDetailsState {
+  const factory PermissionReportDetailsState.initial() = _Initial;
+  const factory PermissionReportDetailsState.onDateSelected(DateTime date) =
       _OnDateSelected;
-  const factory AttendenceReportDetailsState.loading() = _Loading;
-  const factory AttendenceReportDetailsState.onDateSelectedChange(
+  const factory PermissionReportDetailsState.loading() = _Loading;
+  const factory PermissionReportDetailsState.onDateSelectedChange(
     DateTime date,
   ) = _OnDateSelectedChange;
 
-  const factory AttendenceReportDetailsState.emptyList() = _EmptyList;
-  const factory AttendenceReportDetailsState.loadReportDetailsList(
+  const factory PermissionReportDetailsState.emptyList() = _EmptyList;
+  const factory PermissionReportDetailsState.loadReportDetailsList(
       List<PermissionDetailsData> permissionDetails,
       DateTime selectedDate,
   ) = _LoadReportDetailsList;
-  const factory AttendenceReportDetailsState.error(String? message) = _Error;
+  const factory PermissionReportDetailsState.error(String? message) = _Error;
 }

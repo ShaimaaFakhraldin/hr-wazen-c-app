@@ -9,14 +9,15 @@ class _ProfileDataScreenContent extends StatefulWidget {
   const _ProfileDataScreenContent({super.key});
 
   @override
-  State<_ProfileDataScreenContent> createState() => _ProfileDataScreenContentState();
+  State<_ProfileDataScreenContent> createState() =>
+      _ProfileDataScreenContentState();
 }
 
 class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
   late TextEditingController phoneController = TextEditingController();
- late TextEditingController emailController = TextEditingController();
- late TextEditingController nationalityController = TextEditingController();
- late TextEditingController nationalIdController = TextEditingController();
+  late TextEditingController emailController = TextEditingController();
+  late TextEditingController nationalityController = TextEditingController();
+  late TextEditingController nationalIdController = TextEditingController();
   @override
   void initState() {
     super.initState();
@@ -25,6 +26,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
     nationalityController = TextEditingController();
     nationalIdController = TextEditingController();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,11 +36,9 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
         mainView: mainView(context),
       ),
     );
-
   }
 
   Widget mainView(BuildContext context) {
-
     return BlocConsumer<ProfileDataCubit, ProfileDataState>(
       listener: (context, state) {
         state.maybeWhen(
@@ -89,13 +89,12 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
           orElse: () => false,
         );
         final isImageUpdate = state.maybeWhen(
-          imageUpdateLoading: ()=> true,
+          imageUpdateLoading: () => true,
           orElse: () => false,
         );
 
         return PageContainer(
-          child:
-          Skeletonizer(
+          child: Skeletonizer(
             enabled: isLoading,
             effect: ShimmerEffect(
               baseColor: Colors.grey.shade300,
@@ -132,9 +131,9 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                       child: Column(
                         children: [
                           ProfileAvatar(
-                            avatarUrl:profile?.data?.image,
+                            avatarUrl: profile?.data?.image,
                             localAvatarPath: cubit.localAvatarPath,
-                            isLoading:isImageUpdate ,
+                            isLoading: isImageUpdate,
                           ),
 
                           const SizedBox(height: AppDimens.spaceXL),
@@ -162,7 +161,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                 label: context.l10n.email,
                                 hint: profile?.data?.email ?? '',
                                 controller: emailController,
-                                icon: Assets.svg.icMail.path,
+                                icon:Assets.svg.icMail.path,
                                 readOnly: true,
                               ),
                               const SizedBox(height: AppDimens.spaceXXL),
@@ -178,7 +177,8 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                 label: context.l10n.nationality,
                                 hint: profile?.data?.countryNameEn ?? '',
                                 controller: nationalityController,
-                                icon: Assets.svg.icNationality.path,
+                                icon:
+                                  Assets.svg.icNationality.path,
                                 readOnly: true,
                               ),
                               const SizedBox(height: AppDimens.spaceXXL),
@@ -203,6 +203,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
       },
     );
   }
+
   @override
   void dispose() {
     phoneController.dispose();
@@ -212,4 +213,3 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
     super.dispose();
   }
 }
-

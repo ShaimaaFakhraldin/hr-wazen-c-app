@@ -30,6 +30,9 @@ class HolidayReportDetailsCubit extends Cubit<HolidayReportDetailsState> {
       emit(const HolidayReportDetailsState.loading());
     }
     try {
+      DateTime newDate = DateFormat('yyyy-MM').parse(date);
+
+      selectedDate=newDate;
       final result = await getHolidayReportDetailsUseCase.execute(
         reportId,
         date,
@@ -50,31 +53,25 @@ class HolidayReportDetailsCubit extends Cubit<HolidayReportDetailsState> {
 
   Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
     selectedDate = date;
-    final formattedDate = DateFormat('yyyy-MM').format(selectedDate);
-    // If loading is requested, fetch from API
-    if (withLoading) {
-      await fetchReportDetails(
-        3, // replace with your actual reportId
-        formattedDate,
-        withLoading: true,
-      );
-      return;
-    }
     _emitFilteredData(date);
   }
 
   void _emitFilteredData(DateTime date) {
-    final currentDate = date.toIso8601String().split('T').first;
-    final filtered = allReports
-        .where((r) => r.transactionDate == currentDate)
-        .toList();
+    final filtered = allReports.where((r) {
+      try {
+        final reportDate = DateTime.parse(r.vacationStartDate.toString());
+        return reportDate.year == date.year &&
+            reportDate.month == date.month &&
+            reportDate.day == date.day;
+      } catch (_) {
+        return false;
+      }
+    }).toList();
 
-    if (filtered.isEmpty) {
-      emit(HolidayReportDetailsState.loadReportDetailsList([], date));
-    } else {
-      emit(HolidayReportDetailsState.loadReportDetailsList(filtered, date));
-    }
+    emit(HolidayReportDetailsState.loadReportDetailsList(filtered, date));
   }
+
+
 
   @override
   Future<void> close() {

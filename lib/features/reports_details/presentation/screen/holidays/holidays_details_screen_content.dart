@@ -4,6 +4,7 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
   const _HolidaysDetailsScreenContent({super.key});
   @override
   Widget build(BuildContext context) {
+    final cubit = context.watch<HolidayReportDetailsCubit>();
     final state = context.watch<HolidayReportDetailsCubit>().state;
     final selectedDate = context
         .watch<HolidayReportDetailsCubit>()
@@ -21,10 +22,9 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
           selectedDate: selectedDate,
           mainColor: context.primary,
           lange: context.l10n.localeName,
-          events: const [],
-          statusColors: TaskStatusEnum.getTaskStatusColorMap(),
-          statusModelKey: 'status',
-          eventDateKey: 'startTime',
+          events: HolidayDetailsData.getEventsMap(cubit.allReports),
+          eventsColorList: HolidayDetailsData.getStatusColorList(cubit.allReports),
+          eventDateKey: 'vacation_start_date',
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },

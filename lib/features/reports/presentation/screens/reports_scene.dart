@@ -5,6 +5,8 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/loading_widget.dart';
 import 'package:hr_wazen/features/reports/reports.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/page_container.dart';

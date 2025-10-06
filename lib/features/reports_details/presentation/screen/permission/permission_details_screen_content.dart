@@ -5,9 +5,10 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<AttendenceReportDetailsCubit>().state;
+    final tasksCubit = context.read<PermissionReportDetailsCubit>();
+    final state = context.watch<PermissionReportDetailsCubit>().state;
     final selectedDate = context
-        .watch<AttendenceReportDetailsCubit>()
+        .watch<PermissionReportDetailsCubit>()
         .selectedDate;
     // Extract date and list from state
     final List<PermissionDetailsData> reportDetails = state.maybeWhen(
@@ -22,7 +23,11 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
           selectedDate: selectedDate,
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));
-          },
+          },   mainColor: context.primary,
+            lange: context.l10n.localeName,
+            events: PermissionDetailsData.getEventsMap(tasksCubit.allReports),
+            eventDateKey: 'transaction_date',
+            eventsColorList: PermissionDetailsData.getStatusColorList(tasksCubit.allReports),
         ),
         mainView: PermissionDetailsList(reportModel: reportDetails,),
       ),

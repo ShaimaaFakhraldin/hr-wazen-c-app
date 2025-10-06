@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'holiday_details.freezed.dart';
@@ -46,4 +48,34 @@ class HolidayDetailsData with _$HolidayDetailsData {
 
   factory HolidayDetailsData.fromJson(Map<String, dynamic> json) =>
       _$HolidayDetailsDataFromJson(json);
+  static List<Map<String, dynamic>> getEventsMap(List<HolidayDetailsData> permissionModel) {
+    final eventsList = <Map<String, dynamic>>[];
+    for (final task in permissionModel) {
+      eventsList.add(task.toJson());
+    }
+    return eventsList;
+  }
+  static List<Color> getStatusColorList(List<HolidayDetailsData> permissionModel) {
+    var colors = <Color>[];
+
+    if (permissionModel.isNotEmpty) {
+      colors = const [
+        Color(0xFFE65100),
+        Color(0xFF3D54AD),
+        Color(0xFF1B5E20),
+        Color(0xFFB71C1C),
+        Color(0xFFCCCCCC),
+      ];
+    } else {
+      colors = const [
+        Color(0xFFE65100),
+        Color(0xFF3D54AD),
+        Color(0xFF1B5E20),
+        Color(0xFFB71C1C),
+        Color(0xFFCCCCCC),
+      ];
+    }
+    return colors;
+  }
 }
+

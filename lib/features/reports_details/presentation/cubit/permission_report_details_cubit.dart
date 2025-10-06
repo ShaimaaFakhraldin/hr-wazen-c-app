@@ -9,9 +9,9 @@ import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 
 @injectable
-class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
-  AttendenceReportDetailsCubit(this.getPermissionReportDetailsUseCase)
-      : super(const AttendenceReportDetailsState.initial()) {
+class PermissionReportDetailsCubit extends Cubit<PermissionReportDetailsState> {
+  PermissionReportDetailsCubit(this.getPermissionReportDetailsUseCase)
+      : super(const PermissionReportDetailsState.initial()) {
     // 🔁 Listen to RefreshDetailsReportEvent
     _subscription = eventBus.on<RefreshDetailsReportEvent>().listen((event) {
       onDateSelected(event.date, withLoading: true);
@@ -26,13 +26,16 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
 
   Future<void> fetchReportDetails(int reportId, String date,{bool withLoading = false}) async {
     if (withLoading) {
-      emit(const AttendenceReportDetailsState.loading());
+      emit(const PermissionReportDetailsState.loading());
     }
     try {
+      DateTime newDate = DateFormat('yyyy-MM').parse(date);
+
+      selectedDate=newDate;
       final result = await getPermissionReportDetailsUseCase.execute(reportId, date);
       result.fold(
             (failure) => emit(
-          AttendenceReportDetailsState.error(failure.message),
+              PermissionReportDetailsState.error(failure.message),
         ),
             (response) {
           allReports = response.data;
@@ -40,22 +43,12 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
         },
       );
     } catch (e) {
-      emit(AttendenceReportDetailsState.error(e.toString()));
+      emit(PermissionReportDetailsState.error(e.toString()));
     }
   }
 
   Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
     selectedDate = date;
-    final formattedDate = DateFormat('yyyy-MM').format(selectedDate);
-    // If loading is requested, fetch from API
-    if (withLoading) {
-      await fetchReportDetails(
-        2, // replace with your actual reportId
-        formattedDate,
-        withLoading: true,
-      );
-      return;
-    }
     _emitFilteredData(date);
   }
   void _emitFilteredData(DateTime date) {
@@ -65,9 +58,9 @@ class AttendenceReportDetailsCubit extends Cubit<AttendenceReportDetailsState> {
         .toList();
 
     if (filtered.isEmpty) {
-      emit(AttendenceReportDetailsState.loadReportDetailsList([], date));
+      emit(PermissionReportDetailsState.loadReportDetailsList([], date));
     } else {
-      emit(AttendenceReportDetailsState.loadReportDetailsList(filtered, date));
+      emit(PermissionReportDetailsState.loadReportDetailsList(filtered, date));
     }
   }
 

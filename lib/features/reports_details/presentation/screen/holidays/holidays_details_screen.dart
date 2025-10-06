@@ -15,13 +15,16 @@ part 'holidays_details_screen_content.dart';
 
 @RoutePage()
 class HolidaysDetailsScreen extends StatelessWidget {
-  const HolidaysDetailsScreen({super.key});
+  const HolidaysDetailsScreen({super.key, this.month});
+  final String?  month;
 
   @override
   Widget build(BuildContext context) {
+    final queryParams = context.routeData.queryParams;
+    final newMonth = queryParams.get('month');
     return BlocProvider<HolidayReportDetailsCubit>(
       create: (context) =>
-          getIt<HolidayReportDetailsCubit>()..fetchReportDetails(3,'2025-09',withLoading: true),
+          getIt<HolidayReportDetailsCubit>()..fetchReportDetails(3,newMonth.toString(),withLoading: true),
       child: const Scaffold(body: _HolidaysDetailsScreenContent()),
     );
   }

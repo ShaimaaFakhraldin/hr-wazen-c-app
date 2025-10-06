@@ -13,14 +13,17 @@ part 'permission_details_screen_content.dart';
 
 @RoutePage()
 class PermissionDetailsScreen extends StatelessWidget {
-  const PermissionDetailsScreen({super.key});
+  const PermissionDetailsScreen({super.key, this.month});
+  final String? month;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<AttendenceReportDetailsCubit>(
+    final queryParams = context.routeData.queryParams;
+    final newMonth = queryParams.get('month');
+    return BlocProvider<PermissionReportDetailsCubit>(
       create: (context) =>
-          getIt<AttendenceReportDetailsCubit>()
-            ..fetchReportDetails(2, '2025-09', withLoading: true),
+          getIt<PermissionReportDetailsCubit>()
+            ..fetchReportDetails(2, newMonth.toString(), withLoading: true),
       child: const Scaffold(body: _PermissionDetailsScreenContent()),
     );
   }

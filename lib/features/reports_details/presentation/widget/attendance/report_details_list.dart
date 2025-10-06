@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/empty_report_view.dart';

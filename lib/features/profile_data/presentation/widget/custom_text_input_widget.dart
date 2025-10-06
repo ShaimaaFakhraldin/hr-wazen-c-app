@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
-import 'package:hr_wazen/shared/widgets/app_textfield.dart';
+import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
 class ProfileInputField extends StatelessWidget {
   const ProfileInputField({
@@ -33,15 +33,16 @@ class ProfileInputField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        appTextField(
-          paddingIcon: 13,
+        InputField(
+        //  paddingIcon: 13,
           hint: hint,
           readOnly: readOnly ?? false,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           onChanged: onChanged,
-            image:icon,
+            prefix:SvgPicture.asset(icon!,width: 20,height: 20,),
+          enableEdit: false,
           controller: controller,
-          focusNode: focusNode
+         // focusNode: focusNode
         ),
       ],
     );

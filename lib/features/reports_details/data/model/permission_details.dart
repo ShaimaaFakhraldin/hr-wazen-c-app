@@ -1,4 +1,8 @@
+import 'dart:ui';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 
 part 'permission_details.freezed.dart';
 
@@ -50,6 +54,35 @@ class PermissionDetailsData with _$PermissionDetailsData {
       noteAr: '',
       transactionDate: '',
     );
+  }
+  static List<Map<String, dynamic>> getEventsMap(List<PermissionDetailsData> permissionModel) {
+    final eventsList = <Map<String, dynamic>>[];
+    for (final task in permissionModel) {
+      eventsList.add(task.toJson());
+    }
+    return eventsList;
+  }
+  static List<Color> getStatusColorList(List<PermissionDetailsData> permissionModel) {
+    var colors = <Color>[];
+
+    if (permissionModel.isNotEmpty) {
+      colors = const [
+        Color(0xFFE65100),
+        Color(0xFF3D54AD),
+        Color(0xFF1B5E20),
+        Color(0xFFB71C1C),
+        Color(0xFFCCCCCC),
+      ];
+    } else {
+      colors = const [
+        Color(0xFFE65100),
+        Color(0xFF3D54AD),
+        Color(0xFF1B5E20),
+        Color(0xFFB71C1C),
+        Color(0xFFCCCCCC),
+      ];
+    }
+    return colors;
   }
   factory PermissionDetailsData.fromJson(Map<String, dynamic> json) =>
       _$PermissionDetailsDataFromJson(json);
