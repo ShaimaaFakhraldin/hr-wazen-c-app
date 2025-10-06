@@ -48,6 +48,16 @@ abstract class ReportsDataDataEntity with _$ReportsDataDataEntity   {
     @JsonKey(name: 'decisions_hours') double? decisionsHours,
     @JsonKey(name: 'overtimes_hours') double? overtimesHours,
     @JsonKey(name: 'total_overtime') double? totalOvertime,
+    String? description,
+    String? image,
+    @JsonKey(name: 'attachable_id') int? attachableId,
+    @JsonKey(name: 'attachable_type') String? attachableType,
+    String? path,
+    int? size,
+    @JsonKey(name: 'size_in_kb') String? sizeInKb,
+    @JsonKey(name: 'size_in_mb') String? sizeInMb,
+    @JsonKey(name: 'created_at') String? createdAt,
+    @JsonKey(name: 'updated_at') String? updatedAt,
 
 
     dynamic notes,

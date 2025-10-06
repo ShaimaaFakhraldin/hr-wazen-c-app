@@ -2,9 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
-import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
-import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
+import 'package:hr_wazen/features/reports/reports.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class HolidaysWidget extends StatelessWidget {

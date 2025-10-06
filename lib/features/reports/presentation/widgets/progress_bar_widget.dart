@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
