@@ -685,6 +685,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Report Details Found'**
   String get detailsFound;
+
+  /// No description provided for @enterCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password'**
+  String get enterCurrentPassword;
+
+  /// No description provided for @enterNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new password'**
+  String get enterNewPassword;
+
+  /// No description provided for @enterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your new password'**
+  String get enterConfirmPassword;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @validationMsg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Length: 8 characters or more.'**
+  String get validationMsg1;
+
+  /// No description provided for @validationMsg2.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one capital letter (A–Z).'**
+  String get validationMsg2;
+
+  /// No description provided for @validationMsg3.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one lowercase English letter (a–z).'**
+  String get validationMsg3;
+
+  /// No description provided for @validationMsg4.
+  ///
+  /// In en, this message translates to:
+  /// **'Number presence: At least one number (0–9).'**
+  String get validationMsg4;
+
+  /// No description provided for @validationMsg5.
+  ///
+  /// In en, this message translates to:
+  /// **'The presence of a special symbol: such as !@#%^&*()_+.'**
+  String get validationMsg5;
+
+  /// No description provided for @validationMsg6.
+  ///
+  /// In en, this message translates to:
+  /// **'Password match'**
+  String get validationMsg6;
 }
 
 class _AppLocalizationsDelegate

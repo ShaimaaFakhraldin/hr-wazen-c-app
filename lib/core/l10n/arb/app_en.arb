@@ -172,7 +172,18 @@
   "approvalRequests":"Approval Requests",
   "acceptedRequests":"Accepted Requests",
   "declinedRequests":"Declined Requests",
-  "requestType":"Request Type",
-   "@@ReportDetails":"*****************************************************",
-    "detailsFound" :"No Report Details Found"
+ "@@ReportDetails":"*****************************************************",
+  "detailsFound" :"No Report Details Found",
+ "@@ChangePassword":"*****************************************************",
+ "enterCurrentPassword":"Enter your current password",
+ "enterNewPassword":"Enter your new password",
+ "enterConfirmPassword":"Confirm your new password",
+ "confirm": "Confirm",
+  "validationMsg1":"Length: 8 characters or more.",
+  "validationMsg2":"At least one capital letter (A–Z).",
+  "validationMsg3":"At least one lowercase English letter (a–z).",
+  "validationMsg4":"Number presence: At least one number (0–9).",
+  "validationMsg5":"The presence of a special symbol: such as !@#%^&*()_+.",
+  "validationMsg6":"Password match"
+
 }

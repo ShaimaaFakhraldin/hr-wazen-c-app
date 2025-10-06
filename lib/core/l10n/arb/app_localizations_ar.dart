@@ -304,4 +304,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get detailsFound => 'لا يوجد تقربر';
+
+  @override
+  String get enterCurrentPassword => 'أدخل كلمة المرور الحالية الخاصة بك';
+
+  @override
+  String get enterNewPassword => 'أدخل كلمة المرور الجديدة';
+
+  @override
+  String get enterConfirmPassword => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get validationMsg1 => 'الطول الأدنى: مثلاً 8 أحرف أو أكثر.';
+
+  @override
+  String get validationMsg2 =>
+      'على الأقل حرف واحد باللغة الإنجليزية كبير (A–Z).';
+
+  @override
+  String get validationMsg3 =>
+      'على الأقل حرف واحد باللغة الإنجليزية صغير (a–z).';
+
+  @override
+  String get validationMsg4 => 'وجود رقم: على الأقل رقم واحد (0–9).';
+
+  @override
+  String get validationMsg5 => 'وجود رمز خاص: مثل !@#%^&*()_+.';
+
+  @override
+  String get validationMsg6 => 'تطابق كلمة المرور';
 }
