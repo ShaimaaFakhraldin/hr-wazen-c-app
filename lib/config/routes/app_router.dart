@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
@@ -13,7 +14,6 @@ import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dar
 import 'package:hr_wazen/features/reports_details/presentation/screen/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/holidays/holidays_details_screen.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
-import 'package:hr_wazen/features/security/presentation/screens/security_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
@@ -44,7 +44,8 @@ class AppRouter extends RootStackRouter {
       page: HolidaysDetailsRoute.page,
     ),
     AutoRoute(path: RoutePaths.contactUsScreen, page: ContactUsRoute.page),
-    AutoRoute(path: RoutePaths.securityScreen, page: SecurityRoute.page),
+    AutoRoute(path: RoutePaths.changePasswordScreen,
+              page: ChangePasswordRoute.page),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.profile, page: ProfileDataRoute.page),
     AutoRoute(path: RoutePaths.requests, page: RequestsRoute.page),

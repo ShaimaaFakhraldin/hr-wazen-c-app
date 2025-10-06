@@ -14,6 +14,6 @@ class RoutePaths {
   static String reportDetails = '/report_details_route';
   static String reportHolidayDetails = '/report_holiday_details';
   static String profile = '/profile';
-  static String securityScreen = '/securityScreen';
+  static String changePasswordScreen = '/changePasswordScreen ';
   static String contactUsScreen = '/contactUsScreen';
 }
