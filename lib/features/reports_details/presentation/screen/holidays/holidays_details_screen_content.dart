@@ -4,13 +4,15 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
   const _HolidaysDetailsScreenContent({super.key});
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<AttendenceReportDetailsCubit>().state;
+    final cubit = context.watch<HolidayReportDetailsCubit>();
+    final state = context.watch<HolidayReportDetailsCubit>().state;
     final selectedDate = context
-        .watch<AttendenceReportDetailsCubit>()
+        .watch<HolidayReportDetailsCubit>()
         .selectedDate;
-    final reportDetails = state.maybeWhen(
-      loadReportDetailsList: (list, _) => list,
-      orElse: () => <ReportDetailsModel>[],
+    // Extract date and list from state
+    final List<HolidayDetailsData> reportDetails = state.maybeWhen(
+      loadReportDetailsList: (details, _) => details,
+      orElse: () => [],
     );
     return Scaffold(
       backgroundColor: context.surface,
@@ -20,15 +22,14 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
           selectedDate: selectedDate,
           mainColor: context.primary,
           lange: context.l10n.localeName,
-          events: const [],
-          statusColors: TaskStatusEnum.getTaskStatusColorMap(),
-          statusModelKey: 'status',
-          eventDateKey: 'startTime',
+          events: HolidayDetailsData.getEventsMap(cubit.allReports),
+          eventsColorList: HolidayDetailsData.getStatusColorList(cubit.allReports),
+          eventDateKey: 'vacation_start_date',
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));
           },
         ),
-        mainView: HolidaysDetailsList(reportModel: reportDetails),
+        mainView: HolidaysDetailsList(reportModel: reportDetails,),
       ),
     );
   }

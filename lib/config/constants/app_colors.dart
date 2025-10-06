@@ -156,7 +156,7 @@ class AppColors {
 
   static const Color lightGreenBackground = Color(0xFFD6F4F1);
   static const Color sectionDivider = Color(0xFFE3F7F6);
-
+  static const Color containerShadow = Color(0xFF9B9B9B);
   // Text Colors
   static const Color darkText = Color(0xFF202124);
   static const Color grayLabel = Color(0xFF6E6E6E);

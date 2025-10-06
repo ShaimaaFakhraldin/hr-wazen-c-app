@@ -1,3 +1,4 @@
+import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/shared/report_details/report_details_model.dart';
 
 class DetailsData{
@@ -133,6 +134,37 @@ class DetailsData{
         type: 1,
       ),
 
+    ];
+  }
+
+
+  static List<PermissionDetailsData> getPermissionDetailsForDate(DateTime date) {
+    final allTasks = getPermissionDetails();
+    return allTasks.where((task) {
+      return task.transactionDate == date.toString();
+    }).toList();
+  }
+  static List<PermissionDetailsData> getPermissionDetails() {
+
+
+    return [
+      // Today's tasks
+      PermissionDetailsData(
+       typeName: '',
+        startTime: '',
+        startDate: ''
+      ),
+      PermissionDetailsData(
+          typeName: '',
+          startTime: '',
+          startDate: ''
+      ),
+
+      PermissionDetailsData(
+          typeName: '',
+          startTime: '',
+          startDate: ''
+      ),
     ];
   }
 }
