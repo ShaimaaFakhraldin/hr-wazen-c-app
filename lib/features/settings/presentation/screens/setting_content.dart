@@ -45,7 +45,7 @@ class _SettingContentState extends State<_SettingContent> {
                   title: 'الخصوصية والأمان',
                   subtitle: 'تغيير كلمة المرور، سياسة الخصوصية',
                   onTap: () {
-                    context.router.pushPath(RoutePaths.securityScreen);
+                    context.router.pushPath(RoutePaths.changePasswordScreen);
                   },
                 ),
               ]),
