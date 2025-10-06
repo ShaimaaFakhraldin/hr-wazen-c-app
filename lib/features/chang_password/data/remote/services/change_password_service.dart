@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:hr_wazen/core/data/models/api_response.dart';
 import 'package:hr_wazen/features/chang_password/chang_password.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -11,5 +12,5 @@ abstract class ChangePasswordService{
   factory ChangePasswordService(Dio dio) = _ChangePasswordService;
 
   @POST(ChangePasswordEndPoints.changePasswordEUrl)
-  Future<void> setNewPassword(@Body() NewPasswordModel newPassword);
+  Future<ApiResponse<dynamic>> setNewPassword(@Body() NewPasswordModel newPassword);
 }
