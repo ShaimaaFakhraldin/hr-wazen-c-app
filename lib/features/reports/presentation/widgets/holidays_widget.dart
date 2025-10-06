@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/reports.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_report_details_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class HolidaysWidget extends StatelessWidget {
