@@ -372,10 +372,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalSalary => 'إجمالي مستحقات';
 
   @override
-  String get startFirstPeriod => 'Start of first period';
+  String get startFirstPeriod => 'بدء دوام فترة أولي';
 
   @override
-  String get startSecondPeriod => 'Start of second period';
+  String get startSecondPeriod => 'بدء دوام فترة ثانية';
 
   @override
   String get breakFirstPeriod => 'استراحة فترة اولي';
@@ -384,8 +384,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get breakSecondPeriod => 'استراحة فترة ثانية';
 
   @override
-  String get endFirstPeriod => 'End of first period';
+  String get endFirstPeriod => 'نهاية دوام فترة أولي';
 
   @override
-  String get endSecondPeriod => 'End of second period';
+  String get endSecondPeriod => 'نهاية دوام فترة ثانية';
 }
