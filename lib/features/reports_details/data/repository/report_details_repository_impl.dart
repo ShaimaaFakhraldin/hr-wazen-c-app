@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
@@ -49,7 +50,10 @@ class ReportDetailsRepositoryImpl implements ReportDetailsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, FinancialDetails>> getFinancialReportDetails(int reportId, String date) async{
+  Future<Either<AppExceptions, FinancialDetails>> getFinancialReportDetails(
+    int reportId,
+    String date,
+  ) async {
     try {
       final response = await _reportDetailsSource.getFinancialReportDetails(
         reportId,
@@ -63,9 +67,29 @@ class ReportDetailsRepositoryImpl implements ReportDetailsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, OverTimeDetails>> getOverTimeReportDetails(int reportId, String date) async {
+  Future<Either<AppExceptions, OverTimeDetails>> getOverTimeReportDetails(
+    int reportId,
+    String date,
+  ) async {
     try {
       final response = await _reportDetailsSource.getOverTimeReportDetails(
+        reportId,
+        date,
+      );
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, AttendenceDetails>> getAttendeneReportDetails(
+    int reportId,
+    String date,
+  ) async {
+    try {
+      final response = await _reportDetailsSource.getAttendenceReportDetails(
         reportId,
         date,
       );

@@ -5,12 +5,13 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AttendenceReportDetailsCubit>();
     final state = context.watch<AttendenceReportDetailsCubit>().state;
     final selectedDate = context
         .watch<AttendenceReportDetailsCubit>()
         .selectedDate;
     // Extract date and list from state
-    final List<PermissionDetailsData?>? reportDetails = state.maybeWhen(
+    final List<AttendenceDetailsDataAttendance> reportDetails = state.maybeWhen(
       loadReportDetailsList: (details, _) => details,
       orElse: () => [],
     );
@@ -25,12 +26,11 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
           },
           mainColor: context.primary,
           lange: context.l10n.localeName,
-          events: const [],
-          statusColors: TaskStatusEnum.getTaskStatusColorMap(),
-          statusModelKey: 'status',
-          eventDateKey: 'startTime',
+          eventDateKey: 'date',
+          events: AttendenceDetailsData.getEventsMap(cubit.allReports),
+          eventsColorList: AttendenceDetailsData.getStatusColorList(),
         ),
-        mainView: SizedBox(),
+        mainView: ReportDetailsListScreen(reportModel: reportDetails,),
       ),
     );
   }
