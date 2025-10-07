@@ -358,4 +358,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthDecember => 'ديسمبر';
+
+  @override
+  String get netSalary => 'صافي مستحقات';
+
+  @override
+  String get insuranceDeduct => 'خصم تأمينات';
+
+  @override
+  String get taxDeduct => 'خصم ضرائب';
+
+  @override
+  String get totalSalary => 'إجمالي مستحقات';
+
+  @override
+  String get startFirstPeriod => 'Start of first period';
+
+  @override
+  String get startSecondPeriod => 'Start of second period';
+
+  @override
+  String get breakFirstPeriod => 'استراحة فترة اولي';
+
+  @override
+  String get breakSecondPeriod => 'استراحة فترة ثانية';
+
+  @override
+  String get endFirstPeriod => 'End of first period';
+
+  @override
+  String get endSecondPeriod => 'End of second period';
 }

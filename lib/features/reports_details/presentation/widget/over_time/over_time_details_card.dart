@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class OverTimeDetailsCard extends StatelessWidget {
   const OverTimeDetailsCard({
@@ -82,8 +84,8 @@ class OverTimeDetailsCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'دوام إضافي',
-                style: const TextStyle(
+                context.l10n.overTime,
+                style:  TextStyle(
                   color: Colors.black,
                   fontSize: 12,
                   fontFamily: '29LT Bukra',

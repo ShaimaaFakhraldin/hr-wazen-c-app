@@ -128,7 +128,22 @@
       "monthSeptember": "سبتمبر",
       "monthOctober": "أكتوبر",
       "monthNovember": "نوفمبر",
-      "monthDecember": "ديسمبر"
+      "monthDecember": "ديسمبر",
+      "netSalary" :"صافي مستحقات",
+      "insuranceDeduct":"خصم تأمينات",
+      "taxDeduct":"خصم ضرائب",
+      "totalSalary":"إجمالي مستحقات",
+
+     "@@AttendenceReport": "*****************************************************",
+      "بدء دوام فترة أولي": "startFirstPeriod",
+      "بدء دوام فترة ثانية": "startSecondPeriod",
+      "breakFirstPeriod": "استراحة فترة اولي",
+      "breakSecondPeriod": "استراحة فترة ثانية",
+      "نهاية دوام فترة أولي": "endFirstPeriod",
+      "نهاية دوام فترة ثانية": "endSecondPeriod"
 
 
 }
+
+
+

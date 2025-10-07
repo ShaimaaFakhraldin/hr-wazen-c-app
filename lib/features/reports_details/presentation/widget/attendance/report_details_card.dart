@@ -51,7 +51,7 @@ class ReportDetailsCard extends StatelessWidget {
         if (_hasValue(detailsModel!.timeA))
           _timeContainer(
             context: context,
-            label: 'بدء الدوام فترة أولي',
+            label: context.l10n.startFirstPeriod,
             time: detailsModel!.timeA!,
             color: Colors.blue.shade50,
             assetPath: Assets.svg.startWork.path,
@@ -62,18 +62,18 @@ class ReportDetailsCard extends StatelessWidget {
           if (_hasBreakValue(b.start, b.end))
             _breakTimeContainer(
               context: context,
-              label: 'استراحة فترة أولي',
+              label: context.l10n.breakFirstPeriod,
               startTime: b.start ?? '',
               endTime: b.end ?? '',
               color: Colors.blue.shade50,
-              assetPath: Assets.svg.startWork.path,
+              assetPath: Assets.svg.startBreak.path,
             ),
 
         // Time B
         if (_hasValue(detailsModel!.timeB))
           _timeContainer(
             context: context,
-            label: 'نهاية الدوام فترة أولي',
+            label: context.l10n.endFirstPeriod,
             time: detailsModel!.timeB!,
             color: Colors.green.shade50,
             assetPath: Assets.svg.endWork.path,
@@ -83,7 +83,7 @@ class ReportDetailsCard extends StatelessWidget {
         if (_hasValue(detailsModel!.timeC))
           _timeContainer(
             context: context,
-            label: 'بدء الدوام فترة تانية',
+            label: context.l10n.startSecondPeriod,
             time: detailsModel!.timeC!,
             color: Colors.green.shade50,
             assetPath: Assets.svg.startWork.path,
@@ -94,18 +94,18 @@ class ReportDetailsCard extends StatelessWidget {
           if (_hasBreakValue(b.start, b.end))
             _breakTimeContainer(
               context: context,
-              label: 'استراحة فترة تانية',
+              label: context.l10n.breakSecondPeriod,
               startTime: b.start ?? '',
               endTime: b.end ?? '',
               color: Colors.blue.shade50,
-              assetPath: Assets.svg.startWork.path,
+              assetPath: Assets.svg.startBreak.path,
             ),
 
         // Time D
         if (_hasValue(detailsModel!.timeD))
           _timeContainer(
             context: context,
-            label: 'نهاية الدوام فترة تانية',
+            label:  context.l10n.endSecondPeriod,
             time: detailsModel!.timeD!,
             color: Colors.green.shade50,
             assetPath: Assets.svg.endWork.path,

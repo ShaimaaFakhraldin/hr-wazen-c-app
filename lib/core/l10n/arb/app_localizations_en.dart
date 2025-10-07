@@ -361,4 +361,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthDecember => 'December';
+
+  @override
+  String get netSalary => 'Net Salary';
+
+  @override
+  String get insuranceDeduct => 'Insurance Deduction';
+
+  @override
+  String get taxDeduct => 'Tax Deduction';
+
+  @override
+  String get totalSalary => 'Total Salary';
+
+  @override
+  String get startFirstPeriod => 'Start of first period';
+
+  @override
+  String get startSecondPeriod => 'Start of second period';
+
+  @override
+  String get breakFirstPeriod => 'First period break';
+
+  @override
+  String get breakSecondPeriod => 'Second period break';
+
+  @override
+  String get endFirstPeriod => 'End of first period';
+
+  @override
+  String get endSecondPeriod => 'End of second period';
 }

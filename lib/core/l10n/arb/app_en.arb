@@ -194,6 +194,17 @@
        "monthSeptember": "September",
        "monthOctober": "October",
        "monthNovember": "November",
-       "monthDecember": "December"
+       "monthDecember": "December",
+        "netSalary": "Net Salary",
+         "insuranceDeduct": "Insurance Deduction",
+         "taxDeduct": "Tax Deduction",
+         "totalSalary": "Total Salary",
+        "@@AttendenceReport":"*****************************************************",
+          "startFirstPeriod": "Start of first period",
+          "startSecondPeriod": "Start of second period",
+          "breakFirstPeriod": "First period break",
+          "breakSecondPeriod": "Second period break",
+          "endFirstPeriod": "End of first period",
+          "endSecondPeriod": "End of second period"
 
 }

@@ -9,6 +9,7 @@ import 'package:hr_wazen/features/reports_details/presentation/cubit/holiday_rep
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/holidays/empty_holidays_report_view.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/holidays/holidays_details_card.dart';
+import 'package:hr_wazen/features/reports_details/presentation/widget/permissions/empty_permission_report_view.dart';
 import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:intl/intl.dart';
 
@@ -63,7 +64,7 @@ class HolidaysDetailsList extends StatelessWidget {
                         ),
                       )
                     else if (reportModel.isEmpty)
-                      const EmptyHolidaysReportView()
+                      const EmptyReportView()
                     else
                       ...reportModel.map((detail) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),

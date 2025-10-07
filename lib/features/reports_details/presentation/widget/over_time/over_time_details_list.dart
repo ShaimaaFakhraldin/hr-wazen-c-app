@@ -67,7 +67,7 @@ class OverTimeDetailsList extends StatelessWidget {
                         ),
                       )
                     else if (reportModel.overtimes.isEmpty)
-                      const EmptyOverTimeReport()
+                      const EmptyReportView()
                     else
                       ...reportModel.overtimes.map((detail) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
