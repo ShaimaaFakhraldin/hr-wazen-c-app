@@ -184,11 +184,7 @@
   "validationMsg3":"At least one lowercase English letter (a–z).",
   "validationMsg4":"Number presence: At least one number (0–9).",
   "validationMsg5":"The presence of a special symbol: such as !@#%^&*()_+.",
-  "validationMsg6":"Password match"
-
-  "requestType":"Request Type",
-   "@@ReportDetails":"*****************************************************",
-    "detailsFound" :"No Report Details Found",
+  "validationMsg6":"Password match",
      "@@ProfileData":"*****************************************************",
       "profile" :"Personal Info",
        "phone" :"Phone",
