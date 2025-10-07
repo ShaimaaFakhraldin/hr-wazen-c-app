@@ -28,8 +28,9 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                   context.router.replace(const HomeRoute());
                   context.successToast(message:  l10n.loginSuccess);
                 },
-                error: (isPasswordHidden, isChecked, message) {
-                  context.errorToast(message: message);
+                error: (message,_,_) {
+                  context.errorToast(message: message.message
+                      ?? context.l10n.unexpectedError);
                 },
                 orElse: () {},
               );
