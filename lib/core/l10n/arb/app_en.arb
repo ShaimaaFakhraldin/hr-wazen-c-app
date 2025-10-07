@@ -191,5 +191,8 @@
         "nationality" :"Nationality",
            "nationalId" :"National Id",
            "camera" :"Camera",
-             "gallery" :"Gallery"
+             "gallery" :"Gallery",
+  "@@ForgetPassword": "*****************************************************",
+  "forgetText": "If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code."
+
 }

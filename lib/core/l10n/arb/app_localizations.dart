@@ -745,6 +745,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password match'**
   String get validationMsg6;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:
@@ -780,6 +781,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+
+  /// No description provided for @forgetText.
+  ///
+  /// In en, this message translates to:
+  /// **'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .'**
+  String get forgetText;
 }
 
 class _AppLocalizationsDelegate

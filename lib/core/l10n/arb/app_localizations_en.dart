@@ -338,6 +338,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationMsg6 => 'Password match';
+
+  @override
   String get profile => 'Personal Info';
 
   @override
@@ -354,4 +356,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
+  String get forgetText =>
+      'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
 }

@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/data/models/login_model.dart';
 
 part 'login_state.freezed.dart';
@@ -16,14 +17,27 @@ class LoginState with _$LoginState {
   }) = _Loading;
 
   const factory LoginState.success({
-    @Default(true) bool isPasswordHidden,
+    required LoginModel data, @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
-    required LoginModel data,
   }) = _Success;
 
   const factory LoginState.error({
+    required AppExceptions message, @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+  }) = _Error;
+
+  const factory LoginState.forgetPasswordLoading({
     @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
-    required String message,
-  }) = _Error;
+  }) = _ForgetPasswordLoading;
+
+  const factory LoginState.forgetPasswordSuccess({
+    @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+  }) = _ForgetPasswordSuccess;
+
+  const factory LoginState.forgetPasswordError({
+    required AppExceptions message, @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+  }) = _ForgetPasswordError;
 }

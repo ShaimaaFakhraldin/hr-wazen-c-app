@@ -1,14 +1,16 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart' show BuildContext;
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/login/domain/use_cases/forget_password_use_case.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this._loginUseCase, this.localStorage)
+  LoginCubit(this._loginUseCase, this.localStorage,this._forgetPasswordUseCase)
     : super(const LoginState.initial());
   final LoginUseCase _loginUseCase;
+  final ForgetPasswordUseCase _forgetPasswordUseCase;
   LocalStorage localStorage;
 
   void togglePasswordVisibility() {
@@ -34,7 +36,7 @@ class LoginCubit extends Cubit<LoginState> {
         (failure) {
           emit(
             LoginState.error(
-              message: failure.message ?? context.l10n.unexpectedError,
+              message: failure,
               isPasswordHidden: state.isPasswordHidden,
               isChecked: state.isChecked,
             ),
@@ -43,18 +45,18 @@ class LoginCubit extends Cubit<LoginState> {
         (success) {
           emit(
             LoginState.success(
-              data: success,
+              data: success.data!,
               isPasswordHidden: state.isPasswordHidden,
               isChecked: state.isChecked,
             ),
           );
-          saveToken(success);
+          saveToken(success.data!);
         },
       );
     } catch (e) {
       emit(
         LoginState.error(
-          message: e.toString(),
+          message: AppExceptions(message:e.toString()),
           isPasswordHidden: state.isPasswordHidden,
           isChecked: state.isChecked,
         ),
@@ -65,6 +67,48 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> saveToken(LoginModel data) async {
     if (state.isChecked) {
       await localStorage.save(StorageKeys.token, data.accessToken);
+    }
+  }
+
+  Future<void> forgetPassword(ForgetPasswordFormModel form)
+  async {
+    emit(
+      LoginState.forgetPasswordLoading(
+        isPasswordHidden: state.isPasswordHidden,
+        isChecked: state.isChecked,
+      ),
+    );
+
+    try {
+      final response = await _forgetPasswordUseCase.execute(form: form);
+
+      response.fold(
+            (failure) {
+          emit(
+            LoginState.forgetPasswordError(
+              message: failure,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+        },
+            (success) {
+          emit(
+            LoginState.forgetPasswordSuccess(
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+        },
+      );
+    } catch (e) {
+      emit(
+        LoginState.error(
+          message: AppExceptions(message:e.toString()),
+          isPasswordHidden: state.isPasswordHidden,
+          isChecked: state.isChecked,
+        ),
+      );
     }
   }
 }

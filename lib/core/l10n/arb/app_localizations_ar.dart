@@ -336,6 +336,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get validationMsg6 => 'تطابق كلمة المرور';
+
+  @override
   String get profile => 'بياناتي الشخصية';
 
   @override
@@ -352,4 +354,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gallery => 'المعرض';
+
+  @override
+  String get forgetText =>
+      'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
 }

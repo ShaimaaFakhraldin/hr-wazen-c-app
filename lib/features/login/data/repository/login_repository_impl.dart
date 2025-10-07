@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/data/models/api_response.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
@@ -10,7 +11,7 @@ class LoginRepositoryImpl implements LoginRepository{
 
 
  @override
- Future<Either<AppExceptions, LoginModel>>
+ Future<Either<AppExceptions, ApiResponse<LoginModel>>>
  login(LoginFormModel loginFormEntity) async{
    try
    {
@@ -22,4 +23,19 @@ class LoginRepositoryImpl implements LoginRepository{
      return Left(exception);
    }
    }
+
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>>
+  forgetPassword(ForgetPasswordFormModel formEntity) async{
+    try
+    {
+      final response = await _loginSource.forgetPassword(formEntity);
+      return Right(response);
+    }
+    catch(e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
  }

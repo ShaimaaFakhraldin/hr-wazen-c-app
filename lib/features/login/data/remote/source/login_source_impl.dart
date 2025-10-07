@@ -1,3 +1,4 @@
+import 'package:hr_wazen/core/data/models/api_response.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,9 +8,16 @@ LoginSourceImpl(this._loginService);
 final LoginService _loginService;
 
  @override
- Future<LoginModel> login(
+ Future<ApiResponse<LoginModel>> login(
     LoginFormModel loginFormEntity,
     ){
    return _loginService.login(loginFormEntity);
  }
+
+@override
+Future<ApiResponse<dynamic>> forgetPassword(
+    ForgetPasswordFormModel formEntity,
+    ){
+  return _loginService.forgetPassword(formEntity);
+}
 }

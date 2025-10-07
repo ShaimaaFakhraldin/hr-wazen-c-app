@@ -17,7 +17,7 @@ class SendButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<LoginCubit, LoginState>(
             builder: (context, state) {
-            return  Center(
+            return Center(
                child:PrimaryButton(
                onPressed: () =>_onPressed(context),
                text: context.l10n.send,

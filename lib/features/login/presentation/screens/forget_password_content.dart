@@ -34,7 +34,7 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
             },
             builder: (context, state) {
               final isLoading = state.maybeWhen(
-                loading: (_, _) => true,
+                forgetPasswordLoading: (_, _) => true,
                 orElse: () => false,
               );
               return Stack(
@@ -65,20 +65,19 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                                     crossAxisAlignment: CrossAxisAlignment
                                         .stretch,
                                     children: [
-                                      const Center(
+                                      Center(
                                         child: Text(
-                                            'Forgot your password',
-                                            style: TextStyle(
+                                            context.l10n.forgetPassword,
+                                            style: const TextStyle(
                                             fontSize: AppDimens.iconXL,
                                             fontWeight: FontWeight.w500,
                                             )
                                         ),
                                       ),
                                       const SizedBox(height: AppDimens.x8s),
-                                      const Text(
-                                        'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.',
-                                            style: TextStyle(
-                                            fontSize: AppDimens.x7s,
+                                       Text(
+                                          context.l10n.forgetText,
+                                         style: const TextStyle(fontSize: AppDimens.x7s,
                                             fontWeight: FontWeight.w500,
                                           ),textAlign: TextAlign.center,
 

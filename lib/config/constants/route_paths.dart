@@ -19,4 +19,5 @@ class RoutePaths {
   static String contactUsScreen = '/contactUsScreen';
   static String reportfinanceDetails = '/report_financial_details';
   static String reportOverTimeDetails = '/report_overTime_details';
+  static String forgetPassword = '/forgetPassword';
 }
