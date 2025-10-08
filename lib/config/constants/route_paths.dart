@@ -21,4 +21,5 @@ class RoutePaths {
   static String reportOverTimeDetails = '/report_overTime_details';
   static String forgetPassword = '/forgetPassword';
   static String faqData = '/faq_route';
+  static String contactUs = '/contactUs_route';
 }

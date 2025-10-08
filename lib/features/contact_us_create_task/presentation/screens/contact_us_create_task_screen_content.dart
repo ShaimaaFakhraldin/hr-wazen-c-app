@@ -70,31 +70,34 @@ class _ContactUsCreateTaskScreenContent extends StatelessWidget {
                         height: AppDimens.iM,
                       ),
                       Center(
-                        child: Container(
-                          width: context.screenWidth * AppDimens.a9,
-                          height: AppDimens.p5XL,
-                          decoration: BoxDecoration(
-                            color: AppColors.textFieldColor,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppDimens.iM,
+                        child: InkWell(
+                          onTap: openEmailApp,
+                          child: Container(
+                            width: context.screenWidth * AppDimens.a9,
+                            height: AppDimens.p5XL,
+                            decoration: BoxDecoration(
+                              color: AppColors.textFieldColor,
+                              borderRadius: BorderRadius.circular(20),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Text(
-                                  'asaby@wazen.sa',
-                                  style: TextStyle(
-                                    color: AppColors.permissionIcon,
-                                    fontSize: AppDimens.fXL,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppDimens.iM,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  const Text(
+                                    'info@wazen.sa',
+                                    style: TextStyle(
+                                      color: AppColors.permissionIcon,
+                                      fontSize: AppDimens.fXL,
+                                    ),
                                   ),
-                                ),
-                                SvgPicture.asset(
-                                  Assets.images.sendFill.path,
-                                ),
-                              ],
+                                  SvgPicture.asset(
+                                    Assets.images.sendFill.path,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

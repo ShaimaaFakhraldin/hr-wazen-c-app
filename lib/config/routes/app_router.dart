@@ -82,6 +82,10 @@ class AppRouter extends RootStackRouter {
       path: RoutePaths.faqData,
       page: FAQRoute.page,
     ),
+    AutoRoute(
+      path: RoutePaths.contactUs,
+      page: ContactUsCreateTaskRoute.page,
+    ),
     AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
 
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
