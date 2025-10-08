@@ -9,6 +9,7 @@ class AppColors {
 
   static const Color lightPrimary = Color(0xFF2DD4BF);
   static const Color darkPrimary = Color(0xFF0069aa);
+  static const Color textFieldColor = Color(0xFFFBFBFB);
 
   /// Secondary (accent) color.
   static const Color lightSecondary = Color(0xFF00a0e4);
@@ -78,7 +79,7 @@ class AppColors {
 
   ///app bar colors #E4E4FA
   static const Color notificationBorder = Color(0xE4E4FA);
-
+  static const Color textBlueColor = Color(0xFF155E75);
   // Status Colors
   static const Color successGreen = Color(0xFF4CAF50);
   static const Color warningOrange = Color(0xFFFF9800);

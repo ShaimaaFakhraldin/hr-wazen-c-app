@@ -458,6 +458,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endSecondPeriod => 'End of second period';
 
   @override
+  String get wazenSystemDesc =>
+      'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
+
+  @override
+  String get contactUsCreateTicket => 'Contact Us / Create Ticket';
+
+  @override
+  String get followSocialMedia => 'Follow Our Social Media';
+
+  @override
+  String get sendEmailToUs => 'Contact us on our Official Email';
+
+  @override
   String get forgetText =>
       'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
 }

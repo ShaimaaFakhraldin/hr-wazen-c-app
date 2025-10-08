@@ -456,6 +456,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get endSecondPeriod => 'نهاية دوام فترة ثانية';
 
   @override
+  String get wazenSystemDesc =>
+      'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
+
+  @override
+  String get contactUsCreateTicket => 'تواصل معنا / رفع تذكرة';
+
+  @override
+  String get followSocialMedia => 'تابعنا علي صفحاتنا الاجتماعية';
+
+  @override
+  String get sendEmailToUs => 'راسلنا علي البريد الالكتروني الرسمي';
+
+  @override
   String get forgetText =>
       'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
 }
