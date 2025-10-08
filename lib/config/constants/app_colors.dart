@@ -18,6 +18,8 @@ class AppColors {
   /// Border and line color.
   static const Color lightComplementary = Color(0xFFf78f1e);
   static const Color darkComplementary = Color(0xFFf78f1e);
+  static const Color borderContainer = Color(0xffF1ECEC);
+
 
   /// Background color.
   static const Color lightLavender = Color(0xFFe0e3e7);

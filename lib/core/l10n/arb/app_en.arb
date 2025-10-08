@@ -173,5 +173,6 @@
 
   "@@ForgetPassword": "*****************************************************",
   "forgetText": "If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.",
-  "faq":"FAQ"
+  "faq":"FAQ",
+  "sr": "SAR"
 }

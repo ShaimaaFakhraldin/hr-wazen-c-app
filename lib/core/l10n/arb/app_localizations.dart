@@ -1033,6 +1033,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FAQ'**
   String get faq;
+
+  /// No description provided for @sr.
+  ///
+  /// In en, this message translates to:
+  /// **'SAR'**
+  String get sr;
 }
 
 class _AppLocalizationsDelegate

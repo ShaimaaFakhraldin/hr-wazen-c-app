@@ -186,7 +186,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                 label: context.l10n.nationalId,
                                 hint: profile?.data?.username ?? '',
                                 controller: nationalIdController,
-                                icon: Assets.svg.icMail.path,
+                                icon: Assets.svg.icCreditCard.path,
                                 readOnly: true,
                               ),
                             ],

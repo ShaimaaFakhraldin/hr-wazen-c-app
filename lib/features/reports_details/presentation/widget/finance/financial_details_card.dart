@@ -173,7 +173,7 @@ class FinanceCard extends StatelessWidget {
                             ),
                             const SizedBox(height: AppDimens.rS),
                             Text(
-                              '${data?.netSalary ?? ''}',
+                              '${data?.netSalary ?? ''}  ${context.l10n.sr}',
                               style: const TextStyle(
                                 fontSize: AppDimens.fM,
                                 color: Colors.black,
@@ -221,7 +221,7 @@ class FinanceCard extends StatelessWidget {
                             ),
                             const SizedBox(height: AppDimens.rS),
                             Text(
-                              '${data?.insuranceDeduct ?? ''}',
+                              '${data?.insuranceDeduct ?? ''} ${context.l10n.sr}',
                               style: const TextStyle(
                                 fontSize: AppDimens.fM,
                                 color: Colors.black,
@@ -268,7 +268,7 @@ class FinanceCard extends StatelessWidget {
                             ),
                             //const SizedBox(height: AppDimens.rS),
                             Text(
-                              '- ${data?.loanDeduct ?? ''}',
+                              '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
                               style: const TextStyle(
                                 fontSize: AppDimens.fM,
                                 color: Colors.black,
@@ -315,7 +315,7 @@ class FinanceCard extends StatelessWidget {
                             ),
                             //const SizedBox(height: AppDimens.rS),
                             Text(
-                              '${data?.basicSalary ?? ''}',
+                              '${data?.basicSalary ?? ''} ${context.l10n.sr}',
                               style: const TextStyle(
                                 fontSize: AppDimens.fM,
                                 color: Colors.black,

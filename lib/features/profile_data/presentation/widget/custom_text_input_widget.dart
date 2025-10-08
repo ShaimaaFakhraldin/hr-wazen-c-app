@@ -38,9 +38,23 @@ class ProfileInputField extends StatelessWidget {
           readOnly: readOnly ?? false,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           onChanged: onChanged,
-            prefix:SvgPicture.asset(icon!,width: 20,height: 20,),
+          prefix: icon != null
+              ? Padding(
+            padding: const EdgeInsets.only(left: 12, right: 10), // adjust as needed
+            child: SizedBox(
+              width: 10, // smaller width
+              height: 10, // smaller height
+              child: SvgPicture.asset(
+                icon!,
+                fit: BoxFit.contain,
+              ),
+            ),
+          )
+              : null,
+
           enableEdit: false,
           controller: controller,
+         enabledBorderColor: AppColors.borderContainer,
          // focusNode: focusNode
         ),
       ],

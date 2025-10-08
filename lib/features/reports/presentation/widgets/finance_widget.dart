@@ -107,9 +107,17 @@ class _FinanceCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${data.netSalary}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.black, fontWeight: FontWeight.w400)),
+                  Row(
+                    children: [
+                      Text(context.l10n.netSalary, style:
+                      const TextStyle(fontSize: AppDimens.fM,
+                          color: Colors.black, fontWeight: FontWeight.w400)),
+                      const SizedBox(width: AppDimens.rS),
+                      Text('" ${data.netSalary} " ${context.l10n.sr}', style:
+                      const TextStyle(fontSize: AppDimens.fM,
+                          color: Colors.black, fontWeight: FontWeight.w700)),
+                    ],
+                  ),
                   const SizedBox(height: AppDimens.rS),
                   Text('Salary/${data.yearMonth}', style:
                   const TextStyle(fontSize: AppDimens.fM,

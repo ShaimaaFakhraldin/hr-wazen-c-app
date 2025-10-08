@@ -485,4 +485,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faq => 'FAQ';
+
+  @override
+  String get sr => 'SAR';
 }

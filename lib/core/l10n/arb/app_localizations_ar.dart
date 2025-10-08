@@ -483,4 +483,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get faq => 'الأسئلة الشائعة';
+
+  @override
+  String get sr => 'ريال';
 }
