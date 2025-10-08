@@ -102,10 +102,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get task => 'مهمة';
 
   @override
+  String get delete => 'حذف';
+
+  @override
   String get noCommentsYet => 'لا توجد تعليقات بعد';
 
   @override
   String get editCommentTitle => 'تعديل التعليق';
+
+  @override
+  String get addReplyTitle => 'إضافة رد';
+
+  @override
+  String get writeYourReplyHere => 'اكتب ردك هنا...';
+
+  @override
+  String get deleteCommentConfirmation =>
+      'هل أنت متأكد أنك تريد حذف هذا التعليق؟';
+
+  @override
+  String get deleteCommentTitle => 'حذف التعليق';
 
   @override
   String get replyToCommentTitle => 'الرد علي تعليق ';
@@ -374,6 +390,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gallery => 'المعرض';
 
   @override
+  String get monthJanuary => 'يناير';
+
+  @override
+  String get monthFebruary => 'فبراير';
+
+  @override
+  String get monthMarch => 'مارس';
+
+  @override
+  String get monthApril => 'إبريل';
+
+  @override
+  String get monthMay => 'مايو';
+
+  @override
+  String get monthJune => 'يونيو';
+
+  @override
+  String get monthJuly => 'يوليو';
+
+  @override
+  String get monthAugust => 'أغسطس';
+
+  @override
+  String get monthSeptember => 'سبتمبر';
+
+  @override
+  String get monthOctober => 'أكتوبر';
+
+  @override
+  String get monthNovember => 'نوفمبر';
+
+  @override
+  String get monthDecember => 'ديسمبر';
+
+  @override
+  String get netSalary => 'صافي مستحقات';
+
+  @override
+  String get insuranceDeduct => 'خصم تأمينات';
+
+  @override
+  String get taxDeduct => 'خصم ضرائب';
+
+  @override
+  String get totalSalary => 'إجمالي مستحقات';
+
+  @override
+  String get startFirstPeriod => 'بدء دوام فترة أولي';
+
+  @override
+  String get startSecondPeriod => 'بدء دوام فترة ثانية';
+
+  @override
+  String get breakFirstPeriod => 'استراحة فترة اولي';
+
+  @override
+  String get breakSecondPeriod => 'استراحة فترة ثانية';
+
+  @override
+  String get endFirstPeriod => 'نهاية دوام فترة أولي';
+
+  @override
+  String get endSecondPeriod => 'نهاية دوام فترة ثانية';
+
+  @override
+  String get followSocialMedia => 'تابعنا علي صفحاتنا الاجتماعية';
+
+  @override
   String get forgetText =>
-      'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
+      'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
 }

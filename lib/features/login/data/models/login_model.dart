@@ -11,7 +11,7 @@ class LoginModel with _$LoginModel {
     String? messages,
     @JsonKey(name: 'access_token') String? accessToken,
     @JsonKey(name: 'token_type') String? tokenType,
-    UserModel? data,
+    @JsonKey(name: 'data') UserModel? data,
   }) = _LoginModel;
 
   factory LoginModel.fromJson(Map<String, dynamic> json) =>

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
+import 'package:hr_wazen/features/contact_us_create_task/presentation/screens/contact_us_create_task_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/forget_password_screen.dart';

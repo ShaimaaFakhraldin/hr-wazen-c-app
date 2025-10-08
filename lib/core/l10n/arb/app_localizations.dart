@@ -272,11 +272,77 @@ abstract class AppLocalizations {
   /// **'Total overtime'**
   String get totalOverTime;
 
-  /// The title of the application
+  /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
   /// **'Tasks'**
   String get appTitle;
+
+  /// No description provided for @task.
+  ///
+  /// In en, this message translates to:
+  /// **'task'**
+  String get task;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @noCommentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet'**
+  String get noCommentsYet;
+
+  /// No description provided for @editCommentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Comment'**
+  String get editCommentTitle;
+
+  /// No description provided for @addReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Reply'**
+  String get addReplyTitle;
+
+  /// No description provided for @writeYourReplyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your reply here...'**
+  String get writeYourReplyHere;
+
+  /// No description provided for @deleteCommentConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this comment?'**
+  String get deleteCommentConfirmation;
+
+  /// No description provided for @deleteCommentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Comment'**
+  String get deleteCommentTitle;
+
+  /// No description provided for @replyToCommentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to comment '**
+  String get replyToCommentTitle;
+
+  /// No description provided for @taskDescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Description'**
+  String get taskDescriptionTitle;
+
+  /// No description provided for @updateDescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Description'**
+  String get updateDescriptionTitle;
 
   /// No description provided for @chooseAStatus.
   ///
@@ -290,127 +356,127 @@ abstract class AppLocalizations {
   /// **'There is no description'**
   String get noDescription;
 
-  /// Tasks label
+  /// No description provided for @tasks.
   ///
   /// In en, this message translates to:
   /// **'Tasks'**
   String get tasks;
 
-  /// Message shown when no tasks are available for selected date
+  /// No description provided for @noTasksForDate.
   ///
   /// In en, this message translates to:
   /// **'No tasks for this date'**
   String get noTasksForDate;
 
-  /// Hint text for adding new tasks
+  /// No description provided for @addTaskHint.
   ///
   /// In en, this message translates to:
   /// **'Tap the + button to add a new task'**
   String get addTaskHint;
 
-  /// Title for add new task dialog
+  /// No description provided for @addNewTask.
   ///
   /// In en, this message translates to:
   /// **'Add New Task'**
   String get addNewTask;
 
-  /// Description text for add task dialog
+  /// No description provided for @addTaskDescription.
   ///
   /// In en, this message translates to:
   /// **'Add task functionality will be implemented here.'**
   String get addTaskDescription;
 
-  /// Cancel button text
+  /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
 
-  /// Add button text
+  /// No description provided for @add.
   ///
   /// In en, this message translates to:
   /// **'Add'**
   String get add;
 
-  /// Close button text
+  /// No description provided for @close.
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
 
-  /// Description label
+  /// No description provided for @description.
   ///
   /// In en, this message translates to:
   /// **'Description:'**
   String get description;
 
-  /// Time label
+  /// No description provided for @time.
   ///
   /// In en, this message translates to:
   /// **'Time:'**
   String get time;
 
-  /// Status label
+  /// No description provided for @status.
   ///
   /// In en, this message translates to:
   /// **'Status:'**
   String get status;
 
-  /// Pending status
+  /// No description provided for @pending.
   ///
   /// In en, this message translates to:
   /// **'Pending'**
   String get pending;
 
-  /// In Progress status
+  /// No description provided for @inProgress.
   ///
   /// In en, this message translates to:
   /// **'In Progress'**
   String get inProgress;
 
-  /// Done status
+  /// No description provided for @done.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
 
-  /// Filter tasks menu option
+  /// No description provided for @filterTasks.
   ///
   /// In en, this message translates to:
   /// **'Filter Tasks'**
   String get filterTasks;
 
-  /// Sort tasks menu option
+  /// No description provided for @sortTasks.
   ///
   /// In en, this message translates to:
   /// **'Sort Tasks'**
   String get sortTasks;
 
-  /// Settings menu option
+  /// No description provided for @settings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
 
-  /// Search functionality placeholder message
+  /// No description provided for @searchFunctionality.
   ///
   /// In en, this message translates to:
   /// **'Search functionality coming soon'**
   String get searchFunctionality;
 
-  /// Filter functionality placeholder message
+  /// No description provided for @filterFunctionality.
   ///
   /// In en, this message translates to:
   /// **'Filter functionality coming soon'**
   String get filterFunctionality;
 
-  /// Sort functionality placeholder message
+  /// No description provided for @sortFunctionality.
   ///
   /// In en, this message translates to:
   /// **'Sort functionality coming soon'**
   String get sortFunctionality;
 
-  /// Settings functionality placeholder message
+  /// No description provided for @settingsFunctionality.
   ///
   /// In en, this message translates to:
   /// **'Settings functionality coming soon'**
@@ -782,10 +848,148 @@ abstract class AppLocalizations {
   /// **'Gallery'**
   String get gallery;
 
+  /// No description provided for @monthJanuary.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get monthJanuary;
+
+  /// No description provided for @monthFebruary.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get monthFebruary;
+
+  /// No description provided for @monthMarch.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get monthMarch;
+
+  /// No description provided for @monthApril.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get monthApril;
+
+  /// No description provided for @monthMay.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get monthMay;
+
+  /// No description provided for @monthJune.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get monthJune;
+
+  /// No description provided for @monthJuly.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get monthJuly;
+
+  /// No description provided for @monthAugust.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get monthAugust;
+
+  /// No description provided for @monthSeptember.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get monthSeptember;
+
+  /// No description provided for @monthOctober.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get monthOctober;
+
+  /// No description provided for @monthNovember.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get monthNovember;
+
+  /// No description provided for @monthDecember.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get monthDecember;
+
+  /// No description provided for @netSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Salary'**
+  String get netSalary;
+
+  /// No description provided for @insuranceDeduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Deduction'**
+  String get insuranceDeduct;
+
+  /// No description provided for @taxDeduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Deduction'**
+  String get taxDeduct;
+
+  /// No description provided for @totalSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Salary'**
+  String get totalSalary;
+
+  /// No description provided for @startFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of first period'**
+  String get startFirstPeriod;
+
+  /// No description provided for @startSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of second period'**
+  String get startSecondPeriod;
+
+  /// No description provided for @breakFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'First period break'**
+  String get breakFirstPeriod;
+
+  /// No description provided for @breakSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Second period break'**
+  String get breakSecondPeriod;
+
+  /// No description provided for @endFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'End of first period'**
+  String get endFirstPeriod;
+
+  /// No description provided for @endSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'End of second period'**
+  String get endSecondPeriod;
+
+  /// No description provided for @followSocialMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Our Social Media'**
+  String get followSocialMedia;
+
   /// No description provided for @forgetText.
   ///
   /// In en, this message translates to:
-  /// **'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .'**
+  /// **'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.'**
   String get forgetText;
 }
 
