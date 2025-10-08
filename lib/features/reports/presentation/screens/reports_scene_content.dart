@@ -13,7 +13,7 @@ class ReportsSceneContent extends StatelessWidget {
         job: 'Mobile Developer',
       ),
       body: MainBody(
-        scroll: false,
+        isScrollable: false,
         header: Container(
           height: context.screenHeight < 750
               ? context.screenHeight * .3

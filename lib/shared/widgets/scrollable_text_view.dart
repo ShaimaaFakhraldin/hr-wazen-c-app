@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 
 /// A customizable scrollable text view widget with mint green styling
 /// and a custom scrollbar with colored track that extends from top to bottom
@@ -109,7 +110,8 @@ class _ScrollableTextViewDynamicState extends State<ScrollableTextViewDynamic> {
         color:
             widget.backgroundColor ??
             const Color(0xFFC8E6C9), // Light mint green
-        borderRadius: BorderRadius.circular(widget.borderRadius),
+        borderRadius: BorderRadius.circular(AppDimens.x5s),
+
         border: Border.all(
           color:
               widget.borderColor ??

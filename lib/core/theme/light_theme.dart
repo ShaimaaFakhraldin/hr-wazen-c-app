@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/core/theme/theme_typography.dart';
+import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
 ThemeData lightTheme() {
   final textTheme = ThemeTypography.getLocalizedTextTheme();
@@ -55,7 +56,7 @@ ThemeData lightTheme() {
           vertical: AppDimens.x4s,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.buttonRadius),
+          borderRadius: BorderRadius.circular(AppDimens.rButton),
         ),
       ),
     ),
@@ -74,58 +75,15 @@ ThemeData lightTheme() {
           vertical: AppDimens.x4s,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.buttonRadius),
+          borderRadius: BorderRadius.circular(AppDimens.rButton),
         ),
       ),
     ),
 
     // Input decoration theme
-    inputDecorationTheme: InputDecorationTheme(
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(
-          color: Color(0xFFF1ECEC),
-        ),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(
-          color: Color(0xFFF1ECEC),
-        ),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(
-          color: Color(0xFFF1ECEC),
-        ),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(color: ThemeColors.error),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(color: ThemeColors.error),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppDimens.x4s),
-        borderSide: const BorderSide(color: ThemeColors.boxBorderGray2),
-      ),
-      labelStyle: textTheme.bodyLarge?.copyWith(
-        color: const Color(0xFF262422),
-        fontWeight: FontWeight.w500,
-      ),
-      hintStyle: textTheme.bodyMedium?.copyWith(
-        color: ThemeColors.neutral700,
-        fontWeight: FontWeight.w500,
-        height: 1.20,
-        letterSpacing: 0.03,
-      ),
-      errorStyle: textTheme.bodySmall?.copyWith(color: ThemeColors.error),
-      helperStyle: textTheme.bodySmall?.copyWith(
-        color: ThemeColors.primaryLight,
-      ),
-      iconColor: ThemeColors.onSurface.withOpacity(0.6),
+    inputDecorationTheme: InputFieldHelper.inputThem(
+      const Color(0xFFEDF1F3),
+      textTheme,
     ),
 
     // Toggle buttons theme
@@ -135,7 +93,7 @@ ThemeData lightTheme() {
       fillColor: ThemeColors.secondaryContainer,
       borderColor: ThemeColors.primary,
       selectedBorderColor: ThemeColors.primaryLight,
-      borderRadius: BorderRadius.circular(AppDimens.borderRadius),
+      borderRadius: BorderRadius.circular(AppDimens.x5s),
     ),
 
     // Card Theme

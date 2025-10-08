@@ -15,9 +15,9 @@ class TasksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TasksCubit>(
-      create: (_) =>
-          getIt<TasksCubit>()
-            ..onDateSelected(DateTime.now(), withLoading: true),
+      create: (_) => getIt<TasksCubit>()
+        ..onDateSelected(DateTime.now(), withLoading: true)
+        ..currentUserModel(),
       child: const Scaffold(
         appBar: CustomAppBar(
           name: 'Employee',

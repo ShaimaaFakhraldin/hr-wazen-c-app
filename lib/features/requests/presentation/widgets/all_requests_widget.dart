@@ -10,27 +10,27 @@ class AllRequestsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppDimens.padding10),
+      padding: const EdgeInsets.symmetric(horizontal: AppDimens.fXS),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: AppDimens.spaceSmall10,),
+            const SizedBox(height: AppDimens.fXS,),
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding10,
+                horizontal: AppDimens.fXS,
               ),
               child: Text(context.l10n.acceptedRequests,
                 style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.f2XL,
                     fontWeight: FontWeight.bold
                 ),),
             ),
-            const SizedBox(height: AppDimens.spaceSmall10,),
+            const SizedBox(height: AppDimens.fXS,),
             SizedBox(
               height:context.screenHeight > 855 ?
-              context.screenHeight*AppDimens.alpha09 :
-              context.screenHeight*AppDimens.alpha12 ,
+              context.screenHeight * AppDimens.a09 :
+              context.screenHeight * AppDimens.a12,
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: 2,
@@ -42,22 +42,22 @@ class AllRequestsWidget extends StatelessWidget {
                       image: Assets.images.acceptCircle.path,),
               ),
             ),
-            const SizedBox(height: AppDimens.spaceSmall20,),
+            const SizedBox(height: AppDimens.x2s,),
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding10,
+                horizontal: AppDimens.fXS,
               ),
               child: Text(context.l10n.declinedRequests,
                 style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.f2XL,
                     fontWeight: FontWeight.bold
                 ),),
             ),
-            const SizedBox(height: AppDimens.spaceSmall10,),
+            const SizedBox(height: AppDimens.fXS,),
             SizedBox(
               height: context.screenHeight > 855 ?
-              context.screenHeight*AppDimens.alpha09 :
-              context.screenHeight*AppDimens.alpha12,
+              context.screenHeight * AppDimens.a09 :
+              context.screenHeight * AppDimens.a12,
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: 2,
@@ -69,22 +69,22 @@ class AllRequestsWidget extends StatelessWidget {
                       image: Assets.images.declinedCircle.path,),
               ),
             ),
-            const SizedBox(height: AppDimens.spaceSmall20,),
+            const SizedBox(height: AppDimens.x2s,),
             Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.padding10,
+                horizontal: AppDimens.fXS,
               ),
               child: Text(context.l10n.pendingRequests,
                 style: const TextStyle(
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.f2XL,
                     fontWeight: FontWeight.bold
                 ),),
             ),
-            const SizedBox(height: AppDimens.spaceSmall10,),
+            const SizedBox(height: AppDimens.fXS,),
             SizedBox(
               height: context.screenHeight > 855 ?
-              context.screenHeight*AppDimens.alpha09 :
-              context.screenHeight*AppDimens.alpha12,
+              context.screenHeight * AppDimens.a09 :
+              context.screenHeight * AppDimens.a12,
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: 2,
@@ -96,7 +96,7 @@ class AllRequestsWidget extends StatelessWidget {
                       image: Assets.images.clock.path,),
               ),
             ),
-            const SizedBox(height: AppDimens.spaceSmall20,),
+            const SizedBox(height: AppDimens.x2s,),
 
           ],
         ),

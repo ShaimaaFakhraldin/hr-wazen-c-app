@@ -80,7 +80,6 @@ class SetAttendenceCubit extends Cubit<SetAttendenceState> {
         localizedReason: 'Authenticate to confirm starting your workday',
         options: const AuthenticationOptions(
           stickyAuth: true,
-          biometricOnly: true,
         ),
       );
 

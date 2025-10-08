@@ -64,9 +64,11 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> saveToken(LoginModel data) async {
+  Future<void> saveToken(LoginModel loginModel) async {
+    await localStorage.save(StorageKeys.token, loginModel.accessToken);
+    await localStorage.save(StorageKeys.currentUser, loginModel.data?.toJson());
     if (state.isChecked) {
-      await localStorage.save(StorageKeys.token, data.accessToken);
+      await localStorage.save(StorageKeys.isLogged, 'Logged');
     }
   }
 

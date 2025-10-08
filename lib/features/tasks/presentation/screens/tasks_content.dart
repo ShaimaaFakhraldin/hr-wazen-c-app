@@ -17,7 +17,7 @@ class _TasksContent extends StatelessWidget {
         mainColor: context.primary,
         lange: context.l10n.localeName,
         events: TaskModel.getEventsMap(tasksCubit.allTasks),
-        eventDateKey: 'vacation_start_date',
+        eventDateKey: 'startDate',
         eventsColorList: TaskModel.getStatusColorList(tasksCubit.allTasks),
       ),
       mainView: PageContainer(

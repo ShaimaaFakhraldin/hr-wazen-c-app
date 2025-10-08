@@ -25,24 +25,24 @@ class SettingRowWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: SizedBox(
-        height: AppDimens.highSettingRow,
+        height: AppDimens.rowHeightSetting,
         width: double.infinity,
         child: Row(
           children: [
             if (leadingPath != null)
               SizedBox(
-                height: AppDimens.settingImageSize,
-                width: AppDimens.settingImageSize,
+                height: AppDimens.iSetting,
+                width: AppDimens.iSetting,
                 child: SvgPicture.asset(
                   leadingPath!,
-                  height: AppDimens.settingImageSize,
-                  width: AppDimens.settingImageSize,
+                  height: AppDimens.iSetting,
+                  width: AppDimens.iSetting,
                 ),
               ),
             const SizedBox(width: AppDimens.x4s),
             Expanded(child: Text(title, style: context.labelLarge)),
             if (isArrow!)
-              const Icon(Icons.arrow_forward_ios, size: AppDimens.iconSize)
+              const Icon(Icons.arrow_forward_ios, size: AppDimens.f2XL)
             else
               IgnorePointer(
                 child: CupertinoSwitch(

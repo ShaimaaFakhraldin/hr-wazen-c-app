@@ -34,7 +34,7 @@ class OverTimeDetailsCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppDimens.x5s),
               ),
             ),
-            const SizedBox(width: AppDimens.spaceSmall10),
+            const SizedBox(width: AppDimens.fXS),
             // Text placeholders
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,7 +79,7 @@ class OverTimeDetailsCard extends StatelessWidget {
               height: AppDimens.xs,
             ),
           ),
-          const SizedBox(width: AppDimens.spaceSmall10),
+          const SizedBox(width: AppDimens.fXS),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

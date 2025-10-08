@@ -35,7 +35,7 @@ class ChangePasswordScreenContent extends StatelessWidget {
           return Scaffold(
       backgroundColor: context.surface,
       body: MainBody(
-          scroll:false,
+        isScrollable: false,
         header: const SecondaryAppbar(title: 'Privacy Security'),
         mainView: BuildContent(formKey: formKey,
           passwordCurrentController: passwordCurrentController,
@@ -71,8 +71,8 @@ class BuildContent extends StatelessWidget {
     {
       return ClipRRect(
         borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(AppDimens.spaceLarge),
-          topRight: Radius.circular(AppDimens.spaceLarge),
+          topLeft: Radius.circular(AppDimens.r3XL),
+          topRight: Radius.circular(AppDimens.r3XL),
         ),
 
         child: Container(
@@ -85,7 +85,7 @@ class BuildContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: AppDimens.padding20),
+                const SizedBox(height: AppDimens.r2XL),
                 InputField(
                   fillColor: const Color(0xFFF9F9F9),
                   hint: context.l10n.enterCurrentPassword,
@@ -100,7 +100,7 @@ class BuildContent extends StatelessWidget {
                       child:state.isPasswordHidden
                           ? Assets.svg.icEyeSlash.svg()
                           : const Icon(Icons.remove_red_eye_outlined,
-                          size:AppDimens.iconL,color:Color(0xFFA2A0A8))
+                          size: AppDimens.iL, color: Color(0xFFA2A0A8))
                            ,
 
                     ),
@@ -139,7 +139,7 @@ class BuildContent extends StatelessWidget {
                       child:state.isNewPasswordHidden
                           ?Assets.svg.icEyeSlash.svg()
                           :const Icon(Icons.remove_red_eye_outlined,
-                          size:AppDimens.iconL,color:Color(0xFFA2A0A8))
+                          size: AppDimens.iL, color: Color(0xFFA2A0A8))
                           ,
 
                     ),
@@ -178,7 +178,7 @@ class BuildContent extends StatelessWidget {
                       child:state.isConfirmPasswordHidden
                           ?Assets.svg.icEyeSlash.svg()
                           :const Icon(Icons.remove_red_eye_outlined,
-                          size:AppDimens.iconL,color:Color(0xFFA2A0A8))
+                          size: AppDimens.iL, color: Color(0xFFA2A0A8))
                       ,
 
                     ),
@@ -202,7 +202,7 @@ class BuildContent extends StatelessWidget {
                   obscureText:state.isConfirmPasswordHidden,
                   onTap: () {},
                 ),
-                const SizedBox(height: AppDimens.iconL),
+                const SizedBox(height: AppDimens.iL),
                 const ValidationContainer(),
               ],
             ),

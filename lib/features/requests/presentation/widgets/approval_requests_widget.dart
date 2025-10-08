@@ -20,7 +20,7 @@ class ApprovalRequestsWidget extends StatelessWidget {
             ),
           ),
         ),
-        // const SizedBox(height: AppDimens.spaceSmall20,),
+        // const SizedBox(height: AppDimens.x2s,),
       ],
     );
   }

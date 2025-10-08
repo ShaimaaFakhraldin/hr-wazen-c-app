@@ -77,7 +77,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
                                           fontSize: AppDimens
-                                              .horizontalContentPadding,
+                                              .f5XL,
                                           fontWeight: FontWeight.w500,
                                           color: AppColors.lightPrimary,),
 
@@ -116,7 +116,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       ),
 
                                       const SizedBox(
-                                          height: AppDimens.padding20),
+                                          height: AppDimens.r2XL),
 
                                        LoginButtonWidget(isLoading:isLoading,
                                           emailController:emailController,

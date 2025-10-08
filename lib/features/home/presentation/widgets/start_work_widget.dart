@@ -21,14 +21,14 @@ class StartWorkWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        width: context.screenWidth * AppDimens.alpha45,
-        height: context.screenHeight * AppDimens.alpha05,
+        width: context.screenWidth * AppDimens.a45,
+        height: context.screenHeight * AppDimens.a05,
         decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
             side: const BorderSide(
               color: Color(0x59E4E4FA),
             ),
-            borderRadius: BorderRadius.circular(AppDimens.spaceSmall10),
+            borderRadius: BorderRadius.circular(AppDimens.fXS),
           ),
         ),
 
@@ -40,13 +40,13 @@ class StartWorkWidget extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   color: AppColors.supportiveLight,
-                  fontSize: AppDimens.fontSize14,
+                  fontSize: AppDimens.fL,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
             const SizedBox(
-              width: AppDimens.padding10,
+              width: AppDimens.fXS,
             ),
             if (needToTransform)
               SvgPicture.asset(image)

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_constants.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
 
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -26,8 +27,6 @@ class TaskItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("shaimaaaaaaa");
-    print(task.comments.length);
     return MainCardWidget(
       child: InkWell(
         borderRadius: BorderRadius.circular(AppDimens.x3s),
@@ -81,7 +80,9 @@ class TaskItem extends StatelessWidget {
                       );
                     },
                     onChanged: (value) {
-                      context.read<TasksCubit>().updateTaskStatus(
+                      context.read<TasksCubit>().updateTaskData(
+                        isUpdateTaskInfo: false,
+                        updateSelectedTask: false,
                         TaskFormRequestModel(
                           stageId: value!.id,
                           taskId: task.id,
@@ -174,8 +175,8 @@ class TaskItem extends StatelessWidget {
                 Row(
                   children: [
                     Assets.svg.icLink.svg(
-                      width: AppDimens.x8s,
-                      height: AppDimens.x8s,
+                      width: AppDimens.f2XL,
+                      height: AppDimens.f2XL,
                       colorFilter: loading
                           ? ColorFilter.mode(
                               context.shimmerColor,
@@ -198,8 +199,8 @@ class TaskItem extends StatelessWidget {
                 Row(
                   children: [
                     Assets.svg.icChat.svg(
-                      width: AppDimens.x8s,
-                      height: AppDimens.x8s,
+                      width: AppDimens.f2XL,
+                      height: AppDimens.f2XL,
                       colorFilter: loading
                           ? ColorFilter.mode(
                               context.shimmerColor,

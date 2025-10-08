@@ -12,7 +12,7 @@ class EmptyFinanceReportView extends StatelessWidget {
     return SingleChildScrollView(
       child: Container(
         alignment: Alignment.center,
-        padding: const EdgeInsets.all(AppDimens.paddingXXXL),
+        padding: const EdgeInsets.all(AppDimens.cXS),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -29,17 +29,17 @@ class EmptyFinanceReportView extends StatelessWidget {
                 color: AppColors.textDarkGray.withValues(alpha: 0.4),
               ),
             ),
-            const SizedBox(height: AppDimens.spaceXXXL),
+            const SizedBox(height: AppDimens.f4XL),
             Text(
               'لا يوجد تقرير مالى',
               style: TextStyle(
-                fontSize: AppDimens.fontXL,
+                fontSize: AppDimens.f2XL,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textDarkGray.withValues(alpha: 0.7),
                 height: 1.4,
               ),
             ),
-            const SizedBox(height: AppDimens.spaceM),
+            const SizedBox(height: AppDimens.x5s),
           ],
         ),
       ),

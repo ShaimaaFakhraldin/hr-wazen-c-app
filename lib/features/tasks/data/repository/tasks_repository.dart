@@ -1,5 +1,6 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 
@@ -16,10 +17,24 @@ abstract class TasksRepository {
     TaskFormRequestModel request,
   );
 
+  Future<Either<AppExceptions, ApiResponse<TaskModel>>> updateTaskInfo(
+    TaskFormRequestModel request,
+  );
+
   // ───── Comments ─────
   Future<Either<AppExceptions, ApiResponse<List<CommentModel>>>>
   getCommentsList(
     String taskId,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<List<ActivitiesModel>>>>
+  getUpdatesList(
+    String taskId,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<List<AttachmentModel>>>> getFileList(
+    String attachableId,
+    String attachableType,
   );
 
   Future<Either<AppExceptions, ApiResponse<CommentModel>>> addComment(

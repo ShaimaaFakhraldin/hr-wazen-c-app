@@ -28,7 +28,7 @@ class BoardingContentWidget extends StatelessWidget {
     final isLastPage = currentPage == pages.length - 1;
     return Container(
       margin: const EdgeInsets.all(AppDimens.x3s),
-      padding: const EdgeInsets.all(AppDimens.paddingXL),
+      padding: const EdgeInsets.all(AppDimens.x2s),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: AppBorders.borderRadiusRounded,
@@ -40,7 +40,7 @@ class BoardingContentWidget extends StatelessWidget {
             page.title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: AppDimens.fontXXL,
+              fontSize: AppDimens.x2s,
               fontWeight: FontWeight.w700,
               color: Colors.black,
             ),
@@ -49,7 +49,7 @@ class BoardingContentWidget extends StatelessWidget {
             page.description,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: AppDimens.fontSize14,
+              fontSize: AppDimens.fL,
               color: AppColors.kCommentDateColor,
             ),
           ),

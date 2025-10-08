@@ -79,7 +79,7 @@ class _FinancialDetailsScreenContent extends StatelessWidget {
                         AppColors.lightPrimary.withValues(alpha: 0.9),
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(AppDimens.fontSize12),
+                    borderRadius: BorderRadius.circular(AppDimens.fM),
                     border: Border.all(color: AppColors.white.withAlpha(35)),
                   ),
                   alignment: Alignment.center,

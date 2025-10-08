@@ -1,4 +1,5 @@
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
@@ -25,6 +26,13 @@ class TasksSourceImp implements TasksDataSource {
   }
 
   @override
+  Future<ApiResponse<TaskModel>> updateTaskInfo(
+    TaskFormRequestModel request,
+  ) {
+    return _tasksApiService.updateTaskInfo(request);
+  }
+
+  @override
   Future<ApiResponse<CommentModel>> addComment(AddCommentForm addCommentForm) {
     return _tasksApiService.addComment(addCommentForm);
   }
@@ -37,6 +45,19 @@ class TasksSourceImp implements TasksDataSource {
   @override
   Future<ApiResponse<List<CommentModel>>> getCommentsList(String taskId) {
     return _tasksApiService.getCommentsList(taskId);
+  }
+
+  @override
+  Future<ApiResponse<List<AttachmentModel>>> getFileList(
+    String attachableId,
+    String attachableType,
+  ) {
+    return _tasksApiService.getFileList(attachableId, attachableType);
+  }
+
+  @override
+  Future<ApiResponse<List<ActivitiesModel>>> getUpdatesList(String taskId) {
+    return _tasksApiService.getUpdatesList(taskId);
   }
 
   @override

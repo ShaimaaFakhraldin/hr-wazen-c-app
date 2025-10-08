@@ -34,7 +34,6 @@ class ProfileInputField extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         InputField(
-        //  paddingIcon: 13,
           hint: hint,
           readOnly: readOnly ?? false,
           floatingLabelBehavior: FloatingLabelBehavior.always,

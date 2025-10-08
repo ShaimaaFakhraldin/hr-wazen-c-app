@@ -27,7 +27,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
       body:  SizedBox(
           height: context.screenHeight * .53,
         child: ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
+          padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
           itemCount: data.length,
           itemBuilder: (context, index) {
             final monthData = data[index];
@@ -51,15 +51,15 @@ class AttendanceDetailsScreen extends StatelessWidget {
                       }
                     },
                   ),
-                  const SizedBox(height: AppDimens.fontSize12),
+                  const SizedBox(height: AppDimens.fM),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.fontSize12,
-                      vertical: AppDimens.spaceSmall10,
+                      horizontal: AppDimens.fM,
+                      vertical: AppDimens.fXS,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.containerColor,
-                      borderRadius: BorderRadius.circular(AppDimens.fontSize16),
+                      borderRadius: BorderRadius.circular(AppDimens.fXL),
                     ),
                     child: Column(
                       children: [
@@ -72,7 +72,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                           totalSteps: 100,
                           currentStep: monthData.delayHours!,
                         ),
-                        const SizedBox(height: AppDimens.fontSize16),
+                        const SizedBox(height: AppDimens.fXL),
                         ProgressbarWidget(
                           loading: false,
 
@@ -83,7 +83,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                           totalSteps: monthData.days!,
                           currentStep: monthData.absenceDays!,
                         ),
-                        const SizedBox(height: AppDimens.fontSize16),
+                        const SizedBox(height: AppDimens.fXL),
                         ProgressbarWidget(
                           loading: false,
 

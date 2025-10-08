@@ -43,7 +43,7 @@ class ReportDetailsListScreen extends StatelessWidget {
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               color: Colors.black,
-              fontSize: AppDimens.fontM,
+              fontSize: AppDimens.fL,
             ),
           ),
         ),
@@ -52,7 +52,7 @@ class ReportDetailsListScreen extends StatelessWidget {
           child: isLoading
               ? const Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: AppDimens.paddingL,
+                    horizontal: AppDimens.x3s,
                   ),
                   child: LoadingListView(
                     child: ReportDetailsCard(
@@ -64,8 +64,8 @@ class ReportDetailsListScreen extends StatelessWidget {
               : reportModel.isEmpty
               ? const EmptyReportView()
               : ListView.builder(
-                  padding: const EdgeInsets.all(AppDimens.paddingL),
-            physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(AppDimens.x3s),
+                  physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
                   itemCount: reportModel.length,
                   itemBuilder: (context, index) {

@@ -3,55 +3,66 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 
 class MainBody extends StatelessWidget {
-   const MainBody({required this.header, required this.mainView,
-     this.scroll=true ,super.key});
+  const MainBody({
+    required this.header,
+    required this.mainView,
+    this.isScrollable = true,
+    super.key,
+  });
+
   final Widget header;
   final Widget mainView;
-  final bool scroll;
+  final bool isScrollable;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
-      body: SingleChildScrollView(
-        physics:scroll
-            ? const BouncingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: context.screenHeight + (context.screenHeight * .5),
-          ),
-          child: Column(
-            children: [
-              header,
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(AppDimens.spaceLarge),
-                    topRight: Radius.circular(AppDimens.spaceLarge),
-                  ),
+        body: isScrollable ? scrollView(context) : noScrollView(context)
+    );
+  }
 
-                  child: Container(
-                    color: Colors.white,
-                    width: context.screenWidth,
+  Widget noScrollView(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: context.screenHeight + (context.screenHeight * .5),
+      ),
+      child: Column(
+        children: [
+          header,
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(AppDimens.r3XL),
+                topRight: Radius.circular(AppDimens.r3XL),
+              ),
 
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: context.surface,
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(AppDimens.radiusXXXL),
-                          topRight: Radius.circular(AppDimens.radiusXXXL),
-                        ),
-                      ),
-                      child: mainView,
+              child: Container(
+                color: Colors.white,
+                width: context.screenWidth,
+
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: context.surface,
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(AppDimens.sm),
+                      topRight: Radius.circular(AppDimens.sm),
                     ),
                   ),
+                  child: mainView,
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
+
+    );
+  }
+
+  Widget scrollView(BuildContext context) {
+    return SingleChildScrollView(
+      child: noScrollView(context),
     );
   }
 }

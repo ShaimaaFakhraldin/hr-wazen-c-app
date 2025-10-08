@@ -19,8 +19,8 @@ class BoardingPageButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.paddingL,
-        vertical: AppDimens.padding10,
+        horizontal: AppDimens.x3s,
+        vertical: AppDimens.fXS,
       ),
       child: ElevatedButton(
         onPressed: () {

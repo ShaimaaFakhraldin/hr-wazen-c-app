@@ -7,7 +7,7 @@ import 'package:hr_wazen/features/chang_password/chang_password.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
-import 'package:hr_wazen/shared/project/secandery_appBar.dart';
+import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 
 part 'change_password_screen_content.dart';
 

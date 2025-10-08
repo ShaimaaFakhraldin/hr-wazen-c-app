@@ -24,6 +24,43 @@ abstract class CommentModel with _$CommentModel {
   factory CommentModel.fromJson(Map<String, Object?> json) =>
       _$CommentModelFromJson(json);
 
+  factory CommentModel.mock() => CommentModel.fromJson({
+    'id': 1,
+    'auther': {
+      'id': 2,
+      'username': 'MockUser',
+      'email': 'mockuser@example.com',
+      'avatarUrl': 'https://example.com/avatar.jpg',
+    },
+    'task': {
+      'id': 101,
+      'companyId': 1,
+      'stageId': 5,
+      'name': 'Mock Task',
+      'description': 'A mock task for testing',
+      'startDate': '2025-04-01',
+      'endDate': '2025-04-10',
+      'estimation': null,
+      'taskId': null,
+      'priority': 'High',
+      'trackTime': null,
+      'createdBy': {
+        'id': 10,
+        'username': 'creator',
+        'email': 'creator@example.com',
+      },
+      'position': 1,
+      'color': '#00FF00',
+      'createdAt': '2025-04-01T10:00:00',
+    },
+    'task_id': 101,
+    'comment': 'This is a mock comment.',
+    'comment_id': null,
+    'replies': [],
+    'mentions': [],
+    'created_at': '2025-04-01T12:00:00',
+  });
+
   static List<AvatarModel> convertUsersToAvatars(
     List<CommentModel> users,
   ) {

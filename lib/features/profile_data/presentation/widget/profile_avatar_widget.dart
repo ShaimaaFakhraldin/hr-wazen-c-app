@@ -40,7 +40,7 @@ class ProfileAvatar extends StatelessWidget {
                 highlightColor: Colors.grey.shade100,
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppDimens.radiusL),
+                borderRadius: BorderRadius.circular(AppDimens.x4s),
                 child: _buildAvatarImage(localAvatarPath ?? avatarUrl),
               ),
             ),

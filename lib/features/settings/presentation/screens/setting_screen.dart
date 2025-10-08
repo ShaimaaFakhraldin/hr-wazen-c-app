@@ -42,7 +42,7 @@ class SettingScreen extends StatelessWidget {
           },
         ),
       ],
-      child: _SettingContent(),
+      child: const _SettingContent(),
     );
   }
 }

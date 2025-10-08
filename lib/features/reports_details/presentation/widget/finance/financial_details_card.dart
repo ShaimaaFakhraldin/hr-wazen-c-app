@@ -135,7 +135,7 @@ class FinanceCard extends StatelessWidget {
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: Colors.black,
-                        fontSize: AppDimens.fontM,
+                        fontSize: AppDimens.fL,
                       ),
                     ),
                   ),
@@ -158,7 +158,7 @@ class FinanceCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(
-                          width: AppDimens.spaceSmall10,
+                          width: AppDimens.fXS,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,16 +166,16 @@ class FinanceCard extends StatelessWidget {
                             Text(
                               context.l10n.netSalary,
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
-                            const SizedBox(height: AppDimens.radiusS),
+                            const SizedBox(height: AppDimens.rS),
                             Text(
                               '${data?.netSalary ?? ''}',
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -188,7 +188,7 @@ class FinanceCard extends StatelessWidget {
                   ),
 
                   const SizedBox(
-                    height: AppDimens.spaceSmall10,
+                    height: AppDimens.fXS,
                   ),
 
                   MainCardWidget(
@@ -206,7 +206,7 @@ class FinanceCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(
-                          width: AppDimens.spaceSmall10,
+                          width: AppDimens.fXS,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,16 +214,16 @@ class FinanceCard extends StatelessWidget {
                             Text(
                               context.l10n.insuranceDeduct,
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
-                            const SizedBox(height: AppDimens.radiusS),
+                            const SizedBox(height: AppDimens.rS),
                             Text(
                               '${data?.insuranceDeduct ?? ''}',
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -236,7 +236,7 @@ class FinanceCard extends StatelessWidget {
                   ),
 
                   const SizedBox(
-                    height: AppDimens.spaceSmall10,
+                    height: AppDimens.fXS,
                   ),
                   MainCardWidget(
                     child: Row(
@@ -253,7 +253,7 @@ class FinanceCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(
-                          width: AppDimens.spaceSmall10,
+                          width: AppDimens.fXS,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,16 +261,16 @@ class FinanceCard extends StatelessWidget {
                             Text(
                               context.l10n.taxDeduct,
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
-                            //const SizedBox(height: AppDimens.radiusS),
+                            //const SizedBox(height: AppDimens.rS),
                             Text(
                               '- ${data?.loanDeduct ?? ''}',
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -283,7 +283,7 @@ class FinanceCard extends StatelessWidget {
                   ),
 
                   const SizedBox(
-                    height: AppDimens.spaceSmall10,
+                    height: AppDimens.fXS,
                   ),
                   MainCardWidget(
                     child: Row(
@@ -300,7 +300,7 @@ class FinanceCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(
-                          width: AppDimens.spaceSmall10,
+                          width: AppDimens.fXS,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,16 +308,16 @@ class FinanceCard extends StatelessWidget {
                             Text(
                               context.l10n.totalSalary,
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
-                            //const SizedBox(height: AppDimens.radiusS),
+                            //const SizedBox(height: AppDimens.rS),
                             Text(
                               '${data?.basicSalary ?? ''}',
                               style: const TextStyle(
-                                fontSize: AppDimens.fontSize12,
+                                fontSize: AppDimens.fM,
                                 color: Colors.black,
                                 fontWeight: FontWeight.w700,
                               ),

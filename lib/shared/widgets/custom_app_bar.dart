@@ -21,8 +21,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       color: context.primary,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).viewPadding.top + 20,
-        right: AppDimens.horizontalPadding,
-        left: AppDimens.horizontalPadding,
+        right: AppDimens.fL,
+        left: AppDimens.fL,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +34,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               image,
             ),
           const SizedBox(
-            width: AppDimens.padding10,
+            width: AppDimens.fXS,
           ),
           Expanded(
             child: Column(
@@ -43,7 +43,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 Text(
                   name,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize12,
+                    fontSize: AppDimens.fM,
                     color: AppColors.ghostWhite,
                     fontWeight: FontWeight.w500,
                     overflow: TextOverflow.ellipsis,
@@ -52,7 +52,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 Text(
                   job,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize10,
+                    fontSize: AppDimens.fXS,
                     color: AppColors.ghostWhite,
                     overflow: TextOverflow.ellipsis,
                     fontWeight: FontWeight.w500,
@@ -64,12 +64,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           Row(
             children: [
               Container(
-                height: AppDimens.padding40,
-                width: AppDimens.padding40,
+                height: AppDimens.p4XL,
+                width: AppDimens.p4XL,
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: AppColors.notificationBorder.withValues(
-                      alpha: AppDimens.alpha35,
+                      alpha: AppDimens.a35,
                     ),
                   ),
                   borderRadius: AppBorders.borderRadiusSm10,
@@ -86,7 +86,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
               const SizedBox(
-                width: AppDimens.padding10,
+                width: AppDimens.fXS,
               ),
               Container(
                 height: AppDimens.sm,
@@ -94,7 +94,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: AppColors.notificationBorder.withValues(
-                      alpha: AppDimens.alpha35,
+                      alpha: AppDimens.a35,
                     ),
                   ),
                   borderRadius: AppBorders.borderRadiusSm10,

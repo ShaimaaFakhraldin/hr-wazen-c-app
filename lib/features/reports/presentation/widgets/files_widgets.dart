@@ -18,7 +18,7 @@ class FilesWidgets extends StatelessWidget {
         //   title: 'files',
         //   backgroundColor: AppColors.lightPrimary,
         // ),
-        const SizedBox(height: AppDimens.fontSize18),
+        const SizedBox(height: AppDimens.f2XL),
         const Text(
          'Files',
           style: TextStyle(
@@ -26,7 +26,7 @@ class FilesWidgets extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: AppDimens.fontSize18),
+        const SizedBox(height: AppDimens.f2XL),
         SizedBox(
           width: context.screenWidth,
           height: context.screenHeight,

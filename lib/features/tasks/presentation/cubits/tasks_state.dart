@@ -21,6 +21,10 @@ class TasksState with _$TasksState {
   const factory TasksState.tasksDayLoaded(List<TaskModel> tasks) =
       _TasksDayLoaded;
 
+  const factory TasksState.commentsLoading() = _CommentsLoading;
+
+  const factory TasksState.commentsError(AppExceptions error) = _CommentsError;
+
   const factory TasksState.commentsLoaded(List<CommentModel> comments) =
       _CommentsLoaded;
 
@@ -41,10 +45,19 @@ class TasksState with _$TasksState {
 
   const factory TasksState.commentsEmpty() = _CommentsEmpty;
 
-  const factory TasksState.updatesLoaded(List<UpdateModel> updates) =
+  const factory TasksState.updatesLoading() = _UpdatesLoading;
+
+  const factory TasksState.updatesLoaded(List<ActivitiesModel> updates) =
       _UpdatesLoaded;
 
+  const factory TasksState.updateError(AppExceptions error) = _UpdateError;
+
   const factory TasksState.updatesEmpty() = _UpdatesEmpty;
+
+  const factory TasksState.attachmentsError(AppExceptions error) =
+      _AttachmentsError;
+
+  const factory TasksState.attachmentsLoading() = _AttachmentsLoading;
 
   const factory TasksState.attachmentsLoaded(
     List<AttachmentModel> attachments,

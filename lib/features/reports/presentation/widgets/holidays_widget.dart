@@ -22,7 +22,7 @@ class HolidaysWidget extends StatelessWidget {
           height: context.screenHeight * .53,
           child: ListView.builder(
             padding: const EdgeInsets.symmetric(
-              vertical: AppDimens.spaceSmall10,
+              vertical: AppDimens.fXS,
             ),
             itemCount: data.length,
             itemBuilder: (context, index) {
@@ -53,16 +53,16 @@ class HolidaysWidget extends StatelessWidget {
 
                       },
                     ),
-                    const SizedBox(height: AppDimens.fontSize12),
+                    const SizedBox(height: AppDimens.fM),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppDimens.fontSize12,
-                        vertical: AppDimens.spaceSmall10,
+                        horizontal: AppDimens.fM,
+                        vertical: AppDimens.fXS,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.containerColor,
                         borderRadius: BorderRadius.circular(
-                          AppDimens.fontSize16,
+                          AppDimens.fXL,
                         ),
                       ),
                       child: Column(
@@ -81,7 +81,7 @@ class HolidaysWidget extends StatelessWidget {
                             ),
                             // backgroundColor: const Color(0xFFE8F5E9),
                           ),
-                          const SizedBox(height: AppDimens.fontSize16),
+                          const SizedBox(height: AppDimens.fXL),
                         ],
                       ),
                     ),

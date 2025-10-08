@@ -23,7 +23,7 @@ class LoadingReportWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
+      padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
       itemCount: 3,
       itemBuilder: (context, index) {
         return Padding(
@@ -42,16 +42,16 @@ class LoadingReportWidget extends StatelessWidget {
                   onTap: () {},
                 ),
               ),
-              const SizedBox(height: AppDimens.fontSize12),
+              const SizedBox(height: AppDimens.fM),
               // Placeholder card
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimens.fontSize12,
-                  vertical: AppDimens.spaceSmall10,
+                  horizontal: AppDimens.fM,
+                  vertical: AppDimens.fXS,
                 ),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppDimens.fontSize16),
+                  borderRadius: BorderRadius.circular(AppDimens.fXL),
                 ),
                 child:type==l10n.attendance ||type==l10n.finance
                     ? Column(
@@ -70,8 +70,8 @@ class LoadingReportWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppDimens.fontSize16),
-                    ProgressbarWidget(
+                          const SizedBox(height: AppDimens.fXL),
+                          ProgressbarWidget(
                       loading: loading,
                       label: context.l10n.holidays,
                       value: '0/10',
@@ -85,8 +85,8 @@ class LoadingReportWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppDimens.fontSize16),
-                    ProgressbarWidget(
+                          const SizedBox(height: AppDimens.fXL),
+                          ProgressbarWidget(
                       loading: loading,
                       label: context.l10n.holidays,
                       value: '0/10',
@@ -100,8 +100,8 @@ class LoadingReportWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppDimens.fontSize16),
-                  ],
+                          const SizedBox(height: AppDimens.fXL),
+                        ],
                 )
                     :Column(
                   children: [
@@ -119,8 +119,8 @@ class LoadingReportWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppDimens.fontSize16),
-                  ],
+                          const SizedBox(height: AppDimens.fXL),
+                        ],
                 ),
               ),
 
@@ -131,5 +131,3 @@ class LoadingReportWidget extends StatelessWidget {
     );
   }
 }
-
-

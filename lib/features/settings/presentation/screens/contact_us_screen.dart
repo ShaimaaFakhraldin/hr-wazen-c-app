@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
-import 'package:hr_wazen/shared/project/secandery_appBar.dart';
+import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 
 @RoutePage()
 class ContactUsScreen extends StatelessWidget {

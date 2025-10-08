@@ -8,7 +8,6 @@ class LoginFormModel with _$LoginFormModel {
   const factory LoginFormModel({
     String? username,
     String? password,
-    String? lang,
   }) = _LoginFormModel;
 
   factory LoginFormModel.fromJson(Map<String, dynamic> json) =>

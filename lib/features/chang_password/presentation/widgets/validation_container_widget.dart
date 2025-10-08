@@ -15,12 +15,12 @@ class ValidationContainer extends StatelessWidget {
       builder: (context, state) {
         return Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppDimens.fontSize16,
-            vertical: AppDimens.fontSize12,
+            horizontal: AppDimens.fXL,
+            vertical: AppDimens.fM,
           ),
           decoration: BoxDecoration(
             color: AppColors.containerColor,
-            borderRadius: BorderRadius.circular(AppDimens.fontSize16),
+            borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -81,7 +81,7 @@ class _CountdownDisplay extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(width: AppDimens.spaceSmall10),
+            const SizedBox(width: AppDimens.fXS),
             InkWell(
               onTap: isCompleted
                   ? () {

@@ -99,6 +99,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'المهام';
 
   @override
+  String get task => 'مهمة';
+
+  @override
+  String get noCommentsYet => 'لا توجد تعليقات بعد';
+
+  @override
+  String get editCommentTitle => 'تعديل التعليق';
+
+  @override
+  String get replyToCommentTitle => 'الرد علي تعليق ';
+
+  @override
+  String get taskDescriptionTitle => 'وصف المهمة';
+
+  @override
+  String get updateDescriptionTitle => 'تحديث الوصف';
+
+  @override
   String get chooseAStatus => 'Choose a status';
 
   @override
@@ -306,6 +324,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailsFound => 'لا يوجد تقربر';
 
   @override
+  String get enterCurrentPassword => 'أدخل كلمة المرور الحالية الخاصة بك';
+
+  @override
+  String get enterNewPassword => 'أدخل كلمة المرور الجديدة';
+
+  @override
+  String get enterConfirmPassword => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get validationMsg1 => 'الطول الأدنى: مثلاً 8 أحرف أو أكثر.';
+
+  @override
+  String get validationMsg2 =>
+      'على الأقل حرف واحد باللغة الإنجليزية كبير (A–Z).';
+
+  @override
+  String get validationMsg3 =>
+      'على الأقل حرف واحد باللغة الإنجليزية صغير (a–z).';
+
+  @override
+  String get validationMsg4 => 'وجود رقم: على الأقل رقم واحد (0–9).';
+
+  @override
+  String get validationMsg5 => 'وجود رمز خاص: مثل !@#%^&*()_+.';
+
+  @override
+  String get validationMsg6 => 'تطابق كلمة المرور';
+
+  @override
   String get profile => 'بياناتي الشخصية';
 
   @override
@@ -322,4 +372,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gallery => 'المعرض';
+
+  @override
+  String get forgetText =>
+      'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
 }

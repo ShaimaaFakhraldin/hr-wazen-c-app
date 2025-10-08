@@ -16,7 +16,7 @@ class FilesListWidget extends StatelessWidget {
     return ListView.separated(
       physics: const BouncingScrollPhysics(),
       separatorBuilder: (context, index) =>
-          const SizedBox(height: AppDimens.spaceSmall10),
+          const SizedBox(height: AppDimens.fXS),
       itemCount: docModel.length,
       itemBuilder: (context, index) {
         final data = docModel[index];

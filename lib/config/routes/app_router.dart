@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
@@ -56,11 +57,14 @@ class AppRouter extends RootStackRouter {
       page: OverTimeDetailsRoute.page,
     ),
     AutoRoute(
-      path: RoutePaths.reportPermissionDetails, page:PermissionDetailsRoute.page,
+      path: RoutePaths.reportPermissionDetails,
+      page: PermissionDetailsRoute.page,
     ),
     AutoRoute(path: RoutePaths.contactUsScreen, page: ContactUsRoute.page),
-    AutoRoute(path: RoutePaths.changePasswordScreen,
-              page: ChangePasswordRoute.page),
+    AutoRoute(
+      path: RoutePaths.changePasswordScreen,
+      page: ChangePasswordRoute.page,
+    ),
     AutoRoute(path: RoutePaths.loginRoute, page: LoginRoute.page),
     AutoRoute(path: RoutePaths.profile, page: ProfileDataRoute.page),
     AutoRoute(path: RoutePaths.requests, page: RequestsRoute.page),
@@ -81,7 +85,5 @@ class AppRouter extends RootStackRouter {
   ];
 
   @override
-  late final List<AutoRouteGuard> guards = [
-    // getIt.get<AuthGuard>()
-  ];
+  late final List<AutoRouteGuard> guards = [getIt.get<AuthGuard>()];
 }

@@ -7,9 +7,10 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/scrollable_text_view.dart';
 
 class TaskDescriptionSectionWidget extends StatelessWidget {
-  const TaskDescriptionSectionWidget({required this.taskModel, super.key});
+  const TaskDescriptionSectionWidget(
+      {required this.textDescriptions, super.key});
 
-  final TaskModel taskModel;
+  final String textDescriptions;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: 'وصف المهمة',
+            title: context.l10n.taskDescriptionTitle,
             iconPath: Assets.svg.icContainer.path,
           ),
 
@@ -50,8 +51,7 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
               fontWeight: FontWeight.w500,
               height: 1.60,
             ),
-            text:
-            taskModel.description ?? ''
+            text: textDescriptions,
           ),
         ],
       ),

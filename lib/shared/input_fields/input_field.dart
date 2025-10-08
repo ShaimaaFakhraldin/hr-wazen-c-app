@@ -28,6 +28,8 @@ class InputField extends StatefulWidget {
     this.showCounter = false,
     this.formatter,
     this.fillColor,
+    this.enabledBorderColor,
+    this.onEditingComplete,
     this.floatingLabelBehavior,
     this.enableInteractiveSelection = true,
     this.obscuringCharacter = '●',
@@ -53,8 +55,10 @@ class InputField extends StatefulWidget {
   final Widget? prefix;
   final int maxLines;
   final bool showCounter;
+  final VoidCallback? onEditingComplete;
   final List<TextInputFormatter>? formatter;
   final Color? fillColor;
+  final Color? enabledBorderColor;
   final FloatingLabelBehavior? floatingLabelBehavior;
   final bool enableInteractiveSelection;
   final String obscuringCharacter;
@@ -121,6 +125,7 @@ class _InputFieldState extends State<InputField> {
           focusNode: _focusNode,
           onTap: widget.onTap,
           onChanged: widget.onChanged,
+          onEditingComplete: widget.onEditingComplete,
           onFieldSubmitted: widget.onSubmit,
           obscureText: widget.obscureText,
           decoration:
@@ -134,7 +139,10 @@ class _InputFieldState extends State<InputField> {
                 floatingLabelBehavior:
                     widget.floatingLabelBehavior ?? FloatingLabelBehavior.auto,
               ).applyDefaults(
-                theme.inputDecorationTheme.copyWith(
+                InputFieldHelper.inputThem(
+                  widget.enabledBorderColor,
+                  textTheme,
+                ).copyWith(
                   fillColor: widget.fillColor,
                 ),
               ),
@@ -160,6 +168,61 @@ class _InputFieldState extends State<InputField> {
         currentIcon;
         // );
       },
+    );
+  }
+}
+
+class InputFieldHelper {
+  static InputDecorationTheme inputThem(
+    Color? enabledBorderColor,
+    TextTheme textTheme,
+  ) {
+    return InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: BorderSide(
+          color: enabledBorderColor ?? ThemeColors.primary,
+        ),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: BorderSide(
+          color: enabledBorderColor ?? ThemeColors.primary,
+        ),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: BorderSide(
+          color: enabledBorderColor ?? ThemeColors.primary,
+        ),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: const BorderSide(color: ThemeColors.error),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: const BorderSide(color: ThemeColors.error),
+      ),
+      disabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.x4s),
+        borderSide: const BorderSide(color: ThemeColors.boxBorderGray2),
+      ),
+      labelStyle: textTheme.bodyLarge?.copyWith(
+        color: const Color(0xFF262422),
+        fontWeight: FontWeight.w500,
+      ),
+      hintStyle: textTheme.bodyMedium?.copyWith(
+        color: ThemeColors.neutral700,
+        fontWeight: FontWeight.w500,
+        height: 1.20,
+        letterSpacing: 0.03,
+      ),
+      errorStyle: textTheme.bodySmall?.copyWith(color: ThemeColors.error),
+      helperStyle: textTheme.bodySmall?.copyWith(
+        color: ThemeColors.primaryLight,
+      ),
+      iconColor: ThemeColors.onSurface.withValues(alpha: 0.6),
     );
   }
 }

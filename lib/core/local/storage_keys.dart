@@ -1,6 +1,5 @@
 class StorageKeys {
   static const token = 'token';
-  static const isRegister = ' is_register';
   static const isLogged = 'is_logged';
   static const viewOnboarding = 'view_onboarding';
   static const currentUser = ' current_user';

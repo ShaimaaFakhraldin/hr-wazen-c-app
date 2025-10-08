@@ -21,7 +21,7 @@ class AcceptedRequestsWidget extends StatelessWidget {
               image: Assets.images.acceptCircle.path,)
           ),
         ),
-        // const SizedBox(height: AppDimens.spaceSmall20,),
+        // const SizedBox(height: AppDimens.x2s,),
       ],
     );
   }

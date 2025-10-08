@@ -39,7 +39,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppDimens.radiusXXL),
+          top: Radius.circular(AppDimens.f3XL),
         ),
       ),
       child: BlocConsumer<SetAttendenceCubit, SetAttendenceState>(
@@ -74,7 +74,7 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
                   Expanded(
                     child: ClipRRect(
                       borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(AppDimens.radiusXXL),
+                        top: Radius.circular(AppDimens.f3XL),
                       ),
                       child: GoogleMap(
                         initialCameraPosition: CameraPosition(
@@ -224,6 +224,3 @@ class _BottomSheetWithMapState extends State<BottomSheetWithMapScreen> {
   }
 
   }
-
-
-

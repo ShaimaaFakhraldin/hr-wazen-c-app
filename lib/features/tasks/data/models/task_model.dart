@@ -24,7 +24,7 @@ abstract class TaskModel with _$TaskModel {
     @JsonKey(name: 'stageId') @Default(0) int stageId,
     @JsonKey(name: 'stage') StagesTaskModel? stage,
     @JsonKey(name: 'name') @Default('') String name,
-    @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'description') @Default('') String description,
     @JsonKey(name: 'startDate') @Default('') String startDate,
     @JsonKey(name: 'endDate') @Default('') String endDate,
     @JsonKey(name: 'priority') @Default('') String priority,
@@ -33,8 +33,7 @@ abstract class TaskModel with _$TaskModel {
     @JsonKey(name: 'createdAt') @Default('') String createdAt,
     @JsonKey(name: 'project') ProjectModel? project,
     @JsonKey(name: 'comments') @Default([]) List<CommentModel> comments,
-    @JsonKey(name: 'attachments')
-    @Default([])
+    @JsonKey(name: 'files') @Default([])
     List<AttachmentModel> attachments,
   }) = _TaskModel;
 

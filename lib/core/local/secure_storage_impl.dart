@@ -45,12 +45,12 @@ class SecureStorageImpl implements LocalStorage {
   @override
   Future<void> logout() async {
     await storage.delete(key: StorageKeys.token);
+    await storage.delete(key: StorageKeys.isLogged);
     await storage.delete(key: StorageKeys.currentUser);
   }
 
   @override
   Future<void> unRegisterUser() async {
-    await save(StorageKeys.isRegister, 'false');
     await storage.delete(key: StorageKeys.token);
     await storage.delete(key: StorageKeys.isLogged);
     await storage.delete(key: StorageKeys.currentUser);

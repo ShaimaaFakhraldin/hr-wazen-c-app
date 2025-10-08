@@ -9,6 +9,7 @@ class TasksList extends StatelessWidget {
     required this.tasks,
     super.key,
   });
+
   final List<TaskModel> tasks;
 
   @override
@@ -20,7 +21,7 @@ class TasksList extends StatelessWidget {
     }
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(vertical: AppDimens.paddingM),
+      padding: const EdgeInsets.symmetric(vertical: AppDimens.x4s),
       itemCount: tasks.length,
       itemBuilder: (context, index) {
         final task = tasks[index];
@@ -34,7 +35,7 @@ class TasksList extends StatelessWidget {
           openChild: BlocProvider<TasksCubit>.value(
             value: tasksCubit,
             child: RequestDetailsScreen(
-              taskModel: task,
+              task: task,
             ),
           ),
         );

@@ -14,8 +14,8 @@ class MainCardWidget extends StatelessWidget {
       padding:
           padding ??
           const EdgeInsets.symmetric(
-            horizontal: AppDimens.padding10,
-            vertical: AppDimens.padding10,
+            horizontal: AppDimens.fXS,
+            vertical: AppDimens.fXS,
           ),
       decoration: ShapeDecoration(
         color: context.cardColor,

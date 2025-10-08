@@ -59,7 +59,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
         Skeletonizer(
           enabled: widget.loading,
           child: Container(
-            padding: const EdgeInsets.all(AppDimens.radiusL),
+            padding: const EdgeInsets.all(AppDimens.x4s),
             decoration: ShapeDecoration(
               color: widget.loading
                   ? Colors.grey.shade300    // ✅ لون ثابت رمادي
@@ -92,7 +92,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                   widget.label,
                   textAlign: isArabic ? TextAlign.end : TextAlign.start,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize12,
+                    fontSize: AppDimens.fM,
                     fontWeight: FontWeight.w400,
                     color: Colors.black,
                   ),
@@ -111,7 +111,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                     progressDirection: isArabic
                         ? TextDirection.rtl
                         : TextDirection.ltr,
-                    roundedEdges: const Radius.circular(AppDimens.spaceSmall10),
+                    roundedEdges: const Radius.circular(AppDimens.fXS),
                     selectedGradientColor: gradient,
                     unselectedGradientColor: LinearGradient(
                       begin: isArabic ? Alignment.topLeft : Alignment.topRight,

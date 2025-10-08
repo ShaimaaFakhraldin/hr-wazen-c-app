@@ -12,11 +12,6 @@ class BottomNavCubit extends Cubit<BottomNavState> {
 
   final PageController pageController = PageController();
 
-  Future<void> setIsRegister() async {
-    await localStorage.save(StorageKeys.isLogged, 'Logged');
-    await localStorage.save(StorageKeys.isRegister, true);
-  }
-
   int currentPage = 0;
 
   void changePage({required int page}) {

@@ -22,5 +22,5 @@ class TasksEndpoints {
   static const String deleteFile = '${_base}delete-files';
 
   // ───── Updates ─────
-  static const String getUpdates = '${_base}get-file';
+  static const String getUpdates = '${_base}activities';
 }

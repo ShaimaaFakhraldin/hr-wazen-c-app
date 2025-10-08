@@ -26,8 +26,8 @@ class DateSection extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(AppDimens.x5s),
             child: Assets.svg.icAlert.svg(
-              width: AppDimens.x8s,
-              height: AppDimens.x8s,
+              width: AppDimens.f2XL,
+              height: AppDimens.f2XL,
               colorFilter: ColorFilter.mode(
                 loading ? context.shimmerColor : const Color(0xFFF7B327),
                 BlendMode.srcIn,

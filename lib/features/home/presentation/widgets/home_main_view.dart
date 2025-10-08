@@ -16,133 +16,135 @@ class HomeMainView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageContainer(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InkWell(
-            onTap: () {
-              context.read<BottomNavCubit>().changePage(page: 1);
-            },
-            child: const SectionTitleWidget(
-              title: 'مهام اليوم',
-              action: 'عرض الجميع',
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap: () {
+                context.read<BottomNavCubit>().changePage(page: 1);
+              },
+              child: const SectionTitleWidget(
+                title: 'مهام اليوم',
+                action: 'عرض الجميع',
+              ),
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall10,
-          ),
-          TaskItem(
-            task: TaskModel.mock(),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall20,
-          ),
-          InkWell(
-            onTap: () {
-              context.router.pushPath(RoutePaths.newEvents);
-            },
-            child: const SectionTitleWidget(
-              title: 'الفعاليات القادمة',
-              action: 'عرض الجميع',
+            const SizedBox(
+              height: AppDimens.fXS,
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall10,
-          ),
-          SizedBox(
-            height: context.screenHeight < 700
-                ? context.screenHeight * AppDimens.alpha17
-                : context.screenHeight > 855
-                ? context.screenHeight * AppDimens.alpha12
-                : context.screenHeight * AppDimens.alpha14,
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 2,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) => EventsWidget(
-                eventsData: EventsData(
-                  title: 'Online Meeting',
-                  desc:
-                      'Online Meeting With Mobile Developers Team to discuss'
-                      ' the new project MyWazen',
-                  image: '',
-                  date: '15 july 2025',
-                  time: '10:30',
+            TaskItem(
+              task: TaskModel.mock(),
+            ),
+            const SizedBox(
+              height: AppDimens.x2s,
+            ),
+            InkWell(
+              onTap: () {
+                context.router.pushPath(RoutePaths.newEvents);
+              },
+              child: const SectionTitleWidget(
+                title: 'الفعاليات القادمة',
+                action: 'عرض الجميع',
+              ),
+            ),
+            const SizedBox(
+              height: AppDimens.fXS,
+            ),
+            SizedBox(
+              height: context.screenHeight < 700
+                  ? context.screenHeight * AppDimens.a17
+                  : context.screenHeight > 855
+                  ? context.screenHeight * AppDimens.a12
+                  : context.screenHeight * AppDimens.a14,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: 2,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) => EventsWidget(
+                  eventsData: EventsData(
+                    title: 'Online Meeting',
+                    desc:
+                        'Online Meeting With Mobile Developers Team to discuss'
+                        ' the new project MyWazen',
+                    image: '',
+                    date: '15 july 2025',
+                    time: '10:30',
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall20,
-          ),
-          InkWell(
-            onTap: () {
-              context.read<BottomNavCubit>().changePage(page: 3);
-            },
-            child: const SectionTitleWidget(
-              title: 'أحدث الطلبات ',
-              action: 'عرض الجميع',
+            const SizedBox(
+              height: AppDimens.x2s,
             ),
-          ),
+            InkWell(
+              onTap: () {
+                context.read<BottomNavCubit>().changePage(page: 3);
+              },
+              child: const SectionTitleWidget(
+                title: 'أحدث الطلبات ',
+                action: 'عرض الجميع',
+              ),
+            ),
 
-          const SizedBox(
-            height: AppDimens.spaceSmall20,
-          ),
-          Text(
-            context.l10n.acceptedRequests,
-            style: const TextStyle(
-              fontSize: AppDimens.fontSize14,
-              fontWeight: FontWeight.bold,
+            const SizedBox(
+              height: AppDimens.x2s,
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall10,
-          ),
-          SizedBox(
-            height: context.screenHeight > 855
-                ? context.screenHeight * AppDimens.alpha09
-                : context.screenHeight * AppDimens.alpha12,
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 2,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
-                title: 'زيادة مرتب', // this value from backend
-                image: Assets.images.acceptCircle.path,
+            Text(
+              context.l10n.acceptedRequests,
+              style: const TextStyle(
+                fontSize: AppDimens.fL,
+                fontWeight: FontWeight.bold,
               ),
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall20,
-          ),
-          Text(
-            context.l10n.declinedRequests,
-            style: const TextStyle(
-              fontSize: AppDimens.fontSize14,
-              fontWeight: FontWeight.bold,
+            const SizedBox(
+              height: AppDimens.fXS,
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall10,
-          ),
-          SizedBox(
-            height: context.screenHeight > 855
-                ? context.screenHeight * AppDimens.alpha09
-                : context.screenHeight * AppDimens.alpha12,
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 2,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
-                title: 'رفع التأمين', // this value from backend
-                image: Assets.images.declinedCircle.path,
+            SizedBox(
+              height: context.screenHeight > 855
+                  ? context.screenHeight * AppDimens.a09
+                  : context.screenHeight * AppDimens.a12,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: 2,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
+                  title: 'زيادة مرتب', // this value from backend
+                  image: Assets.images.acceptCircle.path,
+                ),
               ),
             ),
-          ),
-          const SizedBox(
-            height: AppDimens.spaceSmall20,
-          ),
-        ],
+            const SizedBox(
+              height: AppDimens.x2s,
+            ),
+            Text(
+              context.l10n.declinedRequests,
+              style: const TextStyle(
+                fontSize: AppDimens.fL,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(
+              height: AppDimens.fXS,
+            ),
+            SizedBox(
+              height: context.screenHeight > 855
+                  ? context.screenHeight * AppDimens.a09
+                  : context.screenHeight * AppDimens.a12,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: 2,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
+                  title: 'رفع التأمين', // this value from backend
+                  image: Assets.images.declinedCircle.path,
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: AppDimens.x2s,
+            ),
+          ],
+        ),
       ),
     );
   }

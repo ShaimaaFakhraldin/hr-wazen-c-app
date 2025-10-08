@@ -69,12 +69,12 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                                         child: Text(
                                             context.l10n.forgetPassword,
                                             style: const TextStyle(
-                                            fontSize: AppDimens.iconXL,
+                                              fontSize: AppDimens.iXL,
                                             fontWeight: FontWeight.w500,
                                             )
                                         ),
                                       ),
-                                      const SizedBox(height: AppDimens.x8s),
+                                      const SizedBox(height: AppDimens.f2XL),
                                        Text(
                                           context.l10n.forgetText,
                                          style: const TextStyle(fontSize: AppDimens.x7s,
@@ -91,7 +91,7 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                                           )
 
                                       ),
-                                      const SizedBox(height: AppDimens.x8s),
+                                      const SizedBox(height: AppDimens.f2XL),
                                       EmailField(controller: emailController),
                                       const SizedBox(height: AppDimens.sm),
                                       SendButtonWidget(isLoading:isLoading,

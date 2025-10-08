@@ -15,7 +15,7 @@ class _NewEventsScreenContent extends StatelessWidget {
         centerTitle: true,
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppDimens.padding10),
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
         child: ListView.separated(
           separatorBuilder: (context, index) => const SizedBox(
             height: 10,

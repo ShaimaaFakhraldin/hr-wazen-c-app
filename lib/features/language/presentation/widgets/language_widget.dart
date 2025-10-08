@@ -10,7 +10,7 @@ class LanguageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isFromSetting ? 0 : AppDimens.horizontalContentPadding,
+        horizontal: isFromSetting ? 0 : AppDimens.f5XL,
       ),
       child: Column(
         children: [
@@ -18,7 +18,7 @@ class LanguageWidget extends StatelessWidget {
           const SwitchLanguageWidget(isScrollable: false),
           const SizedBox(height: AppDimens.x4s),
           ContinueLanguageButtonWidget(isFromSetting: isFromSetting),
-          if (!isFromSetting) ...{const SizedBox(height: AppDimens.lg)},
+          if (!isFromSetting) ...{const SizedBox(height: AppDimens.cL)},
         ],
       ),
     );

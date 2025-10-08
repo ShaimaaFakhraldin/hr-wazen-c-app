@@ -37,7 +37,7 @@ class TimeContainer extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              fontSize: AppDimens.x8s,
+              fontSize: AppDimens.f2XL,
               color: textColor ?? AppColors.lightGrayColor,
               fontWeight: FontWeight.w500,
             ),

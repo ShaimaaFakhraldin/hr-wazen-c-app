@@ -34,13 +34,12 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
       color: widget.backgroundColor ?? context.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _buildCalendarHeader(),
               const SizedBox(

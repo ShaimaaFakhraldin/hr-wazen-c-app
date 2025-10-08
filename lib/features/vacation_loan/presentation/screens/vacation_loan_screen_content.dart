@@ -75,7 +75,7 @@ class _VacationLoanScreenContentState
           context.l10n.createRequest,
           style: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.fontSize18,
+            fontSize: AppDimens.f2XL,
           ),
         ),
         centerTitle: true,
@@ -84,15 +84,15 @@ class _VacationLoanScreenContentState
         width: context.screenWidth,
         height: context.screenHeight,
         padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.padding20,
-          vertical: AppDimens.padding10,
+          horizontal: AppDimens.r2XL,
+          vertical: AppDimens.fXS,
         ),
-        margin: const EdgeInsets.only(top: AppDimens.padding40),
+        margin: const EdgeInsets.only(top: AppDimens.p4XL),
         decoration: const BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(AppDimens.radiusXXXL),
-            topRight: Radius.circular(AppDimens.radiusXXXL),
+            topLeft: Radius.circular(AppDimens.sm),
+            topRight: Radius.circular(AppDimens.sm),
           ),
         ),
         child: SingleChildScrollView(
@@ -113,7 +113,7 @@ class _VacationLoanScreenContentState
                 },
                 hint: context.l10n.chooseRequestType,
               ),
-              const SizedBox(height: AppDimens.padding20),
+              const SizedBox(height: AppDimens.r2XL),
               if (permissionVal == 1)
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +133,7 @@ class _VacationLoanScreenContentState
                       hint: context.l10n.chooseVacationType,
                     ),
                     const SizedBox(
-                      height: AppDimens.padding20,
+                      height: AppDimens.r2XL,
                     ),
                     Row(
                       children: [
@@ -141,7 +141,7 @@ class _VacationLoanScreenContentState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(context.l10n.fromDate),
-                            const SizedBox(height: AppDimens.spaceSmall),
+                            const SizedBox(height: AppDimens.x5_5s),
                             InkWell(
                               onTap: () {
                                 setState(() {
@@ -153,7 +153,7 @@ class _VacationLoanScreenContentState
                               },
                               child: _buildCalendarFrom(),
                             ),
-                            const SizedBox(height: AppDimens.padding20),
+                            const SizedBox(height: AppDimens.r2XL),
                           ],
                         ),
                         const Spacer(),
@@ -161,7 +161,7 @@ class _VacationLoanScreenContentState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(context.l10n.toDate),
-                            const SizedBox(height: AppDimens.spaceSmall),
+                            const SizedBox(height: AppDimens.x5_5s),
                             InkWell(
                               onTap: () {
                                 setState(() {
@@ -173,7 +173,7 @@ class _VacationLoanScreenContentState
                               },
                               child: _buildCalendarTo(),
                             ),
-                            const SizedBox(height: AppDimens.padding20),
+                            const SizedBox(height: AppDimens.r2XL),
                           ],
                         ),
                       ],
@@ -186,7 +186,7 @@ class _VacationLoanScreenContentState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(context.l10n.amount),
-                    const SizedBox(height: AppDimens.spaceSmall),
+                    const SizedBox(height: AppDimens.x5_5s),
                     TextFormField(
                       keyboardType: TextInputType.number,
                       controller: _loanController,
@@ -197,11 +197,11 @@ class _VacationLoanScreenContentState
                         ),
                         filled: true,
                         fillColor: AppColors.lightPrimary.withValues(
-                          alpha: AppDimens.alpha2,
+                          alpha: AppDimens.a2,
                         ),
                       ),
                     ),
-                    const SizedBox(height: AppDimens.padding20),
+                    const SizedBox(height: AppDimens.r2XL),
                   ],
                 ),
 
@@ -228,9 +228,9 @@ class _VacationLoanScreenContentState
 
               if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
               if (_showCalendarTo) _buildFullWidthCalendarTo(),
-              const SizedBox(height: AppDimens.padding40),
+              const SizedBox(height: AppDimens.p4XL),
               Text(context.l10n.desc),
-              const SizedBox(height: AppDimens.spaceSmall),
+              const SizedBox(height: AppDimens.x5_5s),
               TextFormField(
                 maxLines: 6,
                 controller: _textController,
@@ -241,11 +241,11 @@ class _VacationLoanScreenContentState
                   ),
                   filled: true,
                   fillColor: AppColors.lightPrimary.withValues(
-                    alpha: AppDimens.alpha2,
+                    alpha: AppDimens.a2,
                   ),
                 ),
               ),
-              const SizedBox(height: AppDimens.x2l),
+              const SizedBox(height: AppDimens.c4XL),
               PrimaryButton(
                 onPressed: () {
                   debugPrint(_textController.text);
@@ -253,7 +253,7 @@ class _VacationLoanScreenContentState
                 text: context.l10n.send,
                 color: AppColors.lightPrimary,
               ),
-              const SizedBox(height: AppDimens.padding40),
+              const SizedBox(height: AppDimens.p4XL),
             ],
           ),
         ),
@@ -267,12 +267,12 @@ class _VacationLoanScreenContentState
       'ar',
     ).format(_focusedDayFrom);
     return Container(
-      width: context.screenWidth * AppDimens.alpha4,
+      width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.lightPrimary.withValues(alpha: AppDimens.alpha2),
+        color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
         border: Border.all(
-          color: AppColors.lightPrimary.withValues(alpha: AppDimens.alpha2),
+          color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
         ),
         borderRadius: AppBorders.borderRadiusSm,
       ),
@@ -301,12 +301,12 @@ class _VacationLoanScreenContentState
       'ar',
     ).format(_focusedDayTo);
     return Container(
-      width: context.screenWidth * AppDimens.alpha4,
+      width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.lightPrimary.withValues(alpha: AppDimens.alpha2),
+        color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
         border: Border.all(
-          color: AppColors.lightPrimary.withValues(alpha: AppDimens.alpha2),
+          color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
         ),
         borderRadius: AppBorders.borderRadiusSm,
       ),
@@ -360,7 +360,7 @@ class _VacationLoanScreenContentState
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               border: Border.all(
-                color: Colors.white.withValues(alpha: AppDimens.alpha2),
+                color: Colors.white.withValues(alpha: AppDimens.a2),
               ),
               borderRadius: AppBorders.borderRadiusSm,
             ),
@@ -372,7 +372,7 @@ class _VacationLoanScreenContentState
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               border: Border.all(
-                color: AppColors.white.withValues(alpha: AppDimens.alpha2),
+                color: AppColors.white.withValues(alpha: AppDimens.a2),
               ),
               borderRadius: AppBorders.borderRadiusSm,
             ),
@@ -384,7 +384,7 @@ class _VacationLoanScreenContentState
               DateFormat('MMMM yyyy', 'ar').format(date),
           titleTextStyle: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.x8s,
+            fontSize: AppDimens.f2XL,
           ),
         ),
         calendarStyle: CalendarStyle(
@@ -464,7 +464,7 @@ class _VacationLoanScreenContentState
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               border: Border.all(
-                color: Colors.white.withValues(alpha: AppDimens.alpha2),
+                color: Colors.white.withValues(alpha: AppDimens.a2),
               ),
               borderRadius: AppBorders.borderRadiusSm,
             ),
@@ -476,7 +476,7 @@ class _VacationLoanScreenContentState
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               border: Border.all(
-                color: AppColors.white.withValues(alpha: AppDimens.alpha2),
+                color: AppColors.white.withValues(alpha: AppDimens.a2),
               ),
               borderRadius: AppBorders.borderRadiusSm,
             ),
@@ -488,7 +488,7 @@ class _VacationLoanScreenContentState
               DateFormat('MMMM yyyy', 'ar').format(date),
           titleTextStyle: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.x8s,
+            fontSize: AppDimens.f2XL,
           ),
         ),
         calendarStyle: CalendarStyle(

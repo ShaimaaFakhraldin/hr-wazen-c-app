@@ -17,12 +17,12 @@ class ApprovalWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.padding20,
+        horizontal: AppDimens.r2XL,
         vertical: AppDimens.x6s,
       ),
       child: Material(
         elevation: 3,
-        borderRadius: AppBorders.borderRadiusLg,
+        borderRadius: AppBorders.borderx4sg,
         child: Container(
           width: context.screenWidth,
           padding: EdgeInsets.symmetric(
@@ -31,26 +31,26 @@ class ApprovalWidget extends StatelessWidget {
           ),
           decoration: const BoxDecoration(
             color: AppColors.supportiveLight,
-            borderRadius: AppBorders.borderRadiusLg,
+            borderRadius: AppBorders.borderx4sg,
           ),
           child: Row(
             children: [
               SvgPicture.asset(Assets.images.clock.path),
-              const SizedBox(width: AppDimens.spaceSmall),
+              const SizedBox(width: AppDimens.x5_5s),
               SizedBox(
-                width: context.screenWidth * AppDimens.alpha5,
+                width: context.screenWidth * AppDimens.a5,
                 child: Text(
                   title,
                   maxLines: context.screenHeight > 700 ? 2 : 1,
                   style: const TextStyle(
-                    fontSize: AppDimens.fontSize16,
+                    fontSize: AppDimens.fXL,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
               const Spacer(),
               SvgPicture.asset(Assets.images.acceptSquare.path),
-              const SizedBox(width: AppDimens.spaceSmall),
+              const SizedBox(width: AppDimens.x5_5s),
               SvgPicture.asset(Assets.images.declineSquare.path),
             ],
           ),

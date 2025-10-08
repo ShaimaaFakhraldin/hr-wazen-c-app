@@ -40,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         statusBarBrightness: Brightness.light,
       ),
       child: BlocProvider<BottomNavCubit>(
-        create: (context) => getIt.get<BottomNavCubit>()..setIsRegister(),
+        create: (context) => getIt.get<BottomNavCubit>(),
         child: Builder(
           builder: (ctx) {
             final bottomNavCubit = ctx.read<BottomNavCubit>();

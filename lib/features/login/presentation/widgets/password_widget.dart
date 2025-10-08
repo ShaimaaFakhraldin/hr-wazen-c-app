@@ -29,7 +29,7 @@ class PasswordField extends StatelessWidget {
             child: state.isPasswordHidden
                 ? const Icon(
                     Icons.remove_red_eye_outlined,
-                    size: AppDimens.padding20,
+                    size: AppDimens.r2XL,
                   )
                 : const Column(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -108,8 +108,6 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
     return _eventsMap[DateTime(day.year, day.month, day.day)]?.toList() ?? [];
   }
 
-
-
   List<Color> _extractStatusColors(List<Map<String, dynamic>> events) {
     if (widget.eventsColorList != null) {
       return widget.eventsColorList!;
@@ -127,7 +125,8 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
     }
   }
 
-  Widget _buildEventsMarker(List<Map<String, dynamic>> events, {
+  Widget _buildEventsMarker(
+    List<Map<String, dynamic>> events, {
     bool isSelected = false,
     bool isOutside = false,
   }) {
@@ -163,8 +162,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
         children: [
           _buildNavButton(Icons.chevron_left, () {
             setState(() {
-              _focusedDay = DateTime(_focusedDay.year, _focusedDay.month - 1);
+              _focusedDay = DateTime(
+                _focusedDay.year,
+                _focusedDay.month - 1,
+                _focusedDay.day,
+              );
             });
+            widget.onDateSelected(_focusedDay, _focusedDay);
           }),
           Column(
             children: [
@@ -192,8 +196,13 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
           ),
           _buildNavButton(Icons.chevron_right, () {
             setState(() {
-              _focusedDay = DateTime(_focusedDay.year, _focusedDay.month + 1);
+              _focusedDay = DateTime(
+                _focusedDay.year,
+                _focusedDay.month + 1,
+                _focusedDay.day,
+              );
             });
+            widget.onDateSelected(_focusedDay, _focusedDay);
           }),
         ],
       ),

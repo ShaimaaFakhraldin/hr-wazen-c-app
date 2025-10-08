@@ -4,8 +4,13 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
 
 class DateTimePickerDialog extends StatelessWidget {
-  const DateTimePickerDialog({super.key, this.onDateTimeSelected});
+  const DateTimePickerDialog({
+    super.key,
+    this.onDateTimeSelected,
+    this.initialDate,
+  });
 
+  final AwesomeDateTime? initialDate;
   final ValueChanged<AwesomeDateTime>? onDateTimeSelected;
 
   @override
@@ -124,6 +129,7 @@ class DateTimePickerDialog extends StatelessWidget {
             // Date Time Picker
             Expanded(
               child: AwesomeDateTimePicker(
+                initialDateTime: initialDate,
                 dateFormat: AwesomeDateFormat.dMMy,
                 timeFormat: AwesomeTimeFormat.hm,
                 theme: pickerTheme,

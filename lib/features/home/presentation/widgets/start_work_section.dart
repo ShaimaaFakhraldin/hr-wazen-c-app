@@ -13,7 +13,7 @@ class StartWorkSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsetsGeometry.symmetric(vertical: 5),
+      padding: const EdgeInsetsGeometry.symmetric(horizontal: 10, vertical: 5),
       width: context.screenWidth,
       decoration: BoxDecoration(color: context.primary),
       child: Row(

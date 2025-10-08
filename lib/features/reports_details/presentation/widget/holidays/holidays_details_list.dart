@@ -41,14 +41,14 @@ class HolidaysDetailsList extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   color: Colors.black,
-                  fontSize: AppDimens.fontM,
+                  fontSize: AppDimens.fL,
                 ),
               ),
             ),
             const SizedBox(height: 16),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppDimens.paddingL),
+                padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s),
                 child: ListView(
                   padding: EdgeInsets.zero,
                   children: [
@@ -83,4 +83,3 @@ class HolidaysDetailsList extends StatelessWidget {
     );
   }
 }
-

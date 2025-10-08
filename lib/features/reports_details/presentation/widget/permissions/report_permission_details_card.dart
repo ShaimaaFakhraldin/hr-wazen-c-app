@@ -33,7 +33,7 @@ class PermissionDetailsCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppDimens.x5s),
               ),
             ),
-            const SizedBox(width: AppDimens.spaceSmall10),
+            const SizedBox(width: AppDimens.fXS),
             // Text placeholders
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +78,7 @@ class PermissionDetailsCard extends StatelessWidget {
               height: AppDimens.xs,
             ),
           ),
-          const SizedBox(width: AppDimens.spaceSmall10),
+          const SizedBox(width: AppDimens.fXS),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

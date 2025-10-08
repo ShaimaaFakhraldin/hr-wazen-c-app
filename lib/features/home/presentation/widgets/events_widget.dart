@@ -19,8 +19,8 @@ class EventsWidget extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: AppDimens.padding50,
-              height: AppDimens.padding50,
+              width: AppDimens.p5XL,
+              height: AppDimens.p5XL,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(13),
                 gradient: LinearGradient(
@@ -49,7 +49,7 @@ class EventsWidget extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: AppDimens.spaceSmall),
+            const SizedBox(width: AppDimens.x5_5s),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -62,7 +62,7 @@ class EventsWidget extends StatelessWidget {
                           eventsData.title,
                           maxLines: 1,
                           style: const TextStyle(
-                            fontSize: AppDimens.fontSize12,
+                            fontSize: AppDimens.fM,
                             color: AppColors.titleEventsColor,
                             overflow: TextOverflow.ellipsis,
                             fontWeight: FontWeight.w500,
@@ -76,7 +76,7 @@ class EventsWidget extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.black.withValues(alpha: 0.60),
                           fontWeight: FontWeight.w500,
-                          fontSize: AppDimens.fontSize12,
+                          fontSize: AppDimens.fM,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -86,12 +86,12 @@ class EventsWidget extends StatelessWidget {
                     height: 2,
                   ),
                   SizedBox(
-                    width: context.screenWidth * AppDimens.alpha6,
+                    width: context.screenWidth * AppDimens.a6,
                     child: Text(
                       eventsData.desc,
                       maxLines: 2,
                       style: const TextStyle(
-                        fontSize: AppDimens.fontSize11,
+                        fontSize: AppDimens.fS,
                         color: AppColors.descEventsColor,
                         overflow: TextOverflow.ellipsis,
                         fontWeight: FontWeight.w500,

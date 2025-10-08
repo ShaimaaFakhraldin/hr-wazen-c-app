@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
@@ -19,6 +20,11 @@ abstract class TasksApiService {
     @Query('with_files') bool withFiles,
   );
 
+  @POST(TasksEndpoints.update)
+  Future<ApiResponse<TaskModel>> updateTaskInfo(
+    @Body() TaskFormRequestModel request,
+  );
+
   @POST(TasksEndpoints.updateStatus)
   Future<ApiResponse<TaskModel>> updateTaskStatus(
     @Body() TaskFormRequestModel request,
@@ -27,6 +33,17 @@ abstract class TasksApiService {
   @POST(TasksEndpoints.commentsList)
   Future<ApiResponse<List<CommentModel>>> getCommentsList(
     @Query('task_id') String taskId,
+  );
+
+  @POST(TasksEndpoints.getUpdates)
+  Future<ApiResponse<List<ActivitiesModel>>> getUpdatesList(
+    @Query('task_id') String taskId,
+  );
+
+  @POST(TasksEndpoints.getFile)
+  Future<ApiResponse<List<AttachmentModel>>> getFileList(
+    @Query('attachable_id') String attachableId,
+    @Query('attachable_type') String attachableType,
   );
 
   @POST(TasksEndpoints.addComment)

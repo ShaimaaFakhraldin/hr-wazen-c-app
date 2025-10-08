@@ -1,156 +1,271 @@
-/// A collection of application-wide dimension constants.
+/// A collection of standardized application-wide dimensions.
 ///
-/// These dimensions provide a standardized sizing system across the app,
-/// ensuring consistency in spacing, sizing, and layout.
+/// These constants define consistent spacing, sizing, radii,
+/// and other layout-related values for the app’s design system.
 class AppDimens {
   AppDimens._();
 
-  /// Smallest spacing unit (4)
+  // ---------------------------------------------------------------------------
+  // 🧱 Spacing Units
+  // ---------------------------------------------------------------------------
+
+  /// 2 px – Ultra small spacing unit
+  static const double x7s = 2;
+
+  /// 4 px – Extra extra small spacing unit
   static const double x6s = 4;
 
-  /// Extra small spacing unit (8)
+  /// 5 px – Ultra small spacing unit
+  static const double x5_5s = 5;
+
+  /// 8 px – Extra small spacing unit
   static const double x5s = 8;
 
-  /// Slightly larger small spacing unit (12)
+  /// 12 px – Small spacing unit
   static const double x4s = 12;
 
-  /// Small standard spacing unit (15)
-  static const double x7s = 15;
-
-  /// Small standard spacing unit (16)
+  /// 16 px – Standard spacing unit
   static const double x3s = 16;
 
-  /// Small standard spacing unit (16)
-  static const double x8s = 18;
+  /// 20 px – Medium spacing unit
+  static const double x2s = 20;
 
-  /// Medium-small spacing unit (24)
-  static const double x2s = 24;
+  /// 24 px – Large spacing unit
+  static const double xs = 24;
 
-  /// Extra small interactive size (32)
-  static const double xs = 32;
+  /// 30 px – Extra large spacing unit
+  static const double sm = 30;
 
-  /// Small interactive size (40)
-  static const double sm = 40;
+  // ---------------------------------------------------------------------------
+  // 📦 Padding
+  // ---------------------------------------------------------------------------
 
-  /// Medium interactive size (48)
-  static const double md = 48;
+  /// 4 px – Extra small padding
+  static const double pXS = 4;
 
-  /// Large interactive size (56)
-  static const double lg = 56;
+  /// 8 px – Small padding
+  static const double pS = 8;
 
-  /// Extra large interactive size (64)
-  static const double xl = 64;
+  /// 12 px – Medium-small padding
+  static const double pM = 12;
 
-  /// Extra extra large size (124)
-  static const double x2l = 124;
-  static const double xl2 = 70;
-  static const double xls = 110;
+  /// 16 px – Medium padding
+  static const double pL = 16;
 
-  /// Default border width for moon borders
-  static const double defaultBorderWidth = 1;
+  /// 20 px – Large padding
+  static const double pXL = 20;
 
-  // Radius
-  static const double buttonRadius = 100;
-  static const double borderRadius = 8;
+  /// 24 px – Extra large padding
+  static const double p2XL = 24;
 
-  /// Active border width for moon borders
-  static const double activeBorderWidth = 1.5;
-  static const double smallBorderWidth = 1;
-  static const double horizontalContentPadding = 26;
-  static const double buttonPadding = 14;
-  static const double horizontalPadding = 14;
-  static const double highSettingRow = 60;
-  static const double iconSize = 18;
-  static const double titleSize = 18;
-  static const double spaceSmall = 5;
-  static const double spaceSmall10 = 10;
-  static const double spaceSmall20 = 20;
-  static const double settingImageSize = 25;
+  /// 32 px – Double extra large padding
+  static const double p3XL = 32;
 
-  ///MyWazenDimensions
-  static const double fontSize10 = 10;
-  static const double fontSize11 = 11;
-  static const double fontSize12 = 12;
-  static const double fontSize14 = 14;
-  static const double fontSize16 = 16;
-  static const double fontSize18 = 18;
-  static const double padding20 = 20;
-  static const double padding40 = 40;
-  static const double padding50 = 50;
-  static const double padding10 = 10;
-  static const double alpha35 = 0.35;
-  static const double alpha45 = 0.45;
-  static const double alpha4 = 0.4;
-  static const double alpha07 = 0.07;
-  static const double alpha05 = 0.05;
-  static const double alpha1 = 0.1;
-  static const double alpha08 = 0.08;
-  static const double alpha09 = 0.09;
-  static const double alpha12 = 0.12;
-  static const double alpha14 = 0.14;
-  static const double alpha15 = 0.15;
-  static const double alpha17 = 0.17;
-  static const double alpha2 = 0.2;
-  static const double alpha25 = 0.25;
-  static const double alpha5 = 0.5;
-  static const double alpha55 = 0.55;
-  static const double alpha6 = 0.6;
+  /// 40 px – Triple extra large padding
+  static const double p4XL = 40;
 
-  // Padding and Margins
-  static const double paddingXS = 4.0;
-  static const double paddingS = 8.0;
-  static const double paddingM = 12.0;
-  static const double paddingL = 16.0;
-  static const double paddingXL = 20.0;
-  static const double paddingXXL = 24.0;
-  static const double paddingXXXL = 32.0;
+  /// 50 px – Quadruple extra large padding
+  static const double p5XL = 50;
 
-  // Border Radius
-  static const double radiusS = 6.0;
-  static const double radiusM = 8.0;
-  static const double radiusL = 12.0;
-  static const double radiusXL = 16.0;
-  static const double radiusXXL = 20.0;
-  static const double radiusXXXL = 30.0;
-  static const double radiusXXXXL =32.0;
+  // ---------------------------------------------------------------------------
+  // 🔲 Radius
+  // ---------------------------------------------------------------------------
 
-  // Elevation
-  static const double elevationS = 1.0;
-  static const double elevationM = 2.0;
-  static const double elevationL = 4.0;
-  static const double elevationXL = 8.0;
+  /// 6 px – Small radius
+  static const double rS = 6;
 
-  // Icon Sizes
-  static const double iconXS = 12.0;
-  static const double iconS = 16.0;
-  static const double iconM = 20.0;
-  static const double iconL = 24.0;
-  static const double iconXL = 28.0;
-  static const double iconXXL = 32.0;
+  /// 8 px – Medium radius
+  static const double rM = 8;
 
-  // Font Sizes
-  static const double fontXS = 10.0;
-  static const double fontS = 12.0;
-  static const double fontM = 14.0;
-  static const double fontL = 16.0;
-  static const double fontXL = 18.0;
-  static const double fontXXL = 20.0;
-  static const double fontXXXL = 24.0;
+  /// 12 px – Large radius
+  static const double rL = 12;
 
-  // Component Heights
-  static const double buttonHeight = 48.0;
-  static const double inputHeight = 48.0;
-  static const double cardMinHeight = 80.0;
-  static const double appBarHeight = 56.0;
-  static const double fabSize = 56.0;
+  /// 16 px – Extra large radius
+  static const double rXL = 16;
 
-  // Spacing
-  static const double spaceXS = 2.0;
-  static const double spaceS = 4.0;
-  static const double spaceM = 8.0;
-  static const double spaceL = 12.0;
-  static const double spaceXL = 16.0;
-  static const double spaceXXL = 20.0;
-  static const double spaceXXXL = 24.0;
-  static const double spaceLarge = 30;
+  /// 20 px – Double extra large radius
+  static const double r2XL = 20;
+
+  /// 30 px – Triple extra large radius
+  static const double r3XL = 30;
+
+  /// 32 px – Quadruple extra large radius
+  static const double r4XL = 32;
+
+  /// 100 px – Full (circular) button radius
+  static const double rButton = 100;
+
+  // ---------------------------------------------------------------------------
+  // 📏 Border Width
+  // ---------------------------------------------------------------------------
+
+  /// 1 px – Default border width
+  static const double bwDefault = 1;
+
+  /// 1.5 px – Active border width
+  static const double bwActive = 1.5;
+
+  // ---------------------------------------------------------------------------
+  // 🌫️ Elevation
+  // ---------------------------------------------------------------------------
+
+  /// 1 px – Small elevation
+  static const double eS = 1;
+
+  /// 2 px – Medium elevation
+  static const double eM = 2;
+
+  /// 4 px – Large elevation
+  static const double eL = 4;
+
+  /// 8 px – Extra large elevation
+  static const double eXL = 8;
+
+  // ---------------------------------------------------------------------------
+  // 🖼️ Icon Sizes
+  // ---------------------------------------------------------------------------
+
+  /// 12 px – Extra small icon
+  static const double iXS = 12;
+
+  /// 16 px – Small icon
+  static const double iS = 16;
+
+  /// 20 px – Medium icon
+  static const double iM = 20;
+
+  /// 24 px – Large icon
+  static const double iL = 24;
+
+  /// 28 px – Extra large icon
+  static const double iXL = 28;
+
+  /// 32 px – Double extra large icon
+  static const double i2XL = 32;
+
+  /// 18 px – Default icon size
+  static const double iDefault = 18;
+
+  /// 25 px – Settings icon size
+  static const double iSetting = 25;
+
+  // ---------------------------------------------------------------------------
+  // 🔠 Font Sizes
+  // ---------------------------------------------------------------------------
+
+  /// 10 px – Extra small font
+  static const double fXS = 10;
+
+  /// 11 px – Small font (custom)
+  static const double fS = 11;
+
+  /// 12 px – Small font
+  static const double fM = 12;
+
+  /// 14 px – Standard font
+  static const double fL = 14;
+
+  /// 16 px – Medium font
+  static const double fXL = 16;
+
+  /// 18 px – Large font
+  static const double f2XL = 18;
+
+  /// 20 px – Extra large font
+  static const double f3XL = 20;
+
+  /// 24 px – Display font
+  static const double f4XL = 24;
+
+  /// 26 px – Extra display font
+  static const double f5XL = 26;
+
+  // ---------------------------------------------------------------------------
+  // 🧩 Component Heights & Sizes
+  // ---------------------------------------------------------------------------
+
+  /// 32 px – Extra small component
+  static const double cXS = 32;
+
+  /// 40 px – Small component
+  static const double cS = 40;
+
+  /// 48 px – Medium component (buttons/inputs)
+  static const double cM = 48;
+
+  /// 56 px – Large component (AppBar/FAB)
+  static const double cL = 56;
+
+  /// 64 px – Extra large component
+  static const double cXL = 64;
+
+  /// 70 px – Double extra large component
+  static const double c2XL = 70;
+
+  /// 110 px – Triple extra large component
+  static const double c3XL = 110;
+
+  /// 124 px – Quadruple extra large component
+  static const double c4XL = 124;
+
+  /// 80 px – Minimum card height
+  static const double cardMinHeight = 80;
+
+  /// 60 px – Settings row height
+  static const double rowHeightSetting = 60;
+
+  // ---------------------------------------------------------------------------
+  // 🌈 Alpha (Opacity)
+  // ---------------------------------------------------------------------------
+
+  /// 0.05 – Extra transparent
+  static const double a05 = 0.05;
+
+  /// 0.07 – Light transparency
+  static const double a07 = 0.07;
+
+  /// 0.08 – Slight transparency
+  static const double a08 = 0.08;
+
+  /// 0.09 – Mild transparency
+  static const double a09 = 0.09;
+
+  /// 0.1 – Default light transparency
+  static const double a1 = 0.1;
+
+  /// 0.12 – Subtle transparency
+  static const double a12 = 0.12;
+
+  /// 0.14 – Medium-light transparency
+  static const double a14 = 0.14;
+
+  /// 0.15 – Soft transparency
+  static const double a15 = 0.15;
+
+  /// 0.17 – Medium transparency
+  static const double a17 = 0.17;
+
+  /// 0.2 – Moderate transparency
+  static const double a2 = 0.2;
+
+  /// 0.25 – Noticeable transparency
+  static const double a25 = 0.25;
+
+  /// 0.35 – Light shadow transparency
+  static const double a35 = 0.35;
+
+  /// 0.4 – Soft shadow transparency
+  static const double a4 = 0.4;
+
+  /// 0.45 – Medium shadow transparency
+  static const double a45 = 0.45;
+
+  /// 0.5 – Semi-transparent
+  static const double a5 = 0.5;
+
+  /// 0.55 – Medium opacity
+  static const double a55 = 0.55;
+
+  /// 0.6 – Strong opacity
+  static const double a6 = 0.6;
 }

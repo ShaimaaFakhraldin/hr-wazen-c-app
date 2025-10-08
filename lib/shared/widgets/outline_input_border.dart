@@ -5,7 +5,7 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 class AppOutlineInputBorder extends OutlineInputBorder {
   AppOutlineInputBorder({
     Color color = AppColors.lightPrimary,
-    double width = AppDimens.activeBorderWidth,
+    double width = AppDimens.bwActive,
     double radius = AppDimens.x4s,
     FocusNode? focusNode,
     bool border = true,

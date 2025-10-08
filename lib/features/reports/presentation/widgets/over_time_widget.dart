@@ -27,7 +27,7 @@ class OverTimeWidget extends StatelessWidget {
       body:SizedBox(
         height: context.screenHeight * .53,
         child: ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: AppDimens.spaceSmall10),
+          padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
           itemCount: 1,
           itemBuilder: (context, index) {
             final monthData = data[index];
@@ -51,11 +51,11 @@ class OverTimeWidget extends StatelessWidget {
                       }
                     },
                   ),
-                  const SizedBox(height: AppDimens.fontSize12),
+                  const SizedBox(height: AppDimens.fM),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.fontSize12,
-                      vertical: AppDimens.spaceSmall10,
+                      horizontal: AppDimens.fM,
+                      vertical: AppDimens.fXS,
                     ),
 
                     decoration: BoxDecoration(

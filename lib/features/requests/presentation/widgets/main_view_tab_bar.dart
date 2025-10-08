@@ -14,8 +14,8 @@ class MainViewTabBar extends StatelessWidget {
         decoration: const BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(AppDimens.radiusXXXL),
-            topRight: Radius.circular(AppDimens.radiusXXXL),
+            topLeft: Radius.circular(AppDimens.sm),
+            topRight: Radius.circular(AppDimens.sm),
           ),
         ),
         child: DefaultTabController(
@@ -24,30 +24,30 @@ class MainViewTabBar extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimens.padding20,
+                  horizontal: AppDimens.r2XL,
                 ),
                 child: TabBar(
                   labelPadding: const EdgeInsets.symmetric(
-                    horizontal: AppDimens.padding10,
+                    horizontal: AppDimens.fXS,
                   ),
                   tabAlignment: TabAlignment.start,
                   labelStyle: const TextStyle(
                     color: AppColors.white,
-                    fontSize: AppDimens.fontSize18,
+                    fontSize: AppDimens.f2XL,
                     fontWeight: FontWeight.bold,
                   ),
                   indicator: BoxDecoration(
                     color: AppColors.lightPrimary,
-                    borderRadius: BorderRadius.circular(AppDimens.spaceSmall10),
+                    borderRadius: BorderRadius.circular(AppDimens.fXS),
                   ),
                   padding: const EdgeInsets.symmetric(
-                    vertical: AppDimens.padding20,
+                    vertical: AppDimens.r2XL,
                   ),
                   isScrollable: true,
                   labelColor: AppColors.white,
                   unselectedLabelColor: AppColors.lightPrimary,
                   unselectedLabelStyle: const TextStyle(
-                    fontSize: AppDimens.fontSize14,
+                    fontSize: AppDimens.fL,
                     fontWeight: FontWeight.bold,
                   ),
                   tabs: [

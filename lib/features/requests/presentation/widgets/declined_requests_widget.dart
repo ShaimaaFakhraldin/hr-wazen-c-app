@@ -21,7 +21,7 @@ class DeclinedRequestsWidget extends StatelessWidget {
                     image: Assets.images.declinedCircle.path,),
           ),
         ),
-        // const SizedBox(height: AppDimens.spaceSmall20,),
+        // const SizedBox(height: AppDimens.x2s,),
       ],
     );
   }

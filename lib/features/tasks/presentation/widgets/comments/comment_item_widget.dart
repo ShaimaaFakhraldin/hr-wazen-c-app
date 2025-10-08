@@ -16,15 +16,14 @@ import 'package:hr_wazen/shared/sheets/modal_sheet_wrapper.dart';
 class CommentItemWidget extends StatelessWidget {
   const CommentItemWidget({
     required this.comment,
-    required this.currentUserId,
     super.key,
   });
 
   final CommentModel comment;
-  final int currentUserId;
 
   @override
   Widget build(BuildContext context) {
+    final tasksCubit = context.read<TasksCubit>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -83,7 +82,7 @@ class CommentItemWidget extends StatelessWidget {
                       ),
                       const Spacer(),
                       // Action Icons (Edit and Delete) - Only for current user
-                      if (comment.id == currentUserId)
+                      if (comment.id == tasksCubit.userModel.id)
                         Row(
                           children: [
                             Container(
@@ -217,19 +216,19 @@ class CommentItemWidget extends StatelessWidget {
                   Container(
                     height: 50,
                     alignment: AlignmentDirectional.centerEnd,
-                    child: const Text.rich(
+                    child: Text.rich(
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: 'الرد علي تعليق ',
-                            style: TextStyle(
+                            text: context.l10n.replyToCommentTitle,
+                            style: const TextStyle(
                               color: Color(0xFF636E72) /* Neutral- */,
                               fontSize: 12,
                               fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          TextSpan(
+                          const TextSpan(
                             text: 'حسام محمد',
                             style: TextStyle(
                               color: Color(0xFFEA1C1C),
@@ -245,19 +244,8 @@ class CommentItemWidget extends StatelessWidget {
                   ),
                   Container(
                     margin: const EdgeInsets.only(right: 16, left: 16),
-                    child: Column(
-                      children: [
-                        // ...comment.replies.asMap().entries.map((entry) {
-                        //   final i = entry.key;
-                        //   final reply = entry.value;
-                        //   return ReplyItemWidget(
-                        //     reply: reply,
-                        //     isFirst: i == 0,
-                        //     isLast: i != comment.replies.length - 1,
-                        //     currentUserId: currentUserId,
-                        //   );
-                        // }),
-                      ],
+                    child: const Column(
+
                     ),
                   ),
                 ],
@@ -282,9 +270,9 @@ class CommentItemWidget extends StatelessWidget {
         return AlertDialog(
           key: UniqueKey(),
           backgroundColor: AppColors.cardBackground,
-          title: const Text(
-            'تعديل التعليق',
-            style: TextStyle(
+          title: Text(
+            context.l10n.editCommentTitle,
+            style: const TextStyle(
               fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: AppColors.primaryText,
@@ -294,7 +282,6 @@ class CommentItemWidget extends StatelessWidget {
             controller: editController,
             maxLines: 4,
             decoration: InputDecoration(
-              hintText: 'عدّل تعليقك هنا...',
               hintStyle: const TextStyle(
                 fontFamily: 'Bahij TheSansArabic',
                 color: AppColors.secondaryText,
@@ -319,9 +306,9 @@ class CommentItemWidget extends StatelessWidget {
                 Navigator.of(context).pop();
                 // editController.dispose();
               },
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
+              child: Text(
+                context.l10n.cancel,
+                style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
@@ -339,9 +326,9 @@ class CommentItemWidget extends StatelessWidget {
                 backgroundColor: AppColors.accentColor,
                 foregroundColor: Colors.white,
               ),
-              child: const Text(
-                'حفظ',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+              child: Text(
+                context.l10n.send,
+                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -359,17 +346,17 @@ class CommentItemWidget extends StatelessWidget {
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: AppColors.cardBackground,
-          title: const Text(
-            'حذف التعليق',
-            style: TextStyle(
+          title: Text(
+            context.l10n.deleteCommentTitle,
+            style: const TextStyle(
               fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: AppColors.primaryText,
             ),
           ),
-          content: const Text(
-            'هل أنت متأكد من حذف هذا التعليق؟',
-            style: TextStyle(
+          content: Text(
+            context.l10n.deleteCommentConfirmation,
+            style: const TextStyle(
               fontFamily: 'Bahij TheSansArabic',
               color: AppColors.primaryText,
             ),
@@ -377,9 +364,9 @@ class CommentItemWidget extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
+              child: Text(
+                context.l10n.cancel,
+                style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
@@ -394,9 +381,9 @@ class CommentItemWidget extends StatelessWidget {
                 backgroundColor: const Color(0xFFFF6B6B),
                 foregroundColor: Colors.white,
               ),
-              child: const Text(
-                'حذف',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
+              child: Text(
+                context.l10n.delete,
+                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -448,11 +435,10 @@ class CommentItemWidget extends StatelessWidget {
   void _showAddReplyDialog(CommentModel commentId, BuildContext context) {
     final replyController = TextEditingController();
     context.openBottomSheet(
-      useSafeArea: true,
       child: BlocProvider.value(
         value: context.read<TasksCubit>(),
         child: ModalSheetWrapper(
-          title: 'إضافة رد',
+          title: context.l10n.addReplyTitle,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -461,7 +447,7 @@ class CommentItemWidget extends StatelessWidget {
                 controller: replyController,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: 'اكتب ردك هنا...',
+                  hintText: context.l10n.writeYourReplyHere,
                   hintStyle: const TextStyle(
                     fontFamily: 'Bahij TheSansArabic',
                     color: AppColors.secondaryText,
@@ -490,9 +476,9 @@ class CommentItemWidget extends StatelessWidget {
                       Navigator.of(context).pop();
                       // replyController.dispose();
                     },
-                    child: const Text(
-                      'إلغاء',
-                      style: TextStyle(
+                    child: Text(
+                      context.l10n.cancel,
+                      style: const TextStyle(
                         fontFamily: 'Bahij TheSansArabic',
                         color: AppColors.secondaryText,
                       ),
@@ -511,7 +497,7 @@ class CommentItemWidget extends StatelessWidget {
                       // replyController.dispose();
                     },
 
-                    text: 'إرسال',
+                      text: context.l10n.send
                   ),
                 ],
               ),

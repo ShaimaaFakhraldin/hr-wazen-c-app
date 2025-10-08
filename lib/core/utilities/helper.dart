@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:awesome_datetime_picker/awesome_datetime_picker.dart';
 import 'package:intl/intl.dart';
 
 String formatTimestamp(DateTime timestamp) {
@@ -40,6 +41,24 @@ String formatUpdateTimestamp(DateTime timestamp) {
   final minute = timestamp.minute.toString().padLeft(2, '0');
 
   return '$day $month $year - $hour:$minute';
+}
+
+String getMonthName(int month) {
+  const months = [
+    'يناير',
+    'فبراير',
+    'مارس',
+    'أبريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر',
+  ];
+  return months[month - 1];
 }
 
 Color colorFromHex(String hexColor) {
@@ -96,4 +115,39 @@ DateTime? parseFlexibleDate(
   } catch (_) {}
 
   return null; // Failed to parse
+}
+
+DateTime convertAwesomeDateTime(AwesomeDateTime awesome) {
+  final year = awesome.date.year;
+  final month = awesome.date.month;
+  final day = awesome.date.day;
+  final hour = awesome.time.hour;
+  final minute = awesome.time.minute;
+
+  return DateTime(
+    year,
+    month,
+    day,
+    hour,
+    minute,
+  );
+}
+
+AwesomeDateTime? convertDateTimeToAwesomeDateTime(DateTime? dateTime) {
+  if (dateTime == null) return null;
+  final year = dateTime.year;
+  final month = dateTime.month;
+  final day = dateTime.day;
+  final hour = dateTime.hour;
+  final minute = dateTime.minute;
+
+  return AwesomeDateTime(
+    date: AwesomeDate(year: year, month: month, day: day),
+    time: AwesomeTime(hour: hour, minute: minute),
+  );
+}
+
+String formatDate(AwesomeDateTime awesomeDateTime) {
+  final date = awesomeDateTime.date;
+  return '${date.day} ${getMonthName(date.month)},${date.year}';
 }

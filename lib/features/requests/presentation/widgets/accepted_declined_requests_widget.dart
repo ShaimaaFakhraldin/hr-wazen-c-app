@@ -18,12 +18,12 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
     return MainCardWidget(
       child: SizedBox(
         width: context.screenWidth <= 400
-            ? context.screenWidth * AppDimens.alpha6
-            : context.screenWidth * AppDimens.alpha55,
+            ? context.screenWidth * AppDimens.a6
+            : context.screenWidth * AppDimens.a55,
         child: Row(
           children: [
             SizedBox(
-              width: context.screenWidth * AppDimens.alpha35,
+              width: context.screenWidth * AppDimens.a35,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -32,7 +32,7 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                     context.l10n.requestType,
                     maxLines: 1,
                     style: const TextStyle(
-                      fontSize: AppDimens.fontSize16,
+                      fontSize: AppDimens.fXL,
                       color: AppColors.titleReqTypeColor,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -41,7 +41,7 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
                     title,
                     maxLines: 1,
                     style: const TextStyle(
-                      fontSize: AppDimens.fontSize16,
+                      fontSize: AppDimens.fXL,
                       color: AppColors.titleEventsColor,
                       overflow: TextOverflow.ellipsis,
                     ),

@@ -20,7 +20,7 @@ class PendingRequestsWidget extends StatelessWidget {
                   image: Assets.images.clock.path,),
           ),
         ),
-        // const SizedBox(height: AppDimens.spaceSmall20,),
+        // const SizedBox(height: AppDimens.x2s,),
       ],
     );
   }

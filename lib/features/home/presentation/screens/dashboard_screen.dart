@@ -21,36 +21,33 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Scaffold(
-      backgroundColor: AppColors.lightPrimary,
-      appBar: const CustomAppBar(
+    return const Scaffold(
+      appBar: CustomAppBar(
         name: 'Employee',
         job: 'Senior flutter developer ',
         image: '',
       ),
       body: MainBody(
-        header: const PageContainer(
-          verticalPadding: 0,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomActionAppBarWidget(
-                statistics: [
-                  {'number': '400', 'unit': 'Days', 'label': 'Late'},
-                  {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
-                  {'number': '3', 'unit': 'Days', 'label': 'Absent'},
-                ],
-              ),
-              StartWorkSection(),
-              SizedBox(
-                height: 10,
-              ),
+        isScrollable: false,
+        header: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CustomActionAppBarWidget(
+              statistics: [
+                {'number': '400', 'unit': 'Days', 'label': 'Late'},
+                {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
+                {'number': '3', 'unit': 'Days', 'label': 'Absent'},
+              ],
+            ),
+            StartWorkSection(),
+            SizedBox(
+              height: 10,
+            ),
 
-              // Main view
-            ],
-          ),
+            // Main view
+          ],
         ),
-        mainView: const HomeMainView(),
+        mainView: HomeMainView(),
       ),
     );
   }

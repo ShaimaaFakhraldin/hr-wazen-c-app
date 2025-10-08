@@ -119,13 +119,13 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                     decoration: const BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(AppDimens.radiusXXXXL),
-                        topRight: Radius.circular(AppDimens.radiusXXXXL),
+                        topLeft: Radius.circular(AppDimens.cXS),
+                        topRight: Radius.circular(AppDimens.cXS),
                       ),
                     ),
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppDimens.paddingXL,
+                        horizontal: AppDimens.x2s,
                         // vertical: AppDimens.paddingXXL,
                       ),
                       child: Column(
@@ -136,13 +136,13 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                             isLoading: isImageUpdate,
                           ),
 
-                          const SizedBox(height: AppDimens.spaceXL),
+                          const SizedBox(height: AppDimens.x3s),
                           Text(
                             profile?.data?.employeeNameEn ?? '',
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               color: Colors.black,
-                              fontSize: AppDimens.fontSize18,
+                              fontSize: AppDimens.f2XL,
                             ),
                           ),
                           Text(
@@ -150,10 +150,10 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                             style: const TextStyle(
                               color: Color(0xff5A5858),
                               fontWeight: FontWeight.w500,
-                              fontSize: AppDimens.fontSize14,
+                              fontSize: AppDimens.fL,
                             ),
                           ),
-                          const SizedBox(height: AppDimens.spaceXXXL),
+                          const SizedBox(height: AppDimens.f4XL),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -164,7 +164,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                 icon:Assets.svg.icMail.path,
                                 readOnly: true,
                               ),
-                              const SizedBox(height: AppDimens.spaceXXL),
+                              const SizedBox(height: AppDimens.f3XL),
                               ProfileInputField(
                                 label: context.l10n.phone,
                                 hint: profile?.data?.phone ?? '',
@@ -172,7 +172,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                 icon: Assets.svg.icCall.path,
                                 readOnly: true,
                               ),
-                              const SizedBox(height: AppDimens.spaceXXL),
+                              const SizedBox(height: AppDimens.f3XL),
                               ProfileInputField(
                                 label: context.l10n.nationality,
                                 hint: profile?.data?.countryNameEn ?? '',
@@ -181,7 +181,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                                   Assets.svg.icNationality.path,
                                 readOnly: true,
                               ),
-                              const SizedBox(height: AppDimens.spaceXXL),
+                              const SizedBox(height: AppDimens.f3XL),
                               ProfileInputField(
                                 label: context.l10n.nationalId,
                                 hint: profile?.data?.username ?? '',

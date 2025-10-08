@@ -36,7 +36,7 @@ class _ExpandableCalendarHeaderWidgetState
             Text(
               context.l10n.files,
               style: const TextStyle(
-                fontSize: AppDimens.fontSize18,
+                fontSize: AppDimens.f2XL,
                 fontWeight: FontWeight.w500,
                 color: Colors.black87,
               ),

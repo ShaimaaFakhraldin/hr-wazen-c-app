@@ -99,6 +99,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Tasks';
 
   @override
+  String get task => 'task';
+
+  @override
+  String get noCommentsYet => 'No comments yet';
+
+  @override
+  String get editCommentTitle => 'Edit Comment';
+
+  @override
+  String get replyToCommentTitle => 'Reply to comment ';
+
+  @override
+  String get taskDescriptionTitle => 'Task Description';
+
+  @override
+  String get updateDescriptionTitle => 'Update Description';
+
+  @override
   String get chooseAStatus => 'Choose a status';
 
   @override
@@ -356,4 +374,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
+  String get forgetText =>
+      'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
 }

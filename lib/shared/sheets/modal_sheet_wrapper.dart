@@ -56,7 +56,7 @@ class ModalSheetWrapper extends StatelessWidget {
       width: context.screenWidth,
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.x7s,
-        vertical: AppDimens.x8s,
+        vertical: AppDimens.f2XL,
       ),
       decoration: BoxDecoration(
         color: backgroundColor ?? context.surface,

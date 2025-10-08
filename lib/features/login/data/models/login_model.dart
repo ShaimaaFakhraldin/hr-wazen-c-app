@@ -11,7 +11,7 @@ class LoginModel with _$LoginModel {
     String? messages,
     @JsonKey(name: 'access_token') String? accessToken,
     @JsonKey(name: 'token_type') String? tokenType,
-    LoginDataModel? data,
+    UserModel? data,
   }) = _LoginModel;
 
   factory LoginModel.fromJson(Map<String, dynamic> json) =>
@@ -19,8 +19,8 @@ class LoginModel with _$LoginModel {
 }
 
 @freezed
-class LoginDataModel with _$LoginDataModel {
-  const factory LoginDataModel({
+class UserModel with _$UserModel {
+  const factory UserModel({
     int? id,
     String? nameAr,
     String? nameEn,
@@ -42,8 +42,8 @@ class LoginDataModel with _$LoginDataModel {
     int? allowFingerprintVerification,
     int? allowChangeLocations,
     dynamic deviceIp,
-  }) = _LoginDataModel;
+  }) = _UserModel;
 
-  factory LoginDataModel.fromJson(Map<String, dynamic> json) =>
-      _$LoginDataModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
 }

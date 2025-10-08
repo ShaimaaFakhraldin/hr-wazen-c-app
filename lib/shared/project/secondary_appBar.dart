@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/shared/project/handle_widget.dart';
 
 class SecondaryAppbar extends StatelessWidget {
@@ -14,6 +15,13 @@ class SecondaryAppbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      decoration: BoxDecoration(
+        color: context.primary,
+        borderRadius: BorderRadius.only(
+          // bottomLeft: Radius.circular(20),
+          // bottomRight: Radius.circular(20),
+        ),
+      ),
       width: double.infinity,
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).viewPadding.top,

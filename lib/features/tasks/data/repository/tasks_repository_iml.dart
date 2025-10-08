@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
@@ -36,6 +37,18 @@ class TasksRepositoryImpl implements TasksRepository {
     }
   }
 
+  @override
+  Future<Either<AppExceptions, ApiResponse<TaskModel>>> updateTaskInfo(
+    TaskFormRequestModel request,
+  ) async {
+    try {
+      final response = await _dataSource.updateTaskInfo(request);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
   // ───── Comments ─────
   @override
   Future<Either<AppExceptions, ApiResponse<List<CommentModel>>>>
@@ -44,6 +57,35 @@ class TasksRepositoryImpl implements TasksRepository {
   ) async {
     try {
       final response = await _dataSource.getCommentsList(taskId);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<List<ActivitiesModel>>>>
+  getUpdatesList(
+    String taskId,
+  ) async {
+    try {
+      final response = await _dataSource.getUpdatesList(taskId);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<List<AttachmentModel>>>> getFileList(
+    String attachableId,
+    String attachableType,
+  ) async {
+    try {
+      final response = await _dataSource.getFileList(
+        attachableId,
+        attachableType,
+      );
       return Right(response);
     } catch (e) {
       return Left(AppExceptions.getDioException(e));

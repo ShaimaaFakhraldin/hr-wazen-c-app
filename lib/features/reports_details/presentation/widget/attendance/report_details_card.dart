@@ -127,7 +127,7 @@ class ReportDetailsCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppDimens.x5s),
             ),
           ),
-          const SizedBox(width: AppDimens.spaceSmall10),
+          const SizedBox(width: AppDimens.fXS),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -175,7 +175,7 @@ class ReportDetailsCard extends StatelessWidget {
                   : null,
             ),
           ),
-          const SizedBox(width: AppDimens.spaceSmall10),
+          const SizedBox(width: AppDimens.fXS),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -229,7 +229,7 @@ class ReportDetailsCard extends StatelessWidget {
                   : null,
             ),
           ),
-          const SizedBox(width: AppDimens.spaceSmall10),
+          const SizedBox(width: AppDimens.fXS),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

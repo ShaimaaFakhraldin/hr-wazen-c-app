@@ -48,7 +48,7 @@ ThemeData darkTheme() {
           vertical: AppDimens.x4s,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.buttonRadius),
+          borderRadius: BorderRadius.circular(AppDimens.rButton),
         ),
       ),
     ),
@@ -67,7 +67,7 @@ ThemeData darkTheme() {
           vertical: AppDimens.x4s,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.buttonRadius),
+          borderRadius: BorderRadius.circular(AppDimens.rButton),
         ),
       ),
     ),

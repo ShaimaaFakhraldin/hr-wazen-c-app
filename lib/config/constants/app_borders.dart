@@ -29,7 +29,7 @@ class AppBorders {
   );
 
   /// Large border radius (16)
-  static const BorderRadius borderRadiusLg = BorderRadius.all(
+  static const BorderRadius borderx4sg = BorderRadius.all(
     Radius.circular(16),
   );
 
