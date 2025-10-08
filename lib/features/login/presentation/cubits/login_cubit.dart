@@ -7,11 +7,11 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this._loginUseCase, this.localStorage,this._forgetPasswordUseCase)
+  LoginCubit(this._loginUseCase, this.localStorage, this._forgetPasswordUseCase)
     : super(const LoginState.initial());
   final LoginUseCase _loginUseCase;
   final ForgetPasswordUseCase _forgetPasswordUseCase;
-  LocalStorage localStorage;
+  final LocalStorage localStorage;
 
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordHidden: !state.isPasswordHidden));
@@ -21,7 +21,7 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isChecked: !state.isChecked));
   }
 
-  Future<void> login(LoginFormModel loginForm,BuildContext context) async {
+  Future<void> login(LoginFormModel loginForm, BuildContext context) async {
     emit(
       LoginState.loading(
         isPasswordHidden: state.isPasswordHidden,
@@ -56,7 +56,7 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (e) {
       emit(
         LoginState.error(
-          message: AppExceptions(message:e.toString()),
+          message: AppExceptions(message: e.toString()),
           isPasswordHidden: state.isPasswordHidden,
           isChecked: state.isChecked,
         ),
@@ -66,14 +66,13 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> saveToken(LoginModel loginModel) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
-    //await localStorage.save(StorageKeys.currentUser, loginModel.data?.toJson());
+    await localStorage.save(StorageKeys.currentUser, loginModel.data?.toJson());
     if (state.isChecked) {
       await localStorage.save(StorageKeys.isLogged, 'Logged');
     }
   }
 
-  Future<void> forgetPassword(ForgetPasswordFormModel form)
-  async {
+  Future<void> forgetPassword(ForgetPasswordFormModel form) async {
     emit(
       LoginState.forgetPasswordLoading(
         isPasswordHidden: state.isPasswordHidden,
@@ -85,7 +84,7 @@ class LoginCubit extends Cubit<LoginState> {
       final response = await _forgetPasswordUseCase.execute(form: form);
 
       response.fold(
-            (failure) {
+        (failure) {
           emit(
             LoginState.forgetPasswordError(
               message: failure,
@@ -94,7 +93,7 @@ class LoginCubit extends Cubit<LoginState> {
             ),
           );
         },
-            (success) {
+        (success) {
           emit(
             LoginState.forgetPasswordSuccess(
               isPasswordHidden: state.isPasswordHidden,
@@ -106,7 +105,7 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (e) {
       emit(
         LoginState.error(
-          message: AppExceptions(message:e.toString()),
+          message: AppExceptions(message: e.toString()),
           isPasswordHidden: state.isPasswordHidden,
           isChecked: state.isChecked,
         ),

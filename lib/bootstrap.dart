@@ -15,12 +15,8 @@ Future<void> bootstrap(
   Bloc.observer = const AppBlocObserver();
   WidgetsFlutterBinding.ensureInitialized();
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
-
-  // WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await runZonedGuarded(
     () async {
-      WidgetsFlutterBinding.ensureInitialized();
       await dotenv.load(fileName: buildConfig.getString('env') ?? '');
       await configureDependencies(buildConfig: buildConfig);
       runApp(await builder());

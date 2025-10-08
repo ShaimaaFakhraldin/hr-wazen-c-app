@@ -5,11 +5,11 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/contact_us_create_task/presentation/screens/contact_us_create_task_screen.dart';
+import 'package:hr_wazen/features/events/presentation/screens/events_screen.dart';
 import 'package:hr_wazen/features/home/home.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/forget_password_screen.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
-import 'package:hr_wazen/features/new_events/presentation/screens/new_events_screen.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
 import 'package:hr_wazen/features/profile_data/presentation/screens/profile_data_screen.dart';
@@ -76,7 +76,7 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(
       path: RoutePaths.newEvents,
-      page: NewEventsRoute.page,
+      page: EventsRoute.page,
     ),
     AutoRoute(
       path: RoutePaths.faqData,

@@ -4,10 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
-/// Enum representing different types of toast notifications.
+/// Enum representing different types of toast notification.
 enum ToastType { simple, success, warning, error, info }
 
-/// A container for the color scheme used in toast notifications.
+/// A container for the color scheme used in toast notification.
 class ToastColors {
   /// Constructor for [ToastColors].
   /// [background]: Background color of the toast.
@@ -24,7 +24,7 @@ class ToastColors {
   final Color textColor;
 }
 
-/// A singleton class for displaying custom toast notifications.
+/// A singleton class for displaying custom toast notification.
 class CustomToast {
   /// Private singleton instance.
   static final CustomToast _instance = CustomToast();

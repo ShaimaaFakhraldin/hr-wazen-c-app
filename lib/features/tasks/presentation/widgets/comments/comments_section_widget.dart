@@ -9,7 +9,9 @@ import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:hr_wazen/shared/widgets/page_container.dart';
 
 class CommentsSectionWidget extends StatefulWidget {
-  const CommentsSectionWidget({super.key});
+  const CommentsSectionWidget({required this.taskId, super.key});
+
+  final String taskId;
 
   @override
   State<CommentsSectionWidget> createState() => _CommentsSectionWidgetState();
@@ -19,7 +21,7 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
   @override
   void initState() {
     super.initState();
-    context.read<TasksCubit>().loadTasksList();
+    context.read<TasksCubit>().loadCommentsList(widget.taskId);
   }
 
   @override

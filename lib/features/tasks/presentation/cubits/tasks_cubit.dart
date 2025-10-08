@@ -32,7 +32,6 @@ class TasksCubit extends Cubit<TasksState> {
   List<ActivitiesModel> allActivities = [];
   DateTime selectedDate = DateTime.now();
   late TaskModel selectedTask;
-  late UserModel userModel;
 
   /// Handle date selection
   Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
@@ -50,16 +49,6 @@ class TasksCubit extends Cubit<TasksState> {
   Future<void> onSelectedTask(TaskModel task) async {
     selectedTask = task;
     emit(TasksState.selectedTaskChanged(task));
-  }
-
-  Future<void> currentUserModel() async {
-    final jsonString = await localStorage.get(StorageKeys.currentUser);
-    if (jsonString != null) {
-      final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
-      userModel = UserModel.fromJson(jsonMap);
-    } else {
-      userModel = UserModel.fromJson({});
-    }
   }
 
   void updateTask(TaskModel updatedTask, List<TaskModel> list) {

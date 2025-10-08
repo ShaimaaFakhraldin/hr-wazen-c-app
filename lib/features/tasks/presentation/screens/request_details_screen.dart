@@ -45,11 +45,10 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
     return BlocBuilder<TasksCubit, TasksState>(
-      buildWhen: (previous, current) =>
-          current.maybeWhen(
-            selectedTaskChanged: (_) => true,
-            orElse: () => false,
-          ),
+      buildWhen: (previous, current) => current.maybeWhen(
+        selectedTaskChanged: (_) => true,
+        orElse: () => false,
+      ),
       builder: (context, state) {
         return Scaffold(
           backgroundColor: AppColors.lightPrimary,
@@ -84,13 +83,13 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                   priority: tasksCubit.selectedTask.priority,
                   startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                       ? tasksCubit.selectedTask.startDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                   endDate: tasksCubit.selectedTask.endDate.isNotEmpty
                       ? tasksCubit.selectedTask.endDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                 ),
               );
@@ -127,13 +126,13 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                   description: tasksCubit.selectedTask.description,
                   startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                       ? tasksCubit.selectedTask.startDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                   endDate: tasksCubit.selectedTask.endDate.isNotEmpty
                       ? tasksCubit.selectedTask.endDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                 ),
               );
@@ -153,8 +152,8 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                   priority: tasksCubit.selectedTask.priority,
                   startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                       ? tasksCubit.selectedTask.startDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                 ),
               );
@@ -172,21 +171,21 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
 
                   endDate: tasksCubit.selectedTask.endDate.isNotEmpty
                       ? tasksCubit.selectedTask.endDate.toFormattedDate(
-                    AppConstants.serverDateFormatPattern,
-                  )
+                          AppConstants.serverDateFormatPattern,
+                        )
                       : null,
                 ),
               );
             },
             selectedStartDate: tasksCubit.selectedTask.startDate.isNotEmpty
                 ? parseFlexibleDate(
-              tasksCubit.selectedTask.startDate,
-            )
+                    tasksCubit.selectedTask.startDate,
+                  )
                 : null,
             selectedEndDate: tasksCubit.selectedTask.endDate.isNotEmpty
                 ? parseFlexibleDate(
-              tasksCubit.selectedTask.endDate,
-            )
+                    tasksCubit.selectedTask.endDate,
+                  )
                 : null,
           ),
           BlocConsumer<TasksCubit, TasksState>(
@@ -195,27 +194,27 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                 tabController: _tabController,
                 borderRadius: 12,
                 commentsSection: BlocProvider<TasksCubit>.value(
-                    value: tasksCubit,
-                    child: const CommentsSectionWidget()
+                  value: tasksCubit,
+                  child: CommentsSectionWidget(
+                    taskId: tasksCubit.selectedTask.id.toString(),
+                  ),
                 ),
                 updatesSection: BlocBuilder<TasksCubit, TasksState>(
-                  buildWhen: (previous, current) =>
-                      current.maybeWhen(
-                        updatesEmpty: () => true,
-                        updatesLoaded: (list) => true,
-                        orElse: () => false,
-                      ),
+                  buildWhen: (previous, current) => current.maybeWhen(
+                    updatesEmpty: () => true,
+                    updatesLoaded: (list) => true,
+                    orElse: () => false,
+                  ),
                   builder: (context, state) {
                     return const UpdatesSectionWidget(updates: []);
                   },
                 ),
                 attachmentsSection: BlocBuilder<TasksCubit, TasksState>(
-                  buildWhen: (previous, current) =>
-                      current.maybeWhen(
-                        attachmentsEmpty: () => true,
-                        attachmentsLoaded: (list) => true,
-                        orElse: () => false,
-                      ),
+                  buildWhen: (previous, current) => current.maybeWhen(
+                    attachmentsEmpty: () => true,
+                    attachmentsLoaded: (list) => true,
+                    orElse: () => false,
+                  ),
                   builder: (context, state) {
                     return AttachmentsSectionWidget(
                       onDownload: (file) {},
@@ -376,9 +375,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             ),
             ElevatedButton(
               onPressed: () {
-                if (_discController.text
-                    .trim()
-                    .isNotEmpty) {
+                if (_discController.text.trim().isNotEmpty) {
                   tasksCubit.updateTaskData(
                     TaskFormRequestModel.updateUserInfo(
                       description: _discController.text.trim(),
@@ -387,13 +384,13 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                       priority: tasksCubit.selectedTask.priority,
                       startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                           ? tasksCubit.selectedTask.startDate.toFormattedDate(
-                        AppConstants.serverDateFormatPattern,
-                      )
+                              AppConstants.serverDateFormatPattern,
+                            )
                           : null,
                       endDate: tasksCubit.selectedTask.endDate.isNotEmpty
                           ? tasksCubit.selectedTask.endDate.toFormattedDate(
-                        AppConstants.serverDateFormatPattern,
-                      )
+                              AppConstants.serverDateFormatPattern,
+                            )
                           : null,
                     ),
                   );

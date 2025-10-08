@@ -3,14 +3,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/shared/shared.dart';
 
 part 'splash_screen_content.dart';
 
 @RoutePage()
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // context.read<AttendanceCubit>().loadCurrentUserModel();
+    // context.read<AttendanceCubit>().getAttendSummary(true);
+  }
 
   @override
   Widget build(BuildContext context) {

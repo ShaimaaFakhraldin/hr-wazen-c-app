@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/helper.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_reply.dart';
 import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
@@ -82,7 +83,10 @@ class CommentItemWidget extends StatelessWidget {
                       ),
                       const Spacer(),
                       // Action Icons (Edit and Delete) - Only for current user
-                      if (comment.id == tasksCubit.userModel.id)
+                      if (comment.id == context
+                          .read<AttendanceCubit>()
+                          .userModel
+                          .id)
                         Row(
                           children: [
                             Container(
