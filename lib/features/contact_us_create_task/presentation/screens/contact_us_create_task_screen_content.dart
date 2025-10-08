@@ -71,8 +71,8 @@ class _ContactUsCreateTaskScreenContent extends StatelessWidget {
                       ),
                       Center(
                         child: Container(
-                          width: context.screenWidth * AppDimens.alpha9,
-                          height: AppDimens.padding50,
+                          width: context.screenWidth * AppDimens.a9,
+                          height: AppDimens.p5XL,
                           decoration: BoxDecoration(
                             color: AppColors.textFieldColor,
                             borderRadius: BorderRadius.circular(20),
