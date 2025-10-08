@@ -262,6 +262,7 @@ class AppDimens {
 
   /// 0.5 – Semi-transparent
   static const double a5 = 0.5;
+  static const double a8 = 0.8;
 
   /// 0.55 – Medium opacity
   static const double a55 = 0.55;

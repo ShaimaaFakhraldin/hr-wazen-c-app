@@ -78,7 +78,7 @@ class AppColors {
 
   ///app bar colors #E4E4FA
   static const Color notificationBorder = Color(0xE4E4FA);
-
+  static const Color textBlueColor = Color(0xFF155E75);
   // Status Colors
   static const Color successGreen = Color(0xFF4CAF50);
   static const Color warningOrange = Color(0xFFFF9800);
