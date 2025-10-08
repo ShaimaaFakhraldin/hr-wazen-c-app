@@ -25,10 +25,16 @@ class _FaqDataScreenContent extends StatelessWidget {
       ),
     );
   }
-  Widget mainView(BuildContext context, List<FaqModelData> data, bool loading) {
+  Widget mainView(BuildContext context, List<FaqModelData>? data, bool loading) {
+
+    if (!loading && (data == null || data.isEmpty)) {
+      return const EmptyFaqView();
+    }
+
+
     final displayData = loading
         ? List.generate(3, (_) => const FaqModelData(question: '...', answer: '...'))
-        : data;
+        : data!;
 
     return Skeletonizer(
       enabled: loading,
@@ -49,6 +55,7 @@ class _FaqDataScreenContent extends StatelessWidget {
       ),
     );
   }
+
 
 
 }

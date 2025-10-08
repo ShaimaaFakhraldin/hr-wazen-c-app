@@ -488,4 +488,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sr => 'SAR';
+
+  @override
+  String get settingProfile => 'Profile';
+
+  @override
+  String get personalInfo => 'My Personal Information';
+
+  @override
+  String get personalTitle => '(Name, Email, Phone Number, Job...)';
+
+  @override
+  String get security => 'Privacy & Security';
+
+  @override
+  String get securityTitle => 'Change Password, Privacy Policy';
+
+  @override
+  String get favourite => 'Preferences';
+
+  @override
+  String get appLanguage => 'Language';
+
+  @override
+  String get languageTitle => 'App Display Language';
+
+  @override
+  String get darkMode => 'Dark Mode';
+
+  @override
+  String get darkTitle => 'Enable or Disable Dark Mode';
+
+  @override
+  String get notification => 'Notifications';
+
+  @override
+  String get notificationTitle => 'Enable or Disable App Alerts';
+
+  @override
+  String get support => 'Help & Support';
+
+  @override
+  String get commonTitle => 'Most Frequently Asked Questions in the App';
+
+  @override
+  String get contact => 'Contact Us / Submit a Ticket';
+
+  @override
+  String get contactTitle => 'Report an Issue Directly to the Support Team';
+
+  @override
+  String get logOut => 'Log Out';
+
+  @override
+  String get noFaq => 'No FAQs available';
 }

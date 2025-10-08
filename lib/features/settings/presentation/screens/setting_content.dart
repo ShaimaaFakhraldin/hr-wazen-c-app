@@ -28,44 +28,44 @@ class _SettingContentState extends State<_SettingContent> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionTitle('الملف الشخصي'),
+              _buildSectionTitle(context.l10n.settingProfile),
               const SizedBox(height: 16),
               // Personal Information Section
               _buildSettingsCard([
                 _buildSettingsItem(
                   iconPath: Assets.svg.icUser.path,
-                  title: 'بياناتي الشخصية',
-                  subtitle: 'الاسم، البريد، رقم الجوال، الوظيفة...',
+                  title: context.l10n.personalInfo,
+                  subtitle: context.l10n.personalTitle,
                   onTap: () {
                     context.router.pushPath(RoutePaths.profile);
                   },
                 ),
                 _buildSettingsItem(
                   iconPath: Assets.svg.icScurity.path,
-                  title: 'الخصوصية والأمان',
-                  subtitle: 'تغيير كلمة المرور، سياسة الخصوصية',
+                  title: context.l10n.security,
+                  subtitle: context.l10n.securityTitle,
                   onTap: () {
                     context.router.pushPath(RoutePaths.changePasswordScreen);
                   },
                 ),
               ]),
               // // Preferences Section
-              _buildSectionTitle('التفضيلات'),
+              _buildSectionTitle(context.l10n.favourite),
               const SizedBox(height: 16),
 
               _buildSettingsCard([
                 _buildSettingsItem(
                   iconPath: Assets.svg.icWorled.path,
-                  title: 'اللغة',
-                  subtitle: 'لغة عرض التطبيق',
+                  title: context.l10n.appLanguage,
+                  subtitle: context.l10n.languageTitle,
                   onTap: () {
                     _showLanguageSelection(context);
                   },
                 ),
                 _buildToggleItem(
                   iconPath: Assets.svg.icMoon.path,
-                  title: 'الوضع الداكن المظلم',
-                  subtitle: 'تفعيل أو تعطيل الوضع المظلم',
+                  title: context.l10n.darkMode,
+                  subtitle: context.l10n.darkTitle,
                   value: isDarkModeEnabled,
                   onChanged: (value) {
                     setState(() {
@@ -77,8 +77,8 @@ class _SettingContentState extends State<_SettingContent> {
                 ),
                 _buildToggleItem(
                   iconPath: Assets.svg.icBell.path,
-                  title: 'الإشعارات',
-                  subtitle: 'تفعيل أو تعطيل تنبيهات التطبيق',
+                  title: context.l10n.notification,
+                  subtitle: context.l10n.notificationTitle,
                   value: isNotificationsEnabled,
                   controller: controllerNotification,
                   onChanged: (value) {
@@ -92,38 +92,38 @@ class _SettingContentState extends State<_SettingContent> {
               const SizedBox(height: 24),
 
               // Help & Support Section
-              _buildSectionTitle('المساعدة والدعم'),
+              _buildSectionTitle(context.l10n.support),
               const SizedBox(height: 16),
 
               _buildSettingsCard([
                 _buildSettingsItem(
                   iconPath: Assets.svg.icQuestion.path,
                   title: context.l10n.faq,
-                  subtitle: 'أكثر الأسئلة تكراراً في التطبيق',
+                  subtitle: context.l10n.commonTitle,
                   onTap: () {
                     context.router.pushPath(RoutePaths.faqData);
                   },
                 ),
                 _buildSettingsItem(
                   iconPath: Assets.svg.icSend.path,
-                  title: 'تواصل معنا / رفع تذكرة',
-                  subtitle: 'بلغ عن مشكلة مباشرة لفريق الدعم',
+                  title: context.l10n.contact,
+                  subtitle: context.l10n.contactTitle,
                   onTap: () {
                     context.router.pushPath(RoutePaths.contactUs);
                   },
                 ),
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icPhone.path,
-                  title: 'أرقام التواصل مع الموارد البشرية',
-                  subtitle: 'وسائل الاتصال المباشرة بفريق الموارد البشرية',
-                  onTap: () {},
-                ),
+                // _buildSettingsItem(
+                //   iconPath: Assets.svg.icPhone.path,
+                //   title: 'أرقام التواصل مع الموارد البشرية',
+                //   subtitle: 'وسائل الاتصال المباشرة بفريق الموارد البشرية',
+                //   onTap: () {},
+                // ),
               ]),
               //
               const SizedBox(height: 24),
 
               // Logout Section
-              _buildLogoutCard(),
+              _buildLogoutCard(context),
             ],
           ),
         ),
@@ -310,7 +310,7 @@ class _SettingContentState extends State<_SettingContent> {
     );
   }
 
-  Widget _buildLogoutCard() {
+  Widget _buildLogoutCard(BuildContext context) {
     return InkWell(
       onTap: () async {
         // Handle logout
@@ -321,10 +321,10 @@ class _SettingContentState extends State<_SettingContent> {
         width: double.infinity,
 
         padding: const EdgeInsets.all(20.0),
-        child: const Center(
+        child: Center(
           child: Text(
-            'تسجيل الخروج',
-            style: TextStyle(
+            context.l10n.logOut,
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: Color(0xFFFF4D4D),

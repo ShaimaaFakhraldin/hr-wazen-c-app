@@ -486,4 +486,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sr => 'ريال';
+
+  @override
+  String get settingProfile => 'الملف الشخصي';
+
+  @override
+  String get personalInfo => 'بياناتي الشخصية';
+
+  @override
+  String get personalTitle => '(الاسم، البريد، رقم الجوال، الوظيفة...)';
+
+  @override
+  String get security => 'الخصوصية والأمان';
+
+  @override
+  String get securityTitle => 'تغيير كلمة المرور، سياسة الخصوصية';
+
+  @override
+  String get favourite => 'التفضيلات';
+
+  @override
+  String get appLanguage => 'اللغة';
+
+  @override
+  String get languageTitle => 'لغة عرض التطبيق';
+
+  @override
+  String get darkMode => 'الوضع الداكن المظلم';
+
+  @override
+  String get darkTitle => 'تفعيل أو تعطيل الوضع المظلم';
+
+  @override
+  String get notification => 'الإشعارات';
+
+  @override
+  String get notificationTitle => 'تفعيل أو تعطيل تنبيهات التطبيق';
+
+  @override
+  String get support => 'المساعدة والدعم';
+
+  @override
+  String get commonTitle => 'لأكثر الأسئلة تكرارًا في التطبيق';
+
+  @override
+  String get contact => 'تواصل معنا / رفع تذكرة';
+
+  @override
+  String get contactTitle => 'بلّغ عن مشكلة مباشرة لفريق الدعم';
+
+  @override
+  String get logOut => 'تسجيل الخروج';
+
+  @override
+  String get noFaq => 'لا يوجد أسئلة شائعة';
 }

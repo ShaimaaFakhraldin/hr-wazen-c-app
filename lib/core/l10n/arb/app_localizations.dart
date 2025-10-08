@@ -1039,6 +1039,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SAR'**
   String get sr;
+
+  /// No description provided for @settingProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingProfile;
+
+  /// No description provided for @personalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'My Personal Information'**
+  String get personalInfo;
+
+  /// No description provided for @personalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'(Name, Email, Phone Number, Job...)'**
+  String get personalTitle;
+
+  /// No description provided for @security.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Security'**
+  String get security;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password, Privacy Policy'**
+  String get securityTitle;
+
+  /// No description provided for @favourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get favourite;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get appLanguage;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Display Language'**
+  String get languageTitle;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get darkMode;
+
+  /// No description provided for @darkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable or Disable Dark Mode'**
+  String get darkTitle;
+
+  /// No description provided for @notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notification;
+
+  /// No description provided for @notificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable or Disable App Alerts'**
+  String get notificationTitle;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get support;
+
+  /// No description provided for @commonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Frequently Asked Questions in the App'**
+  String get commonTitle;
+
+  /// No description provided for @contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us / Submit a Ticket'**
+  String get contact;
+
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an Issue Directly to the Support Team'**
+  String get contactTitle;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logOut;
+
+  /// No description provided for @noFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'No FAQs available'**
+  String get noFaq;
 }
 
 class _AppLocalizationsDelegate
