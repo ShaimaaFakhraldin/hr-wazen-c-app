@@ -84,8 +84,7 @@ class _VacationLoanScreenContentState
       listener: (context, state) {
         state.maybeWhen(
           setPostRequest: (requestResponse){
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${requestResponse.message}')),
+            context.successToast(message:'${requestResponse.message}'
             );
             //   navigation
             context.router.navigateNamed(RoutePaths.home);
@@ -100,6 +99,10 @@ class _VacationLoanScreenContentState
         );
       },
       builder: (context, state) {
+        final isLoading = state.maybeWhen(
+          loading: () => true,
+          orElse: () => false,
+        );
         return Scaffold(
           backgroundColor: AppColors.lightPrimary,
           appBar: AppBar(
@@ -330,15 +333,8 @@ class _VacationLoanScreenContentState
                     ),
                   ),
                   const SizedBox(height: AppDimens.c4XL),
-                  state.maybeWhen(
-                      loading:()=> const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.lightPrimary,
-                        ),
-                      ),
-                      orElse: (){
-                    return PrimaryButton(
-                     // isLoading: ,
+                     PrimaryButton(
+                     isLoading:isLoading ,
                       onPressed: () {
                         debugPrint(_textController.text);
                         if (permissionVal == 7 || permissionVal == 8) {
@@ -386,8 +382,7 @@ class _VacationLoanScreenContentState
                       },
                       text: context.l10n.send,
                       color: AppColors.lightPrimary,
-                    );
-                  }),
+                    ),
 
                   const SizedBox(height: AppDimens.p4XL),
                 ],
