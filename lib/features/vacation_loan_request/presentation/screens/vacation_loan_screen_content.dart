@@ -89,9 +89,7 @@ class _VacationLoanScreenContentState
             context.router.pop(true);
           },
           errorResponse: (message){
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
+            context.errorToast(message:message);
           },
           orElse: () {},
         );

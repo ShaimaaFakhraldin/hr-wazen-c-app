@@ -96,6 +96,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalOverTime => 'Total overtime';
 
   @override
+  String get hours => 'Hours';
+
+  @override
+  String get days => 'Days';
+
+  @override
   String get appTitle => 'Tasks';
 
   @override

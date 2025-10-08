@@ -57,21 +57,24 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
   listener: (context, state) {
     state.maybeWhen(
       setPermissionRequest: (permissionResponse){
-        ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(content: Text('${permissionResponse.message}')),
+        context.successToast(message:'${permissionResponse.message}'
         );
         //   navigation
-        context.router.navigateNamed(RoutePaths.home);
+        // context.router.navigateNamed(RoutePaths.home);
+        context.router.pushPath(RoutePaths.home);
       },
       errorResponse: (message){
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message)),
+        context.errorToast(message:message,
         );
       },
       orElse: () {},
     );
   },
   builder: (context, state) {
+    final isLoading = state.maybeWhen(
+      loading: () => true,
+      orElse: () => false,
+    );
     return Container(
       width: context.screenWidth,
       height: context.screenHeight,
@@ -256,16 +259,9 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
               ),
             ),
             const SizedBox(height: AppDimens.c4XL),
-            state.maybeWhen(
-              loading: (){
-                return const Center(
-                  child: CircularProgressIndicator(
-                    color: AppColors.lightPrimary,
-                  ),
-                );
-              },
-              orElse: () {
-                return PrimaryButton(
+
+              PrimaryButton(
+                  isLoading: isLoading,
                   onPressed: () {
                     debugPrint(_textController.text);
                     context.read<PermissionCubit>().sendPermissionRequestsData(
@@ -287,8 +283,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                   },
                   text: context.l10n.send,
                   color: AppColors.lightPrimary,
-                );
-              },),
+                ),
+
 
             const SizedBox(height: AppDimens.p4XL),
           ],

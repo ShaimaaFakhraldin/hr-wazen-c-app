@@ -85,12 +85,12 @@ class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
       builder: (context, state) {
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          loading:()=>LoadingListView(child:
+          loading:()=>const LoadingListView(child:
           AcceptedDeclinedRequestsWidget(
             title: 'abdelrhman elkasaby',
             date: '02/02/2022',
             no: '102345',
-            image: Assets.images.declinedCircle.path,)),
+            image: 'Assets.images.declinedCircle.path',)),
           getRejectedRequests: (RejectedRequestsModel
           pendingRequest)=>items!.isNotEmpty ?ListView.builder(
               controller: _controller,
@@ -101,7 +101,7 @@ class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image: Assets.images.declinedCircle.path,)
+                    image: 'Assets.images.declinedCircle.path',)
           ): Text(context.l10n.noRejectedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
             fontSize: AppDimens.iDefault,

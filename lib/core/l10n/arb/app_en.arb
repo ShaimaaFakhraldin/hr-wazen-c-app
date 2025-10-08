@@ -30,6 +30,8 @@
   "overTimeRate": "Overtime rate",
   "netOverTime": "Net overtime",
   "totalOverTime": "Total overtime",
+  "hours": "Hours",
+  "days": "Days",
   "@@taskScreen": "*****************************************************",
   "appTitle": "Tasks",
   "task": "task",

@@ -46,7 +46,7 @@ class StartWorkSection extends StatelessWidget {
               title: context.l10n.permission,
               image: Assets.images.flagAlt.path,
               onTap: () {
-                context.router.pushNamed(RoutePaths.permission);
+                context.router.pushPath(RoutePaths.permission);
               },
             ),
           ),

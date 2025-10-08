@@ -96,6 +96,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalOverTime => 'إجمالي العمل الإضافي';
 
   @override
+  String get hours => 'ساعات';
+
+  @override
+  String get days => 'أيام';
+
+  @override
   String get appTitle => 'المهام';
 
   @override

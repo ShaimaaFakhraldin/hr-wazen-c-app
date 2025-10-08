@@ -67,7 +67,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                           loading: false,
                           label: l10n.delay,
                           img: Assets.svg.icLate.path,
-                          value: '${monthData.delayHours} Hours',
+                          value: '${monthData.delayHours} ${l10n.hours}',
                           // img: Assets.images.progressIcon.path,
                           totalSteps: 100,
                           currentStep: monthData.delayHours!,
@@ -78,7 +78,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
 
                           label: l10n.absenceTitle,
                           img: Assets.svg.icAbsent.path,
-                          value: '${monthData.absenceDays} Days',
+                          value: '${monthData.absenceDays} ${l10n.days}',
                          // img: Assets.images.criticalDuotone.path,
                           totalSteps: monthData.days!,
                           currentStep: monthData.absenceDays!,
@@ -88,7 +88,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                           loading: false,
 
                           label: l10n.attendance,
-                          value: '${monthData.attendAndDeparture} Days',
+                          value: '${monthData.attendAndDeparture} ${l10n.days}',
                          img: Assets.svg.icCheck.path,
                          //img: Assets.images.check.path,
                           totalSteps: monthData.days!,
