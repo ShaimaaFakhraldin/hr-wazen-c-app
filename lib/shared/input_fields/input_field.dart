@@ -181,19 +181,19 @@ class InputFieldHelper {
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.x4s),
         borderSide: BorderSide(
-          color: enabledBorderColor ?? ThemeColors.primary,
+          color: enabledBorderColor ?? ThemeColors.borderColor,
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.x4s),
         borderSide: BorderSide(
-          color: enabledBorderColor ?? ThemeColors.primary,
+          color: enabledBorderColor ?? ThemeColors.borderColor,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.x4s),
         borderSide: BorderSide(
-          color: enabledBorderColor ?? ThemeColors.primary,
+          color: enabledBorderColor ?? ThemeColors.borderColor,
         ),
       ),
       errorBorder: OutlineInputBorder(

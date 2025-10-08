@@ -16,7 +16,7 @@ class ChangePasswordScreenContent extends StatelessWidget {
         listener: (context, state) {
           state.maybeWhen(
             success: (_, _,_,_,_,_,_,_,_,_,_,_) {
-              // context.router.replace(const HomeRoute());
+              context.router.back();
               context.successToast(message:  'تم تحديث كلمه المرور بنجاح');
             },
             error: (_, _,_,_,_,_,_,_,_,_,_,_,message) {
@@ -87,7 +87,8 @@ class BuildContent extends StatelessWidget {
               children: [
                 const SizedBox(height: AppDimens.r2XL),
                 InputField(
-                  fillColor: const Color(0xFFF9F9F9),
+                  enabledBorderColor: Colors.transparent,
+                  fillColor: const Color(0xFFF9F9FA),
                   hint: context.l10n.enterCurrentPassword,
                   suffix: InkWell(
                     onTap: () =>
@@ -126,6 +127,7 @@ class BuildContent extends StatelessWidget {
                 ),
                 const SizedBox(height: AppDimens.x4s),
                 InputField(
+                  enabledBorderColor: Colors.transparent,
                   fillColor: const Color(0xFFF9F9F9),
                   hint: context.l10n.enterNewPassword,
                   suffix: InkWell(
@@ -166,6 +168,8 @@ class BuildContent extends StatelessWidget {
                 const SizedBox(height: AppDimens.x4s),
                 InputField(
                   fillColor: const Color(0xFFF9F9F9),
+                  enabledBorderColor: Colors.transparent,
+
                   hint: context.l10n.enterConfirmPassword,
                   suffix: InkWell(
                     onTap: () =>

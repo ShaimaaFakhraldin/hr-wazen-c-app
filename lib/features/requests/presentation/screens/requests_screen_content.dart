@@ -7,7 +7,7 @@ class _RequestsScreenContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: AppColors.lightPrimary,
-      appBar: CustomAppBar(name: 'Elasaby', job: 'Mobile Dev', image: ''),
+      appBar: CustomAppBar(),
       body: Column(
         children: [
           CustomActionAppBarWidget(

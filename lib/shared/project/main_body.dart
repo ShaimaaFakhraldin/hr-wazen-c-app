@@ -8,17 +8,19 @@ class MainBody extends StatelessWidget {
     required this.mainView,
     this.isScrollable = true,
     super.key,
+    this.onRefresh,
   });
 
   final Widget header;
   final Widget mainView;
   final bool isScrollable;
+  final RefreshCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
-        body: isScrollable ? scrollView(context) : noScrollView(context)
+      body: isScrollable ? scrollView(context) : noScrollView(context),
     );
   }
 
@@ -49,20 +51,33 @@ class MainBody extends StatelessWidget {
                       topRight: Radius.circular(AppDimens.sm),
                     ),
                   ),
-                  child: mainView,
+                  child: RefreshIndicator.adaptive(
+                    onRefresh: () async {
+                      if (onRefresh != null) {
+                        await onRefresh!();
+                      }
+                    },
+                    child: SingleChildScrollView(child: mainView),
+                  ),
                 ),
               ),
             ),
           ),
         ],
       ),
-
     );
   }
 
   Widget scrollView(BuildContext context) {
-    return SingleChildScrollView(
-      child: noScrollView(context),
+    return RefreshIndicator.adaptive(
+      onRefresh: () async {
+        if (onRefresh != null) {
+          await onRefresh!();
+        }
+      },
+      child: SingleChildScrollView(
+        child: noScrollView(context),
+      ),
     );
   }
 }

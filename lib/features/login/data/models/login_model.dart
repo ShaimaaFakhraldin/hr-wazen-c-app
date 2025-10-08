@@ -24,6 +24,7 @@ class UserModel with _$UserModel {
     int? id,
     String? nameAr,
     String? nameEn,
+    String? image,
     String? companyNameAr,
     String? companyNameEn,
     int? companyId,

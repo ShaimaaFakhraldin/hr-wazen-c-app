@@ -26,18 +26,13 @@ class ConfirmButton extends StatelessWidget {
         builder: (context, state) {
           return   Container(
       width: double.infinity,
-      margin: const EdgeInsets.symmetric(vertical: AppDimens.x3s),
+            margin: const EdgeInsets.only(bottom: AppDimens.x2s),
       padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PrimaryButton(
-            key: UniqueKey(),
-            onPressed: () => _onPressed(context),
-            text: 'Confirm',
-              isLoading: isLoading
-          ),
-        ],
+            child: PrimaryButton(
+                key: UniqueKey(),
+                onPressed: () => _onPressed(context),
+                text: 'Confirm',
+                isLoading: isLoading
       ),
       );
         }

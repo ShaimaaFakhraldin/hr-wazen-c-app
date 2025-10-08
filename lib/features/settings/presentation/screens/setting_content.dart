@@ -16,15 +16,14 @@ class _SettingContentState extends State<_SettingContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      appBar: const CustomAppBar(
-        name: 'Employee',
-        job: 'Senior flutter developer ',
-      ),
       body: MainBody(
-        header: const SizedBox(
-          height: 10,
+        isScrollable: false,
+        header: const Padding(
+          padding: EdgeInsets.only(bottom: 15),
+          child: CustomAppBar(),
         ),
         mainView: PageContainer(
+          verticalPadding: 0,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -49,6 +48,7 @@ class _SettingContentState extends State<_SettingContent> {
                   },
                 ),
               ]),
+              const SizedBox(height: 16),
               // // Preferences Section
               _buildSectionTitle(context.l10n.favourite),
               const SizedBox(height: 16),
@@ -112,16 +112,7 @@ class _SettingContentState extends State<_SettingContent> {
                     context.router.pushPath(RoutePaths.contactUs);
                   },
                 ),
-                // _buildSettingsItem(
-                //   iconPath: Assets.svg.icPhone.path,
-                //   title: 'أرقام التواصل مع الموارد البشرية',
-                //   subtitle: 'وسائل الاتصال المباشرة بفريق الموارد البشرية',
-                //   onTap: () {},
-                // ),
               ]),
-              //
-              const SizedBox(height: 24),
-
               // Logout Section
               _buildLogoutCard(context),
             ],
@@ -173,7 +164,7 @@ class _SettingContentState extends State<_SettingContent> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.only(right: 16, left: 16, bottom: 10),
         child: Row(
           children: [
             Container(
@@ -192,7 +183,6 @@ class _SettingContentState extends State<_SettingContent> {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
             Expanded(
               flex: 6,
               child: Column(

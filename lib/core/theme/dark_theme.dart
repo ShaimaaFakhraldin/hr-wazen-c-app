@@ -42,13 +42,15 @@ ThemeData darkTheme() {
         disabledBackgroundColor: ThemeColors.darkNeutral400,
         disabledForegroundColor: ThemeColors.darkOnPrimary,
         foregroundColor: ThemeColors.darkOnPrimary,
+        maximumSize: const Size(double.infinity, 56),
+        minimumSize: const Size(double.infinity, 56),
         textStyle: ThemeTypography.getButton1(),
         padding: const EdgeInsets.symmetric(
           horizontal: AppDimens.x2s,
           vertical: AppDimens.x4s,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.rButton),
+          borderRadius: BorderRadius.circular(AppDimens.fL),
         ),
       ),
     ),

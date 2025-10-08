@@ -9,6 +9,6 @@ export './domain/enums/action_types_enums.dart';
 
 export './presentation/screens/timeline_screen.dart';
 export './presentation/widgets/events_widget.dart';
-export './presentation/widgets/home_main_view.dart';
+export './presentation/widgets/timeline_main_view.dart';
 export './presentation/widgets/start_work_section.dart';
 export './presentation/widgets/start_work_widget.dart';

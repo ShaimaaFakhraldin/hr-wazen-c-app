@@ -9,8 +9,7 @@ class ReportsSceneContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.surface,
       appBar: const CustomAppBar(
-        name: 'Employee',
-        job: 'Mobile Developer',
+
       ),
       body: MainBody(
         isScrollable: false,

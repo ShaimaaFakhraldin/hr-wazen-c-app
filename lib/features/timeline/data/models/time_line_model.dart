@@ -20,6 +20,137 @@ class TimeLineModel with _$TimeLineModel {
 
   factory TimeLineModel.fromJson(Map<String, dynamic> json) =>
       _$TimeLineModelFromJson(json);
+
+  factory TimeLineModel.mock() => TimeLineModel.fromJson({
+    'attendance': {
+      'date': '2025-10-08',
+      'shift_no': 1,
+      'allow_breaks': 1,
+      'allow_fingerprint_verification': 1,
+      'time_A': '08:00 AM',
+      'breaks_first_period': [],
+      'time_B': '12:00 PM',
+      'time_C': '01:00 PM',
+      'breaks_second_period': [
+        {'start': '03:00 PM', 'end': '03:15 PM'},
+      ],
+      'time_D': '05:00 PM',
+    },
+    'task': {
+      'id': 101,
+      'companyId': 1,
+      'stageId': 5,
+      'stage': {
+        'id': 5,
+        'companyId': 1,
+        'category': 'Development',
+        'name': 'In Progress',
+        'description': 'Task is currently being developed',
+        'isDefault': 0,
+        'position': 2,
+        'color': '#00FF00',
+        'percentage': 60,
+        'collapsed': false,
+      },
+      'name': 'Mock TimeLine Task',
+      'description': 'This is a mock task for testing timeline view',
+      'startDate': '2025-10-01',
+      'endDate': '2025-10-10',
+      'priority': 'High',
+      'createdBy': {
+        'id': 10,
+        'username': 'creator',
+        'email': 'creator@example.com',
+        'avatar': 'https://example.com/avatar.png',
+      },
+      'position': 1,
+      'createdAt': '2025-10-01T10:00:00Z',
+      'project': {
+        'id': 20,
+        'companyId': 1,
+        'name': 'Mock Project',
+        'private': false,
+        'stages': [
+          {
+            'id': 1,
+            'companyId': 1,
+            'category': 'Planning',
+            'name': 'To Do',
+            'color': '#E65100',
+            'position': 1,
+            'percentage': 0,
+            'collapsed': false,
+          },
+          {
+            'id': 2,
+            'companyId': 1,
+            'category': 'Development',
+            'name': 'In Progress',
+            'color': '#3D54AD',
+            'position': 2,
+            'percentage': 50,
+            'collapsed': false,
+          },
+        ],
+      },
+    },
+    'news': {
+      'id': 301,
+      'event_name': 'Company Achievement',
+      'start_date': '2025-10-05',
+      'end_date': '2025-10-05',
+      'event_type': 'Announcement',
+      'description': 'The company achieved a new milestone!',
+      'see_it': false,
+      'created_at': '2025-10-05T09:00:00Z',
+    },
+    'pending_requests': {
+      'data': [
+        {
+          'id': 401,
+          'name': 'Vacation Request',
+          'company_id': 1,
+          'company_no': 12345,
+          'type': 1,
+          'type_name': 'Leave',
+          'transaction_type': 0,
+          'transaction_date': '2025-10-07',
+          'request_progress': 50,
+          'request_progress_name': 'Pending',
+          'created_at': '2025-10-07T10:00:00Z',
+        },
+      ],
+    },
+    'accepted_requests': {
+      'data': [
+        {
+          'id': 501,
+          'name': 'Remote Work Request',
+          'company_id': 1,
+          'company_no': 12345,
+          'type': 2,
+          'type_name': 'Remote Work',
+          'transaction_type': 1,
+          'transaction_date': '2025-09-20',
+          'request_progress': 100,
+          'request_progress_name': 'Accepted',
+          'replied_date': '2025-09-21',
+          'replied_time': '10:00 AM',
+          'created_at': '2025-09-20T09:00:00Z',
+        },
+      ],
+    },
+    'rejected_requests': {
+      'data': [
+        {
+          'id': 601,
+          'name': 'Late Check-In Request',
+          'reason': 'Not justified',
+          'created_at': '2025-09-15T08:30:00Z',
+        },
+      ],
+    },
+  });
 }
 
 @freezed

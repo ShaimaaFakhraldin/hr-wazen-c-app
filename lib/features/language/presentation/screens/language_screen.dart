@@ -5,6 +5,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/widgets/page_container.dart';
 
 part 'language_content.dart';
 

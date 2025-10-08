@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/handle_widget.dart';
 
 class SecondaryAppbar extends StatelessWidget {
@@ -17,7 +18,7 @@ class SecondaryAppbar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: context.primary,
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           // bottomLeft: Radius.circular(20),
           // bottomRight: Radius.circular(20),
         ),
@@ -70,7 +71,13 @@ class SecondaryAppbar extends StatelessWidget {
               ],
             ),
           ),
-          const HandleWidget(),
+          Visibility(
+            // visible: !withMore,
+            child: Center(
+              child: Assets.images.notification1.svg(),
+            ),
+          ),
+          // const HandleWidget(),
           const SizedBox(
             height: 10,
           ),

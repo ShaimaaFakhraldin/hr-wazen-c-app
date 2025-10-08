@@ -10,9 +10,10 @@ import 'package:hr_wazen/features/events/presentation/screens/events_screen.dart
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/forget_password_screen.dart';
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
+import 'package:hr_wazen/features/notification/presentation/screens/notification_screen.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
-import 'package:hr_wazen/features/profile_data/presentation/screens/profile_data_screen.dart';
+import 'package:hr_wazen/features/profile/presentation/screens/profile_data_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/attendance/attendance_report_details_screen.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/financial/financial_details_screen.dart';
@@ -25,6 +26,7 @@ import 'package:hr_wazen/features/settings/presentation/screens/faq_screen.dart'
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:hr_wazen/features/timeline/presentation/screens/timeline_screen.dart';
 import 'package:hr_wazen/features/vacation_loan_request/presentation/screens/vacation_loan_screen.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:injectable/injectable.dart';
@@ -49,6 +51,14 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.reportHolidayDetails,
       page: HolidaysDetailsRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.notificationScreen,
+      page: NotificationRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.timelineScreen,
+      page: TimelineRoute.page,
     ),
     AutoRoute(
       path: RoutePaths.reportfinanceDetails,

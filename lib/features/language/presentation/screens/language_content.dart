@@ -7,20 +7,22 @@ class _LanguageContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ThemeColors.ghostWhite,
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Container(
-            alignment: Alignment.center,
-            height: 100,
-            width: 250,
-            child: Assets.images.companyLogo.image(),
-          ),
-          const SizedBox(height: 50),
-          const SelectTextWidget(),
-          const SizedBox(height: AppDimens.x2s),
-          const LanguageWidget(isFromSetting: false),
-        ],
+      body: PageContainer(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Container(
+              alignment: Alignment.center,
+              height: 100,
+              width: 250,
+              child: Assets.images.companyLogo.image(),
+            ),
+            const SizedBox(height: 50),
+            const SelectTextWidget(),
+            const SizedBox(height: AppDimens.x2s),
+            const LanguageWidget(isFromSetting: false),
+          ],
+        ),
       ),
     );
   }

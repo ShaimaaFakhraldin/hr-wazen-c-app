@@ -22,4 +22,6 @@ class RoutePaths {
   static String forgetPassword = '/forgetPassword';
   static String faqData = '/faq_route';
   static String contactUs = '/contactUs_route';
+  static String notificationScreen = '/notificationScreen';
+  static String timelineScreen = '/TimelineScreen';
 }

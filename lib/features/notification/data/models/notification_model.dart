@@ -28,4 +28,25 @@ class NotificationModel with _$NotificationModel {
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);
+
+  /// 🧪 Mock notification data for testing & UI demos.
+  factory NotificationModel.mock() => NotificationModel.fromJson({
+    'id': 1001,
+    'company_id': 1,
+    'isSeen': false,
+    'employee_id': 200,
+    'title': 'Attendance Reminder',
+    'body': 'Don’t forget to check in for your morning shift!',
+    'seen': 0,
+    'screen': 'AttendanceScreen',
+    'attendance_type': 'Check-In',
+    'registered': 1,
+    'created_at': '2025-10-08T07:30:00Z',
+    'updated_at': '2025-10-08T07:35:00Z',
+    'created_at_human': '5 minutes ago',
+    'date': '2025-10-08',
+    'time': '07:30 AM',
+    'counter': 3,
+    'registered_status': 'Pending',
+  });
 }

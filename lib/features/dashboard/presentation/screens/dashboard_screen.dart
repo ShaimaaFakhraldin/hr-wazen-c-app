@@ -45,46 +45,40 @@ class _HomeScreenState extends State<DashboardScreen>
 
   @override
   Widget build(BuildContext context) {
+    final bottomNavCubit = context.read<BottomNavCubit>();
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: AppColors.lightPrimary,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.light,
       ),
-      child: BlocProvider<BottomNavCubit>(
-        create: (context) => getIt.get<BottomNavCubit>(),
-        child: Builder(
-          builder: (ctx) {
-            final bottomNavCubit = ctx.read<BottomNavCubit>();
-            return PopScope(
-              canPop: false,
-              onPopInvokedWithResult: (didPop, result) {
-                if (didPop) return;
-                if (bottomNavCubit.currentPage != 0) {
-                  bottomNavCubit.changePage(page: 0);
-                  return;
-                }
-                SystemNavigator.pop();
-              },
-              child: Scaffold(
-                bottomNavigationBar: const HomeBottomNav(),
-                body: PageView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  controller: bottomNavCubit.pageController,
-                  onPageChanged: (value) {
-                    bottomNavCubit.onPageChanged(page: value);
-                  },
-                  children: const [
-                    TimelineScreen(),
-                    TasksScreen(),
-                    ReportsScreen(),
-                    RequestsScreen(),
-                    SettingScreen(),
-                  ],
-                ),
-              ),
-            );
-          },
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          if (bottomNavCubit.currentPage != 0) {
+            bottomNavCubit.changePage(page: 0);
+            return;
+          }
+          SystemNavigator.pop();
+        },
+        child: Scaffold(
+          bottomNavigationBar: const HomeBottomNav(),
+          body: PageView(
+            physics: const NeverScrollableScrollPhysics(),
+            controller: bottomNavCubit.pageController,
+            onPageChanged: (value) {
+              bottomNavCubit.onPageChanged(page: value);
+            },
+            children: const [
+              TimelineScreen(),
+              TasksScreen(),
+              ReportsScreen(),
+              RequestsScreen(),
+              SettingScreen(),
+            ],
+          ),
         ),
       ),
     );

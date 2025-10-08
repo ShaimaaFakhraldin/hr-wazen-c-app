@@ -69,7 +69,7 @@ class LoginCubit extends Cubit<LoginState> {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
     await localStorage.save(
       StorageKeys.currentUser,
-      jsonEncode(loginModel.toJson()),
+      jsonEncode(loginModel.data?.toJson()),
     );
     if (state.isChecked) {
       await localStorage.save(StorageKeys.isLogged, 'Logged');
@@ -92,8 +92,6 @@ class LoginCubit extends Cubit<LoginState> {
           emit(
             LoginState.forgetPasswordError(
               message: failure,
-              isPasswordHidden: state.isPasswordHidden,
-              isChecked: state.isChecked,
             ),
           );
         },

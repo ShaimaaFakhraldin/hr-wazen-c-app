@@ -1,26 +1,27 @@
 part of 'notification_screen.dart';
 
-class _EventsScreenContent extends StatelessWidget {
-  const _EventsScreenContent();
+class _NotificationScreenContent extends StatelessWidget {
+  const _NotificationScreenContent({required this.notificationList});
+
+  final List<NotificationModel> notificationList;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.lightPrimary,
-        title: const Text(
-          'احدث الفاعليات',
-          style: TextStyle(color: AppColors.white),
-        ),
-        centerTitle: true,
+    return MainBody(
+      header: SecondaryAppbar(
+        title: context.l10n.task,
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
+      isScrollable: false,
+      onRefresh: () async {
+        await context.read<NotificationCubit>().loadNotificationList();
+      },
+      mainView: PageContainer(
+        verticalPadding: 0,
         child: ListView.separated(
           separatorBuilder: (context, index) => const SizedBox(
             height: 10,
           ),
-          itemCount: 5,
+          itemCount: notificationList.length,
           shrinkWrap: true,
           itemBuilder: (context, index) => EventsWidget(
             eventsData: EventsData(

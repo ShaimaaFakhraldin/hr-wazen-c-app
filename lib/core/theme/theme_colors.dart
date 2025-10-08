@@ -5,6 +5,7 @@ class ThemeColors {
   static const primary = Color(0xFF2DD4BF);
   static const primaryLight = Color(0xA82DD4BF);
   static const primarySemiDark = Color(0xFF0F75CE);
+  static const borderColor = Color(0xFFF1ECEC);
   static const primaryDark = Color(0xFF07375B);
   static const primaryContainer = Color(0xFFE3F2FD);
 

@@ -275,13 +275,17 @@ class AttendanceCubit extends Cubit<AttendanceState> {
 
   Future<void> loadCurrentUserModel() async {
     final jsonString = await localStorage.get(StorageKeys.currentUser);
+    print(jsonString);
+    print("shaimaaaaa");
     if (jsonString != null) {
       final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
+      print(jsonMap);
       userModel = UserModel.fromJson(jsonMap);
+      emit(AttendanceState.loadUserModel(userModel));
     } else {
       userModel = UserModel.fromJson({});
+      emit(AttendanceState.loadUserModel(userModel));
     }
-    emit(AttendanceState.loadUserModel(userModel));
   }
 
   // void addBreak({required bool isFirstPeriod}) {

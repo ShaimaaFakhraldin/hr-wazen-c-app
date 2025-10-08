@@ -6,6 +6,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
+import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
@@ -34,6 +35,9 @@ class App extends StatelessWidget {
         BlocProvider<SettingCubit>(create: (_) => getIt<SettingCubit>()),
         BlocProvider(
           create: (_) => getIt<LanguageCubit>()..loadLanguage(context: context),
+        ),
+        BlocProvider<BottomNavCubit>(
+          create: (context) => getIt.get<BottomNavCubit>(),
         ),
       ],
       child: GestureDetector(
