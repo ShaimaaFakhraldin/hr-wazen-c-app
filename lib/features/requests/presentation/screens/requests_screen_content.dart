@@ -18,7 +18,7 @@ class _RequestsScreenContent extends StatelessWidget {
             ],
           ),
           CreateRequest(),
-          MainViewTabBar(),
+          MainViewTabBar()
         ],
       ),
     );

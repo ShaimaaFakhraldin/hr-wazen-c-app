@@ -24,18 +24,18 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
   final TextEditingController _textController = TextEditingController();
   int? permissionVal;
   Map<String, int> permissionMap = {
-    'earlyExit': 1,
-    'lateAttendance': 2,
-    'workErrand': 3,
-    'exitAndReturn': 4,
-    'absence': 5,
+    'خروج مبكر': 1,
+    'حضور متاخر': 2,
+    'مأمورية عمل': 3,
+    'الخروج و العودة اثناء الدوام': 4,
+    'عدم الحضور': 5,
   };
   List<String> permission = [
-    'earlyExit',
-    'lateAttendance',
-    'workErrand',
-    'exitAndReturn',
-    'absence',
+    'خروج مبكر',
+    'حضور متاخر',
+    'مأمورية عمل',
+    'الخروج و العودة اثناء الدوام',
+    'عدم الحضور',
   ];
 
   @override
@@ -53,112 +53,151 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
         ),
         centerTitle: true,
       ),
-      body: Container(
-        width: context.screenWidth,
-        height: context.screenHeight,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.r2XL,
-          vertical: AppDimens.fXS,
+      body: BlocConsumer<PermissionCubit, PermissionState>(
+  listener: (context, state) {
+    state.maybeWhen(
+      setPermissionRequest: (permissionResponse){
+        ScaffoldMessenger.of(context).showSnackBar(
+           SnackBar(content: Text('${permissionResponse.message}')),
+        );
+        //   navigation
+        context.router.navigateNamed(RoutePaths.home);
+      },
+      errorResponse: (message){
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(message)),
+        );
+      },
+      orElse: () {},
+    );
+  },
+  builder: (context, state) {
+    return Container(
+      width: context.screenWidth,
+      height: context.screenHeight,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimens.x2s,
+        vertical: AppDimens.fXS,
+      ),
+      margin: const EdgeInsets.only(top: AppDimens.p4XL),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(AppDimens.sm),
+          topRight: Radius.circular(AppDimens.sm),
         ),
-        margin: const EdgeInsets.only(top: AppDimens.p4XL),
-        decoration: const BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(AppDimens.sm),
-            topRight: Radius.circular(AppDimens.sm),
-          ),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DropdownWidget(
-                label: context.l10n.requestType,
-                items: permission,
-                itemToString: (String x) {
-                  return x;
-                },
-                onChanged: (val) {
-                  debugPrint(val);
-                  debugPrint(permissionMap[val].toString());
-                  permissionVal = permissionMap[val];
-                  setState(() {});
-                },
-                hint: context.l10n.chooseRequestType,
-              ),
-              const SizedBox(height: AppDimens.r2XL),
-              if (permissionVal == 3)
-                Column(
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DropdownWidget(
+              label: context.l10n.requestType,
+              items: permission,
+              itemToString: (String x) {
+                return x;
+              },
+              onChanged: (val) {
+                debugPrint(val);
+                debugPrint(permissionMap[val].toString());
+                permissionVal=permissionMap[val];
+                setState(() {
+                });
+              },
+              hint: context.l10n.chooseRequestType,
+            ),
+            const SizedBox(height: AppDimens.x2s),
+            if (permissionVal == 3) Column(
+              children: [
+                Row(
                   children: [
-                    Row(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(context.l10n.date),
-                            const SizedBox(height: AppDimens.x5_5s),
-                            InkWell(
-                              onTap: () {
-                                setState(() {
-                                  _showCalendarFrom = !_showCalendarFrom;
-                                });
-                                if (kDebugMode) {
-                                  print(_showCalendarFrom);
-                                }
-                              },
-                              child: _buildCalendarFrom(),
-                            ),
-                            const SizedBox(height: AppDimens.r2XL),
-                          ],
+                        Text(context.l10n.date),
+                        const SizedBox(height: AppDimens.x5_5s),
+                        InkWell(
+                          onTap: () {
+                            setState(() {
+                              _showCalendarFrom = !_showCalendarFrom;
+                            });
+                            if (kDebugMode) {
+                              print(_showCalendarFrom);
+                            }
+                          },
+                          child: _buildCalendarFrom(),
                         ),
-                        const Spacer(),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(context.l10n.date),
-                            const SizedBox(height: AppDimens.x5_5s),
-                            InkWell(
-                              onTap: () {
-                                setState(() {
-                                  _showCalendarTo = !_showCalendarTo;
-                                });
-                                if (kDebugMode) {
-                                  print(_showCalendarTo);
-                                }
-                              },
-                              child: _buildCalendarTo(),
-                            ),
-                            const SizedBox(height: AppDimens.r2XL),
-                          ],
+                        const SizedBox(height: AppDimens.x2s),
+                      ],
+                    ),
+                    const Spacer(),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(context.l10n.date),
+                        const SizedBox(height: AppDimens.x5_5s),
+                        InkWell(
+                          onTap: () {
+                            setState(() {
+                              _showCalendarTo = !_showCalendarTo;
+                            });
+                            if (kDebugMode) {
+                              print(_showCalendarTo);
+                            }
+                          },
+                          child: _buildCalendarTo(),
                         ),
+                        const SizedBox(height: AppDimens.x2s),
                       ],
                     ),
                   ],
                 )
-              else
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.date),
-                    const SizedBox(height: AppDimens.x5_5s),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          _showCalendar = !_showCalendar;
-                        });
-                        if (kDebugMode) {
-                          print(_showCalendar);
-                        }
-                      },
-                      child: _buildCalendarHeader(),
-                    ),
-                    const SizedBox(height: AppDimens.r2XL),
-                  ],
+              ],
+            )
+            else Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(context.l10n.date),
+                const SizedBox(height: AppDimens.x5_5s),
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      _showCalendar = !_showCalendar;
+                    });
+                    if (kDebugMode) {
+                      print(_showCalendar);
+                    }
+                  },
+                  child: _buildCalendarHeader(),
                 ),
-              if (_showCalendar) _buildFullWidthCalendar(),
-              if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
-              if (_showCalendarTo) _buildFullWidthCalendarTo(),
-              Row(
+                const SizedBox(height: AppDimens.x2s),
+              ],
+            ),
+            if (_showCalendar) _buildFullWidthCalendar(),
+            if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
+            if (_showCalendarTo) _buildFullWidthCalendarTo(),
+            if (permissionVal == 5)const SizedBox()
+            else if (permissionVal == 1)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(context.l10n.fromTime),
+                  const SizedBox(height: AppDimens.x5_5s),
+                  InkWell(
+                    onTap: () async {
+                      formattedTimerOne = await _buildTimePicker(
+                        formattedTimerOne,
+                      );
+                      setState(() {});
+                      if (kDebugMode) {
+                        print(formattedTimerOne);
+                      }
+                    },
+                    child: _buildTimerFirstHeader(
+                        width: context.screenWidth*0.9),
+                  ),
+                ],
+              ) else Row(
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,42 +240,78 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                   ),
                 ],
               ),
-              const SizedBox(height: AppDimens.p4XL),
-              Text(context.l10n.desc),
-              const SizedBox(height: AppDimens.x5_5s),
-              TextFormField(
-                maxLines: 6,
-                controller: _textController,
-                decoration: InputDecoration(
-                  hint: Text(
-                    context.l10n.descHint,
-                    style: const TextStyle(color: AppColors.hintGray),
-                  ),
-                  filled: true,
-                  fillColor: AppColors.lightPrimary.withValues(
-                    alpha: AppDimens.a2,
-                  ),
+            const SizedBox(height: AppDimens.p4XL),
+            Text(context.l10n.desc),
+            const SizedBox(height: AppDimens.x5_5s),
+            TextFormField(
+              maxLines: 6,
+              controller: _textController,
+              decoration: InputDecoration(
+                hint: Text(context.l10n.descHint,
+                  style: const TextStyle(color: AppColors.hintGray),
                 ),
+                filled: true,
+                fillColor: AppColors.lightPrimary.withValues(
+                    alpha:AppDimens.a2),
               ),
-              const SizedBox(height: AppDimens.c4XL),
-              PrimaryButton(
-                onPressed: () {
-                  debugPrint(_textController.text);
-                },
-                text: context.l10n.send,
-                color: AppColors.lightPrimary,
-              ),
-              const SizedBox(height: AppDimens.p4XL),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppDimens.c4XL),
+            state.maybeWhen(
+              loading: (){
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.lightPrimary,
+                  ),
+                );
+              },
+              orElse: () {
+                return PrimaryButton(
+                  onPressed: () {
+                    debugPrint(_textController.text);
+                    context.read<PermissionCubit>().sendPermissionRequestsData(
+                        SendPermissionData(
+                          requestType: permissionVal,
+                          dateFrom: DateFormat(
+                            'yyyy-MM-dd',
+                            'en',
+                          ).format(_focusedDayFrom),
+                          dateTo: DateFormat(
+                            'yyyy-MM-dd',
+                            'en',
+                          ).format(_focusedDayTo),
+                          timeFrom: formatTimeOfDay(formattedTimerOne),
+                          timeTo: formatTimeOfDay(formattedTimerTwo),
+                          note: _textController.text,
+                        )
+                    );
+                  },
+                  text: context.l10n.send,
+                  color: AppColors.lightPrimary,
+                );
+              },),
+
+            const SizedBox(height: AppDimens.p4XL),
+          ],
         ),
       ),
     );
+  },
+),
+    );
   }
 
-  Widget _buildTimerFirstHeader() {
+
+
+  String formatTimeOfDay(TimeOfDay? time) {
+    if (time == null) return '';
+    final now = DateTime.now();
+    final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    return DateFormat('HH:mm:ss').format(dt);
+  }
+
+    Widget _buildTimerFirstHeader({double? width}) {
     return Container(
-      width: context.screenWidth * 0.4,
+      width:width ?? context.screenWidth * 0.4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
@@ -296,8 +371,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
 
   Widget _buildCalendarHeader() {
     final formattedMonthYear = DateFormat(
-      'dd MMMM yyyy',
-      'ar',
+      'dd-MM-yyyy',
+      'en',
     ).format(_focusedDay);
     return Container(
       padding: const EdgeInsets.all(8),
@@ -329,11 +404,11 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
 
   Widget _buildCalendarFrom() {
     final formattedMonthYear = DateFormat(
-      'dd MMMM yyyy',
-      'ar',
+      'dd-MM-yyyy',
+      'en',
     ).format(_focusedDayFrom);
     return Container(
-      width: context.screenWidth * AppDimens.a4,
+      width: context.screenWidth*AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
@@ -360,14 +435,13 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
     );
   }
-
   Widget _buildCalendarTo() {
     final formattedMonthYear = DateFormat(
-      'dd MMMM yyyy',
-      'ar',
+      'dd-MM-yyyy',
+      'en',
     ).format(_focusedDayTo);
     return Container(
-      width: context.screenWidth * AppDimens.a4,
+      width: context.screenWidth*AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
@@ -399,7 +473,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
     return ColoredBox(
       color: AppColors.lightPrimary,
       child: TableCalendar<void>(
-        locale: 'ar',
+        locale: 'en',
         firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030, 12, 31),
         focusedDay: _focusedDay,
@@ -425,9 +499,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           leftChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: Colors.white.
+              withValues(alpha:AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -437,9 +510,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           rightChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: AppColors.white.
+              withValues(alpha: AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -447,10 +519,10 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
             ),
           ),
           titleTextFormatter: (date, locale) =>
-              DateFormat('MMMM yyyy', 'ar').format(date),
+              DateFormat('MMMM yyyy', 'en').format(date),
           titleTextStyle: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.f2XL,
+            fontSize: AppDimens.iDefault,
           ),
         ),
         calendarStyle: CalendarStyle(
@@ -498,7 +570,6 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
     );
   }
-
   Widget _buildFullWidthCalendarFrom() {
     return ColoredBox(
       color: AppColors.lightPrimary,
@@ -529,9 +600,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           leftChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: Colors.white.
+              withValues(alpha:AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -541,9 +611,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           rightChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: AppColors.white.
+              withValues(alpha: AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -551,10 +620,10 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
             ),
           ),
           titleTextFormatter: (date, locale) =>
-              DateFormat('MMMM yyyy', 'ar').format(date),
+              DateFormat('MMMM yyyy', 'en').format(date),
           titleTextStyle: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.f2XL,
+            fontSize: AppDimens.iDefault,
           ),
         ),
         calendarStyle: CalendarStyle(
@@ -602,12 +671,11 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
     );
   }
-
   Widget _buildFullWidthCalendarTo() {
     return ColoredBox(
       color: AppColors.lightPrimary,
       child: TableCalendar<void>(
-        locale: 'ar',
+        locale: 'en',
         firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030, 12, 31),
         focusedDay: _focusedDayTo,
@@ -633,9 +701,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           leftChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: Colors.white.
+              withValues(alpha:AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -645,9 +712,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
           rightChevronIcon: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.white.withValues(alpha: AppDimens.a2),
-              ),
+              border: Border.all(color: AppColors.white.
+              withValues(alpha: AppDimens.a2)),
               borderRadius: AppBorders.borderRadiusSm,
             ),
             child: const Center(
@@ -655,10 +721,10 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
             ),
           ),
           titleTextFormatter: (date, locale) =>
-              DateFormat('MMMM yyyy', 'ar').format(date),
+              DateFormat('MMMM yyyy', 'en').format(date),
           titleTextStyle: const TextStyle(
             color: AppColors.white,
-            fontSize: AppDimens.f2XL,
+            fontSize: AppDimens.iDefault,
           ),
         ),
         calendarStyle: CalendarStyle(

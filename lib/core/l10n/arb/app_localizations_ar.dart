@@ -262,6 +262,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createRequest => 'إنشاء طلب';
 
   @override
+  String get noPendingRequests => 'لا يوجد طلبات معلقة';
+
+  @override
+  String get noAcceptedRequests => 'لا يوجد طلبات مقبولة';
+
+  @override
+  String get noRejectedRequests => 'لا يوجد طلبات مرفوضة';
+
+  @override
   String get earlyExit => 'خروج مبكر';
 
   @override

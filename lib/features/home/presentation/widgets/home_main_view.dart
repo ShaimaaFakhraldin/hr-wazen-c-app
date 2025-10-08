@@ -109,7 +109,7 @@ class HomeMainView extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
                   title: 'زيادة مرتب', // this value from backend
-                  image: Assets.images.acceptCircle.path,
+                  image: Assets.images.acceptCircle.path, date: '', no: '',
                 ),
               ),
             ),
@@ -136,7 +136,7 @@ class HomeMainView extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) => AcceptedDeclinedRequestsWidget(
                   title: 'رفع التأمين', // this value from backend
-                  image: Assets.images.declinedCircle.path,
+                  image: Assets.images.declinedCircle.path, date: '', no: '',
                 ),
               ),
             ),

@@ -120,10 +120,86 @@ class _FinanceCard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppDimens.fXS,),
+        // const SizedBox(height: AppDimens.fXS,),
+        // // Container(
+        // //   padding: const EdgeInsets.symmetric
+        // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
+        // //   decoration: BoxDecoration(
+        // //     color: AppColors.containerColor,
+        // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
+        // //   ),
+        // //   child: Row(
+        // //     children: [
+        // //       Container(
+        // //         padding: const EdgeInsets.all(6),
+        // //         decoration: BoxDecoration(
+        // //           color: AppColors.imgContainerColor,
+        // //           borderRadius: BorderRadius.circular(AppDimens.x5s),
+        // //         ),
+        // //         child:
+        // //         Assets.images.redMoney.image(
+        // //             width: AppDimens.xs,
+        // //             height: AppDimens.xs),
+        // //       ),
+        // //       const SizedBox(width: AppDimens.fXS,),
+        // //       Column(
+        // //         crossAxisAlignment: CrossAxisAlignment.start,
+        // //         children: [
+        // //           Text('${data.totalDeduction}', style:
+        // //           const TextStyle(fontSize: AppDimens.fM,
+        // //               color: Colors.black,fontWeight: FontWeight.w400)),
+        // //           const SizedBox(height: AppDimens.rS),
+        // //           Text('Deduction/${data.yearMonth}', style:
+        // //           const TextStyle(fontSize: AppDimens.fM,
+        // //               color: Colors.grey)),
+        // //         ],
+        // //       ),
+        // //       // const Spacer(),
+        // //     ],
+        // //   ),
+        // // ),
+        // // const SizedBox(height: AppDimens.fXS,),
+        // // Container(
+        // //   padding: const EdgeInsets.symmetric
+        // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
+        // //   decoration: BoxDecoration(
+        // //     color: AppColors.containerColor,
+        // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
+        // //   ),
+        // //   child: Row(
+        // //     children: [
+        // //       Container(
+        // //         padding: const EdgeInsets.all(6),
+        // //         decoration: BoxDecoration(
+        // //           color: AppColors.imgContainerColor,
+        // //           borderRadius: BorderRadius.circular(AppDimens.x5s),
+        // //         ),
+        // //         child:
+        // //             Assets.images.moneyGreen.image(
+        // //             width: AppDimens.xs,
+        // //             height: AppDimens.xs),
+        // //       ),
+        // //       const SizedBox(width: AppDimens.fXS,),
+        // //       Column(
+        // //         crossAxisAlignment: CrossAxisAlignment.start,
+        // //         children: [
+        // //           Text('${data.totalOverTime}', style:
+        // //           const TextStyle(fontSize: AppDimens.fM,
+        // //               color: Colors.black,fontWeight: FontWeight.w400)),
+        // //           //const SizedBox(height: AppDimens.rS),
+        // //           Text('Bonus/${data.yearMonth}', style:
+        // //           const TextStyle(fontSize: AppDimens.fM,
+        // //               color: Colors.grey)),
+        // //         ],
+        // //       ),
+        // //       // const Spacer(),
+        // //     ],
+        // //   ),
+        // // ),
+        // // const SizedBox(height: AppDimens.fXS,),
         // Container(
         //   padding: const EdgeInsets.symmetric
-        //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
+        //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
         //   decoration: BoxDecoration(
         //     color: AppColors.containerColor,
         //     borderRadius: BorderRadius.circular(AppDimens.fXL),
@@ -147,7 +223,7 @@ class _FinanceCard extends StatelessWidget {
         //         children: [
         //           Text('${data.totalDeduction}', style:
         //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.black,fontWeight: FontWeight.w400)),
+        //               color: Colors.black, fontWeight: FontWeight.w400)),
         //           const SizedBox(height: AppDimens.rS),
         //           Text('Deduction/${data.yearMonth}', style:
         //           const TextStyle(fontSize: AppDimens.fM,
@@ -161,7 +237,7 @@ class _FinanceCard extends StatelessWidget {
         // const SizedBox(height: AppDimens.fXS,),
         // Container(
         //   padding: const EdgeInsets.symmetric
-        //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
+        //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
         //   decoration: BoxDecoration(
         //     color: AppColors.containerColor,
         //     borderRadius: BorderRadius.circular(AppDimens.fXL),
@@ -175,7 +251,7 @@ class _FinanceCard extends StatelessWidget {
         //           borderRadius: BorderRadius.circular(AppDimens.x5s),
         //         ),
         //         child:
-        //             Assets.images.moneyGreen.image(
+        //         Assets.images.moneyGreen.image(
         //             width: AppDimens.xs,
         //             height: AppDimens.xs),
         //       ),
@@ -185,7 +261,7 @@ class _FinanceCard extends StatelessWidget {
         //         children: [
         //           Text('${data.totalOverTime}', style:
         //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.black,fontWeight: FontWeight.w400)),
+        //               color: Colors.black, fontWeight: FontWeight.w400)),
         //           //const SizedBox(height: AppDimens.rS),
         //           Text('Bonus/${data.yearMonth}', style:
         //           const TextStyle(fontSize: AppDimens.fM,
@@ -197,82 +273,6 @@ class _FinanceCard extends StatelessWidget {
         //   ),
         // ),
         // const SizedBox(height: AppDimens.fXS,),
-        Container(
-          padding: const EdgeInsets.symmetric
-            (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
-          decoration: BoxDecoration(
-            color: AppColors.containerColor,
-            borderRadius: BorderRadius.circular(AppDimens.fXL),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.imgContainerColor,
-                  borderRadius: BorderRadius.circular(AppDimens.x5s),
-                ),
-                child:
-                Assets.images.redMoney.image(
-                    width: AppDimens.xs,
-                    height: AppDimens.xs),
-              ),
-              const SizedBox(width: AppDimens.fXS,),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${data.totalDeduction}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.black, fontWeight: FontWeight.w400)),
-                  const SizedBox(height: AppDimens.rS),
-                  Text('Deduction/${data.yearMonth}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.grey)),
-                ],
-              ),
-              // const Spacer(),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppDimens.fXS,),
-        Container(
-          padding: const EdgeInsets.symmetric
-            (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
-          decoration: BoxDecoration(
-            color: AppColors.containerColor,
-            borderRadius: BorderRadius.circular(AppDimens.fXL),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.imgContainerColor,
-                  borderRadius: BorderRadius.circular(AppDimens.x5s),
-                ),
-                child:
-                Assets.images.moneyGreen.image(
-                    width: AppDimens.xs,
-                    height: AppDimens.xs),
-              ),
-              const SizedBox(width: AppDimens.fXS,),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${data.totalOverTime}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.black, fontWeight: FontWeight.w400)),
-                  //const SizedBox(height: AppDimens.rS),
-                  Text('Bonus/${data.yearMonth}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.grey)),
-                ],
-              ),
-              // const Spacer(),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppDimens.fXS,),
       ],
     );
   }

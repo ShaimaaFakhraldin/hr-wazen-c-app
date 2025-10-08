@@ -24,7 +24,7 @@ import 'package:hr_wazen/features/settings/presentation/screens/contact_us_scree
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
-import 'package:hr_wazen/features/vacation_loan/presentation/screens/vacation_loan_screen.dart';
+import 'package:hr_wazen/features/vacation_loan_request/presentation/screens/vacation_loan_screen.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:injectable/injectable.dart';
 

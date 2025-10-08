@@ -1,27 +1,118 @@
 import 'package:flutter/material.dart';
-import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/requests/requests.dart';
+
 import 'package:hr_wazen/gen/assets.gen.dart';
-class PendingRequestsWidget extends StatelessWidget {
+import 'package:hr_wazen/shared/shared.dart';
+class PendingRequestsWidget extends StatefulWidget {
   const PendingRequestsWidget({super.key});
 
   @override
+  State<PendingRequestsWidget> createState() => _PendingRequestsWidgetState();
+}
+
+class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
+
+  int currentPage = 1;
+  bool isLoading = false;
+  bool hasMore = true;
+  List<PendingRequestsModelDataPendingRequestsData?>? items = [];
+  List<PendingRequestsModelDataPendingRequestsData?>? newData;
+
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void initState() {
+    fetchData();
+    _controller.addListener((){
+
+      if (_controller.position.pixels >= _controller.position.maxScrollExtent - 200) {
+
+        if (hasMore && !isLoading) {
+
+          currentPage++;
+          fetchData();
+        }
+      }
+    });
+
+    super.initState();
+  }
+
+  Future<void> fetchData({bool isRefresh = false}) async {
+
+    if (isLoading) return;
+
+    if (isRefresh) {
+      currentPage = 1;
+      hasMore = true;
+      items?.clear();
+    }
+    await context.read<RequestsCubit>().loadPendingRequestsData(
+        MyPaginatedRequestsData(
+            pageSize: 15,
+            pageNumber: currentPage,
+            requestType: 'pending'
+        ));
+    isLoading = true;
+
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: 15,
-            itemBuilder:(context,index)=>
-                AcceptedDeclinedRequestsWidget(
-                  title: 'اجازة سنوية',
-                  // this value from backend
-                  image: Assets.images.clock.path,),
-          ),
-        ),
-        // const SizedBox(height: AppDimens.x2s,),
-      ],
+    return BlocConsumer<RequestsCubit, RequestsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+            getPendingRequests: (PendingRequestsModel pendingNewData){
+              newData =pendingNewData.data!.pendingRequests!.data;
+              if (items!.length < pendingNewData.data!.pendingRequests!.pagination!.total!) {
+                hasMore = true;
+              }else{
+                hasMore = false;
+              }
+              if(newData!.length > 0){
+                if(items!.contains(newData?.first)){
+                }else{
+                  items?.addAll(newData!);
+                }
+              }
+              isLoading = false;
+            },
+            orElse: (){}
+        );
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          initial: () => const SizedBox(),
+          loading:()=>LoadingListView(child:
+          AcceptedDeclinedRequestsWidget(
+            title: 'abdelrhman elkasaby',
+            date: '02-02-2022',
+            no: '123456',
+            image: Assets.images.clock.path,)),
+          getPendingRequests: (PendingRequestsModel
+          pendingRequest)=>items!.length > 0 ?ListView.builder(
+              controller: _controller,
+              physics: const BouncingScrollPhysics(),
+              itemCount: items?.length,
+              itemBuilder: (context, index) =>
+                  AcceptedDeclinedRequestsWidget(
+                    title: '${items?[index]?.name}',
+                    date: '${items?[index]?.transactionDate}',
+                    no: '${items?[index]?.id}',
+                    image: Assets.images.clock.path,)
+          ): Text(context.l10n.noPendingRequests,textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontSize: AppDimens.iDefault,
+                fontWeight: FontWeight.bold
+            ),),
+          orElse: () {
+            return Container();
+          },
+        );
+      },
     );
   }
 }

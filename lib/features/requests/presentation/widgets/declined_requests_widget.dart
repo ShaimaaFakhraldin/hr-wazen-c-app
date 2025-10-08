@@ -1,28 +1,117 @@
 import 'package:flutter/material.dart';
-import 'package:hr_wazen/features/requests/presentation/widgets/accepted_declined_requests_widget.dart';
-import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/requests/requests.dart';
 
-class DeclinedRequestsWidget extends StatelessWidget {
+import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/shared.dart';
+
+class DeclinedRequestsWidget extends StatefulWidget {
   const DeclinedRequestsWidget({super.key});
 
   @override
+  State<DeclinedRequestsWidget> createState() => _DeclinedRequestsWidgetState();
+}
+
+class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
+
+  int currentPage = 1;
+  bool isLoading = false;
+  bool hasMore = true;
+  List<RejectedRequestsModelDataRejectedRequestsData?>? items = [];
+  List<RejectedRequestsModelDataRejectedRequestsData?>? newData;
+
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void initState() {
+    fetchData();
+    _controller.addListener((){
+      if (_controller.position.pixels >=
+          _controller.position.maxScrollExtent - 100) {
+        if (hasMore && !isLoading) {
+          currentPage++;
+          fetchData();
+        }
+      }
+    });
+
+    super.initState();
+  }
+
+  Future<void> fetchData({bool isRefresh = false}) async {
+    if (isLoading) return;
+
+    if (isRefresh) {
+      currentPage = 1;
+      hasMore = true;
+      items?.clear();
+    }
+    await context.read<RequestsCubit>().loadRejectedRequestsData(
+        MyPaginatedRequestsData(
+            pageSize: 6,
+            pageNumber: currentPage,
+            requestType: 'rejected'
+        ));
+    isLoading = true;
+
+  }
+  @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: 15,
-              itemBuilder:(context,index)=>
+    return BlocConsumer<RequestsCubit, RequestsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+            getRejectedRequests: (RejectedRequestsModel pendingNewData){
+              newData =pendingNewData.data!.rejectedRequests!.data;
+              if (items!.length < pendingNewData.data!.rejectedRequests!.pagination!.total!) {
+                hasMore = true;
+              }else{
+                hasMore = false;
+              }
+              if(newData!.length >0){
+                if(items!.contains(newData?.first)){
+                }else{
+                  items?.addAll(newData!);
+                }
+              }
+
+
+              isLoading = false;
+            },
+            orElse: (){}
+        );
+      },
+      builder: (context, state) {
+        return state.maybeWhen(
+          initial: () => const SizedBox(),
+          loading:()=>LoadingListView(child:
+          AcceptedDeclinedRequestsWidget(
+            title: 'abdelrhman elkasaby',
+            date: '02/02/2022',
+            no: '102345',
+            image: Assets.images.declinedCircle.path,)),
+          getRejectedRequests: (RejectedRequestsModel
+          pendingRequest)=>items!.isNotEmpty ?ListView.builder(
+              controller: _controller,
+              physics: const BouncingScrollPhysics(),
+              itemCount: items?.length,
+              itemBuilder: (context, index) =>
                   AcceptedDeclinedRequestsWidget(
-                    title: 'رفع التأمين',
-                    // this value from backend
-                    image: Assets.images.declinedCircle.path,),
-          ),
-        ),
-        // const SizedBox(height: AppDimens.x2s,),
-      ],
+                    title: '${items?[index]?.name}',
+                    date: '${items?[index]?.transactionDate}',
+                    no: '${items?[index]?.id}',
+                    image: Assets.images.declinedCircle.path,)
+          ): Text(context.l10n.noRejectedRequests,textAlign: TextAlign.center,
+            style: const TextStyle(
+            fontSize: AppDimens.iDefault,
+            fontWeight: FontWeight.bold
+          ),),
+          orElse: () {
+            return Container();
+          },
+        );
+      },
     );
   }
 }

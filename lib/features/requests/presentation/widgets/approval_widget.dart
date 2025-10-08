@@ -17,7 +17,7 @@ class ApprovalWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.r2XL,
+        horizontal: AppDimens.x2s,
         vertical: AppDimens.x6s,
       ),
       child: Material(
@@ -43,7 +43,7 @@ class ApprovalWidget extends StatelessWidget {
                   title,
                   maxLines: context.screenHeight > 700 ? 2 : 1,
                   style: const TextStyle(
-                    fontSize: AppDimens.fXL,
+                    fontSize: AppDimens.x3s,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

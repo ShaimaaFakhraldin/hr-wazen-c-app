@@ -11,28 +11,34 @@ class FilesWidgets extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // const ExpandableCalendarHeaderWidget(
-        //   title: 'files',
-        //   backgroundColor: AppColors.lightPrimary,
-        // ),
-        const SizedBox(height: AppDimens.f2XL),
-        const Text(
-         'Files',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimens.x5s,
+       // vertical: AppDimens.x5s,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // const ExpandableCalendarHeaderWidget(
+          //   title: 'files',
+          //   backgroundColor: AppColors.lightPrimary,
+          // ),
+          const SizedBox(height: AppDimens.f2XL),
+           Text(
+           context.l10n.files,
+            style:const TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        const SizedBox(height: AppDimens.f2XL),
-        SizedBox(
-          width: context.screenWidth,
-          height: context.screenHeight,
-          child: FilesListWidget(docModel: data),
-        ),
-      ],
+          const SizedBox(height: AppDimens.f2XL),
+          SizedBox(
+            width: context.screenWidth,
+            height: context.screenHeight * .4,
+            child: FilesListWidget(docModel: data),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -265,6 +265,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createRequest => 'Create Request';
 
   @override
+  String get noPendingRequests => 'There are no pending requests.';
+
+  @override
+  String get noAcceptedRequests => 'There are no accepted requests.';
+
+  @override
+  String get noRejectedRequests => 'There are no rejected requests.';
+
+  @override
   String get earlyExit => 'Early Exit';
 
   @override
