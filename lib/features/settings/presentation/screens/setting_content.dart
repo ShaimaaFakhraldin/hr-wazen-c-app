@@ -100,7 +100,9 @@ class _SettingContentState extends State<_SettingContent> {
                   iconPath: Assets.svg.icQuestion.path,
                   title: 'الأسئلة الشائعة',
                   subtitle: 'أكثر الأسئلة تكراراً في التطبيق',
-                  onTap: () {},
+                  onTap: () {
+                    context.router.pushPath(RoutePaths.faqData);
+                  },
                 ),
                 _buildSettingsItem(
                   iconPath: Assets.svg.icSend.path,
