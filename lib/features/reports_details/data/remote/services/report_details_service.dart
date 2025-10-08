@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
@@ -35,6 +36,11 @@ abstract class ReportDetailsService {
 
   @GET(ReportDetailsEndpoint.getReportDetails)
   Future<OverTimeDetails> getOverTimeReportDetails(
+      @Query('report_type') int reportId,
+      @Query('date') String date,
+      );
+  @GET(ReportDetailsEndpoint.getReportDetails)
+  Future<AttendenceDetails> getAttendenceReportDetails(
       @Query('report_type') int reportId,
       @Query('date') String date,
       );

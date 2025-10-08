@@ -11,7 +11,7 @@ class RoutePaths {
   static String vacationLoan = '/vacationLoan_route';
   static String newEvents = '/new_events_route';
 
-  static String reportDetails = '/report_details_route';
+  static String reportDetails = '/report_attendence_route';
   static String reportHolidayDetails = '/report_holiday_details';
   static String reportPermissionDetails = '/report_permission_details';
   static String profile = '/profile';

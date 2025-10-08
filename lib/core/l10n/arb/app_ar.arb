@@ -126,6 +126,33 @@
       "nationalId" :"رقم الهوية",
       "camera" :"الكاميرا",
       "gallery" :"المعرض",
+       "@@FinanceReportDetails":"*****************************************************",
+       "monthJanuary": "يناير",
+      "monthFebruary": "فبراير",
+      "monthMarch": "مارس",
+      "monthApril": "إبريل",
+      "monthMay": "مايو",
+      "monthJune": "يونيو",
+      "monthJuly": "يوليو",
+      "monthAugust": "أغسطس",
+      "monthSeptember": "سبتمبر",
+      "monthOctober": "أكتوبر",
+      "monthNovember": "نوفمبر",
+      "monthDecember": "ديسمبر",
+      "netSalary" :"صافي مستحقات",
+      "insuranceDeduct":"خصم تأمينات",
+      "taxDeduct":"خصم ضرائب",
+      "totalSalary":"إجمالي مستحقات",
+     "@@AttendenceReport":"*****************************************************",
+          "startFirstPeriod": "بدء دوام فترة أولي",
+          "startSecondPeriod": "بدء دوام فترة ثانية",
+          "breakFirstPeriod": "استراحة فترة اولي",
+          "breakSecondPeriod": "استراحة فترة ثانية",
+          "endFirstPeriod": "نهاية دوام فترة أولي",
+          "endSecondPeriod": "نهاية دوام فترة ثانية"
+
+
+      "gallery" :"المعرض",
   "@@ForgetPassword": "*****************************************************",
   "forgetText": "إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة ."
 

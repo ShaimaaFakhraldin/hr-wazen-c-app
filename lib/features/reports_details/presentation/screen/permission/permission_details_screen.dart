@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/eventbus/report_details_event.dart';
+import 'package:hr_wazen/features/reports/data/enums/reports_type.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/permissions/report_permission_details_list.dart';
@@ -23,7 +24,7 @@ class PermissionDetailsScreen extends StatelessWidget {
     return BlocProvider<PermissionReportDetailsCubit>(
       create: (context) =>
           getIt<PermissionReportDetailsCubit>()
-            ..fetchReportDetails(2, newMonth.toString(), withLoading: true),
+            ..fetchReportDetails(ReportType.permissions.value, newMonth.toString(), withLoading: true),
       child: const Scaffold(body: _PermissionDetailsScreenContent()),
     );
   }

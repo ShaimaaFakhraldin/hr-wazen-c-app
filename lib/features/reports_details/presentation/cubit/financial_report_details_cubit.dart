@@ -21,7 +21,10 @@ class FinancialReportDetailsCubit extends Cubit<FinancialReportDetailsState> {
 }
 
   late final StreamSubscription _subscription;
- late final FinancialDetailsData allReports ;
+ //late final FinancialDetailsData allReports ;
+  FinancialDetailsData? allReports;
+
+
   DateTime selectedDate = DateTime.now();
   final GetFinancialReportDetailsUseCase getFinancialReportDetailsUseCase;
 
@@ -34,6 +37,9 @@ class FinancialReportDetailsCubit extends Cubit<FinancialReportDetailsState> {
       emit(const FinancialReportDetailsState.loading());
     }
     try {
+      DateTime newDate = DateFormat('yyyy-MM').parse(date);
+
+      selectedDate=newDate;
       final result = await getFinancialReportDetailsUseCase.execute(
         reportId,
         date,
@@ -71,9 +77,9 @@ class FinancialReportDetailsCubit extends Cubit<FinancialReportDetailsState> {
     final formattedMonth = DateFormat('yyyy-MM').format(date);
 
     // Check if this report’s month matches the selected month
-    if (allReports.yearMonth == formattedMonth) {
+    if (allReports?.yearMonth == formattedMonth) {
       emit(FinancialReportDetailsState.loadReportDetailsList(
-        allReports, // ✅ emit the actual data
+        allReports!,
         date,
       ));
     } else {

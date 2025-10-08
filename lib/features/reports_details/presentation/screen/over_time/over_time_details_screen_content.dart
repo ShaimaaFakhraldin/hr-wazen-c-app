@@ -23,7 +23,7 @@ class _OverTimeDetailsScreenContent extends StatelessWidget {
           mainColor: context.primary,
           lange: context.l10n.localeName,
           events: OverTimeDetailsData.getEventsMap(cubit.allReports),
-          eventsColorList: OverTimeDetailsData.getStatusColorList(cubit.allReports),
+          eventsColorList: OverTimeDetailsData.getStatusColorList(),
           eventDateKey: 'date',
           onDateSelected: (date, focusedDay) {
             eventBus.fire(RefreshDetailsReportEvent(date));

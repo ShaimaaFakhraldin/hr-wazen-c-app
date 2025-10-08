@@ -20,14 +20,10 @@ class HolidaysDetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     if (loading) {
       // Skeleton layout mimicking the card structure
-      return Skeletonizer(
-        enabled: loading,
-        effect: ShimmerEffect(
-          baseColor: Colors.grey,
-          highlightColor: Colors.grey.shade100,
-        ),
+      return MainCardWidget(
         child: Row(
           children: [
+            // Flag icon placeholder
             Container(
               padding: const EdgeInsets.all(10),
               width: 40,

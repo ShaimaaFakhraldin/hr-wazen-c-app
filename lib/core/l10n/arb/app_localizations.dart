@@ -787,6 +787,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .'**
   String get forgetText;
+
+  /// No description provided for @monthJanuary.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get monthJanuary;
+
+  /// No description provided for @monthFebruary.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get monthFebruary;
+
+  /// No description provided for @monthMarch.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get monthMarch;
+
+  /// No description provided for @monthApril.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get monthApril;
+
+  /// No description provided for @monthMay.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get monthMay;
+
+  /// No description provided for @monthJune.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get monthJune;
+
+  /// No description provided for @monthJuly.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get monthJuly;
+
+  /// No description provided for @monthAugust.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get monthAugust;
+
+  /// No description provided for @monthSeptember.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get monthSeptember;
+
+  /// No description provided for @monthOctober.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get monthOctober;
+
+  /// No description provided for @monthNovember.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get monthNovember;
+
+  /// No description provided for @monthDecember.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get monthDecember;
+
+  /// No description provided for @netSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Salary'**
+  String get netSalary;
+
+  /// No description provided for @insuranceDeduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Deduction'**
+  String get insuranceDeduct;
+
+  /// No description provided for @taxDeduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Deduction'**
+  String get taxDeduct;
+
+  /// No description provided for @totalSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Salary'**
+  String get totalSalary;
+
+  /// No description provided for @startFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of first period'**
+  String get startFirstPeriod;
+
+  /// No description provided for @startSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of second period'**
+  String get startSecondPeriod;
+
+  /// No description provided for @breakFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'First period break'**
+  String get breakFirstPeriod;
+
+  /// No description provided for @breakSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Second period break'**
+  String get breakSecondPeriod;
+
+  /// No description provided for @endFirstPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'End of first period'**
+  String get endFirstPeriod;
+
+  /// No description provided for @endSecondPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'End of second period'**
+  String get endSecondPeriod;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 
+import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
@@ -34,5 +35,11 @@ class ReportDetailsSourceImpl implements ReportDetailsSource {
   @override
   Future<OverTimeDetails> getOverTimeReportDetails(int reportId, String date)  {
     return _reportDetailsService.getOverTimeReportDetails(reportId, date);
+  }
+
+  @override
+  Future<AttendenceDetails> getAttendenceReportDetails(int reportId, String date) {
+    // TODO: implement getAttendenceReportDetails
+    return _reportDetailsService.getAttendenceReportDetails(reportId, date);
   }
 }

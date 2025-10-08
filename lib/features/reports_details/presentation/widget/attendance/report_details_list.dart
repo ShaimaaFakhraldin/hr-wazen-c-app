@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
+import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
@@ -14,7 +15,7 @@ import 'package:intl/intl.dart';
 
 class ReportDetailsListScreen extends StatelessWidget {
   const ReportDetailsListScreen({required this.reportModel, super.key});
-  final List<ReportDetailsModel> reportModel;
+  final List<AttendenceDetailsDataAttendance> reportModel;
 
   @override
   Widget build(BuildContext context) {
@@ -49,16 +50,14 @@ class ReportDetailsListScreen extends StatelessWidget {
         // const SizedBox(height: 16),
         Expanded(
           child: isLoading
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(
+              ? const Padding(
+                  padding: EdgeInsets.symmetric(
                     horizontal: AppDimens.paddingL,
                   ),
                   child: LoadingListView(
                     child: ReportDetailsCard(
                       loading: true,
-                      detailsModel: DetailsData.getReportDetailsForDate(
-                        DateTime.now(),
-                      )[0],
+                      detailsModel: AttendenceDetailsDataAttendance(),
                     ),
                   ),
                 )
@@ -66,6 +65,8 @@ class ReportDetailsListScreen extends StatelessWidget {
               ? const EmptyReportView()
               : ListView.builder(
                   padding: const EdgeInsets.all(AppDimens.paddingL),
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
                   itemCount: reportModel.length,
                   itemBuilder: (context, index) {
                     final detail = reportModel[index];
