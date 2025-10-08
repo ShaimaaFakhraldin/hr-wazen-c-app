@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/requests/presentation/cubits/requests_cubit.dart';
 
 class CreateRequest extends StatelessWidget {
   const CreateRequest({super.key});
@@ -9,8 +11,10 @@ class CreateRequest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: (){
-        context.router.pushNamed(RoutePaths.vacationLoan);
+      onTap: () async {
+        final result = await context.router.pushPath(RoutePaths.vacationLoan);
+        if (result == true && context.mounted) {
+          context.read<RequestsCubit>().loadAllRequestsData();}
       },
       child: Center(
           child: Container(

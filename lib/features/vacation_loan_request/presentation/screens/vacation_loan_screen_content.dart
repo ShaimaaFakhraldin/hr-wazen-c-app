@@ -86,9 +86,7 @@ class _VacationLoanScreenContentState
           setPostRequest: (requestResponse){
             context.successToast(message:'${requestResponse.message}'
             );
-            //   navigation
-            context.router.navigateNamed(RoutePaths.home);
-
+            context.router.pop(true);
           },
           errorResponse: (message){
             ScaffoldMessenger.of(context).showSnackBar(
