@@ -119,216 +119,218 @@ class FinanceCard extends StatelessWidget {
               highlightColor: Colors.grey.shade100,
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 20,
-                  ),
-
-                  Center(
-                    child: Text(
-                      DateFormat(
-                        'MMMM yyyy ',
-                        currentLanguage.toString(),
-                      ).format(selectedDate),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                        fontSize: AppDimens.fL,
+              padding: const EdgeInsets.symmetric(horizontal: 25,vertical: 10),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 20,
+                    ),
+                
+                    Center(
+                      child: Text(
+                        DateFormat(
+                          'MMMM yyyy ',
+                          currentLanguage.toString(),
+                        ).format(selectedDate),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
+                          fontSize: AppDimens.fL,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-
-                  MainCardWidget(
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.imgContainerColor,
-                            borderRadius: BorderRadius.circular(AppDimens.x5s),
-                          ),
-                          child: Assets.images.moneyGreen.image(
-                            width: AppDimens.xs,
-                            height: AppDimens.xs,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: AppDimens.fXS,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.l10n.netSalary,
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                            const SizedBox(height: AppDimens.rS),
-                            Text(
-                              '${data?.netSalary ?? ''}  ${context.l10n.sr}',
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                        // const Spacer(),
-                      ],
+                    const SizedBox(
+                      height: 10,
                     ),
-                  ),
-
-                  const SizedBox(
-                    height: AppDimens.fXS,
-                  ),
-
-                  MainCardWidget(
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.imgContainerColor,
-                            borderRadius: BorderRadius.circular(AppDimens.x5s),
-                          ),
-                          child: Assets.images.redMoney.image(
-                            width: AppDimens.xs,
-                            height: AppDimens.xs,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: AppDimens.fXS,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.l10n.insuranceDeduct,
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w400,
-                              ),
+                
+                    MainCardWidget(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: AppColors.imgContainerColor,
+                              borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
-                            const SizedBox(height: AppDimens.rS),
-                            Text(
-                              '${data?.insuranceDeduct ?? ''} ${context.l10n.sr}',
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w700,
-                              ),
+                            child: Assets.images.moneyGreen.image(
+                              width: AppDimens.xs,
+                              height: AppDimens.xs,
                             ),
-                          ],
-                        ),
-                        // const Spacer(),
-                      ],
+                          ),
+                          const SizedBox(
+                            width: AppDimens.fXS,
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.netSalary,
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              const SizedBox(height: AppDimens.rS),
+                              Text(
+                                '${data?.netSalary ?? ''}  ${context.l10n.sr}',
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // const Spacer(),
+                        ],
+                      ),
                     ),
-                  ),
-
-                  const SizedBox(
-                    height: AppDimens.fXS,
-                  ),
-                  MainCardWidget(
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.imgContainerColor,
-                            borderRadius: BorderRadius.circular(AppDimens.x5s),
-                          ),
-                          child: Assets.images.moneyGreen.image(
-                            width: AppDimens.xs,
-                            height: AppDimens.xs,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: AppDimens.fXS,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.l10n.taxDeduct,
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                            //const SizedBox(height: AppDimens.rS),
-                            Text(
-                              '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                        // const Spacer(),
-                      ],
+                
+                    const SizedBox(
+                      height: AppDimens.fXS,
                     ),
-                  ),
-
-                  const SizedBox(
-                    height: AppDimens.fXS,
-                  ),
-                  MainCardWidget(
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: AppColors.imgContainerColor,
-                            borderRadius: BorderRadius.circular(AppDimens.x5s),
-                          ),
-                          child: Assets.images.moneyGreen.image(
-                            width: AppDimens.xs,
-                            height: AppDimens.xs,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: AppDimens.fXS,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.l10n.totalSalary,
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w400,
-                              ),
+                
+                    MainCardWidget(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: AppColors.imgContainerColor,
+                              borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
-                            //const SizedBox(height: AppDimens.rS),
-                            Text(
-                              '${data?.basicSalary ?? ''} ${context.l10n.sr}',
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w700,
-                              ),
+                            child: Assets.images.redMoney.image(
+                              width: AppDimens.xs,
+                              height: AppDimens.xs,
                             ),
-                          ],
-                        ),
-                        // const Spacer(),
-                      ],
+                          ),
+                          const SizedBox(
+                            width: AppDimens.fXS,
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.insuranceDeduct,
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              const SizedBox(height: AppDimens.rS),
+                              Text(
+                                '${data?.insuranceDeduct ?? ''} ${context.l10n.sr}',
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // const Spacer(),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                
+                    const SizedBox(
+                      height: AppDimens.fXS,
+                    ),
+                    MainCardWidget(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: AppColors.imgContainerColor,
+                              borderRadius: BorderRadius.circular(AppDimens.x5s),
+                            ),
+                            child: Assets.images.moneyGreen.image(
+                              width: AppDimens.xs,
+                              height: AppDimens.xs,
+                            ),
+                          ),
+                          const SizedBox(
+                            width: AppDimens.fXS,
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.taxDeduct,
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              //const SizedBox(height: AppDimens.rS),
+                              Text(
+                                '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // const Spacer(),
+                        ],
+                      ),
+                    ),
+                
+                    const SizedBox(
+                      height: AppDimens.fXS,
+                    ),
+                    MainCardWidget(
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: AppColors.imgContainerColor,
+                              borderRadius: BorderRadius.circular(AppDimens.x5s),
+                            ),
+                            child: Assets.images.moneyGreen.image(
+                              width: AppDimens.xs,
+                              height: AppDimens.xs,
+                            ),
+                          ),
+                          const SizedBox(
+                            width: AppDimens.fXS,
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.totalSalary,
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              //const SizedBox(height: AppDimens.rS),
+                              Text(
+                                '${data?.basicSalary ?? ''} ${context.l10n.sr}',
+                                style: const TextStyle(
+                                  fontSize: AppDimens.fM,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                          // const Spacer(),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           );

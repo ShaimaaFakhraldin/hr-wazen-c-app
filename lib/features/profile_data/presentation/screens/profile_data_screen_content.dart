@@ -32,6 +32,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
     return Scaffold(
       backgroundColor: context.primary,
       body: MainBody(
+        isScrollable: false,
         header: const SecondaryAppbar(title: 'Profile'),
         mainView: mainView(context),
       ),

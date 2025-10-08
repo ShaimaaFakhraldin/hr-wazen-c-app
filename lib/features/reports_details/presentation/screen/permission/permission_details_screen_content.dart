@@ -18,6 +18,7 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.surface,
       body: MainBody(
+        isScrollable: false,
         header: DateSelectorWidget(
           isSingleMonth: true,
           selectedDate: selectedDate,

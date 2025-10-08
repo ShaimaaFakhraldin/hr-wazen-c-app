@@ -66,6 +66,7 @@ class HolidaysDetailsList extends StatelessWidget {
                     else if (reportModel.isEmpty)
                       const EmptyReportView()
                     else
+
                       ...reportModel.map((detail) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: HolidaysDetailsCard(

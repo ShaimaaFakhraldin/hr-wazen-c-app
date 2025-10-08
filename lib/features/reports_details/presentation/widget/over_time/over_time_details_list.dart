@@ -5,16 +5,10 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
-import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/over_time_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/over_time_report_details_state.dart';
-import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
-import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_state.dart';
-import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/empty_report_view.dart';
-import 'package:hr_wazen/features/reports_details/presentation/widget/over_time/empty_over_time_report.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/over_time/over_time_details_card.dart';
-import 'package:hr_wazen/features/reports_details/presentation/widget/permissions/report_permission_details_card.dart';
 import 'package:intl/intl.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
