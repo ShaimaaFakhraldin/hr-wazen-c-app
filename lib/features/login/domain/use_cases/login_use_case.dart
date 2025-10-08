@@ -11,7 +11,7 @@ class LoginUseCase {
 
   final LoginRepository _loginRepository;
 
-  Future<Either<AppExceptions,  ApiResponse<LoginModel>>> execute({
+  Future<Either<AppExceptions,  LoginModel>> execute({
     required LoginFormModel loginForm,
   }) {
     return _loginRepository.login(loginForm);

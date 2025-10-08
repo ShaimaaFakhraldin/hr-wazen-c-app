@@ -12,7 +12,7 @@ abstract class LoginService{
   factory LoginService(Dio dio) = _LoginService;
 
   @POST(LoginEndPoints.loginUrl)
-  Future<ApiResponse<LoginModel>> login(@Body() LoginFormModel loginFormEntity);
+  Future<LoginModel> login(@Body() LoginFormModel loginFormEntity);
 
   @POST(LoginEndPoints.forgetPasswordUrl)
   Future<ApiResponse<dynamic>> forgetPassword(@Body()

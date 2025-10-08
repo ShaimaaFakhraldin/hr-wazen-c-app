@@ -5,7 +5,7 @@ import 'package:hr_wazen/features/login/login.dart';
 
 abstract class LoginRepository {
 
-  Future<Either<AppExceptions, ApiResponse<LoginModel>>>
+  Future<Either<AppExceptions, LoginModel>>
 login(LoginFormModel loginFormEntity);
 
   Future<Either<AppExceptions, ApiResponse<dynamic>>>

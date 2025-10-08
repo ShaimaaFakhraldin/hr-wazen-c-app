@@ -8,7 +8,7 @@ LoginSourceImpl(this._loginService);
 final LoginService _loginService;
 
  @override
- Future<ApiResponse<LoginModel>> login(
+ Future<LoginModel> login(
     LoginFormModel loginFormEntity,
     ){
    return _loginService.login(loginFormEntity);

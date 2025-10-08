@@ -11,7 +11,7 @@ class LoginRepositoryImpl implements LoginRepository{
 
 
  @override
- Future<Either<AppExceptions, ApiResponse<LoginModel>>>
+ Future<Either<AppExceptions, LoginModel>>
  login(LoginFormModel loginFormEntity) async{
    try
    {
