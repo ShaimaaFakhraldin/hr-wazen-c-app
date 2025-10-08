@@ -21,6 +21,7 @@ import 'package:hr_wazen/features/reports_details/presentation/screen/over_time/
 import 'package:hr_wazen/features/reports_details/presentation/screen/permission/permission_details_screen.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/contact_us_screen.dart';
+import 'package:hr_wazen/features/settings/presentation/screens/faq_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
@@ -61,7 +62,6 @@ class AppRouter extends RootStackRouter {
       path: RoutePaths.reportPermissionDetails,
       page: PermissionDetailsRoute.page,
     ),
-    AutoRoute(path: RoutePaths.contactUsScreen, page: ContactUsRoute.page),
     AutoRoute(
       path: RoutePaths.changePasswordScreen,
       page: ChangePasswordRoute.page,
@@ -77,6 +77,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.newEvents,
       page: NewEventsRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.faqData,
+      page: FAQRoute.page,
     ),
     AutoRoute(path: RoutePaths.home, page: HomeRoute.page),
 

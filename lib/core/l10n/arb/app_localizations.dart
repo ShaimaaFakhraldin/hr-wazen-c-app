@@ -1009,6 +1009,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.'**
   String get forgetText;
+
+  /// No description provided for @faq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get faq;
 }
 
 class _AppLocalizationsDelegate

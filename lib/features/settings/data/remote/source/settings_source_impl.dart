@@ -1,3 +1,4 @@
+import 'package:hr_wazen/features/settings/data/models/faq_model.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,5 +18,10 @@ class SettingsSourceImpl implements SettingsSource {
     return _settingsService.unRegisterPushNotifications(
       pushNotificationsRequest,
     );
+  }
+
+  @override
+  Future<FaqModel> getFaqData(String type) async {
+    return _settingsService.getFaqData(type);
   }
 }

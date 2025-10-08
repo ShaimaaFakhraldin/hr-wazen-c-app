@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:hr_wazen/features/settings/data/models/faq_model.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:injectable/injectable.dart';
 
@@ -27,6 +28,19 @@ class SettingsRepositoryImpl implements SettingsRepository {
     try {
       final response = await _settingsSource.unRegisterPushNotifications(
         pushNotificationsRequest,
+      );
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, FaqModel>> getFaqData(String type) async {
+    try {
+      final response = await _settingsSource.getFaqData(
+        type,
       );
       return Right(response);
     } catch (e) {

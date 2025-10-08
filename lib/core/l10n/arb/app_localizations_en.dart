@@ -473,4 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get forgetText =>
       'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
+
+  @override
+  String get faq => 'FAQ';
 }

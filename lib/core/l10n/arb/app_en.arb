@@ -169,5 +169,6 @@
   "wazenSystemDesc": "An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.",
 
   "@@ForgetPassword": "*****************************************************",
-  "forgetText": "If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code."
+  "forgetText": "If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.",
+  "faq":"FAQ"
 }

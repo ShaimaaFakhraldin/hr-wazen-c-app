@@ -4,4 +4,5 @@ class SettingsEndpoints {
   static const String signOut = 'auth/logout';
   static const String unRegisterPushNotifications =
       'push-notification/unregister-device';
+  static const String fqaData = 'faq/get-faq';
 }
