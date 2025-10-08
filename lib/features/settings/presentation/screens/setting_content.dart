@@ -98,7 +98,7 @@ class _SettingContentState extends State<_SettingContent> {
               _buildSettingsCard([
                 _buildSettingsItem(
                   iconPath: Assets.svg.icQuestion.path,
-                  title: 'الأسئلة الشائعة',
+                  title: context.l10n.faq,
                   subtitle: 'أكثر الأسئلة تكراراً في التطبيق',
                   onTap: () {
                     context.router.pushPath(RoutePaths.faqData);
@@ -109,7 +109,7 @@ class _SettingContentState extends State<_SettingContent> {
                   title: 'تواصل معنا / رفع تذكرة',
                   subtitle: 'بلغ عن مشكلة مباشرة لفريق الدعم',
                   onTap: () {
-                    context.router.pushPath(RoutePaths.contactUsScreen);
+                    context.router.pushPath(RoutePaths.contactUs);
                   },
                 ),
                 _buildSettingsItem(
