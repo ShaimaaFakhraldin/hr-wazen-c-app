@@ -1,7 +1,8 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart' show BuildContext;
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/login/domain/use_cases/forget_password_use_case.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 
@@ -66,7 +67,10 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> saveToken(LoginModel loginModel) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
-    await localStorage.save(StorageKeys.currentUser, loginModel.data?.toJson());
+    await localStorage.save(
+      StorageKeys.currentUser,
+      jsonEncode(loginModel.toJson()),
+    );
     if (state.isChecked) {
       await localStorage.save(StorageKeys.isLogged, 'Logged');
     }

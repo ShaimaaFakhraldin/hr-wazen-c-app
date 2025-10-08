@@ -35,5 +35,4 @@ export './theme/dark_theme.dart';
 export './theme/light_theme.dart';
 export './theme/theme_colors.dart';
 export './theme/theme_typography.dart';
-export './typedef/typedef.dart';
 export './utilities/validation.dart';

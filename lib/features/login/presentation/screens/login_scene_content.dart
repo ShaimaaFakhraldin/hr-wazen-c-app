@@ -25,7 +25,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
             listener: (context, state) {
               state.maybeWhen(
                 success: (isPasswordHidden, isChecked, data) {
-                  context.router.replace(const HomeRoute());
+                  context.router.replace(DashboardRoute(isFromLogin: true));
                   context.successToast(message:  l10n.loginSuccess);
                 },
                 error: (message,_,_) {

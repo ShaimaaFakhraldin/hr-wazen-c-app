@@ -9,6 +9,7 @@ class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     int? id,
     @JsonKey(name: 'company_id') int? companyId,
+    @JsonKey(name: 'isSeen') @Default(false) bool isSeen,
     @JsonKey(name: 'employee_id') int? employeeId,
     String? title,
     String? body,

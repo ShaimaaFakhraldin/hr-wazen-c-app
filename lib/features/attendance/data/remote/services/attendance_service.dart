@@ -16,7 +16,7 @@ abstract class AttendanceService {
   @factoryMethod
   factory AttendanceService(Dio dio) = _AttendanceService;
 
-  @GET(AttendanceEndpoints.attendSummary)
+  @GET(AttendanceEndpoints.employeeAttendSummary)
   Future<ApiResponse<AttendanceSummaryModel>> getAttendSummary(
     @Query('date') String date,
   );

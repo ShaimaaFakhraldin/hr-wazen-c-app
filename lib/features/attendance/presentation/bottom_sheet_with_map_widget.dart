@@ -8,8 +8,8 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/ext/snack_bar_ext.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
+import 'package:hr_wazen/features/dashboard/presentation/widgets/time_widget.dart';
 
-import 'package:hr_wazen/features/home/presentation/widgets/time_widget.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:intl/intl.dart';
 

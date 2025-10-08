@@ -41,7 +41,7 @@ class NotificationRepositoryImpl implements NotificationRepository {
   }
 
   @override
-  Future<Either<AppExceptions, ApiResponse<NotificationModel>>>
+  Future<Either<AppExceptions, ApiResponse<List<NotificationModel>>>>
   getHrNotifications() async {
     try {
       final response = await _notificationSource.getHrNotifications();

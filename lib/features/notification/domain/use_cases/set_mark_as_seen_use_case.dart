@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/notification/data/repository/notification_repository.dart';
 import 'package:injectable/injectable.dart';
-import 'package:hr_wazen/core/core.dart';
 
 @injectable
 class SetMarkAsSeenUseCase {

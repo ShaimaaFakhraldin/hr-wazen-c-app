@@ -218,9 +218,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   }
 
   Future<void> getAttendSummary(bool inStart) async {
-    final token = await getIt<LocalStorage>().get(StorageKeys.token);
-    print("token");
-    print(token);
+    final token = await localStorage.get(StorageKeys.token);
+
     if (token != null) {
       await _loadAttendSummary(inStart);
     } else {

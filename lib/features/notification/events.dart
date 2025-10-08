@@ -1,2 +1,2 @@
-export './presentation/cubits/events_cubit.dart';
-export './presentation/screens/events_screen.dart';
+export './presentation/cubits/notification_cubit.dart';
+export './presentation/screens/notification_screen.dart';

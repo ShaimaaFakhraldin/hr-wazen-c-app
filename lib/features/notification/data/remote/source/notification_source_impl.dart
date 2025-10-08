@@ -14,7 +14,7 @@ class NotificationSourceImpl implements NotificationSource {
   final NotificationService _notificationService;
 
   @override
-  Future<ApiResponse<NotificationModel>> getHrNotifications() {
+  Future<ApiResponse<List<NotificationModel>>> getHrNotifications() {
     return _notificationService.getHrNotifications();
   }
 

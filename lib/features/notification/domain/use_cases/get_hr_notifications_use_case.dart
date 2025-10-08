@@ -10,7 +10,8 @@ class GetHrNotificationsUseCase {
 
   final NotificationRepository _repository;
 
-  Future<Either<AppExceptions, ApiResponse<NotificationModel>>> execute() {
+  Future<Either<AppExceptions, ApiResponse<List<NotificationModel>>>>
+  execute() {
     return _repository.getHrNotifications();
   }
 }

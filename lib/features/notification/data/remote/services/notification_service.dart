@@ -15,7 +15,7 @@ abstract class NotificationService {
   factory NotificationService(Dio dio) = _NotificationService;
 
   @GET(NotificationEndpoints.getHrNotifications)
-  Future<ApiResponse<NotificationModel>> getHrNotifications();
+  Future<ApiResponse<List<NotificationModel>>> getHrNotifications();
 
   @POST(NotificationEndpoints.markAsSeen)
   Future<ApiResponse<dynamic>> setMarkAsSeen(

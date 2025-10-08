@@ -7,6 +7,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/language/language.dart';
+import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 
 class App extends StatelessWidget {
@@ -25,6 +26,10 @@ class App extends StatelessWidget {
           create: (_) => getIt<AttendanceCubit>()
             ..getAttendSummary(true)
             ..loadCurrentUserModel(),
+        ),
+        BlocProvider<NotificationCubit>(
+          lazy: false,
+          create: (_) => getIt<NotificationCubit>()..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(create: (_) => getIt<SettingCubit>()),
         BlocProvider(
