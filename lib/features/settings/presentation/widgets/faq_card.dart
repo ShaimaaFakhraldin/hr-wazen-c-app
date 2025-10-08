@@ -69,12 +69,12 @@ class _FAQCardState extends State<FAQCard> {
                     height: 44,
                     decoration: BoxDecoration(
                       color: loading
-                          ? Colors.grey.shade300 // shimmer gray while loading
-                          : const Color(0xFF2FA1A1), // normal teal color
+                          ? Colors.grey.shade300
+                          : const Color(0xFF2FA1A1),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: loading
-                        ? const SizedBox() // empty box during shimmer
+                        ? const SizedBox()
                         : AnimatedRotation(
                       turns: _open ? 0.5 : 0,
                       duration: const Duration(milliseconds: 300),
