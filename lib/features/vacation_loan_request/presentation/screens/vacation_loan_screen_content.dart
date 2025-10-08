@@ -89,6 +89,7 @@ class _VacationLoanScreenContentState
             );
             //   navigation
             context.router.navigateNamed(RoutePaths.home);
+
           },
           errorResponse: (message){
             ScaffoldMessenger.of(context).showSnackBar(
@@ -337,6 +338,7 @@ class _VacationLoanScreenContentState
                       ),
                       orElse: (){
                     return PrimaryButton(
+                     // isLoading: ,
                       onPressed: () {
                         debugPrint(_textController.text);
                         if (permissionVal == 7 || permissionVal == 8) {

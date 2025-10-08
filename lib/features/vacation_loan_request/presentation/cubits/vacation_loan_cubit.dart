@@ -29,6 +29,7 @@ class VacationLoanCubit extends Cubit<VacationLoanState> {
         },
             (RequestResponse requestResponse) {
           emit(VacationLoanState.setPostRequest(requestResponse));
+
         },
       );
     } catch (e) {

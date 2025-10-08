@@ -16,7 +16,7 @@ class RequestsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<RequestsCubit>(),
+      create: (_) => getIt<RequestsCubit>()..loadAllRequestsData(),
       child: const _RequestsScreenContent(),
     );
   }
