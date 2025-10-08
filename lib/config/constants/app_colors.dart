@@ -9,6 +9,7 @@ class AppColors {
 
   static const Color lightPrimary = Color(0xFF2DD4BF);
   static const Color darkPrimary = Color(0xFF0069aa);
+  static const Color textFieldColor = Color(0xFFFBFBFB);
 
   /// Secondary (accent) color.
   static const Color lightSecondary = Color(0xFF00a0e4);
