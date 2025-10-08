@@ -102,10 +102,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get task => 'task';
 
   @override
+  String get delete => 'Delete';
+
+  @override
   String get noCommentsYet => 'No comments yet';
 
   @override
   String get editCommentTitle => 'Edit Comment';
+
+  @override
+  String get addReplyTitle => 'Add Reply';
+
+  @override
+  String get writeYourReplyHere => 'Write your reply here...';
+
+  @override
+  String get deleteCommentConfirmation =>
+      'Are you sure you want to delete this comment?';
+
+  @override
+  String get deleteCommentTitle => 'Delete Comment';
 
   @override
   String get replyToCommentTitle => 'Reply to comment ';
@@ -376,6 +392,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gallery => 'Gallery';
 
   @override
+  String get monthJanuary => 'January';
+
+  @override
+  String get monthFebruary => 'February';
+
+  @override
+  String get monthMarch => 'March';
+
+  @override
+  String get monthApril => 'April';
+
+  @override
+  String get monthMay => 'May';
+
+  @override
+  String get monthJune => 'June';
+
+  @override
+  String get monthJuly => 'July';
+
+  @override
+  String get monthAugust => 'August';
+
+  @override
+  String get monthSeptember => 'September';
+
+  @override
+  String get monthOctober => 'October';
+
+  @override
+  String get monthNovember => 'November';
+
+  @override
+  String get monthDecember => 'December';
+
+  @override
+  String get netSalary => 'Net Salary';
+
+  @override
+  String get insuranceDeduct => 'Insurance Deduction';
+
+  @override
+  String get taxDeduct => 'Tax Deduction';
+
+  @override
+  String get totalSalary => 'Total Salary';
+
+  @override
+  String get startFirstPeriod => 'Start of first period';
+
+  @override
+  String get startSecondPeriod => 'Start of second period';
+
+  @override
+  String get breakFirstPeriod => 'First period break';
+
+  @override
+  String get breakSecondPeriod => 'Second period break';
+
+  @override
+  String get endFirstPeriod => 'End of first period';
+
+  @override
+  String get endSecondPeriod => 'End of second period';
+
+  @override
   String get forgetText =>
-      'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
+      'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
 }

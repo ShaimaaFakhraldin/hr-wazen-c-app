@@ -77,7 +77,7 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                                       const SizedBox(height: AppDimens.f2XL),
                                        Text(
                                           context.l10n.forgetText,
-                                         style: const TextStyle(fontSize: AppDimens.x7s,
+                                         style: const TextStyle(fontSize: AppDimens.x4s,
                                             fontWeight: FontWeight.w500,
                                           ),textAlign: TextAlign.center,
 

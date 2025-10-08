@@ -48,6 +48,8 @@ class BoardingContentWidget extends StatelessWidget {
           Text(
             page.description,
             textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow:  TextOverflow.ellipsis,
             style: const TextStyle(
               fontSize: AppDimens.fL,
               color: AppColors.kCommentDateColor,
