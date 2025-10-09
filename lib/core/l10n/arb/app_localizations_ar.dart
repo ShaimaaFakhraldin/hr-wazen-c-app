@@ -546,4 +546,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noFaq => 'لا يوجد أسئلة شائعة';
+
+  @override
+  String get main => 'الرئيسية';
+
+  @override
+  String get reports => 'التقارير';
+
+  @override
+  String get request => 'الطلبات';
+
+  @override
+  String get more => 'المزيد';
 }
