@@ -101,7 +101,7 @@ class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image: 'Assets.images.declinedCircle.path',)
+                    image:Assets.images.declinedCircle.path)
           ): Text(context.l10n.noRejectedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
             fontSize: AppDimens.iDefault,

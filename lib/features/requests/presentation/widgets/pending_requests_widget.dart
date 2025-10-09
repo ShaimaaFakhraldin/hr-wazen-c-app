@@ -102,7 +102,7 @@ class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image: 'Assets.images.clock.path',)
+                    image:Assets.images.clock.path)
           ): Text(context.l10n.noPendingRequests,textAlign: TextAlign.center,
             style: const TextStyle(
                 fontSize: AppDimens.iDefault,

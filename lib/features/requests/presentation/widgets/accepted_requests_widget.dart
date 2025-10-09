@@ -99,7 +99,7 @@ class _AcceptedRequestsWidgetState extends State<AcceptedRequestsWidget> {
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image: "Assets.images.acceptCircle.path,")
+                    image:Assets.images.acceptCircle.path)
           ): Text(context.l10n.noAcceptedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: AppDimens.iDefault,
