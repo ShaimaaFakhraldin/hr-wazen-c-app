@@ -40,22 +40,6 @@ class FilesListWidget extends StatelessWidget {
                             ?SvgPicture.asset(Assets.svg.icAttachmentPdf.path,)
                             :Image.network(data.path ??''),
                           ),
-                          // Positioned(
-                          //   bottom: 3,
-                          //   left: 0,
-                          //   right: 0,
-                          //   child: Center(
-                          //     child: Text(
-                          //       '${data.attachableType}',
-                          //       style: const TextStyle(
-                          //         fontSize: 12,
-                          //         fontWeight: FontWeight.w600,
-                          //         color: Colors.white,
-                          //         fontFamily: 'Bahij TheSansArabic',
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
                         ],
                       ),
                     ),
@@ -92,7 +76,7 @@ class FilesListWidget extends StatelessWidget {
                 ),
                 Container(
                   alignment: AlignmentDirectional.centerEnd,
-                  child:  Text(
+                  child:Text(
                     '${data.sizeInMb}',
                     style: const TextStyle(
                       color: Color(0xFF4F4F4F),

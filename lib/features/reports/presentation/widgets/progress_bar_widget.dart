@@ -56,13 +56,12 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Skeletonizer(
-          enabled: widget.loading,
-          child: Container(
+
+          Container(
             padding: const EdgeInsets.all(AppDimens.x4s),
             decoration: ShapeDecoration(
               color: widget.loading
-                  ? Colors.grey.shade300    // ✅ لون ثابت رمادي
+                  ? Colors.grey.shade300
                   :context.primary.withValues(alpha: 0.180),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -78,7 +77,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
 
                   ),
           ),
-        ),
+
         const SizedBox(
           width: 10,
         ),
@@ -86,43 +85,37 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Skeletonizer(
-                enabled: widget.loading,
-                child: Text(
-                  widget.label,
-                  textAlign: isArabic ? TextAlign.end : TextAlign.start,
-                  style: const TextStyle(
-                    fontSize: AppDimens.fM,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
-                  ),
+              Text(
+                widget.label,
+                textAlign: isArabic ? TextAlign.end : TextAlign.start,
+                style: const TextStyle(
+                  fontSize: AppDimens.fM,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: AppDimens.x5s),
               Directionality(
                 textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
-                child: Skeletonizer(
-                  enabled: widget.loading,
-                  child: StepProgressIndicator(
-                    totalSteps: widget.totalSteps,
-                    currentStep: widget.currentStep.round()
-                        .clamp(0, widget.totalSteps),
-                    padding: 0,
-                    progressDirection: isArabic
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
-                    roundedEdges: const Radius.circular(AppDimens.fXS),
-                    selectedGradientColor: gradient,
-                    unselectedGradientColor: LinearGradient(
-                      begin: isArabic ? Alignment.topLeft : Alignment.topRight,
-                      end: isArabic
-                          ? Alignment.bottomRight
-                          : Alignment.bottomLeft,
-                      colors: [
-                        Colors.pink[50] ?? Colors.pink,
-                        Colors.pink[50] ?? Colors.pink,
-                      ],
-                    ),
+                child: StepProgressIndicator(
+                  totalSteps: widget.totalSteps,
+                  currentStep: widget.currentStep.round()
+                      .clamp(0, widget.totalSteps),
+                  padding: 0,
+                  progressDirection: isArabic
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  roundedEdges: const Radius.circular(AppDimens.fXS),
+                  selectedGradientColor: gradient,
+                  unselectedGradientColor: LinearGradient(
+                    begin: isArabic ? Alignment.topLeft : Alignment.topRight,
+                    end: isArabic
+                        ? Alignment.bottomRight
+                        : Alignment.bottomLeft,
+                    colors: [
+                      Colors.pink[50] ?? Colors.pink,
+                      Colors.pink[50] ?? Colors.pink,
+                    ],
                   ),
                 ),
               ),
@@ -133,22 +126,19 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
           width: 10,
         ),
         Padding(
-          padding: const EdgeInsets.only(top: AppDimens.x7s),
+          padding: const EdgeInsets.only(top: AppDimens.fL),
           child: SizedBox(
-            child:Skeletonizer(
-              enabled: widget.loading,
-              child: Text(
-                widget.value,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.black.withValues(alpha: 0.70),
-                  fontSize: 12,
-                  fontFamily: 'Cairo',
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.02,
-                ),
+            child:Text(
+              widget.value,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.black.withValues(alpha: 0.70),
+                fontSize: 12,
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.02,
               ),
             ),
           ),

@@ -80,12 +80,12 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount:2,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            AcceptedDeclinedRequestsWidget(
+                            const AcceptedDeclinedRequestsWidget(
                               title: 'xxxxxxxxxxxxx',
                               // this value from backend
                               date: 'aaaaaaaaaaaaa',
                               no: 'aaaaa',
-                              image: Assets.images.acceptCircle.path,),
+                              image: 'Assets.images.acceptCircle.path,'),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -110,12 +110,12 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount: 2,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            AcceptedDeclinedRequestsWidget(
+                            const AcceptedDeclinedRequestsWidget(
                               title: 'aaaaaaaaa',
                               date: 'aaaaaaaa',
                               no: 'aaaaaaaa',
                               // this value from backend
-                              image: Assets.images.declinedCircle.path,),
+                              image: 'Assets.images.declinedCircle.path,'),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -140,12 +140,12 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount: 3,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            AcceptedDeclinedRequestsWidget(
+                            const AcceptedDeclinedRequestsWidget(
                               title: '2222222',
                               date: '222222222',
                               no: '22222222222',
                               // this value from backend
-                              image: Assets.images.clock.path,),
+                              image: 'Assets.images.clock.path,'),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),

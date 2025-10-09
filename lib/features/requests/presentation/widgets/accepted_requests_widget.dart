@@ -83,12 +83,12 @@ class _AcceptedRequestsWidgetState extends State<AcceptedRequestsWidget> {
       builder: (context, state) {
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          loading:()=>LoadingListView(child:
+          loading:()=>const LoadingListView(child:
           AcceptedDeclinedRequestsWidget(
             title: 'abdelrhman elkasaby',
             date: '20/02/2025',
             no: '12345',
-            image: Assets.images.acceptCircle.path,)),
+            image: "Assets.images.acceptCircle.path,")),
           getAcceptedRequests: (AcceptedRequestsModel
           pendingRequest)=>items!.length >0 ?ListView.builder(
               controller: _controller,
@@ -99,7 +99,7 @@ class _AcceptedRequestsWidgetState extends State<AcceptedRequestsWidget> {
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image: Assets.images.acceptCircle.path,)
+                    image: "Assets.images.acceptCircle.path,")
           ): Text(context.l10n.noAcceptedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: AppDimens.iDefault,

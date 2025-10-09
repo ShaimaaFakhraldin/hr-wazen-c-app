@@ -272,6 +272,18 @@ abstract class AppLocalizations {
   /// **'Total overtime'**
   String get totalOverTime;
 
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get hours;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get days;
+
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
