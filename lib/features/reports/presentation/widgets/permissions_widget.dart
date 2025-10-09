@@ -27,6 +27,7 @@ class PermissionsWidget extends StatelessWidget {
       body:SizedBox(
         height: context.screenHeight * .53,
         child: ListView.builder(
+          shrinkWrap: true,
           padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
           itemCount: data.length,
           itemBuilder: (context, index) {
@@ -68,7 +69,7 @@ class PermissionsWidget extends StatelessWidget {
                           label: l10n.permissions,
                           value: '${monthData.decisionsHours}/${monthData.decisionsMaxHours}',
                           img: Assets.svg.icFlage.path,
-                          totalSteps: monthData.decisionsMaxHours!,
+                          totalSteps: monthData.decisionsMaxHours ?? 0,
                           currentStep: monthData.decisionsHours!.toInt(),
                         ),
                         const SizedBox(height: AppDimens.fXL),

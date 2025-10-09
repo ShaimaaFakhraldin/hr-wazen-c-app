@@ -17,8 +17,8 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
     );
     return Scaffold(
       backgroundColor: context.surface,
-      body: MainBody(
-        isScrollable: false,
+      body: MainScrollBody(
+        onRefresh: () async {},
         header: DateSelectorWidget(
           isSingleMonth: true,
           selectedDate: selectedDate,

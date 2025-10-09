@@ -11,8 +11,7 @@ class ReportsSceneContent extends StatelessWidget {
       appBar: const CustomAppBar(
 
       ),
-      body: MainBody(
-        isScrollable: false,
+      body: MainScrollBody(
         header: Container(
           height: context.screenHeight < 750
               ? context.screenHeight * .3
@@ -57,7 +56,6 @@ class ReportsSceneContent extends StatelessWidget {
         mainView: PageContainer(
           verticalPadding: 0,
           child:
-          //// change ui
           BlocBuilder<ReportsCubit, ReportsState>(
             builder: (context, state) {
               return state.when(

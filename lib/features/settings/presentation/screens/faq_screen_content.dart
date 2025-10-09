@@ -19,7 +19,7 @@ class _FaqDataScreenContent extends StatelessWidget {
     );
     return Scaffold(
       backgroundColor: context.primary,
-      body: MainBody(
+      body: MainScrollBody(
         header: SecondaryAppbar(title: context.l10n.faq),
         mainView: mainView(context,faqDetails,loading),
       ),
@@ -45,6 +45,7 @@ class _FaqDataScreenContent extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListView.separated(
+          shrinkWrap: true,
           itemCount: displayData.length,
           separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (context, index) {
@@ -59,4 +60,3 @@ class _FaqDataScreenContent extends StatelessWidget {
 
 
 }
-

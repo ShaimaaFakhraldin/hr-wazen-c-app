@@ -48,6 +48,7 @@ class LoadingListView extends StatelessWidget {
         return Skeletonizer(
           containersColor: context.shimmerColor,
           child: ListView.separated(
+            shrinkWrap: true,
             itemBuilder: (context, index) => child,
             separatorBuilder: (context, index) {
               return separatorWidget ?? Divider(color: context.shimmerColor);

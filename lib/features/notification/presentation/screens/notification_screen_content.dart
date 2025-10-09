@@ -7,11 +7,19 @@ class _NotificationScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainBody(
+    return MainScrollBody(
       header: SecondaryAppbar(
         title: context.l10n.task,
+        withMore: true,
+        moreWidget: InkWell(
+          onTap: () {},
+          child: Container(
+            height: 24,
+            margin: const EdgeInsetsGeometry.directional(end: 28),
+            child: Assets.svg.doneRingRound.svg(),
+          ),
+        ),
       ),
-      isScrollable: false,
       onRefresh: () async {
         await context.read<NotificationCubit>().loadNotificationList();
       },

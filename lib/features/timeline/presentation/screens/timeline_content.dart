@@ -23,7 +23,7 @@ class _DashboardScreenState extends State<TimelineContent>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
-      body: MainBody(
+      body: MainScrollBody(
         isScrollable: false,
         header: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,

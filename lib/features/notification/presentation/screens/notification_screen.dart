@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/events/presentation/widgets/events_widget.dart
 import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/notification/presentation/widgets/notification_item.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 import 'package:hr_wazen/shared/shared.dart';

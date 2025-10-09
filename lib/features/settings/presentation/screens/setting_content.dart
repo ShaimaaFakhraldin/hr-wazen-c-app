@@ -16,7 +16,7 @@ class _SettingContentState extends State<_SettingContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: MainBody(
+      body: MainScrollBody(
         isScrollable: false,
         header: const Padding(
           padding: EdgeInsets.only(bottom: 15),

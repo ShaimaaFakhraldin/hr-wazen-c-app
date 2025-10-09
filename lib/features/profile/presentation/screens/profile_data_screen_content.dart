@@ -27,7 +27,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
-      body: MainBody(
+      body: MainScrollBody(
         isScrollable: false,
         header: const SecondaryAppbar(title: 'Profile'),
         mainView: mainView(context),

@@ -16,7 +16,7 @@ class _OverTimeDetailsScreenContent extends StatelessWidget {
     );
     return Scaffold(
       backgroundColor: context.surface,
-      body: MainBody(
+      body: MainScrollBody(
         isScrollable: false,
         header: DateSelectorWidget(
           isSingleMonth: true,

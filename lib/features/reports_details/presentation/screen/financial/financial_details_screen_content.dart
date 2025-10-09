@@ -39,7 +39,7 @@ class _FinancialDetailsScreenContent extends StatelessWidget {
          color: Colors.white,
        ),
         ),
-      body: MainBody(
+      body: MainScrollBody(
         isScrollable: false,
         header:  Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 20),

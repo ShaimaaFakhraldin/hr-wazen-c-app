@@ -14,7 +14,7 @@ class ContactUsScreen extends StatelessWidget {
     final isRTL = Directionality.of(context) == TextDirection.rtl;
 
     return Scaffold(
-      body: MainBody(
+      body: MainScrollBody(
         header: const SecondaryAppbar(title: 'Privacy Security'),
         mainView: Container(),
       ),

@@ -14,15 +14,10 @@ class FilesWidgets extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.x5s,
-       // vertical: AppDimens.x5s,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // const ExpandableCalendarHeaderWidget(
-          //   title: 'files',
-          //   backgroundColor: AppColors.lightPrimary,
-          // ),
           const SizedBox(height: AppDimens.f2XL),
            Text(
            context.l10n.files,
@@ -32,11 +27,7 @@ class FilesWidgets extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppDimens.f2XL),
-          SizedBox(
-            width: context.screenWidth,
-            height: context.screenHeight * .4,
-            child: FilesListWidget(docModel: data),
-          ),
+          FilesListWidget(docModel: data),
         ],
       ),
     );

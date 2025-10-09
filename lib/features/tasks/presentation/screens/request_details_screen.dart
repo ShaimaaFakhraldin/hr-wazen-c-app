@@ -56,8 +56,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
               ? _buildFloatingActionButton(tasksCubit, context)
               : null,
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-          body: MainBody(
-            isScrollable: false,
+          body: MainScrollBody(
             header: SecondaryAppbar(title: context.l10n.task, withMore: true),
             mainView: _buildMainContent(tasksCubit, context),
           ),

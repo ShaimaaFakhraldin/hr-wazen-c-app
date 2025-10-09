@@ -9,8 +9,7 @@ class TimeLineState with _$TimeLineState {
   // ---------------------------------------------------------------------------
   const factory TimeLineState.timeLineLoading() = _TimeLineLoading;
 
-  const factory TimeLineState.timeLineLLoaded(
-    TimeLineModel timeLineModel,
+  const factory TimeLineState.timeLineLLoaded(TimeLineModel timeLineModel,
   ) = _TimeLineLLoaded;
 
   const factory TimeLineState.timeLineLEmpty() = _TimeLineLEmpty;

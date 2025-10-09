@@ -17,11 +17,11 @@ class _EventsScreenContent extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
         child: ListView.separated(
+          shrinkWrap: true,
           separatorBuilder: (context, index) => const SizedBox(
             height: 10,
           ),
           itemCount: 5,
-          shrinkWrap: true,
           itemBuilder: (context, index) => EventsWidget(
             eventsData: EventsData(
               title: 'Online Meeting',

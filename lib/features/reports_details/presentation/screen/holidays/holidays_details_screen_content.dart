@@ -16,7 +16,7 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
     );
     return Scaffold(
       backgroundColor: context.surface,
-      body: MainBody(
+      body: MainScrollBody(
         header: DateSelectorWidget(
           isSingleMonth: true,
           selectedDate: selectedDate,

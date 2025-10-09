@@ -8,20 +8,19 @@ class SecondaryAppbar extends StatelessWidget {
   const SecondaryAppbar({
     required this.title,
     this.withMore = false,
+    this.moreWidget,
     super.key,
   });
+
   final String title;
   final bool withMore;
+  final Widget? moreWidget;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: context.primary,
-        borderRadius: const BorderRadius.only(
-          // bottomLeft: Radius.circular(20),
-          // bottomRight: Radius.circular(20),
-        ),
       ),
       width: double.infinity,
       padding: EdgeInsets.only(
@@ -57,13 +56,16 @@ class SecondaryAppbar extends StatelessWidget {
                   ),
                 ),
                 if (withMore)
-                  IconButton(
-                    icon: const Icon(
-                      Icons.more_vert,
-                      color: AppColors.whiteText,
-                    ),
-                    onPressed: () {},
-                  )
+                  if (moreWidget != null)
+                    moreWidget!
+                  else
+                    IconButton(
+                      icon: const Icon(
+                        Icons.more_vert,
+                        color: AppColors.whiteText,
+                      ),
+                      onPressed: () {},
+                    )
                 else
                   const SizedBox(
                     width: 50,
@@ -71,13 +73,8 @@ class SecondaryAppbar extends StatelessWidget {
               ],
             ),
           ),
-          Visibility(
-            // visible: !withMore,
-            child: Center(
-              child: Assets.images.notification1.svg(),
-            ),
-          ),
-          // const HandleWidget(),
+
+          const HandleWidget(),
           const SizedBox(
             height: 10,
           ),

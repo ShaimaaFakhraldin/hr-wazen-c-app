@@ -34,8 +34,7 @@ class ChangePasswordScreenContent extends StatelessWidget {
 
           return Scaffold(
       backgroundColor: context.surface,
-      body: MainBody(
-        isScrollable: false,
+            body: MainScrollBody(
         header: const SecondaryAppbar(title: 'Privacy Security'),
         mainView: BuildContent(formKey: formKey,
           passwordCurrentController: passwordCurrentController,

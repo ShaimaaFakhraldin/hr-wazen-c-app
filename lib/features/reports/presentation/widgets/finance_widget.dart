@@ -26,6 +26,7 @@ class FinanceWidget extends StatelessWidget {
         body: SizedBox(
           height: context.screenHeight * .53,
           child: ListView.builder(
+            shrinkWrap: true,
             padding: const EdgeInsets.symmetric(
                 vertical: AppDimens.fXS),
             itemCount: data.length,

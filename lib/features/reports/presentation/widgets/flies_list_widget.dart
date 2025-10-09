@@ -9,13 +9,14 @@ import 'package:injectable/injectable.dart';
 
 
 class FilesListWidget extends StatelessWidget {
-  const FilesListWidget({super.key, required this.docModel});
+  const FilesListWidget({required this.docModel, super.key});
   final List<ReportsDataDataEntity> docModel;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      physics: const BouncingScrollPhysics(),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (context, index) =>
           const SizedBox(height: AppDimens.fXS),
       itemCount: docModel.length,

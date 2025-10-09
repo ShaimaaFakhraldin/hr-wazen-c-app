@@ -22,92 +22,90 @@ class AttendanceDetailsScreen extends StatelessWidget {
     final l10n = context.l10n;
     return BlocProvider(
         create: (_) => getIt<AttendenceReportDetailsCubit>(),
-  child: Scaffold(
-      backgroundColor: context.surface,
-      body:  SizedBox(
-          height: context.screenHeight * .53,
-        child: ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
-          itemCount: data.length,
-          itemBuilder: (context, index) {
-            final monthData = data[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.x5s,
-                vertical: AppDimens.x5s,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DateDetailsRowWidget(
-                    monthData: monthData.yearMonth,
-                    onTap: () {
-                      if (monthData.yearMonth != null) {
-                        context.router.pushPath(
-                          '${RoutePaths.reportDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
-                        );
-                      } else {
-                        debugPrint('️ monthData.yearMonth is null, cannot navigate');
-                      }
-                    },
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
+        itemCount: data.length,
+        itemBuilder: (context, index) {
+          final monthData = data[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.x5s,
+              vertical: AppDimens.x5s,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DateDetailsRowWidget(
+                  monthData: monthData.yearMonth,
+                  onTap: () {
+                    if (monthData.yearMonth != null) {
+                      context.router.pushPath(
+                        '${RoutePaths.reportDetails}?month=${Uri
+                            .encodeComponent(monthData.yearMonth!)}',
+                      );
+                    } else {
+                      debugPrint(
+                          '️ monthData.yearMonth is null, cannot navigate');
+                    }
+                  },
+                ),
+                const SizedBox(height: AppDimens.fM),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimens.fM,
+                    vertical: AppDimens.fXS,
                   ),
-                  const SizedBox(height: AppDimens.fM),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.fM,
-                      vertical: AppDimens.fXS,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.containerColor,
-                      borderRadius: BorderRadius.circular(AppDimens.fXL),
-                    ),
-                    child: Column(
-                      children: [
-                        ProgressbarWidget(
-                          loading: false,
-                          label: l10n.delay,
-                          img: Assets.svg.icLate.path,
-                          value: '${monthData.delayHours} Hours',
-                          // img: Assets.images.progressIcon.path,
-                          totalSteps: 100,
-                          currentStep: monthData.delayHours!,
-                        ),
-                        const SizedBox(height: AppDimens.fXL),
-                        ProgressbarWidget(
-                          loading: false,
-
-                          label: l10n.absenceTitle,
-                          img: Assets.svg.icAbsent.path,
-                          value: '${monthData.absenceDays} Days',
-                         // img: Assets.images.criticalDuotone.path,
-                          totalSteps: monthData.days!,
-                          currentStep: monthData.absenceDays!,
-                        ),
-                        const SizedBox(height: AppDimens.fXL),
-                        ProgressbarWidget(
-                          loading: false,
-
-                          label: l10n.attendance,
-                          value: '${monthData.attendAndDeparture} Days',
-                         img: Assets.svg.icCheck.path,
-                         //img: Assets.images.check.path,
-                          totalSteps: monthData.days!,
-                          currentStep: monthData.attendAndDeparture!,
-                          progressGradient: const LinearGradient(
-                            colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
-                          ),
-                          backgroundColor: const Color(0xFFE8F5E9),
-                        ),
-                      ],
-                    ),
+                  decoration: BoxDecoration(
+                    color: AppColors.containerColor,
+                    borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
-                ],
-              ),
-            );
-          },
-        ),
+                  child: Column(
+                    children: [
+                      ProgressbarWidget(
+                        loading: false,
+                        label: l10n.delay,
+                        img: Assets.svg.icLate.path,
+                        value: '${monthData.delayHours} Hours',
+                        // img: Assets.images.progressIcon.path,
+                        totalSteps: 100,
+                        currentStep: monthData.delayHours!,
+                      ),
+                      const SizedBox(height: AppDimens.fXL),
+                      ProgressbarWidget(
+                        loading: false,
+
+                        label: l10n.absenceTitle,
+                        img: Assets.svg.icAbsent.path,
+                        value: '${monthData.absenceDays} Days',
+                        // img: Assets.images.criticalDuotone.path,
+                        totalSteps: monthData.days!,
+                        currentStep: monthData.absenceDays!,
+                      ),
+                      const SizedBox(height: AppDimens.fXL),
+                      ProgressbarWidget(
+                        loading: false,
+
+                        label: l10n.attendance,
+                        value: '${monthData.attendAndDeparture} Days',
+                        img: Assets.svg.icCheck.path,
+                        //img: Assets.images.check.path,
+                        totalSteps: monthData.days!,
+                        currentStep: monthData.attendAndDeparture!,
+                        progressGradient: const LinearGradient(
+                          colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
+                        ),
+                        backgroundColor: const Color(0xFFE8F5E9),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
-    ),
 );
   }
 }

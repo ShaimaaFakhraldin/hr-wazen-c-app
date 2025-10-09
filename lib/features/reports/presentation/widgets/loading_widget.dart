@@ -23,6 +23,7 @@ class LoadingReportWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListView.builder(
+      shrinkWrap: true,
       padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
       itemCount: 3,
       itemBuilder: (context, index) {

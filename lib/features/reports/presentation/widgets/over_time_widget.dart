@@ -27,6 +27,7 @@ class OverTimeWidget extends StatelessWidget {
       body:SizedBox(
         height: context.screenHeight * .53,
         child: ListView.builder(
+          shrinkWrap: true,
           padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
           itemCount: 1,
           itemBuilder: (context, index) {

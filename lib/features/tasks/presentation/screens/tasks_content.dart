@@ -8,7 +8,7 @@ class _TasksContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
-    return MainBody(
+    return MainScrollBody(
       header: DateSelectorWidget(
         selectedDate: tasksCubit.selectedDate,
         onDateSelected: (date, focusedDay) {

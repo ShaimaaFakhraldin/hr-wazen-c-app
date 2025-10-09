@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 
-class MainBody extends StatelessWidget {
-  const MainBody({
+class MainScrollBody extends StatelessWidget {
+  const MainScrollBody({
     required this.header,
     required this.mainView,
-    this.isScrollable = true,
+    this.isScrollable = false,
     super.key,
     this.onRefresh,
   });
@@ -25,46 +25,49 @@ class MainBody extends StatelessWidget {
   }
 
   Widget noScrollView(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: context.screenHeight + (context.screenHeight * .5),
-      ),
-      child: Column(
-        children: [
-          header,
-          Expanded(
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(AppDimens.r3XL),
-                topRight: Radius.circular(AppDimens.r3XL),
-              ),
+    return Column(
+      children: [
+        header,
+        Expanded(
+          child: ClipRRect(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(AppDimens.r3XL),
+              topRight: Radius.circular(AppDimens.r3XL),
+            ),
+
+            child: Container(
+              color: Colors.white,
+              width: context.screenWidth,
 
               child: Container(
-                color: Colors.white,
-                width: context.screenWidth,
-
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: context.surface,
-                    borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(AppDimens.sm),
-                      topRight: Radius.circular(AppDimens.sm),
-                    ),
+                decoration: BoxDecoration(
+                  color: context.surface,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(AppDimens.sm),
+                    topRight: Radius.circular(AppDimens.sm),
                   ),
-                  child: RefreshIndicator.adaptive(
-                    onRefresh: () async {
-                      if (onRefresh != null) {
-                        await onRefresh!();
-                      }
-                    },
-                    child: SingleChildScrollView(child: mainView),
+                ),
+                child: RefreshIndicator.adaptive(
+                  onRefresh: () async {
+                    if (onRefresh != null) {
+                      await onRefresh!();
+                    }
+                  },
+                  child: SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight:
+                            context.screenHeight + (context.screenHeight * .5),
+                      ),
+                      child: mainView,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

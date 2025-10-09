@@ -23,6 +23,7 @@ class TasksList extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(vertical: AppDimens.x4s),
       itemCount: tasks.length,
+      shrinkWrap: true,
       itemBuilder: (context, index) {
         final task = tasks[index];
         return CustomOpenContainer(
