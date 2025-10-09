@@ -6,8 +6,8 @@ import 'package:flutter_udid/flutter_udid.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/attendance/data/models/attendance_summary_model.dart';
-import 'package:hr_wazen/features/attendance/data/models/get_current_attendence_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/get_attend_summary_use_case.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/get_current_attendence_use_case.dart';
@@ -37,8 +37,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   final LocalAuthentication auth = LocalAuthentication();
   double? latitude;
   double? longitude;
-  GetCurrentAttendenceModelData? attendenceModelData;
-  AttendanceSummaryModel attendanceSummaryModel = const AttendanceSummaryModel(
+  CurrentAttendanceModel? attendenceModelData;
+  AttendSummaryModel attendanceSummaryModel = const AttendSummaryModel(
     status: 'Not loaded',
   );
   late UserModel userModel;
@@ -196,7 +196,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
 
   Future<void> getCurrentAttendence() async {
     try {
-      // emit(const AttendanceState.loadingAttendence());
+      emit(const AttendanceState.loadingAttendence());
       final now = DateTime.now();
       final formattedDate = DateFormat('yyyy-MM-dd').format(now);
 
@@ -217,23 +217,23 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     }
   }
 
-  Future<void> getAttendSummary(bool inStart) async {
+  Future<void> getAttendSummary(bool inStart, {DateTime? datetime}) async {
     final token = await localStorage.get(StorageKeys.token);
 
     if (token != null) {
       await _loadAttendSummary(inStart);
     } else {
-      attendanceSummaryModel = const AttendanceSummaryModel(
+      attendanceSummaryModel = const AttendSummaryModel(
         status: 'Not loaded',
       );
       emit(AttendanceState.attendSummaryLoaded(attendanceSummaryModel));
     }
   }
 
-  Future<void> _loadAttendSummary(bool inStart) async {
+  Future<void> _loadAttendSummary(bool inStart, {DateTime? datetime}) async {
     try {
       final now = DateTime.now();
-      final formattedDate = DateFormat('yyyy-MM-dd').format(now);
+      final formattedDate = DateFormat('yyyy-MM-dd').format(datetime ?? now);
       if (!inStart) {
         emit(const AttendanceState.attendSummaryLoading());
       }
@@ -243,7 +243,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
 
       result.fold(
         (failure) {
-          attendanceSummaryModel = const AttendanceSummaryModel(
+          attendanceSummaryModel = const AttendSummaryModel(
             status: 'error',
           );
           emit(
@@ -251,17 +251,26 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           );
         },
         (response) {
-          attendanceSummaryModel = AttendanceSummaryModel(
-            status: 'Loaded',
-            pendingRequests: response.data?.pendingRequests,
-            acceptedRequests: response.data?.acceptedRequests,
-            rejectedRequests: response.data?.rejectedRequests,
-          );
-          emit(AttendanceState.attendSummaryLoaded(attendanceSummaryModel));
+          if (response.data != null) {
+            attendanceSummaryModel = response.data!.copyWith(
+              status: 'Loaded',
+            );
+            emit(AttendanceState.attendSummaryLoaded(attendanceSummaryModel));
+          } else {
+            attendanceSummaryModel = const AttendSummaryModel(
+              status: 'error',
+            );
+            emit(
+              AttendanceState.attendSummaryError(
+                AppExceptions(message: 'No data'),
+                attendanceSummaryModel,
+              ),
+            );
+          }
         },
       );
     } catch (e) {
-      attendanceSummaryModel = const AttendanceSummaryModel(
+      attendanceSummaryModel = const AttendSummaryModel(
         status: 'error',
       );
       emit(
@@ -275,11 +284,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
 
   Future<void> loadCurrentUserModel() async {
     final jsonString = await localStorage.get(StorageKeys.currentUser);
-    print(jsonString);
-    print("shaimaaaaa");
     if (jsonString != null) {
       final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
-      print(jsonMap);
       userModel = UserModel.fromJson(jsonMap);
       emit(AttendanceState.loadUserModel(userModel));
     } else {

@@ -7,16 +7,16 @@ import 'package:hr_wazen/features/timeline/data/repository/timeline_repository.d
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: TimelineRepository)
-class HomeRepositoryImpl implements TimelineRepository {
-  HomeRepositoryImpl(this._homeSource);
+class TimelineRepositoryImpl implements TimelineRepository {
+  TimelineRepositoryImpl(this._timelineSource);
 
-  final TimelineSource _homeSource;
+  final TimelineSource _timelineSource;
 
   @override
   Future<Either<AppExceptions, ApiResponse<TimeLineModel>>>
   getTimeLine() async {
     try {
-      final response = await _homeSource.getTimeLine();
+      final response = await _timelineSource.getTimeLine();
       return Right(response);
     } catch (e) {
       final exception = AppExceptions.getDioException(e);

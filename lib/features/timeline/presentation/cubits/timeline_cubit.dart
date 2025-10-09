@@ -8,7 +8,7 @@ import 'package:hr_wazen/features/notification/domain/use_cases/get_hr_notificat
 import 'package:hr_wazen/features/notification/domain/use_cases/set_mark_all_as_seen_use_case.dart';
 import 'package:hr_wazen/features/notification/domain/use_cases/set_mark_as_seen_use_case.dart';
 import 'package:hr_wazen/features/timeline/data/models/time_line_model.dart';
-import 'package:hr_wazen/features/timeline/domain/use_cases/get_dashboard_feeds_use_case.dart';
+import 'package:hr_wazen/features/timeline/domain/use_cases/get_time_line_use_case.dart';
 import 'package:injectable/injectable.dart';
 
 part 'timeline_state.dart';
@@ -17,26 +17,21 @@ part 'timeline_cubit.freezed.dart';
 
 @injectable
 class TimelineCubit extends Cubit<TimeLineState> {
-  TimelineCubit(
-    this.getDashboardFeedsUseCase,
+  TimelineCubit(this.getTimeLineUseCase,
 
-    this.localStorage,
   ) : super(const TimeLineState.initial());
 
-  final GetDashboardFeedsUseCase getDashboardFeedsUseCase;
-  final LocalStorage localStorage;
-  TimeLineModel timeline = const TimeLineModel();
+  final GetTimeLineUseCase getTimeLineUseCase;
 
   Future<void> loadTimeLine() async {
     emit(const TimeLineState.timeLineLoading());
-    final response = await getDashboardFeedsUseCase.execute();
+    final response = await getTimeLineUseCase.execute();
     await response.fold(
       (failure) {
         emit(TimeLineState.timeLineLError(failure));
       },
       (success) async {
         if (success.data != null) {
-          timeline = success.data!;
           emit(TimeLineState.timeLineLLoaded(success.data!));
         } else {
           emit(const TimeLineState.timeLineLEmpty());

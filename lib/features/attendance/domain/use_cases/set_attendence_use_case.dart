@@ -14,6 +14,6 @@ class SetAttendenceUseCase {
   Future<Either<AppExceptions, GeneralApiResponseEntity>> execute({
     required SetAttendenceForm setAttendenceFormData,
   }) {
-    return _homeRepository.setAttendence(setAttendenceFormData);
+    return _homeRepository.setAttendance(setAttendenceFormData);
   }
 }

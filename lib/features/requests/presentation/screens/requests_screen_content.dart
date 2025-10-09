@@ -5,20 +5,46 @@ class _RequestsScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: AppColors.lightPrimary,
-      appBar: CustomAppBar(),
+      appBar: const CustomAppBar(),
       body: Column(
         children: [
-          CustomActionAppBarWidget(
-            statistics: [
-              {'number': '400', 'unit': 'Days', 'label': 'Late'},
-              {'number': '12', 'unit': 'Hrs', 'label': 'Early'},
-              {'number': '3', 'unit': 'Days', 'label': 'Absent'},
-            ],
+          BlocConsumer<AttendanceCubit, AttendanceState>(
+
+            builder: (context, state) {
+              final model = context
+                  .read<AttendanceCubit>()
+                  .attendanceSummaryModel;
+              return CustomActionAppBarWidget(
+                statistics: [
+                  {
+                    'number': '${model.days}',
+                    'unit': 'Days',
+                    'label': 'Late',
+                  },
+                  {
+                    'number': '${model.delayHours}',
+                    'unit': 'Hrs',
+                    'label': 'Early',
+                  },
+                  {
+                    'number': '${model.absenceDays}',
+                    'unit': 'Days',
+                    'label': 'Absent',
+                  },
+                ],
+                onDateSelected: (DateTime selectedDay, DateTime focusedDay) {
+                  context.read<AttendanceCubit>().getAttendSummary(
+                    false,
+                    datetime: selectedDay,
+                  );
+                },
+              );
+            }, listener: (BuildContext context, AttendanceState state) {},
           ),
-          CreateRequest(),
-          MainViewTabBar()
+          const CreateRequest(),
+          const MainViewTabBar()
         ],
       ),
     );

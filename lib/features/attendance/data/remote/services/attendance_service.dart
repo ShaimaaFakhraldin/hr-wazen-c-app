@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
-import 'package:hr_wazen/features/attendance/data/models/attendance_summary_model.dart';
-import 'package:hr_wazen/features/attendance/data/models/get_current_attendence_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/attendance/data/remote/endpoints/attendance_endpoints.dart';
 import 'package:injectable/injectable.dart';
@@ -17,12 +17,12 @@ abstract class AttendanceService {
   factory AttendanceService(Dio dio) = _AttendanceService;
 
   @GET(AttendanceEndpoints.employeeAttendSummary)
-  Future<ApiResponse<AttendanceSummaryModel>> getAttendSummary(
+  Future<ApiResponse<AttendSummaryModel>> getAttendSummary(
     @Query('date') String date,
   );
 
-  @POST(AttendanceEndpoints.setAttendenceApi)
-  Future<GeneralApiResponseEntity> setAttendence(
+  @POST(AttendanceEndpoints.setAttendanceApi)
+  Future<GeneralApiResponseEntity> setAttendance(
     @Body() SetAttendenceForm setAttendenceFormData,
   );
 
@@ -31,8 +31,8 @@ abstract class AttendanceService {
     @Body() SetAttendenceForm setAttendenceFormData,
   );
 
-  @GET(AttendanceEndpoints.getCurrentAttendence)
-  Future<GetCurrentAttendenceModel> getCurrentAttendence(
+  @GET(AttendanceEndpoints.currentAttendance)
+  Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
     @Query('date') String date,
   );
 }

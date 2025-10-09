@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
-import 'package:hr_wazen/features/attendance/data/models/attendance_summary_model.dart';
-import 'package:hr_wazen/features/attendance/data/models/get_current_attendence_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/login/data/models/login_model.dart';
 
@@ -24,12 +24,11 @@ class AttendanceState with _$AttendanceState {
     SetAttendenceForm setAttendenceForm,
   ) = _SetAttendence;
 
-  const factory AttendanceState.successAttendence(
-    GetCurrentAttendenceModelData? data,
+  const factory AttendanceState.successAttendence(CurrentAttendanceModel? data,
   ) = _SuccessAttendence;
 
   const factory AttendanceState.breaksLoaded({
-    required GetCurrentAttendenceModelData? breaksFirstPeriod,
+    required CurrentAttendanceModel? breaksFirstPeriod,
   }) = _BreaksLoaded;
 
   const factory AttendanceState.error(AppExceptions error) = _Error;
@@ -45,12 +44,11 @@ class AttendanceState with _$AttendanceState {
 
   const factory AttendanceState.loadUserModel(UserModel model) = _LoadUserModel;
 
-  const factory AttendanceState.attendSummaryLoaded(
-    AttendanceSummaryModel model,
+  const factory AttendanceState.attendSummaryLoaded(AttendSummaryModel model,
   ) = _AttendSummaryLoaded;
 
   const factory AttendanceState.attendSummaryError(
     AppExceptions error,
-    AttendanceSummaryModel model,
+    AttendSummaryModel model,
   ) = _AttendSummaryError;
 }

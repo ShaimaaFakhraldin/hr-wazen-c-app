@@ -1,7 +1,7 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
-import 'package:hr_wazen/features/attendance/data/models/attendance_summary_model.dart';
-import 'package:hr_wazen/features/attendance/data/models/get_current_attendence_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/attendance/data/remote/services/attendance_service.dart';
 import 'package:hr_wazen/features/attendance/data/remote/source/attendance_source.dart';
@@ -15,17 +15,17 @@ class AttendanceSourceImpl implements AttendanceSource {
   final AttendanceService _attendanceService;
 
   @override
-  Future<ApiResponse<AttendanceSummaryModel>> getAttendSummary(
+  Future<ApiResponse<AttendSummaryModel>> getAttendSummary(
     String date,
   ) {
     return _attendanceService.getAttendSummary(date);
   }
 
   @override
-  Future<GeneralApiResponseEntity> setAttendence(
+  Future<GeneralApiResponseEntity> setAttendance(
     SetAttendenceForm setAttendenceFormData,
   ) {
-    return _attendanceService.setAttendence(setAttendenceFormData);
+    return _attendanceService.setAttendance(setAttendenceFormData);
   }
 
   @override
@@ -36,7 +36,8 @@ class AttendanceSourceImpl implements AttendanceSource {
   }
 
   @override
-  Future<GetCurrentAttendenceModel> getCurrentAddress(String date) {
-    return _attendanceService.getCurrentAttendence(date);
+  Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
+      String date) {
+    return _attendanceService.getCurrentAttendance(date);
   }
 }

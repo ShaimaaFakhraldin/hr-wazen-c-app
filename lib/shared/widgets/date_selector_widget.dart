@@ -36,6 +36,7 @@ class DateSelectorWidget extends StatefulWidget {
     this.statusModelKey,
     this.showHeader = true,
     this.isSingleMonth = false,
+    this.showHeaderOnly = false,
     this.eventsColorList,
     super.key,
   }) : assert(
@@ -51,6 +52,7 @@ class DateSelectorWidget extends StatefulWidget {
 
   final DateTime selectedDate;
   final bool showHeader;
+  final bool showHeaderOnly;
   final String lange;
   final Color mainColor;
   final bool isSingleMonth;
@@ -243,63 +245,64 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
           ],
         ),
       ),
-      child: SafeArea(
-        child: Column(
-          children: [
-            if (widget.isSingleMonth)
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 10,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    InkWell(
-                      onTap: () => context.router.back(),
-                      child: const SizedBox(
-                        width: 34,
-                        height: 34,
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: Colors.white,
-                          size: 28,
-                        ),
+      child: Column(
+        children: [
+          if (widget.isSingleMonth)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 10,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () => context.router.back(),
+                    child: const SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: Icon(
+                        Icons.arrow_back,
+                        color: Colors.white,
+                        size: 28,
                       ),
                     ),
-                    Column(
-                      children: [
-                        Text(
-                          getMonthName(_focusedDay, widget.lange),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontFamily: 'Bahij TheSansArabic',
-                            fontWeight: FontWeight.w500,
-                            height: 0.80,
-                          ),
+                  ),
+                  Column(
+                    children: [
+                      Text(
+                        getMonthName(_focusedDay, widget.lange),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontFamily: 'Bahij TheSansArabic',
+                          fontWeight: FontWeight.w500,
+                          height: 0.80,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${_focusedDay.year}',
-                          style: const TextStyle(
-                            color: Color(0xFFE3E3E3),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            height: 1.33,
-                          ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${_focusedDay.year}',
+                        style: const TextStyle(
+                          color: Color(0xFFE3E3E3),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          height: 1.33,
                         ),
-                      ],
-                    ),
-                    const SizedBox(width: 34, height: 34),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 34, height: 34),
+                ],
               ),
-            if (widget.showHeader && !widget.isSingleMonth)
-              _buildHeader()
-            else
-              const SizedBox(height: 20),
-            Padding(
+            ),
+          if (widget.showHeader && !widget.isSingleMonth)
+            _buildHeader()
+          else
+            const SizedBox(height: 20),
+          Visibility(
+            visible: !widget.showHeaderOnly,
+            child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TableCalendar(
                 firstDay: DateTime.utc(2020),
@@ -495,9 +498,8 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

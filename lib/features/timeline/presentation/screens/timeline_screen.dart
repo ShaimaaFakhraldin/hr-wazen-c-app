@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/list/empty_tasks_view.dart';
 import 'package:hr_wazen/features/timeline/data/models/time_line_model.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
@@ -9,6 +11,7 @@ import 'package:hr_wazen/features/timeline/timeline.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
+import 'package:hr_wazen/shared/widgets/error_view.dart';
 
 part 'timeline_content.dart';
 
@@ -42,20 +45,25 @@ class _TimelineView extends StatelessWidget {
       buildWhen: (previous, current) => current.maybeWhen(
         timeLineLEmpty: () => true,
         timeLineLoading: () => true,
+        timeLineLError: (_) => true,
         timeLineLLoaded: (list) => true,
         orElse: () => false,
       ),
       builder: (context, state) {
-        final model = TimeLineModel.mock();
         return state.maybeWhen(
           initial: () => const SizedBox(),
           timeLineLoading: () => TimelineContent(
-            timeLineModel: model,
+            timeLineModel: TimeLineModel.mock(),
             isLoading: true,
           ),
           timeLineLEmpty: () {
             return const EmptyTasksView();
           },
+          timeLineLError: (error) => TimelineContent(
+            isError: true,
+            error: error.message ?? 'Something went wrong',
+            timeLineModel: const TimeLineModel(),
+          ),
           timeLineLLoaded: (timeline) => TimelineContent(
             timeLineModel: timeline,
           ),

@@ -9,10 +9,13 @@ import 'package:intl/intl.dart';
 class CustomActionAppBarWidget extends StatefulWidget {
   const CustomActionAppBarWidget({
     required this.statistics,
+    required this.onDateSelected,
     super.key,
     this.backgroundColor,
   });
+
   final List<Map<String, String>> statistics;
+  final void Function(DateTime selectedDay, DateTime focusedDay) onDateSelected;
   final Color? backgroundColor;
 
   @override
@@ -28,13 +31,16 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   @override
   void initState() {
     super.initState();
-    initializeDateFormatting('ar');
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+      padding: EdgeInsets.only(
+        right: 10,
+        left: 10,
+        bottom: _showCalendar ? 0 : 10,
+      ),
       color: widget.backgroundColor ?? context.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,7 +54,6 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
               Expanded(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [..._buildDynamicStatistics()],
                 ),
               ),
@@ -140,8 +145,8 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
 
   Widget _buildCalendarHeader() {
     final formattedMonthYear = DateFormat(
-      'MMMM yyyy',
-      'ar',
+      'MMM yyyy',
+      context.l10n.localeName,
     ).format(_focusedDay);
     return InkWell(
       onTap: () {
@@ -177,21 +182,25 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   }
 
   Widget _buildFullWidthCalendar() {
-    return DateSelectorWidget(
-      showHeader: false,
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: DateSelectorWidget(
+        showHeaderOnly: true,
         mainColor: context.primary,
         lange: context.l10n.localeName,
         events: const [],
         eventDateKey: '',
         statusColors: TaskStatusEnum.getTaskStatusColorMap(),
         statusModelKey: 'status',
-      selectedDate: _selectedDay ?? DateTime.now(),
-      onDateSelected: (date, focusedDay) {
-        setState(() {
-          _selectedDay = date;
-          _focusedDay = focusedDay;
-        });
-      }
+        selectedDate: _selectedDay ?? DateTime.now(),
+        onDateSelected: (date, focusedDay) {
+          setState(() {
+            _selectedDay = date;
+            _focusedDay = focusedDay;
+          });
+          widget.onDateSelected(date, focusedDay);
+        },
+      ),
     );
   }
 }

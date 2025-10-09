@@ -32,26 +32,26 @@ class ErrorView extends StatelessWidget {
   Widget _buildNetworkError(NetworkException error, BuildContext context) {
     return error.maybeWhen(
       noInternetConnection: () => _ErrorViewContent(
-        title: error.toString(),
-        message: error.toString(),
+        title: '',
+        message: error.message ?? 'no_internet_connection',
         avatar: avatar,
         onRetry: onRetry,
       ),
       notFound: () => _ErrorViewContent(
-        title: error.toString(),
-        message: error.toString(),
+        title: '',
+        message: error.message ?? 'notFound',
         avatar: avatar,
         onRetry: onRetry,
       ),
       requestTimeout: () => _ErrorViewContent(
-        title: error.toString(),
-        message: error.toString(),
+        title: '',
+        message: error.message ?? 'requestTimeout',
         avatar: avatar,
         onRetry: onRetry,
       ),
       businessError: (message, code) => _ErrorViewContent(
-        title: error.toString(),
-        message: error.toString(),
+        title: '',
+        message: error.message ?? 'businessError',
         avatar: avatar,
         onRetry: onRetry,
       ),
@@ -61,8 +61,8 @@ class ErrorView extends StatelessWidget {
 
   Widget _buildDefaultError(BuildContext context) {
     return _ErrorViewContent(
-      title: error.toString(),
-      message: error.toString(),
+      title: '',
+      message: error.message ?? 'something_went_wrong',
       avatar: avatar,
       onRetry: onRetry,
     );
@@ -124,7 +124,7 @@ class _ErrorViewContent extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 60),
                   child: PrimaryButton(
                     onPressed: onRetry,
-                    text: context.l10n.english,
+                    text: 'Retry',
                   ),
                 ),
               ],

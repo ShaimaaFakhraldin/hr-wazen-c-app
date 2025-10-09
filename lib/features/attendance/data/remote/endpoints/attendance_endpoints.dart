@@ -3,7 +3,7 @@ class AttendanceEndpoints {
 
   static const String employeeAttendSummary = 'employee/attend-summary';
 
-  static const String setAttendenceApi = 'employee/set-attendance';
+  static const String setAttendanceApi = 'employee/set-attendance';
   static const String setBreaks = 'employee/set-breaks';
-  static const String getCurrentAttendence = 'employee/get-attendance';
+  static const String currentAttendance = 'employee/get-attendance';
 }

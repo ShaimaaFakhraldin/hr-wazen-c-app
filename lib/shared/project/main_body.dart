@@ -20,7 +20,7 @@ class MainScrollBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
-      body: isScrollable ? scrollView(context) : noScrollView(context),
+      body: noScrollView(context),
     );
   }
 

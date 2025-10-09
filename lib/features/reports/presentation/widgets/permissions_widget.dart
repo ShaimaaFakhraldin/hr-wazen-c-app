@@ -70,7 +70,7 @@ class PermissionsWidget extends StatelessWidget {
                           value: '${monthData.decisionsHours}/${monthData.decisionsMaxHours}',
                           img: Assets.svg.icFlage.path,
                           totalSteps: monthData.decisionsMaxHours ?? 0,
-                          currentStep: monthData.decisionsHours!.toInt(),
+                          currentStep: monthData.decisionsHours?.toInt() ?? 0,
                         ),
                         const SizedBox(height: AppDimens.fXL),
                       ],

@@ -5,8 +5,8 @@ import 'package:hr_wazen/features/timeline/data/repository/timeline_repository.d
 import 'package:injectable/injectable.dart';
 
 @injectable
-class GetDashboardFeedsUseCase {
-  const GetDashboardFeedsUseCase(this._repository);
+class GetTimeLineUseCase {
+  const GetTimeLineUseCase(this._repository);
 
   final TimelineRepository _repository;
 

@@ -1,9 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
+import 'package:hr_wazen/features/attendance/presentation/screens/attendance_screen.dart';
 import 'package:hr_wazen/features/timeline/timeline.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/sheets/modal_sheet_wrapper.dart';
 
 class StartWorkSection extends StatelessWidget {
   const StartWorkSection({super.key});
@@ -19,22 +23,20 @@ class StartWorkSection extends StatelessWidget {
           Expanded(
             child: StartWorkWidget(
               needToTransform: true,
-
               title: context.l10n.startWork,
               image: Assets.images.signInCircle.path,
               onTap: () {
-                // showModalBottomSheet<void>(
-                //   context: context,
-                //   isScrollControlled: true,
-                //   builder: (_) {
-                //     return BlocProvider(
-                //       create: (_) => getIt<SetAttendenceCubit>()
-                //         ..getCurrentLocation()
-                //         ,
-                //       child: const BottomSheetWithMapScreen(),
-                //     );
-                //   },
-                // );
+                context.openBottomSheet(
+                  child: BlocProvider.value(
+                    value: context.read<AttendanceCubit>(),
+
+                    child: ModalSheetWrapper(
+                      height: context.screenHeight * 0.71,
+                      title: ' ',
+                      child: const AttendanceScreen(),
+                    ),
+                  ),
+                );
               },
             ),
           ),

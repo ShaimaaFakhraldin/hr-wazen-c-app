@@ -1,15 +1,15 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
-import 'package:hr_wazen/features/attendance/data/models/attendance_summary_model.dart';
-import 'package:hr_wazen/features/attendance/data/models/get_current_attendence_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 
 abstract class AttendanceSource {
-  Future<ApiResponse<AttendanceSummaryModel>> getAttendSummary(
+  Future<ApiResponse<AttendSummaryModel>> getAttendSummary(
     String date,
   );
 
-  Future<GeneralApiResponseEntity> setAttendence(
+  Future<GeneralApiResponseEntity> setAttendance(
     SetAttendenceForm setAttendenceFormData,
   );
 
@@ -17,7 +17,7 @@ abstract class AttendanceSource {
     SetAttendenceForm setAttendenceFormData,
   );
 
-  Future<GetCurrentAttendenceModel> getCurrentAddress(
+  Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
     String date,
   );
 }
