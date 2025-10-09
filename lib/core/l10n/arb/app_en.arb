@@ -195,5 +195,9 @@
   "contact": "Contact Us / Submit a Ticket",
   "contactTitle": "Report an Issue Directly to the Support Team",
   "logOut": "Log Out",
-  "noFaq": "No FAQs available"
+  "noFaq": "No FAQs available",
+  "main": "Home",
+  "reports": "Reports",
+  "request" : "Requests",
+  "more" : "More"
 }

@@ -1159,6 +1159,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No FAQs available'**
   String get noFaq;
+
+  /// No description provided for @main.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get main;
+
+  /// No description provided for @reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// No description provided for @request.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get request;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
 }
 
 class _AppLocalizationsDelegate

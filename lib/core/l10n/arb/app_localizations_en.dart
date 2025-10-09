@@ -548,4 +548,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noFaq => 'No FAQs available';
+
+  @override
+  String get main => 'Home';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get request => 'Requests';
+
+  @override
+  String get more => 'More';
 }
