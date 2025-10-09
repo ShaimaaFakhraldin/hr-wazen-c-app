@@ -100,39 +100,15 @@ class _VacationLoanScreenContentState
           orElse: () => false,
         );
         return Scaffold(
-          backgroundColor: AppColors.lightPrimary,
-          appBar: AppBar(
-            backgroundColor: AppColors.lightPrimary,
-            title: Text(
-              context.l10n.createRequest,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: AppDimens.iDefault,
-              ),
-            ),
-            centerTitle: true,
-          ),
-          body: Container(
-            width: context.screenWidth,
-            height: context.screenHeight,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.x2s,
-              vertical: AppDimens.fXS,
-            ),
-            margin: const EdgeInsets.only(top: AppDimens.p4XL),
-            decoration: const BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(AppDimens.sm),
-                topRight: Radius.circular(AppDimens.sm),
-              ),
-            ),
-            child: SingleChildScrollView(
+          backgroundColor: AppColors.lightPrimary, 
+          body: MainScrollBody(header: SecondaryAppbar(title: context.l10n.createRequest),
+              mainView: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 28,vertical: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DropdownWidget(
-                    label: context.l10n.requestType,
+                    label:'${context.l10n.requestType} ⓘ',
                     items: permission,
                     itemToString: (String x) {
                       return x;
@@ -163,7 +139,7 @@ class _VacationLoanScreenContentState
                           ),
                           getAttendanceVacationData: (attendanceVacationModel){
                             return DropdownWidget(
-                              label: context.l10n.vacationType,
+                              label:'${context.l10n.vacationType} ⓘ',
                               items: attendanceVacationModel.data!.vacationsTypes!,
                               itemToString: (VacationAndAttendanceModelDataVacationsTypes? x) {
                                 return x!.name.toString();
@@ -247,7 +223,7 @@ class _VacationLoanScreenContentState
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(context.l10n.amount),
+                        Text('${context.l10n.amount} ⓘ'),
                         const SizedBox(height: AppDimens.x5_5s),
                         TextFormField(
                           keyboardType: TextInputType.number,
@@ -293,7 +269,7 @@ class _VacationLoanScreenContentState
                           },
                           orElse: (){
                             return AttendanceDropdownWidget(
-                              label: context.l10n.attendanceType,
+                              label: '${context.l10n.attendanceType} ⓘ',
                               items: attendanceList,
                               itemToString: (String x) {
                                 return x;
@@ -314,7 +290,7 @@ class _VacationLoanScreenContentState
                   if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
                   if (_showCalendarTo) _buildFullWidthCalendarTo(),
                   const SizedBox(height: AppDimens.p4XL),
-                  Text(context.l10n.desc),
+                  Text('${context.l10n.desc} ⓘ'),
                   const SizedBox(height: AppDimens.x5_5s),
                   TextFormField(
                     maxLines: 6,
@@ -328,62 +304,81 @@ class _VacationLoanScreenContentState
                           alpha: AppDimens.a2),
                     ),
                   ),
-                  const SizedBox(height: AppDimens.c4XL),
-                     PrimaryButton(
-                     isLoading:isLoading ,
-                      onPressed: () {
-                        debugPrint(_textController.text);
-                        if (permissionVal == 7 || permissionVal == 8) {
-                          context.read<VacationLoanCubit>().sendPostRequestsData(
-                              SendRequestData(
-                                requestType: permissionVal,
-                                amount: _loanController.text,
-                                note: _textController.text,
-                              )
-                          );
-                        }
-                        if (permissionVal == 6) {
-                          context.read<VacationLoanCubit>().sendPostRequestsData(
-                              SendRequestData(
-                                requestType: permissionVal,
-                                subRequestType: vacationVal,
-                                dateFrom: DateFormat(
-                                  'yyyy-MM-dd',
-                                  'en',
-                                ).format(_focusedDayFrom),
-                                dateTo: DateFormat(
-                                  'yyyy-MM-dd',
-                                  'en',
-                                ).format(_focusedDayTo),
-                                note: _textController.text,
-                              )
-                          );
-                        }
-                        if (permissionVal == 9) {
-                          context.read<VacationLoanCubit>().sendPostRequestsData(
-                              SendRequestData(
-                                requestType: permissionVal,
-                                subRequestType: attendanceVal,
-                                date: DateFormat(
-                                  'yyyy-MM-dd',
-                                  'en',
-                                ).format(DateTime.now()),
-                                time: formatTimeOfDay(TimeOfDay.now()),
-                                note: _textController.text,
-                                latitude: '30.21',
-                                longitude: '22.01',
-                              )
-                          );
-                        }
-                      },
-                      text: context.l10n.send,
-                      color: AppColors.lightPrimary,
-                    ),
+                 // const SizedBox(height: AppDimens.c4XL),
 
-                  const SizedBox(height: AppDimens.p4XL),
+
+                  //const SizedBox(height: AppDimens.p4XL),
                 ],
               ),
             ),
+
+
+          ),
+          bottomNavigationBar: BlocBuilder<VacationLoanCubit, VacationLoanState>(
+            builder: (context, state) {
+              final isLoading = state.maybeWhen(
+                loading: () => true,
+                orElse: () => false,
+              );
+
+              return Container(
+                color: AppColors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                child: SafeArea(
+                  top: false,
+                  child:          PrimaryButton(
+                    isLoading:isLoading ,
+                    onPressed: () {
+                      debugPrint(_textController.text);
+                      if (permissionVal == 7 || permissionVal == 8) {
+                        context.read<VacationLoanCubit>().sendPostRequestsData(
+                            SendRequestData(
+                              requestType: permissionVal,
+                              amount: _loanController.text,
+                              note: _textController.text,
+                            )
+                        );
+                      }
+                      if (permissionVal == 6) {
+                        context.read<VacationLoanCubit>().sendPostRequestsData(
+                            SendRequestData(
+                              requestType: permissionVal,
+                              subRequestType: vacationVal,
+                              dateFrom: DateFormat(
+                                'yyyy-MM-dd',
+                                'en',
+                              ).format(_focusedDayFrom),
+                              dateTo: DateFormat(
+                                'yyyy-MM-dd',
+                                'en',
+                              ).format(_focusedDayTo),
+                              note: _textController.text,
+                            )
+                        );
+                      }
+                      if (permissionVal == 9) {
+                        context.read<VacationLoanCubit>().sendPostRequestsData(
+                            SendRequestData(
+                              requestType: permissionVal,
+                              subRequestType: attendanceVal,
+                              date: DateFormat(
+                                'yyyy-MM-dd',
+                                'en',
+                              ).format(DateTime.now()),
+                              time: formatTimeOfDay(TimeOfDay.now()),
+                              note: _textController.text,
+                              latitude: '30.21',
+                              longitude: '22.01',
+                            )
+                        );
+                      }
+                    },
+                    text: context.l10n.send,
+                    color: AppColors.lightPrimary,
+                  ),
+                ),
+              );
+            },
           ),
         );
       },
@@ -414,10 +409,7 @@ class _VacationLoanScreenContentState
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.date_range_outlined,
-            color: AppColors.permissionIcon,
-          ),
+         SvgPicture.asset(Assets.svg.icTimer.path),
           const Spacer(),
           Text(
             formattedMonthYear,
@@ -448,10 +440,7 @@ class _VacationLoanScreenContentState
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.date_range_outlined,
-            color: AppColors.permissionIcon,
-          ),
+          SvgPicture.asset(Assets.svg.icTimer.path),
           const Spacer(),
           Text(
             formattedMonthYear,

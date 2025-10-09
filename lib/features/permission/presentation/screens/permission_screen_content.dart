@@ -42,170 +42,126 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.lightPrimary,
-      appBar: AppBar(
-        backgroundColor: AppColors.lightPrimary,
-        title: Text(
-          context.l10n.createRequest,
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: AppDimens.f2XL,
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: BlocConsumer<PermissionCubit, PermissionState>(
-  listener: (context, state) {
-    state.maybeWhen(
-      setPermissionRequest: (permissionResponse){
-        context.successToast(message:'${permissionResponse.message}'
-        );
-        //   navigation
-        // context.router.navigateNamed(RoutePaths.home);
-        context.router.pushPath(RoutePaths.home);
-      },
-      errorResponse: (message){
-        context.errorToast(message:message,
-        );
-      },
-      orElse: () {},
-    );
-  },
-  builder: (context, state) {
-    final isLoading = state.maybeWhen(
-      loading: () => true,
-      orElse: () => false,
-    );
-    return Container(
-      width: context.screenWidth,
-      height: context.screenHeight,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.x2s,
-        vertical: AppDimens.fXS,
-      ),
-      margin: const EdgeInsets.only(top: AppDimens.p4XL),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(AppDimens.sm),
-          topRight: Radius.circular(AppDimens.sm),
-        ),
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            DropdownWidget(
-              label: context.l10n.requestType,
-              items: permission,
-              itemToString: (String x) {
-                return x;
-              },
-              onChanged: (val) {
-                debugPrint(val);
-                debugPrint(permissionMap[val].toString());
-                permissionVal=permissionMap[val];
-                setState(() {
-                });
-              },
-              hint: context.l10n.chooseRequestType,
-            ),
-            const SizedBox(height: AppDimens.x2s),
-            if (permissionVal == 3) Column(
-              children: [
-                Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(context.l10n.date),
-                        const SizedBox(height: AppDimens.x5_5s),
-                        InkWell(
-                          onTap: () {
-                            setState(() {
-                              _showCalendarFrom = !_showCalendarFrom;
-                            });
-                            if (kDebugMode) {
-                              print(_showCalendarFrom);
-                            }
-                          },
-                          child: _buildCalendarFrom(),
-                        ),
-                        const SizedBox(height: AppDimens.x2s),
-                      ],
-                    ),
-                    const Spacer(),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(context.l10n.date),
-                        const SizedBox(height: AppDimens.x5_5s),
-                        InkWell(
-                          onTap: () {
-                            setState(() {
-                              _showCalendarTo = !_showCalendarTo;
-                            });
-                            if (kDebugMode) {
-                              print(_showCalendarTo);
-                            }
-                          },
-                          child: _buildCalendarTo(),
-                        ),
-                        const SizedBox(height: AppDimens.x2s),
-                      ],
-                    ),
-                  ],
-                )
-              ],
-            )
-            else Column(
+    //  appBar:SecondaryAppbar (title: context.l10n.createRequest),
+      body:MainScrollBody(header: SecondaryAppbar (title: context.l10n.createRequest)
+        , mainView:  BlocConsumer<PermissionCubit, PermissionState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            setPermissionRequest: (permissionResponse){
+              context.successToast(message:'${permissionResponse.message}'
+              );
+              //   navigation
+              // context.router.navigateNamed(RoutePaths.home);
+              context.router.pushPath(RoutePaths.home);
+            },
+            errorResponse: (message){
+              context.errorToast(message:message,
+              );
+            },
+            orElse: () {},
+          );
+        },
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            loading: () => true,
+            orElse: () => false,
+          );
+          return SingleChildScrollView(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 28,vertical: 20),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.date),
-                const SizedBox(height: AppDimens.x5_5s),
-                InkWell(
-                  onTap: () {
-                    setState(() {
-                      _showCalendar = !_showCalendar;
-                    });
-                    if (kDebugMode) {
-                      print(_showCalendar);
-                    }
+                DropdownWidget(
+                  label:'${ context.l10n.requestType } ⓘ' ,
+                  items: permission,
+                  itemToString: (String x) {
+                    return x;
                   },
-                  child: _buildCalendarHeader(),
+                  onChanged: (val) {
+                    debugPrint(val);
+                    debugPrint(permissionMap[val].toString());
+                    permissionVal=permissionMap[val];
+                    setState(() {
+                    });
+                  },
+                  hint: context.l10n.chooseRequestType,
                 ),
                 const SizedBox(height: AppDimens.x2s),
-              ],
-            ),
-            if (_showCalendar) _buildFullWidthCalendar(),
-            if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
-            if (_showCalendarTo) _buildFullWidthCalendarTo(),
-            if (permissionVal == 5)const SizedBox()
-            else if (permissionVal == 1)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(context.l10n.fromTime),
-                  const SizedBox(height: AppDimens.x5_5s),
-                  InkWell(
-                    onTap: () async {
-                      formattedTimerOne = await _buildTimePicker(
-                        formattedTimerOne,
-                      );
-                      setState(() {});
-                      if (kDebugMode) {
-                        print(formattedTimerOne);
-                      }
-                    },
-                    child: _buildTimerFirstHeader(
-                        width: context.screenWidth*0.9),
-                  ),
-                ],
-              ) else Row(
-                children: [
+                if (permissionVal == 3) Column(
+                  children: [
+                    Row(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('${context.l10n.date} ⓘ'),
+                            const SizedBox(height: AppDimens.x5_5s),
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  _showCalendarFrom = !_showCalendarFrom;
+                                });
+                                if (kDebugMode) {
+                                  print(_showCalendarFrom);
+                                }
+                              },
+                              child: _buildCalendarFrom(),
+                            ),
+                            const SizedBox(height: AppDimens.x2s),
+                          ],
+                        ),
+                        const Spacer(),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(context.l10n.date),
+                            const SizedBox(height: AppDimens.x5_5s),
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  _showCalendarTo = !_showCalendarTo;
+                                });
+                                if (kDebugMode) {
+                                  print(_showCalendarTo);
+                                }
+                              },
+                              child: _buildCalendarTo(),
+                            ),
+                            const SizedBox(height: AppDimens.x2s),
+                          ],
+                        ),
+                      ],
+                    )
+                  ],
+                )
+                else Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${context.l10n.date} ⓘ'),
+                    const SizedBox(height: AppDimens.x5_5s),
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          _showCalendar = !_showCalendar;
+                        });
+                        if (kDebugMode) {
+                          print(_showCalendar);
+                        }
+                      },
+                      child: _buildCalendarHeader(),
+                    ),
+                    const SizedBox(height: AppDimens.x2s),
+                  ],
+                ),
+                if (_showCalendar) _buildFullWidthCalendar(),
+                if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
+                if (_showCalendarTo) _buildFullWidthCalendarTo(),
+                if (permissionVal == 5)const SizedBox()
+                else if (permissionVal == 1)
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(context.l10n.fromTime),
+                      Text('${context.l10n.fromTime} ⓘ' ),
                       const SizedBox(height: AppDimens.x5_5s),
                       InkWell(
                         onTap: () async {
@@ -217,82 +173,113 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                             print(formattedTimerOne);
                           }
                         },
-                        child: _buildTimerFirstHeader(),
+                        child: _buildTimerFirstHeader(
+                            width: context.screenWidth*0.9),
                       ),
                     ],
-                  ),
-                  const Spacer(),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  ) else Row(
                     children: [
-                      Text(context.l10n.toTime),
-                      const SizedBox(height: AppDimens.x5_5s),
-                      InkWell(
-                        onTap: () async {
-                          formattedTimerTwo = await _buildTimePicker(
-                            formattedTimerTwo,
-                          );
-                          setState(() {});
-                          if (kDebugMode) {
-                            print(formattedTimerTwo);
-                          }
-                        },
-                        child: _buildTimerSecondHeader(),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('${context.l10n.fromTime} ⓘ'),
+                          const SizedBox(height: AppDimens.x5_5s),
+                          InkWell(
+                            onTap: () async {
+                              formattedTimerOne = await _buildTimePicker(
+                                formattedTimerOne,
+                              );
+                              setState(() {});
+                              if (kDebugMode) {
+                                print(formattedTimerOne);
+                              }
+                            },
+                            child: _buildTimerFirstHeader(),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('${context.l10n.toTime} ⓘ'),
+                          const SizedBox(height: AppDimens.x5_5s),
+                          InkWell(
+                            onTap: () async {
+                              formattedTimerTwo = await _buildTimePicker(
+                                formattedTimerTwo,
+                              );
+                              setState(() {});
+                              if (kDebugMode) {
+                                print(formattedTimerTwo);
+                              }
+                            },
+                            child: _buildTimerSecondHeader(),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-            const SizedBox(height: AppDimens.p4XL),
-            Text(context.l10n.desc),
-            const SizedBox(height: AppDimens.x5_5s),
-            TextFormField(
-              maxLines: 6,
-              controller: _textController,
-              decoration: InputDecoration(
-                hint: Text(context.l10n.descHint,
-                  style: const TextStyle(color: AppColors.hintGray),
+                const SizedBox(height: AppDimens.p4XL),
+                Text('${context.l10n.desc} ⓘ'),
+                const SizedBox(height: AppDimens.x5_5s),
+                TextFormField(
+                  maxLines: 5,
+                  controller: _textController,
+                  decoration: InputDecoration(
+                    hint: Text(context.l10n.descHint,
+                      style: const TextStyle(color: AppColors.hintGray),
+                    ),
+                    filled: true,
+                    fillColor: AppColors.lightPrimary.withValues(
+                        alpha:AppDimens.a2),
+                  ),
                 ),
-                filled: true,
-                fillColor: AppColors.lightPrimary.withValues(
-                    alpha:AppDimens.a2),
+              //  const SizedBox(height: AppDimens.c4XL),
+
+              ],
+            ),
+          );
+        },
+      ),
+
+      ),
+      bottomNavigationBar: BlocBuilder<PermissionCubit, PermissionState>(
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            loading: () => true,
+            orElse: () => false,
+          );
+
+          return Container(
+            color: AppColors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+            child: SafeArea(
+              top: false,
+              child: PrimaryButton(
+                isLoading: isLoading,
+                onPressed: () {
+                  debugPrint(_textController.text);
+                  context.read<PermissionCubit>().sendPermissionRequestsData(
+                    SendPermissionData(
+                      requestType: permissionVal,
+                      dateFrom: DateFormat('yyyy-MM-dd', 'en').format(_focusedDayFrom),
+                      dateTo: DateFormat('yyyy-MM-dd', 'en').format(_focusedDayTo),
+                      timeFrom: formatTimeOfDay(formattedTimerOne),
+                      timeTo: formatTimeOfDay(formattedTimerTwo),
+                      note: _textController.text,
+                    ),
+                  );
+                },
+                text: context.l10n.send,
+                color: AppColors.lightPrimary,
               ),
             ),
-            const SizedBox(height: AppDimens.c4XL),
-
-              PrimaryButton(
-                  isLoading: isLoading,
-                  onPressed: () {
-                    debugPrint(_textController.text);
-                    context.read<PermissionCubit>().sendPermissionRequestsData(
-                        SendPermissionData(
-                          requestType: permissionVal,
-                          dateFrom: DateFormat(
-                            'yyyy-MM-dd',
-                            'en',
-                          ).format(_focusedDayFrom),
-                          dateTo: DateFormat(
-                            'yyyy-MM-dd',
-                            'en',
-                          ).format(_focusedDayTo),
-                          timeFrom: formatTimeOfDay(formattedTimerOne),
-                          timeTo: formatTimeOfDay(formattedTimerTwo),
-                          note: _textController.text,
-                        )
-                    );
-                  },
-                  text: context.l10n.send,
-                  color: AppColors.lightPrimary,
-                ),
-
-
-            const SizedBox(height: AppDimens.p4XL),
-          ],
-        ),
+          );
+        },
       ),
-    );
-  },
-),
+
+
     );
   }
 
@@ -318,10 +305,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.date_range_outlined,
-            color: AppColors.permissionIcon,
-          ),
+        SvgPicture.asset(Assets.svg.icTimer.path),
           const Spacer(),
           Text(
             formattedTimerOne?.format(context) ?? context.l10n.selectTime,
@@ -348,10 +332,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.date_range_outlined,
-            color: AppColors.permissionIcon,
-          ),
+          SvgPicture.asset(Assets.svg.icTimer.path),
           const Spacer(),
           Text(
             formattedTimerTwo?.format(context) ?? context.l10n.selectTime,
@@ -381,10 +362,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.date_range_outlined,
-            color: AppColors.permissionIcon,
-          ),
+      SvgPicture.asset(Assets.svg.icTimer.path ),
           const Spacer(),
           Text(
             formattedMonthYear,
