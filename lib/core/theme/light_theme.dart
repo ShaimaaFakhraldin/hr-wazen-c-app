@@ -9,6 +9,7 @@ ThemeData lightTheme() {
 
   return ThemeData(
     // Primary color scheme
+    fontFamily: 'BahijTheSansArabic',
     primaryColor: ThemeColors.primary,
     primaryColorLight: ThemeColors.primaryLight,
     primaryColorDark: ThemeColors.primaryDark,

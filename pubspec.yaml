@@ -127,7 +127,11 @@ flutter:
     - .env.mock
     - .env.dev
     - .env.production
-
+  fonts:
+    - family: BahijTheSansArabic
+      fonts:
+        - asset: assets/fonts/Bahij_TheSansArabic-Plain.ttf
+          weight: 700
 
 flavorizr:
   app:

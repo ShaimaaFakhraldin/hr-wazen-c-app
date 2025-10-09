@@ -10,6 +10,7 @@ ThemeData darkTheme() {
   );
 
   return ThemeData(
+    fontFamily: 'BahijTheSansArabic',
     brightness: Brightness.dark,
     primaryColor: ThemeColors.darkPrimary,
     primaryColorLight: ThemeColors.primary,

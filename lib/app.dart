@@ -47,6 +47,7 @@ class App extends StatelessWidget {
             return BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, state) {
                 return MaterialApp.router(
+
                   locale: context.read<LanguageCubit>().appLanguage,
                   builder: (context, child) {
                     return DevicePreview.appBuilder(
