@@ -24,8 +24,6 @@ class AttendanceDetailsScreen extends StatelessWidget {
         create: (_) => getIt<AttendenceReportDetailsCubit>(),
       child: ListView.builder(
         shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
         itemCount: data.length,
         itemBuilder: (context, index) {
           final monthData = data[index];
@@ -68,7 +66,6 @@ class AttendanceDetailsScreen extends StatelessWidget {
                         label: l10n.delay,
                         img: Assets.svg.icLate.path,
                         value: '${monthData.delayHours} Hours',
-                        // img: Assets.images.progressIcon.path,
                         totalSteps: 100,
                         currentStep: monthData.delayHours!,
                       ),
@@ -79,7 +76,6 @@ class AttendanceDetailsScreen extends StatelessWidget {
                         label: l10n.absenceTitle,
                         img: Assets.svg.icAbsent.path,
                         value: '${monthData.absenceDays} Days',
-                        // img: Assets.images.criticalDuotone.path,
                         totalSteps: monthData.days!,
                         currentStep: monthData.absenceDays!,
                       ),
@@ -90,7 +86,6 @@ class AttendanceDetailsScreen extends StatelessWidget {
                         label: l10n.attendance,
                         value: '${monthData.attendAndDeparture} Days',
                         img: Assets.svg.icCheck.path,
-                        //img: Assets.images.check.path,
                         totalSteps: monthData.days!,
                         currentStep: monthData.attendAndDeparture!,
                         progressGradient: const LinearGradient(

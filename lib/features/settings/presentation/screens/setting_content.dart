@@ -9,14 +9,14 @@ class _SettingContent extends StatefulWidget {
 
 class _SettingContentState extends State<_SettingContent> {
   bool isDarkModeEnabled = false;
-  bool isNotificationsEnabled = true;
   final controllerThem = ValueNotifier<bool>(false);
   final controllerNotification = ValueNotifier<bool>(false);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
       body: MainScrollBody(
+        onRefresh: () async {},
         header: const CustomAppBar(),
         mainView: PageContainer(
           verticalPadding: 0,
@@ -64,6 +64,9 @@ class _SettingContentState extends State<_SettingContent> {
                   subtitle: context.l10n.darkTitle,
                   value: isDarkModeEnabled,
                   onChanged: (value) {
+                    context.read<ThemeCubit>().saveThemeMode(
+                      value ? ThemeMode.dark : ThemeMode.light,
+                    );
                     setState(() {
                       isDarkModeEnabled = value;
                     });
@@ -75,11 +78,15 @@ class _SettingContentState extends State<_SettingContent> {
                   iconPath: Assets.svg.icBell.path,
                   title: context.l10n.notification,
                   subtitle: context.l10n.notificationTitle,
-                  value: isNotificationsEnabled,
+                  value: context.read<SettingCubit>().isNotificationsEnabled,
                   controller: controllerNotification,
                   onChanged: (value) {
+                    context.read<SettingCubit>().saveIsNotificationsEnabled(
+                      value,
+                    );
                     setState(() {
-                      isNotificationsEnabled = value;
+                      context.read<SettingCubit>().isNotificationsEnabled =
+                          value;
                     });
                   },
                 ),
@@ -121,7 +128,8 @@ class _SettingContentState extends State<_SettingContent> {
   void _showLanguageSelection(BuildContext context) {
     context.openBottomSheet(
       child: const ModalSheetWrapper(
-        title: 'App Language',
+        title: '',
+        hasCloseButton: false,
         child: LanguageWidget(isFromSetting: true),
       ),
     );

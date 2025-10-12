@@ -13,8 +13,8 @@ class ActivitiesModel with _$ActivitiesModel {
     @JsonKey(name: 'subject_id') int? subjectId,
     String? action,
     dynamic property,
-    @JsonKey(name: 'old_value') dynamic oldValue,
-    @JsonKey(name: 'new_value') dynamic newValue,
+    @JsonKey(name: 'old_value') @Default('') String oldValue,
+    @JsonKey(name: 'new_value') @Default('') String newValue,
     @JsonKey(name: 'created_at') String? createdAt,
   }) = _ActivitiesModel;
 

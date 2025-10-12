@@ -29,27 +29,6 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
       builder: (context, state) {
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          // loading:()=>LoadingListView(
-          //     child: Column(
-          //       crossAxisAlignment: CrossAxisAlignment.start,
-          //       children: [
-          //         AcceptedDeclinedRequestsWidget(
-          //           title: 'abdelrhman elkasaby',
-          //           date: '22-02-2022',
-          //           no: '123456',
-          //           image: Assets.images.acceptCircle.path,),
-          //         AcceptedDeclinedRequestsWidget(
-          //           title: 'abdelrhman elkasaby',
-          //           date: '22-02-2022',
-          //           no: '123456',
-          //           image: Assets.images.declinedCircle.path,),
-          //         AcceptedDeclinedRequestsWidget(
-          //           title: 'abdelrhman elkasaby',
-          //           date: '22-02-2022',
-          //           no: '123456',
-          //           image: Assets.images.clock.path,)
-          //       ],
-          //     ),),
           loading: ()=> Skeletonizer(
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -80,12 +59,13 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount:2,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            const AcceptedDeclinedRequestsWidget(
+                            AcceptedDeclinedRequestsWidget(
+                                isLoading: true,
                               title: 'xxxxxxxxxxxxx',
                               // this value from backend
                               date: 'aaaaaaaaaaaaa',
                               no: 'aaaaa',
-                              image: 'Assets.images.acceptCircle.path,'),
+                                image: Assets.images.acceptCircle.path),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -110,12 +90,13 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount: 2,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            const AcceptedDeclinedRequestsWidget(
+                            AcceptedDeclinedRequestsWidget(
                               title: 'aaaaaaaaa',
                               date: 'aaaaaaaa',
+                              isLoading: true,
                               no: 'aaaaaaaa',
                               // this value from backend
-                              image: 'Assets.images.declinedCircle.path,'),
+                              image: Assets.images.declinedCircle.path,),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -140,12 +121,13 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemCount: 3,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) =>
-                            const AcceptedDeclinedRequestsWidget(
+                            AcceptedDeclinedRequestsWidget(
                               title: '2222222',
                               date: '222222222',
                               no: '22222222222',
+                                isLoading: true,
                               // this value from backend
-                              image: 'Assets.images.clock.path,'),
+                                image: Assets.images.clock.path),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -188,6 +170,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) =>
                           AcceptedDeclinedRequestsWidget(
+                            isLoading: false,
                             title: '${allRequestsData.data?.acceptedRequests?.
                             data?[index]?.name}',
                             // this value from backend
@@ -224,6 +207,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) =>
                           AcceptedDeclinedRequestsWidget(
+                            isLoading: false,
                             title: '${allRequestsData.data?.rejectedRequests?.
                             data?[index]?.name}',
                             date: '${allRequestsData.data?.rejectedRequests?.
@@ -260,6 +244,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) =>
                           AcceptedDeclinedRequestsWidget(
+                            isLoading: false,
                             title: '${allRequestsData.data?.pendingRequests?.
                             data?[index]?.name}',
                             date: '${allRequestsData.data?.pendingRequests?.

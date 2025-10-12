@@ -10,6 +10,13 @@ extension StringNullableExtension on String? {
     return sha256.convert(utf8.encode(this ?? '')).toString();
   }
 
+  /// Returns `true` if the string contains any Arabic letters.
+  bool get isArabic {
+    if (this == null || this!.isEmpty) return false;
+    final arabicRegex = RegExp(r'[\u0600-\u06FF]');
+    return arabicRegex.hasMatch(this!);
+  }
+
   bool isNumeric() {
     if (this == null || this!.isEmpty) {
       return false;

@@ -9,7 +9,9 @@ class SetMarkAllAsSeenUseCase {
 
   final NotificationRepository _repository;
 
-  Future<Either<AppExceptions, ApiResponse<dynamic>>> execute(List<int> ids) {
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> execute(
+    Map<String, List<int>> ids,
+  ) {
     return _repository.setMarkAllAsSeen(ids);
   }
 }

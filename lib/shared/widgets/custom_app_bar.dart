@@ -94,7 +94,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             Row(
               children: [
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.infoToast(message: 'Coming soon');
+                  },
                   child: Container(
                     height: AppDimens.p4XL,
                     width: AppDimens.p4XL,
@@ -154,7 +156,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         child: badges.Badge(
                           badgeContent: Text(
-                            '${notifications?.length}',
+                            '${notifications?.length ?? 0}',
                             style: const TextStyle(
                               fontSize: 8,
                               color: AppColors.white,

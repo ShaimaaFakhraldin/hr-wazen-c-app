@@ -19,7 +19,7 @@ class TimelineRepositoryImpl implements TimelineRepository {
       final response = await _timelineSource.getTimeLine();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

@@ -7,41 +7,18 @@ class _NotificationScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MainScrollBody(
-      header: SecondaryAppbar(
-        title: context.l10n.task,
-        withMore: true,
-        moreWidget: InkWell(
-          onTap: () {},
-          child: Container(
-            height: 24,
-            margin: const EdgeInsetsGeometry.directional(end: 28),
-            child: Assets.svg.doneRingRound.svg(),
-          ),
+    return PageContainer(
+      verticalPadding: 0,
+      child: ListView.separated(
+        separatorBuilder: (context, index) => const SizedBox(
+          height: 10,
         ),
-      ),
-      onRefresh: () async {
-        await context.read<NotificationCubit>().loadNotificationList();
-      },
-      mainView: PageContainer(
-        verticalPadding: 0,
-        child: ListView.separated(
-          separatorBuilder: (context, index) => const SizedBox(
-            height: 10,
-          ),
-          itemCount: notificationList.length,
-          shrinkWrap: true,
-          itemBuilder: (context, index) => EventsWidget(
-            eventsData: EventsData(
-              title: 'Online Meeting',
-              desc:
-                  'Online Meeting With Mobile Developers Team to discuss'
-                  ' the new project MyWazen',
-              image: '',
-              date: '15 july 2025',
-              time: '10:30',
-            ),
-          ),
+        itemCount: notificationList.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemBuilder: (context, index) => NotificationItem(
+          index: index,
+          notificationModel: notificationList[index],
         ),
       ),
     );

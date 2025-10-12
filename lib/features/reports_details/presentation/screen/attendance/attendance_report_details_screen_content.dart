@@ -19,19 +19,26 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
       backgroundColor: context.surface,
       body: MainScrollBody(
         onRefresh: () async {},
-        header: DateSelectorWidget(
-          isSingleMonth: true,
-          selectedDate: selectedDate,
-          onDateSelected: (date, focusedDay) {
-            eventBus.fire(RefreshDetailsReportEvent(date));
-          },
-          mainColor: context.primary,
-          lange: context.l10n.localeName,
-          eventDateKey: 'date',
-          events: AttendenceDetailsData.getEventsMap(cubit.allReports),
-          eventsColorList: AttendenceDetailsData.getStatusColorList(),
+        header: Padding(
+          padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top + 10,
+          ),
+          child: DateSelectorWidget(
+            isSingleMonth: true,
+            selectedDate: selectedDate,
+            onDateSelected: (date, focusedDay) {
+              eventBus.fire(RefreshDetailsReportEvent(date));
+            },
+            mainColor: context.primary,
+            lange: context.l10n.localeName,
+            eventDateKey: 'date',
+            events: AttendenceDetailsData.getEventsMap(cubit.allReports),
+            eventsColorList: AttendenceDetailsData.getStatusColorList(),
+          ),
         ),
-        mainView: ReportDetailsListScreen(reportModel: reportDetails,),
+        mainView: ReportDetailsListScreen(
+          reportModel: reportDetails,
+        ),
       ),
     );
   }

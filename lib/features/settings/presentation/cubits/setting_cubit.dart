@@ -20,7 +20,7 @@ class SettingCubit extends Cubit<SettingState> {
   final PackageInfo packageInfo;
   final DeviceInfoService deviceInfoService;
   final SignOutUseCase signOutUseCase;
-
+  bool isNotificationsEnabled = false;
   final UnRegisterPushNotificationsUseCase unRegisterPushNotificationsUseCase;
 
   Future<void> logout() async {
@@ -32,6 +32,23 @@ class SettingCubit extends Cubit<SettingState> {
       await localStorage.logout();
       emit(const SettingState.navigateToSplash());
     });
+  }
+
+  Future<void> loadIsNotificationsEnabled() async {
+    final isEnabled = await localStorage.get(
+      StorageKeys.isNotificationsEnabled,
+    );
+    isNotificationsEnabled = isEnabled == 'true';
+    emit(SettingState.saveIsNotificationsEnabled(isNotificationsEnabled));
+  }
+
+  Future<void> saveIsNotificationsEnabled(bool isEnabled) async {
+    isNotificationsEnabled = isEnabled;
+    await localStorage.save(
+      StorageKeys.isNotificationsEnabled,
+      '$isEnabled',
+    );
+    emit(SettingState.saveIsNotificationsEnabled(isNotificationsEnabled));
   }
 
   Future<String> _getDeviceToken() async {

@@ -20,6 +20,7 @@ class _FaqDataScreenContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.primary,
       body: MainScrollBody(
+        onRefresh: () async {},
         header: SecondaryAppbar(title: context.l10n.faq),
         mainView: mainView(context,faqDetails,loading),
       ),

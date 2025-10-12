@@ -15,11 +15,15 @@ class TasksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TasksCubit>(
-      create: (_) => getIt<TasksCubit>()
-            ..onDateSelected(DateTime.now(), withLoading: true),
-      child: const Scaffold(
-        appBar: CustomAppBar(),
-        body: _TasksView(),
+      create: (_) =>
+      getIt<TasksCubit>()
+        ..onDateSelected(DateTime.now(), withLoading: true),
+      child: Scaffold(
+        body: MainScrollBody(
+          onRefresh: () async {},
+          header: const CustomAppBar(),
+          mainView: const _TasksView(),
+        ),
       ),
     );
   }
@@ -39,13 +43,7 @@ class _TasksView extends StatelessWidget {
           taskStatusUpdated: (_) {
             DialogLoading.hideLoading();
             context.successToast(
-              message: 'update_success',
-            );
-          },
-          error: (AppExceptions error) {
-            DialogLoading.hideLoading();
-            context.errorToast(
-              message: error.message ?? '',
+              message: context.l10n.updatedSuccess,
             );
           },
           taskStatusUpdateError: (AppExceptions error) {
@@ -54,34 +52,59 @@ class _TasksView extends StatelessWidget {
               message: error.message ?? '',
             );
           },
+          error: (AppExceptions error) {
+            context.errorToast(
+              message: error.message ?? '',
+            );
+          },
+
           orElse: () {},
         );
       },
 
-      buildWhen: (previous, current) => current.maybeWhen(
-        tasksEmpty: () => true,
-        tasksLoading: () => true,
-        tasksLoaded: (list) => true,
-        tasksDayLoaded: (list) => true,
-        orElse: () => false,
-      ),
+      buildWhen: (previous, current) =>
+          current.maybeWhen(
+            tasksEmpty: () => true,
+            error: (_) => true,
+            taskStatusUpdated: (_) => true,
+            tasksLoading: () => true,
+            tasksLoaded: (list) => true,
+            tasksDayLoaded: (list) => true,
+            orElse: () => false,
+          ),
       builder: (context, state) {
         final model = TaskModel.mock();
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          tasksLoading: () => LoadingListView(
-            child: TaskItem(
-              loading: true,
-              task: model,
-            ),
-          ),
+          tasksLoading: () =>
+              LoadingListView(
+                child: TaskItem(
+                  loading: true,
+                  task: model,
+                  onChangedStage: (StagesTaskModel stage) {},
+                ),
+              ),
           tasksEmpty: () {
-            return const _TasksContent(tasks: []);
+            return const _TasksContent();
           },
-          tasksLoaded: (list) => _TasksContent(tasks: list),
-          tasksDayLoaded: (list) => _TasksContent(tasks: list),
+          error: (error) =>
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ErrorView(
+                    onRetry: () async {
+                      await context.read<TasksCubit>().onDateSelected(
+                          DateTime.now(), withLoading: true);
+                    },
+                    error: error,
+                  ),
+                ],
+              )
+          ,
+          tasksLoaded: (list) => const _TasksContent(),
+          tasksDayLoaded: (list) => const _TasksContent(),
           orElse: () {
-            return const SizedBox.shrink();
+            return const _TasksContent();
           },
         );
       },

@@ -91,7 +91,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         .whereType<int>() // filters out nulls and keeps only non-null ints
         .toList();
 
-    final response = await setMarkAllAsSeenUseCase.execute(ids);
+    final response = await setMarkAllAsSeenUseCase.execute({'ids': ids});
 
     response.fold(
       (failure) => emit(NotificationState.markAllAsSeenError(failure)),

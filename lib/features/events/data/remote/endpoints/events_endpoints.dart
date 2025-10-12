@@ -1,6 +1,6 @@
 class EventsEndpoints {
   EventsEndpoints._();
 
-  static const String newsGetNews = 'news/get-news';
-  static const String newsSeeNews = 'news/see-news';
+  static const String getNews = 'news/get-news';
+  static const String setSeeNews = 'news/see-news';
 }

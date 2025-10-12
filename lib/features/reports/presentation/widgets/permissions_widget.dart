@@ -15,74 +15,71 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 
 class PermissionsWidget extends StatelessWidget {
   const PermissionsWidget({required this.data, super.key});
+
   final List<ReportsDataDataEntity> data;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocProvider(
-        create: (_) => getIt<PermissionReportDetailsCubit>(),
-  child: Scaffold(
-      backgroundColor: Colors.white,
-      body:SizedBox(
-        height: context.screenHeight * .53,
-        child: ListView.builder(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
-          itemCount: data.length,
-          itemBuilder: (context, index) {
-            final monthData = data[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.x5s,
-                vertical: AppDimens.x5s,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DateDetailsRowWidget(
-                    monthData: monthData.yearMonth,
-                    onTap: () {
-                      if (monthData.yearMonth != null) {
-                        context.router.pushPath(
-                          '${RoutePaths.reportPermissionDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
-                        );
-                      } else {
-                        debugPrint('️ monthData.yearMonth is null, cannot navigate');
-                      }
-                    },
+      create: (_) => getIt<PermissionReportDetailsCubit>(),
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: data.length,
+        itemBuilder: (context, index) {
+          final monthData = data[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.x5s,
+              vertical: AppDimens.x5s,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DateDetailsRowWidget(
+                  monthData: monthData.yearMonth,
+                  onTap: () {
+                    if (monthData.yearMonth != null) {
+                      context.router.pushPath(
+                        '${RoutePaths.reportPermissionDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
+                      );
+                    } else {
+                      debugPrint(
+                        '️ monthData.yearMonth is null, cannot navigate',
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: AppDimens.fM),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimens.fM,
+                    vertical: AppDimens.fXS,
                   ),
-                  const SizedBox(height: AppDimens.fM),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.fM,
-                      vertical: AppDimens.fXS,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.containerColor,
-                      borderRadius: BorderRadius.circular(AppDimens.fXL),
-                    ),
-                    child: Column(
-                      children: [
-                        ProgressbarWidget(
-                          loading: false,
-                          label: l10n.permissions,
-                          value: '${monthData.decisionsHours}/${monthData.decisionsMaxHours}',
-                          img: Assets.svg.icFlage.path,
-                          totalSteps: monthData.decisionsMaxHours ?? 0,
-                          currentStep: monthData.decisionsHours?.toInt() ?? 0,
-                        ),
-                        const SizedBox(height: AppDimens.fXL),
-                      ],
-                    ),
+                  decoration: BoxDecoration(
+                    color: AppColors.containerColor,
+                    borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
-                ],
-              ),
-            );
-          },
-        ),
+                  child: Column(
+                    children: [
+                      ProgressbarWidget(
+                        loading: false,
+                        label: l10n.permissions,
+                        value:
+                            '${monthData.decisionsHours}/${monthData.decisionsMaxHours}',
+                        img: Assets.svg.icFlage.path,
+                        totalSteps: monthData.decisionsMaxHours ?? 0,
+                        currentStep: monthData.decisionsHours?.toInt() ?? 0,
+                      ),
+                      const SizedBox(height: AppDimens.fXL),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
-    ),
-);
+    );
   }
 }

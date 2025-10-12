@@ -8,12 +8,14 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
     required this.title,
     required this.image,
     required this.date,
+    required this.isLoading,
     required this.no,
     super.key});
   final String title;
   final String image;
   final String date;
   final String no;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +86,15 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
             const Spacer(),
             SvgPicture.asset(
               image,
+              height: 26,
+              width: 26,
+              colorFilter:
+              isLoading
+                  ? ColorFilter.mode(
+                context.shimmerColor,
+                BlendMode.srcIn,
+              )
+                  : null,
             ),
           ],
         ),

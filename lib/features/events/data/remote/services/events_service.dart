@@ -14,11 +14,10 @@ abstract class EventsService {
   @factoryMethod
   factory EventsService(Dio dio) = _EventsService;
 
-  @GET(EventsEndpoints.newsGetNews)
-  Future<ApiResponse<EventsModel>> getNewsList();
+  @GET(EventsEndpoints.getNews)
+  Future<ApiResponse<List<EventsModel>>> getNewsList();
 
-  @POST(EventsEndpoints.newsSeeNews)
-  Future<ApiResponse<dynamic>> setSeeNews(
-    @Body() String id,
+  @POST(EventsEndpoints.setSeeNews)
+  Future<ApiResponse<dynamic>> setSeeNews(@Body() Map<String, String> id,
   );
 }

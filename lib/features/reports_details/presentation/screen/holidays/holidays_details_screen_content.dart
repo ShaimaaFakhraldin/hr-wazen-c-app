@@ -10,24 +10,30 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
         .watch<HolidayReportDetailsCubit>()
         .selectedDate;
     // Extract date and list from state
-    final List<HolidayDetailsData> reportDetails = state.maybeWhen(
+    final reportDetails = state.maybeWhen(
       loadReportDetailsList: (details, _) => details,
-      orElse: () => [],
+      orElse: () => <HolidayDetailsData>[],
     );
     return Scaffold(
       backgroundColor: context.surface,
       body: MainScrollBody(
-        header: DateSelectorWidget(
-          isSingleMonth: true,
-          selectedDate: selectedDate,
-          mainColor: context.primary,
-          lange: context.l10n.localeName,
-          events: HolidayDetailsData.getEventsMap(cubit.allReports),
-          eventsColorList: HolidayDetailsData.getStatusColorList(),
-          eventDateKey: 'vacation_start_date',
-          onDateSelected: (date, focusedDay) {
-            eventBus.fire(RefreshDetailsReportEvent(date));
-          },
+        onRefresh: () async {},
+        header: Padding(
+          padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top + 10,
+          ),
+          child: DateSelectorWidget(
+            isSingleMonth: true,
+            selectedDate: selectedDate,
+            mainColor: context.primary,
+            lange: context.l10n.localeName,
+            events: HolidayDetailsData.getEventsMap(cubit.allReports),
+            eventsColorList: HolidayDetailsData.getStatusColorList(),
+            eventDateKey: 'vacation_start_date',
+            onDateSelected: (date, focusedDay) {
+              eventBus.fire(RefreshDetailsReportEvent(date));
+            },
+          ),
         ),
         mainView: HolidaysDetailsList(reportModel: reportDetails,),
       ),

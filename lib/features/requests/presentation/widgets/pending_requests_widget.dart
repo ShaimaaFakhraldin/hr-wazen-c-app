@@ -86,12 +86,14 @@ class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
       builder: (context, state) {
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          loading:()=>const LoadingListView(child:
+          loading: () =>
+              LoadingListView(child:
           AcceptedDeclinedRequestsWidget(
             title: 'abdelrhman elkasaby',
             date: '02-02-2022',
             no: '123456',
-            image: 'Assets.images.clock.path,')),
+              isLoading: true,
+              image: Assets.images.clock.path)),
           getPendingRequests: (PendingRequestsModel
           pendingRequest)=>items!.length > 0 ?ListView.builder(
               controller: _controller,
@@ -99,6 +101,7 @@ class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
               itemCount: items?.length,
               itemBuilder: (context, index) =>
                   AcceptedDeclinedRequestsWidget(
+                      isLoading: false,
                     title: '${items?[index]?.name}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',

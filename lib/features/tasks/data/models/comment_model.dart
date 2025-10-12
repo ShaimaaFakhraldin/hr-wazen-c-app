@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/utilities/helper.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/created_by_model.dart';
 import 'package:hr_wazen/shared/avatar/avatar_model.dart';
 
@@ -15,8 +16,8 @@ abstract class CommentModel with _$CommentModel {
     @JsonKey(name: 'task') Task? task,
     @JsonKey(name: 'task_id') @Default(0) int taskId,
     @JsonKey(name: 'comment') @Default('') String comment,
-    @JsonKey(name: 'comment_id') dynamic commentId,
-    @JsonKey(name: 'replies') @Default([]) List<dynamic> replies,
+    @JsonKey(name: 'comment_id') int? commentId,
+    @JsonKey(name: 'replies') @Default([]) List<CommentReplayModel> replies,
     @JsonKey(name: 'mentions') @Default([]) List<dynamic> mentions,
     @JsonKey(name: 'created_at') @Default('') String createdAt,
   }) = _CommentModel;
@@ -106,6 +107,7 @@ abstract class Auther with _$Auther {
     @JsonKey(name: 'username') @Default('') String username,
     @JsonKey(name: 'email') @Default('') String email,
     @JsonKey(name: 'avatarUrl') @Default('') String avatarUrl,
+    @JsonKey(name: 'job_title') @Default('') String jobTitle,
   }) = _Auther;
 
   factory Auther.fromJson(Map<String, Object?> json) => _$AutherFromJson(json);

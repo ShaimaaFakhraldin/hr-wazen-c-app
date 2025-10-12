@@ -128,8 +128,8 @@ class HomeBottomNav extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: isSelected ? 22 : 20,
-            width: isSelected ? 22 : 20,
+            height: isSelected ? 28 : 23,
+            width: isSelected ? 28 : 23,
             child: SvgPicture.asset(
               isSelected ? assetPathActive : assetPathInActive,
             ),

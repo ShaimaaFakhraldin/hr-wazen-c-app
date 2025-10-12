@@ -5,32 +5,40 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Cubit = context.read<PermissionReportDetailsCubit>();
+    final cubit = context.read<PermissionReportDetailsCubit>();
     final state = context.watch<PermissionReportDetailsCubit>().state;
     final selectedDate = context
         .watch<PermissionReportDetailsCubit>()
         .selectedDate;
     // Extract date and list from state
-    final List<PermissionDetailsData> reportDetails = state.maybeWhen(
+    final reportDetails = state.maybeWhen(
       loadReportDetailsList: (details, _) => details,
-      orElse: () => [],
+      orElse: () => <PermissionDetailsData>[],
     );
     return Scaffold(
       backgroundColor: context.surface,
       body: MainScrollBody(
-        isScrollable: false,
-        header: DateSelectorWidget(
-          isSingleMonth: true,
-          selectedDate: selectedDate,
-          onDateSelected: (date, focusedDay) {
-            eventBus.fire(RefreshDetailsReportEvent(date));
-          },   mainColor: context.primary,
+        onRefresh: () async {},
+        header: Padding(
+          padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top + 10,
+          ),
+          child: DateSelectorWidget(
+            isSingleMonth: true,
+            selectedDate: selectedDate,
+            onDateSelected: (date, focusedDay) {
+              eventBus.fire(RefreshDetailsReportEvent(date));
+            },
+            mainColor: context.primary,
             lange: context.l10n.localeName,
-            events: PermissionDetailsData.getEventsMap(Cubit.allReports),
+            events: PermissionDetailsData.getEventsMap(cubit.allReports),
             eventDateKey: 'transaction_date',
             eventsColorList: PermissionDetailsData.getStatusColorList(),
+          ),
         ),
-        mainView: PermissionDetailsList(reportModel: reportDetails,),
+        mainView: PermissionDetailsList(
+          reportModel: reportDetails,
+        ),
       ),
     );
   }

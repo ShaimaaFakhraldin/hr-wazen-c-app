@@ -4,6 +4,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
+import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 
@@ -19,7 +20,6 @@ class RequestDetailsScreen extends StatefulWidget {
 class _RequestDetailsScreenState extends State<RequestDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  final TextEditingController _commentController = TextEditingController();
   final TextEditingController _discController = TextEditingController();
   final TextEditingController _titleController = TextEditingController();
 
@@ -27,6 +27,12 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   void initState() {
     super.initState();
     context.read<TasksCubit>().onSelectedTask(widget.task);
+    context.read<TasksCubit>().loadCommentsList('${widget.task.id}');
+    context.read<TasksCubit>().loadActivitiesList('${widget.task.id}');
+    context.read<TasksCubit>().loadAttachmentsList(
+      '${widget.task.id}',
+      'tm_task-png',
+    );
     _tabController = TabController(length: 3, vsync: this);
     _discController.text = widget.task.description;
     _titleController.text = widget.task.name;
@@ -35,7 +41,6 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   @override
   void dispose() {
     _tabController.dispose();
-    _commentController.dispose();
     _discController.dispose();
     _titleController.dispose();
     super.dispose();
@@ -44,7 +49,35 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   @override
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
-    return BlocBuilder<TasksCubit, TasksState>(
+    return BlocConsumer<TasksCubit, TasksState>(
+      listener: (previous, current) {
+        current.maybeWhen(
+          commentUpdating: () {
+            DialogLoading.showLoading(context: context);
+          },
+          commentUpdated: (_) {},
+
+          taskStatusUpdateError: (AppExceptions error) {
+            DialogLoading.hideLoading();
+            context.errorToast(
+              message: error.message ?? '',
+            );
+          },
+          commentsError: (AppExceptions error) {
+            DialogLoading.hideLoading();
+            context.errorToast(
+              message: error.message ?? '',
+            );
+          },
+          error: (AppExceptions error) {
+            context.errorToast(
+              message: error.message ?? '',
+            );
+          },
+
+          orElse: () {},
+        );
+      },
       buildWhen: (previous, current) => current.maybeWhen(
         selectedTaskChanged: (_) => true,
         orElse: () => false,
@@ -57,6 +90,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
               : null,
           floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
           body: MainScrollBody(
+            onRefresh: () async {},
             header: SecondaryAppbar(title: context.l10n.task, withMore: true),
             mainView: _buildMainContent(tasksCubit, context),
           ),
@@ -79,7 +113,9 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                   name: _titleController.text,
                   taskId: tasksCubit.selectedTask.id,
                   description: tasksCubit.selectedTask.description,
-                  priority: tasksCubit.selectedTask.priority,
+                  priority: TaskPriorityEnum.getTaskPriority(
+                    tasksCubit.selectedTask.priority,
+                  ).valueEn,
                   startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                       ? tasksCubit.selectedTask.startDate.toFormattedDate(
                           AppConstants.serverDateFormatPattern,
@@ -105,7 +141,9 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
           const SizedBox(height: 20),
           TaskStatusSectionWidget(
             stagesTaskModel: tasksCubit.selectedTask.stage,
-            priority: tasksCubit.selectedTask.priority,
+            priority: TaskPriorityEnum.getTaskPriority(
+              tasksCubit.selectedTask.priority,
+            ).valueEn,
             items: tasksCubit.selectedTask.project?.stages ?? [],
             onStatusChanged: (StagesTaskModel? p1) {
               tasksCubit.updateTaskData(
@@ -119,7 +157,7 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             onPriorityChanged: (TaskPriorityEnum? p1) {
               tasksCubit.updateTaskData(
                 TaskFormRequestModel.updateUserInfo(
-                  priority: p1!.value,
+                  priority: p1!.valueEn,
                   taskId: tasksCubit.selectedTask.id,
                   name: tasksCubit.selectedTask.name,
                   description: tasksCubit.selectedTask.description,
@@ -148,7 +186,9 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                   taskId: tasksCubit.selectedTask.id,
                   name: tasksCubit.selectedTask.name,
                   description: tasksCubit.selectedTask.description,
-                  priority: tasksCubit.selectedTask.priority,
+                  priority: TaskPriorityEnum.getTaskPriority(
+                    tasksCubit.selectedTask.priority,
+                  ).valueEn,
                   startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                       ? tasksCubit.selectedTask.startDate.toFormattedDate(
                           AppConstants.serverDateFormatPattern,
@@ -159,14 +199,18 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             },
             onStartDateSelected: (DateTime value) {
               tasksCubit.updateTaskData(
+                startDate: value,
                 TaskFormRequestModel.updateUserInfo(
                   startDate: value.toString().toFormattedDate(
                     AppConstants.serverDateFormatPattern,
                   ),
+
                   taskId: tasksCubit.selectedTask.id,
                   name: tasksCubit.selectedTask.name,
                   description: tasksCubit.selectedTask.description,
-                  priority: tasksCubit.selectedTask.priority,
+                  priority: TaskPriorityEnum.getTaskPriority(
+                    tasksCubit.selectedTask.priority,
+                  ).valueEn,
 
                   endDate: tasksCubit.selectedTask.endDate.isNotEmpty
                       ? tasksCubit.selectedTask.endDate.toFormattedDate(
@@ -191,36 +235,20 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             builder: (context, state) {
               return TabSectionWidget(
                 tabController: _tabController,
+                tabsNames: [
+                  context.l10n.comments,
+                  context.l10n.updates,
+                  context.l10n.attachments,
+                ],
                 borderRadius: 12,
-                commentsSection: BlocProvider<TasksCubit>.value(
+                firstTabSection: BlocProvider<TasksCubit>.value(
                   value: tasksCubit,
                   child: CommentsSectionWidget(
                     taskId: tasksCubit.selectedTask.id.toString(),
                   ),
                 ),
-                updatesSection: BlocBuilder<TasksCubit, TasksState>(
-                  buildWhen: (previous, current) => current.maybeWhen(
-                    updatesEmpty: () => true,
-                    updatesLoaded: (list) => true,
-                    orElse: () => false,
-                  ),
-                  builder: (context, state) {
-                    return const UpdatesSectionWidget(updates: []);
-                  },
-                ),
-                attachmentsSection: BlocBuilder<TasksCubit, TasksState>(
-                  buildWhen: (previous, current) => current.maybeWhen(
-                    attachmentsEmpty: () => true,
-                    attachmentsLoaded: (list) => true,
-                    orElse: () => false,
-                  ),
-                  builder: (context, state) {
-                    return AttachmentsSectionWidget(
-                      onDownload: (file) {},
-                      attachments: const [],
-                    );
-                  },
-                ),
+                secondTabSection: const UpdatesSectionWidget(),
+                thirdTabSection: const AttachmentsSectionWidget(),
                 onTabbedChanged: (_) {
                   setState(() {});
                 },
@@ -247,28 +275,25 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
   }
 
   void _showAddCommentDialog(TasksCubit tasksCubit) {
+    final commentController = TextEditingController();
+
     showDialog<void>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: AppColors.cardBackground,
-          title: const Text(
-            'إضافة تعليق',
-            style: TextStyle(
+          title: Text(
+            context.l10n.addComment,
+            style: const TextStyle(
               fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: AppColors.primaryText,
             ),
           ),
           content: TextField(
-            controller: _commentController,
+            controller: commentController,
             maxLines: 4,
             decoration: InputDecoration(
-              hintText: 'إلغاء',
-              hintStyle: const TextStyle(
-                fontFamily: 'Bahij TheSansArabic',
-                color: AppColors.secondaryText,
-              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: const BorderSide(color: AppColors.dividerColor),
@@ -287,11 +312,10 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                _commentController.clear();
               },
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
+              child: Text(
+                context.l10n.cancel,
+                style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
@@ -299,17 +323,16 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
             ),
             ElevatedButton(
               onPressed: () {
-                if (_commentController.text.trim().isNotEmpty) {
-                  // _addNewComment(tasksCubit, _commentController.text.trim());
-                  // tasksCubit.updateTaskData(
-                  //   TaskFormRequestModel.updateUserInfo(
-                  //     name: value,
-                  //     taskId: widget.taskModel.id,
-                  //   ),
-                  // );
+                if (commentController.text.trim().isNotEmpty) {
+                  tasksCubit.onAddNewComment(
+                    TaskFormRequestModel(
+                      comment: commentController.text.trim(),
+                      taskId: tasksCubit.selectedTask.id,
+                      mentionedUsersId: [],
+                    ),
+                  );
                 }
                 Navigator.of(context).pop();
-                _commentController.clear();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.primary,
@@ -380,7 +403,9 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
                       description: _discController.text.trim(),
                       taskId: tasksCubit.selectedTask.id,
                       name: tasksCubit.selectedTask.name,
-                      priority: tasksCubit.selectedTask.priority,
+                      priority: TaskPriorityEnum.getTaskPriority(
+                        tasksCubit.selectedTask.priority,
+                      ).valueEn,
                       startDate: tasksCubit.selectedTask.startDate.isNotEmpty
                           ? tasksCubit.selectedTask.startDate.toFormattedDate(
                               AppConstants.serverDateFormatPattern,
@@ -410,30 +435,5 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen>
         );
       },
     );
-  }
-
-  void _addNewComment(TasksCubit tasksCubit, String content) {
-    // final newComment = CommentModel(
-    //   id: DateTime.now().millisecondsSinceEpoch.toString(),
-    //   userId: _currentUserId,
-    //   userName: _currentUserName,
-    //   userTitle: _currentUserTitle,
-    //   avatarUrl: _currentUserAvatarUrl,
-    //   content: content,
-    //   timestamp: DateTime.now(),
-    //   replies: [],
-    // );
-    // tasksCubit.addNewComment(newComment);
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'تم إضافة التعليق بنجاح',
-            style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-          ),
-          backgroundColor: AppColors.accentColor,
-        ),
-      );
-    }
   }
 }

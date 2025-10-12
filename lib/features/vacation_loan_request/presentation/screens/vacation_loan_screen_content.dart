@@ -310,7 +310,7 @@ class _VacationLoanScreenContentState
                   //const SizedBox(height: AppDimens.p4XL),
                 ],
               ),
-            ),
+              ), onRefresh: () async {},
 
 
           ),

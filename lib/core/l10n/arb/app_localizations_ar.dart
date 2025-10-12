@@ -111,6 +111,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delete => 'حذف';
 
   @override
+  String get addComment => 'إضافة تعليق';
+
+  @override
+  String get comments => 'التعليقات';
+
+  @override
+  String get updates => 'التحديثات';
+
+  @override
+  String get attachments => 'المرفقات';
+
+  @override
+  String get taskDuration => 'مدة المهمة';
+
+  @override
+  String get startsAt => 'تبدأ في';
+
+  @override
+  String get endsAt => 'تنتهي في';
+
+  @override
+  String get none => 'لا يوجد';
+
+  @override
+  String get taskTitle => 'عنوان المهمة';
+
+  @override
+  String get taskStatus => 'حالة المهمة';
+
+  @override
+  String get noUpdates => 'لا توجد تحديثات';
+
+  @override
+  String get noAttachments => 'لا توجد مرفقات';
+
+  @override
   String get noCommentsYet => 'لا توجد تعليقات بعد';
 
   @override
@@ -250,7 +286,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startWork => 'بدء العمل';
 
   @override
+  String get noUpcomingEvents => 'لا توجد فعاليات قادمة';
+
+  @override
+  String get todayTasks => 'مهام اليوم';
+
+  @override
+  String get viewAll => 'عرض الجميع';
+
+  @override
+  String get latestRequests => 'أحدث الطلبات';
+
+  @override
+  String get updatedSuccess => 'تم التحديث بنجاح';
+
+  @override
+  String get noTasksRecently => 'لا توجد مهام أضيفت مؤخراً';
+
+  @override
   String get permission => 'طلب اذن';
+
+  @override
+  String get upcomingEvents => 'الفعاليات القادمة';
 
   @override
   String get upComingEvents => 'الاحداث القادمة';
@@ -343,13 +400,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseAttendanceType => 'اختر نوع البصمة';
 
   @override
-  String get approvalRequests => 'الطلبات الموافقة';
+  String get approvalRequests => 'الموافقة';
 
   @override
-  String get acceptedRequests => 'الطلبات المقبولة';
+  String get acceptedRequests => 'المقبولة';
 
   @override
-  String get declinedRequests => 'الطلبات المرفوضة';
+  String get declinedRequests => 'المرفوضة';
 
   @override
   String get detailsFound => 'لا يوجد تقربر';

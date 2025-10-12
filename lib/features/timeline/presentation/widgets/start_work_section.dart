@@ -26,16 +26,24 @@ class StartWorkSection extends StatelessWidget {
               title: context.l10n.startWork,
               image: Assets.images.signInCircle.path,
               onTap: () {
-                context.openBottomSheet(
-                  child: BlocProvider.value(
-                    value: context.read<AttendanceCubit>(),
-
-                    child: ModalSheetWrapper(
-                      height: context.screenHeight * 0.71,
-                      title: ' ',
-                      child: const AttendanceScreen(),
-                    ),
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  // allows custom height
+                  backgroundColor: Colors.white,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(16)),
                   ),
+                  builder: (context) {
+                    return FractionallySizedBox(
+                        heightFactor: 0.75, // 80% of screen height
+                        child: BlocProvider.value(
+                          value: context.read<AttendanceCubit>(),
+
+                          child: const AttendanceScreen(),)
+                    );
+                  },
                 );
               },
             ),

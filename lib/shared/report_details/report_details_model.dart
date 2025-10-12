@@ -1,18 +1,15 @@
-import 'package:flutter/material.dart';
-
 /// Model representing a user with avatar information
 class ReportDetailsModel {
+  const ReportDetailsModel({
+    required this.date,
+    required this.label,
+    required this.type,
+    this.value,
+  });
   final DateTime date;
   final String label;
   final String? value;
   final int type;
-
-  const ReportDetailsModel({
-    required this.date,
-    required this.label,
-    this.value,
-    required this.type,
-  });
 
   /// Create a copy of this user with updated fields
   ReportDetailsModel copyWith({

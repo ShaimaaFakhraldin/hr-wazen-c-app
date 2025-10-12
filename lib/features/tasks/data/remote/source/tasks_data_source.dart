@@ -1,6 +1,7 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 
 abstract class TasksDataSource {
@@ -31,14 +32,18 @@ abstract class TasksDataSource {
   );
 
   Future<ApiResponse<CommentModel>> addComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
+  );
+
+  Future<ApiResponse<CommentReplayModel>> replyComment(
+    TaskFormRequestModel addCommentForm,
   );
 
   Future<ApiResponse<CommentModel>> updateComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   );
 
   Future<ApiResponse<dynamic>> deleteComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   );
 }

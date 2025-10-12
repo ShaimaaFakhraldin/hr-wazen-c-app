@@ -1,8 +1,5 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/events/data/models/events_model.dart';
-import 'package:hr_wazen/features/events/data/remote/source/events_source.dart';
-import 'package:hr_wazen/features/events/data/repository/events_repository.dart';
 import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
 import 'package:hr_wazen/features/notification/data/remote/source/notification_source.dart';
 import 'package:hr_wazen/features/notification/data/repository/notification_repository.dart';
@@ -22,20 +19,20 @@ class NotificationRepositoryImpl implements NotificationRepository {
       final response = await _notificationSource.setMarkAsSeen(id);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
 
   @override
   Future<Either<AppExceptions, ApiResponse<dynamic>>> setMarkAllAsSeen(
-    List<int> ids,
+    Map<String, List<int>> ids,
   ) async {
     try {
       final response = await _notificationSource.setMarkAllAsSeen(ids);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -47,7 +44,7 @@ class NotificationRepositoryImpl implements NotificationRepository {
       final response = await _notificationSource.getHrNotifications();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

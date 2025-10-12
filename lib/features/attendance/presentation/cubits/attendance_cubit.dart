@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:bloc/bloc.dart';
@@ -7,9 +8,11 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/clock_data.dart';
 import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/get_attend_summary_use_case.dart';
+import 'package:hr_wazen/features/attendance/domain/use_cases/get_clock_data_use_case.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/get_current_attendence_use_case.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/set_attendence_use_case.dart';
 import 'package:hr_wazen/features/attendance/domain/use_cases/set_break_use_case.dart';
@@ -27,14 +30,24 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     this._getCurrentAttendenceUseCase,
     this._getAttendSummaryUseCase,
     this.localStorage,
+    this.getClockDataUseCase,
   ) : super(const AttendanceState.initial());
 
+  // ─────────────────────────────────────────────────────────────
+  // 🔧 Dependencies
+  // ─────────────────────────────────────────────────────────────
   final SetAttendenceUseCase _setAttendenceUseCase;
   final GetCurrentAttendenceUseCase _getCurrentAttendenceUseCase;
   final SetBreakUseCase _setBreakUseCase;
+  final GetClockDataUseCase getClockDataUseCase;
   final GetAttendSummaryUseCase _getAttendSummaryUseCase;
   final LocalStorage localStorage;
   final LocalAuthentication auth = LocalAuthentication();
+
+  // ─────────────────────────────────────────────────────────────
+  // 📍 Fields
+  // ─────────────────────────────────────────────────────────────
+  StreamSubscription<ClockData>? _clockSubscription;
   double? latitude;
   double? longitude;
   CurrentAttendanceModel? attendenceModelData;
@@ -43,6 +56,35 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   );
   late UserModel userModel;
 
+  // ─────────────────────────────────────────────────────────────
+  // 🕒 Real-time Clock Stream
+  // ─────────────────────────────────────────────────────────────
+  Future<void> startClockStream(String currentLanguage) async {
+    // Cancel any previous clock stream
+    await _clockSubscription?.cancel();
+
+    // Start listening to new clock stream
+    _clockSubscription = getClockDataUseCase
+        .streamClockData(currentLanguage)
+        .listen(
+          (clockData) {
+            emit(AttendanceState.clockUpdated(clockData));
+          },
+          onError: (error) {
+            emit(
+              AttendanceState.error(AppExceptions(message: error.toString())),
+            );
+          },
+        );
+  }
+
+  void stopClockStream() {
+    _clockSubscription?.cancel();
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // 📍 Location
+  // ─────────────────────────────────────────────────────────────
   Future<void> getCurrentLocation() async {
     emit(const AttendanceState.loading());
     try {
@@ -57,7 +99,6 @@ class AttendanceCubit extends Cubit<AttendanceState> {
               AppExceptions(message: 'Location permission denied'),
             ),
           );
-
           return;
         }
       }
@@ -73,7 +114,6 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           position: LatLng(position.latitude, position.longitude),
         ),
       );
-      //  await getCurrentAttendence();
       latitude = position.latitude;
       longitude = position.longitude;
     } catch (e) {
@@ -81,6 +121,9 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     }
   }
 
+  // ─────────────────────────────────────────────────────────────
+  // 👇 Set Attendance (with Biometrics)
+  // ─────────────────────────────────────────────────────────────
   Future<void> setAttendenceLogic() async {
     try {
       final isSupported = await auth.isDeviceSupported();
@@ -90,9 +133,9 @@ class AttendanceCubit extends Cubit<AttendanceState> {
             AppExceptions(message: 'Device not supported for biometrics'),
           ),
         );
-
         return;
       }
+
       final canCheckBiometrics = await auth.canCheckBiometrics;
       if (!canCheckBiometrics) {
         emit(
@@ -102,11 +145,10 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         );
         return;
       }
+
       final authenticated = await auth.authenticate(
         localizedReason: 'Authenticate to confirm starting your workday',
-        options: const AuthenticationOptions(
-          stickyAuth: true,
-        ),
+        options: const AuthenticationOptions(stickyAuth: true),
       );
 
       if (!authenticated) {
@@ -117,14 +159,12 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         );
         return;
       }
-      // build form
-      final now = DateTime.now();
-      final formattedDate = DateFormat('yyyy-MM-dd').format(now);
-      final formattedTime = DateFormat('hh:mm:ss').format(now);
 
+      // Build form
+      final now = DateTime.now();
       final form = SetAttendenceForm(
-        date: formattedDate,
-        time: formattedTime,
+        date: DateFormat('yyyy-MM-dd').format(now),
+        time: DateFormat('hh:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -132,14 +172,13 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       );
 
       emit(const AttendanceState.loadingBiometric());
+
       final result = await _setAttendenceUseCase.execute(
         setAttendenceFormData: form,
       );
 
       result.fold(
-        (failure) => emit(
-          AttendanceState.error(failure),
-        ),
+        (failure) => emit(AttendanceState.error(failure)),
         (response) => emit(
           AttendanceState.success(
             response.message ?? 'تم تسجيل الحضور بنجاح 🎉',
@@ -155,15 +194,15 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     }
   }
 
+  // ─────────────────────────────────────────────────────────────
+  // ☕ Break
+  // ─────────────────────────────────────────────────────────────
   Future<void> setBreaks() async {
     try {
       final now = DateTime.now();
-      final formattedDate = DateFormat('yyyy-MM-dd').format(now);
-      final formattedTime = DateFormat('hh:mm:ss').format(now);
-
       final form = SetAttendenceForm(
-        date: formattedDate,
-        time: formattedTime,
+        date: DateFormat('yyyy-MM-dd').format(now),
+        time: DateFormat('hh:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -176,56 +215,55 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       );
 
       result.fold(
-        (failure) => emit(
-          AttendanceState.error(failure),
-        ),
+        (failure) => emit(AttendanceState.error(failure)),
         (response) => emit(
           AttendanceState.success(
             response.message ?? 'تم تسجيل الاستراحه بنجاح 🎉',
           ),
         ),
       );
-    } on PlatformException catch (e) {
-      emit(
-        AttendanceState.error(AppExceptions(message: 'Error - ${e.message}')),
-      );
     } catch (e) {
       emit(AttendanceState.error(AppExceptions(message: e.toString())));
     }
   }
 
-  Future<void> getCurrentAttendence() async {
-    try {
-      emit(const AttendanceState.loadingAttendence());
-      final now = DateTime.now();
-      final formattedDate = DateFormat('yyyy-MM-dd').format(now);
+  // ─────────────────────────────────────────────────────────────
+  // 📅 Current Attendance
+  // ─────────────────────────────────────────────────────────────
+  Future<void> getCurrentAttendance() async {
+    final token = await localStorage.get(StorageKeys.token);
+    if (token != null) {
+      try {
+        emit(const AttendanceState.loadingAttendence());
+        final now = DateTime.now();
+        final formattedDate = DateFormat('yyyy-MM-dd').format(now);
 
-      final result = await _getCurrentAttendenceUseCase.execute(
-        date: formattedDate,
-      );
+        final result = await _getCurrentAttendenceUseCase.execute(
+          date: formattedDate,
+        );
 
-      result.fold(
-        (failure) => emit(
-          AttendanceState.error(failure),
-        ),
-        (response) {
-          attendenceModelData = response.data;
-        },
-      );
-    } catch (e) {
-      emit(AttendanceState.error(AppExceptions(message: e.toString())));
+        result.fold(
+          (failure) => emit(AttendanceState.error(failure)),
+          (response) {
+            attendenceModelData = response.data;
+            emit(AttendanceState.successAttendence(attendenceModelData));
+          },
+        );
+      } catch (e) {
+        emit(AttendanceState.error(AppExceptions(message: e.toString())));
+      }
     }
   }
 
+  // ─────────────────────────────────────────────────────────────
+  // 🧾 Attendance Summary
+  // ─────────────────────────────────────────────────────────────
   Future<void> getAttendSummary(bool inStart, {DateTime? datetime}) async {
     final token = await localStorage.get(StorageKeys.token);
-
     if (token != null) {
-      await _loadAttendSummary(inStart);
+      await _loadAttendSummary(inStart, datetime: datetime);
     } else {
-      attendanceSummaryModel = const AttendSummaryModel(
-        status: 'Not loaded',
-      );
+      attendanceSummaryModel = const AttendSummaryModel(status: 'Not loaded');
       emit(AttendanceState.attendSummaryLoaded(attendanceSummaryModel));
     }
   }
@@ -234,32 +272,23 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     try {
       final now = DateTime.now();
       final formattedDate = DateFormat('yyyy-MM-dd').format(datetime ?? now);
-      if (!inStart) {
-        emit(const AttendanceState.attendSummaryLoading());
-      }
-      final result = await _getAttendSummaryUseCase.execute(
-        formattedDate,
-      );
+      if (!inStart) emit(const AttendanceState.attendSummaryLoading());
+
+      final result = await _getAttendSummaryUseCase.execute(formattedDate);
 
       result.fold(
         (failure) {
-          attendanceSummaryModel = const AttendSummaryModel(
-            status: 'error',
-          );
+          attendanceSummaryModel = const AttendSummaryModel(status: 'error');
           emit(
             AttendanceState.attendSummaryError(failure, attendanceSummaryModel),
           );
         },
         (response) {
           if (response.data != null) {
-            attendanceSummaryModel = response.data!.copyWith(
-              status: 'Loaded',
-            );
+            attendanceSummaryModel = response.data!.copyWith(status: 'Loaded');
             emit(AttendanceState.attendSummaryLoaded(attendanceSummaryModel));
           } else {
-            attendanceSummaryModel = const AttendSummaryModel(
-              status: 'error',
-            );
+            attendanceSummaryModel = const AttendSummaryModel(status: 'error');
             emit(
               AttendanceState.attendSummaryError(
                 AppExceptions(message: 'No data'),
@@ -270,9 +299,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         },
       );
     } catch (e) {
-      attendanceSummaryModel = const AttendSummaryModel(
-        status: 'error',
-      );
+      attendanceSummaryModel = const AttendSummaryModel(status: 'error');
       emit(
         AttendanceState.attendSummaryError(
           AppExceptions(message: e.toString()),
@@ -282,36 +309,26 @@ class AttendanceCubit extends Cubit<AttendanceState> {
     }
   }
 
+  // ─────────────────────────────────────────────────────────────
+  // 👤 Current User
+  // ─────────────────────────────────────────────────────────────
   Future<void> loadCurrentUserModel() async {
     final jsonString = await localStorage.get(StorageKeys.currentUser);
     if (jsonString != null) {
       final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
       userModel = UserModel.fromJson(jsonMap);
-      emit(AttendanceState.loadUserModel(userModel));
     } else {
       userModel = UserModel.fromJson({});
-      emit(AttendanceState.loadUserModel(userModel));
     }
+    emit(AttendanceState.loadUserModel(userModel));
   }
 
-  // void addBreak({required bool isFirstPeriod}) {
-  //   state.maybeWhen(
-  //     breaksLoaded: (first, second) {
-  //       final updatedFirst = List<Map<String, String>>.from(first);
-  //       final updatedSecond = List<Map<String, String>>.from(second);
-  //
-  //       if (isFirstPeriod) {
-  //         updatedFirst.add({"start": "--:--", "end": "--:--"});
-  //       } else {
-  //         updatedSecond.add({"start": "--:--", "end": "--:--"});
-  //       }
-  //
-  //       emit(AttendanceState.breaksLoaded(
-  //         breaksFirstPeriod: updatedFirst,
-  //         breaksSecondPeriod: updatedSecond,
-  //       ));
-  //     },
-  //     orElse: () {},
-  //   );
-  // }
+  // ─────────────────────────────────────────────────────────────
+  // 🧹 Cleanup
+  // ─────────────────────────────────────────────────────────────
+  @override
+  Future<void> close() {
+    _clockSubscription?.cancel();
+    return super.close();
+  }
 }

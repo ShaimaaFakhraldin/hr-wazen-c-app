@@ -25,7 +25,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       );
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -38,7 +38,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final response = await _attendanceSource.setBreak(setAttendenceForm);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -52,7 +52,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final response = await _attendanceSource.getCurrentAttendance(date);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -64,7 +64,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final response = await _attendanceSource.getAttendSummary(date);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

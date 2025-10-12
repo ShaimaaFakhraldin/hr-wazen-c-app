@@ -101,7 +101,7 @@ class AvatarSectionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Hide widget if there are less than 4 users
-    if (avatars.length < 4) {
+    if (avatars.isEmpty) {
       return const SizedBox.shrink();
     }
 

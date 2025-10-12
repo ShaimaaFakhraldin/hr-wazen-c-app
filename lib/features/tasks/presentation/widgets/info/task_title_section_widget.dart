@@ -28,8 +28,9 @@ class TaskTitleSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: 'عنوان المهمة',
+            title: context.l10n.taskTitle,
             iconPath: Assets.svg.icHighLight.path,
+            isLoading: false,
           ),
 
           const SizedBox(

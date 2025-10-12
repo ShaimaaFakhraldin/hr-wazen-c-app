@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/tasks/presentation/widgets/list/empty_tasks_vi
 import 'package:hr_wazen/features/timeline/data/models/time_line_model.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
 import 'package:hr_wazen/features/timeline/timeline.dart';
+import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
@@ -38,6 +39,22 @@ class _TimelineView extends StatelessWidget {
     return BlocConsumer<TimelineCubit, TimeLineState>(
       listener: (previous, current) {
         current.maybeWhen(
+          taskStatusUpdating: () {
+            DialogLoading.showLoading(context: context);
+          },
+          taskStatusUpdated: () {
+            DialogLoading.hideLoading();
+            context.successToast(
+              message: context.l10n.updatedSuccess,
+            );
+          },
+
+          taskStatusUpdateError: (AppExceptions error) {
+            DialogLoading.hideLoading();
+            context.errorToast(
+              message: error.message ?? '',
+            );
+          },
           orElse: () {},
         );
       },
@@ -52,8 +69,7 @@ class _TimelineView extends StatelessWidget {
       builder: (context, state) {
         return state.maybeWhen(
           initial: () => const SizedBox(),
-          timeLineLoading: () => TimelineContent(
-            timeLineModel: TimeLineModel.mock(),
+          timeLineLoading: () => const TimelineContent(
             isLoading: true,
           ),
           timeLineLEmpty: () {
@@ -62,11 +78,8 @@ class _TimelineView extends StatelessWidget {
           timeLineLError: (error) => TimelineContent(
             isError: true,
             error: error.message ?? 'Something went wrong',
-            timeLineModel: const TimeLineModel(),
           ),
-          timeLineLLoaded: (timeline) => TimelineContent(
-            timeLineModel: timeline,
-          ),
+          timeLineLLoaded: (timeline) => const TimelineContent(),
           orElse: () {
             return const SizedBox.shrink();
           },

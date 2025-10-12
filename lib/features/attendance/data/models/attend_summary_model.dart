@@ -12,7 +12,7 @@ class AttendSummaryModel with _$AttendSummaryModel {
     @JsonKey(name: 'year_month') String? yearMonth,
     @JsonKey(name: 'status') String? status,
     @JsonKey(name: 'year_month_translated') String? yearMonthTranslated,
-    int? days,
+    @Default(0) int days,
     @JsonKey(name: 'delay_hours') @Default(0) int delayHours,
   }) = _AttendSummaryModel;
 

@@ -65,6 +65,12 @@ class ReportsCubit extends Cubit<ReportsState> {
     final type = _mapItemToType(title, l10n);
     await fetchReports(type);
   }
+
+  @override
+  void emit(ReportsState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
 }
 
 ReportType _mapItemToType(String item, AppLocalizations l10n) {

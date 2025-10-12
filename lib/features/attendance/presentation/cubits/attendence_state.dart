@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/attendance/data/models/attend_summary_model.dart';
+import 'package:hr_wazen/features/attendance/data/models/clock_data.dart';
 import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/set_attendence_form.dart';
 import 'package:hr_wazen/features/login/data/models/login_model.dart';
@@ -43,6 +44,9 @@ class AttendanceState with _$AttendanceState {
   const factory AttendanceState.attendSummaryLoading() = _AttendSummaryLoading;
 
   const factory AttendanceState.loadUserModel(UserModel model) = _LoadUserModel;
+
+  const factory AttendanceState.clockUpdated(ClockData clockData) =
+      _ClockUpdated;
 
   const factory AttendanceState.attendSummaryLoaded(AttendSummaryModel model,
   ) = _AttendSummaryLoaded;

@@ -111,6 +111,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String get addComment => 'Add Comment';
+
+  @override
+  String get comments => 'Comments';
+
+  @override
+  String get updates => 'Updates';
+
+  @override
+  String get attachments => 'Attachments';
+
+  @override
+  String get taskDuration => 'Task Duration';
+
+  @override
+  String get startsAt => 'Starts at';
+
+  @override
+  String get endsAt => 'Ends at';
+
+  @override
+  String get none => 'None';
+
+  @override
+  String get taskTitle => 'Task Title';
+
+  @override
+  String get taskStatus => 'Task Status';
+
+  @override
+  String get noUpdates => 'No updates';
+
+  @override
+  String get noAttachments => 'No attachments';
+
+  @override
   String get noCommentsYet => 'No comments yet';
 
   @override
@@ -253,7 +289,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startWork => 'Start Work';
 
   @override
+  String get noUpcomingEvents => 'No upcoming events';
+
+  @override
+  String get todayTasks => 'Today\'s tasks';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get latestRequests => 'Latest Requests';
+
+  @override
+  String get updatedSuccess => 'Updated Successfully';
+
+  @override
+  String get noTasksRecently => 'No tasks added recently';
+
+  @override
   String get permission => 'Permission';
+
+  @override
+  String get upcomingEvents => 'Upcoming events';
 
   @override
   String get upComingEvents => 'UpComing Events';
@@ -346,13 +403,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseAttendanceType => 'Choose Attendance type';
 
   @override
-  String get approvalRequests => 'Approval Requests';
+  String get approvalRequests => 'Approval';
 
   @override
-  String get acceptedRequests => 'Accepted Requests';
+  String get acceptedRequests => 'Accepted';
 
   @override
-  String get declinedRequests => 'Declined Requests';
+  String get declinedRequests => 'Declined';
 
   @override
   String get detailsFound => 'No Report Details Found';

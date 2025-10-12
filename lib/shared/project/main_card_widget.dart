@@ -3,9 +3,16 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 
 class MainCardWidget extends StatelessWidget {
-  const MainCardWidget({required this.child, this.padding, super.key});
+  const MainCardWidget({
+    required this.child,
+    this.padding,
+    this.backgroundColor,
+    super.key,
+  });
+
   final Widget child;
   final EdgeInsetsGeometry? padding;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +25,7 @@ class MainCardWidget extends StatelessWidget {
             vertical: AppDimens.fXS,
           ),
       decoration: ShapeDecoration(
-        color: context.cardColor,
+        color: backgroundColor ?? context.cardColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         shadows: const [
           BoxShadow(

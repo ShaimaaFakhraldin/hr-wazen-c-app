@@ -12,6 +12,7 @@ class ReportsSceneContent extends StatelessWidget {
 
       ),
       body: MainScrollBody(
+        onRefresh: () async {},
         header: Container(
           height: context.screenHeight < 750
               ? context.screenHeight * .3
@@ -55,8 +56,7 @@ class ReportsSceneContent extends StatelessWidget {
         ),
         mainView: PageContainer(
           verticalPadding: 0,
-          child:
-          BlocBuilder<ReportsCubit, ReportsState>(
+          child: BlocBuilder<ReportsCubit, ReportsState>(
             builder: (context, state) {
               return state.when(
                 initial: () => Center(child: Text(l10n.chooseItem)),

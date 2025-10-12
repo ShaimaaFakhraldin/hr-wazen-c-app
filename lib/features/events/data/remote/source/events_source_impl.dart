@@ -11,13 +11,12 @@ class EventsSourceImpl implements EventsSource {
   final EventsService _eventsService;
 
   @override
-  Future<ApiResponse<EventsModel>> getNewsList() {
+  Future<ApiResponse<List<EventsModel>>> getNewsList() {
     return _eventsService.getNewsList();
   }
 
   @override
-  Future<ApiResponse<dynamic>> setSeeNews(
-    String id,
+  Future<ApiResponse<dynamic>> setSeeNews(Map<String, String> id
   ) {
     return _eventsService.setSeeNews(id);
   }

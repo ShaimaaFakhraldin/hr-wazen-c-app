@@ -16,7 +16,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
       final response = await _settingsSource.signOut();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -31,7 +31,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
       );
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -44,7 +44,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
       );
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

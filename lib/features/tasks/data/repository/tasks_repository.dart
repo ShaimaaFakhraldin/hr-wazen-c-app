@@ -2,6 +2,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 
 /// Repository interface for Tasks domain
@@ -38,14 +39,18 @@ abstract class TasksRepository {
   );
 
   Future<Either<AppExceptions, ApiResponse<CommentModel>>> addComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
+  );
+
+  Future<Either<AppExceptions, ApiResponse<CommentReplayModel>>> replyComment(
+    TaskFormRequestModel addCommentForm,
   );
 
   Future<Either<AppExceptions, ApiResponse<CommentModel>>> updateComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   );
 
   Future<Either<AppExceptions, ApiResponse<dynamic>>> deleteComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   );
 }

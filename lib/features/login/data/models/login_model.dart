@@ -8,7 +8,7 @@ part 'login_model.g.dart';
 class LoginModel with _$LoginModel {
   const factory LoginModel({
     int? status,
-    String? messages,
+    String? message,
     @JsonKey(name: 'access_token') String? accessToken,
     @JsonKey(name: 'token_type') String? tokenType,
     @JsonKey(name: 'data') UserModel? data,
@@ -22,6 +22,7 @@ class LoginModel with _$LoginModel {
 class UserModel with _$UserModel {
   const factory UserModel({
     int? id,
+    @JsonKey(name: 'operator_id') int? operatorId,
     String? nameAr,
     String? nameEn,
     String? image,

@@ -1,6 +1,7 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
 
@@ -33,12 +34,19 @@ class TasksSourceImp implements TasksDataSource {
   }
 
   @override
-  Future<ApiResponse<CommentModel>> addComment(AddCommentForm addCommentForm) {
+  Future<ApiResponse<CommentModel>> addComment(
+      TaskFormRequestModel addCommentForm,) {
     return _tasksApiService.addComment(addCommentForm);
+  }
+  @override
+  Future<ApiResponse<CommentReplayModel>> replyComment(
+      TaskFormRequestModel addCommentForm,) {
+    return _tasksApiService.replyComment(addCommentForm);
   }
 
   @override
-  Future<ApiResponse<dynamic>> deleteComment(AddCommentForm addCommentForm) {
+  Future<ApiResponse<dynamic>> deleteComment(
+      TaskFormRequestModel addCommentForm) {
     return _tasksApiService.deleteComment(addCommentForm);
   }
 
@@ -62,7 +70,7 @@ class TasksSourceImp implements TasksDataSource {
 
   @override
   Future<ApiResponse<CommentModel>> updateComment(
-    AddCommentForm addCommentForm,
+      TaskFormRequestModel addCommentForm,
   ) {
     return _tasksApiService.updateComment(addCommentForm);
   }

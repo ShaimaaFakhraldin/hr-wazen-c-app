@@ -1,6 +1,6 @@
 part of 'over_time_details_screen.dart';
 class _OverTimeDetailsScreenContent extends StatelessWidget {
-  const _OverTimeDetailsScreenContent({super.key});
+  const _OverTimeDetailsScreenContent();
 
   @override
   Widget build(BuildContext context) {
@@ -10,25 +10,30 @@ class _OverTimeDetailsScreenContent extends StatelessWidget {
         .watch<OverTimeReportDetailsCubit>()
         .selectedDate;
     // Extract date and list from state
-    final OverTimeDetailsData reportDetails = state.maybeWhen(
+    final reportDetails = state.maybeWhen(
       loadReportDetailsList: (details, _) => details,
-      orElse: () => OverTimeDetailsData(),
+      orElse: OverTimeDetailsData.new,
     );
     return Scaffold(
       backgroundColor: context.surface,
       body: MainScrollBody(
-        isScrollable: false,
-        header: DateSelectorWidget(
-          isSingleMonth: true,
-          selectedDate: selectedDate,
-          mainColor: context.primary,
-          lange: context.l10n.localeName,
-          events: OverTimeDetailsData.getEventsMap(cubit.allReports),
-          eventsColorList: OverTimeDetailsData.getStatusColorList(),
-          eventDateKey: 'date',
-          onDateSelected: (date, focusedDay) {
-            eventBus.fire(RefreshDetailsReportEvent(date));
-          },
+        onRefresh: () async {},
+        header: Padding(
+          padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top + 10,
+          ),
+          child: DateSelectorWidget(
+            isSingleMonth: true,
+            selectedDate: selectedDate,
+            mainColor: context.primary,
+            lange: context.l10n.localeName,
+            events: OverTimeDetailsData.getEventsMap(cubit.allReports),
+            eventsColorList: OverTimeDetailsData.getStatusColorList(),
+            eventDateKey: 'date',
+            onDateSelected: (date, focusedDay) {
+              eventBus.fire(RefreshDetailsReportEvent(date));
+            },
+          ),
         ),
         mainView: OverTimeDetailsList(reportModel: reportDetails,),
       ),

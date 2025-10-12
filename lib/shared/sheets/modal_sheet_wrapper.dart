@@ -54,9 +54,9 @@ class ModalSheetWrapper extends StatelessWidget {
     return Container(
       height: height,
       width: context.screenWidth,
-      padding: const EdgeInsets.symmetric(
+      padding: EdgeInsets.symmetric(
         horizontal: AppDimens.x7s,
-        vertical: AppDimens.f2XL,
+        vertical: hasCloseButton ? 0 : AppDimens.f2XL,
       ),
       decoration: BoxDecoration(
         color: backgroundColor ?? context.surface,
@@ -71,6 +71,7 @@ class ModalSheetWrapper extends StatelessWidget {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

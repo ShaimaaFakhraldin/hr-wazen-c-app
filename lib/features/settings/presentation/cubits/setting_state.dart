@@ -13,6 +13,10 @@ abstract class SettingState with _$SettingState {
 
   const factory SettingState.navigateToSplash() = _NavigateToSplash;
 
+  const factory SettingState.saveIsNotificationsEnabled(
+    bool isNotificationsEnabled,
+  ) = _SaveIsNotificationsEnabled;
+
   const factory SettingState.unRegisterPushError(AppExceptions error) =
       _UnRegisterPushError;
 

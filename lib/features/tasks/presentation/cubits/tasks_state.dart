@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 
 part 'tasks_state.freezed.dart';
@@ -23,9 +24,11 @@ class TasksState with _$TasksState {
 
   const factory TasksState.commentsLoading() = _CommentsLoading;
 
+  const factory TasksState.commentUpdating() = _CommentUpdating;
+
   const factory TasksState.commentsError(AppExceptions error) = _CommentsError;
 
-  const factory TasksState.commentsLoaded(List<CommentModel> comments) =
+  const factory TasksState.commentsLoaded(List<CommentModel?> comments) =
       _CommentsLoaded;
 
   const factory TasksState.commentAdded(CommentModel comment) = _CommentAdded;
@@ -40,19 +43,11 @@ class TasksState with _$TasksState {
 
   const factory TasksState.replyEdited() = _ReplyEdited;
 
-  const factory TasksState.commentReplied(CommentModel comment) =
+  const factory TasksState.commentReplied(CommentReplayModel comment) =
       _CommentReplied;
 
   const factory TasksState.commentsEmpty() = _CommentsEmpty;
 
-  const factory TasksState.updatesLoading() = _UpdatesLoading;
-
-  const factory TasksState.updatesLoaded(List<ActivitiesModel> updates) =
-      _UpdatesLoaded;
-
-  const factory TasksState.updateError(AppExceptions error) = _UpdateError;
-
-  const factory TasksState.updatesEmpty() = _UpdatesEmpty;
 
   const factory TasksState.attachmentsError(AppExceptions error) =
       _AttachmentsError;
@@ -66,6 +61,17 @@ class TasksState with _$TasksState {
   const factory TasksState.attachmentsEmpty() = _AattachmentsEmpty;
 
   const factory TasksState.error(AppExceptions error) = _Error;
+
+  const factory TasksState.activitiesListLoading() = _activitiesListLoading;
+
+  const factory TasksState.activitiesListLoaded(
+    List<ActivitiesModel> attachments,
+  ) = _activitiesListLoaded;
+
+  const factory TasksState.activitiesListEmpty() = _ActivitiesListEmpty;
+
+  const factory TasksState.activitiesListError(AppExceptions error) =
+      _ActivitiesListError;
 
   const factory TasksState.taskStatusUpdateError(AppExceptions error) =
       _TaskStatusUpdateError;

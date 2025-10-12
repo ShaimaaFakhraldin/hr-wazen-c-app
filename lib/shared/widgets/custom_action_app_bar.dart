@@ -3,7 +3,6 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 class CustomActionAppBarWidget extends StatefulWidget {

@@ -13,24 +13,25 @@ class EventsRepositoryImpl implements EventsRepository {
 
   @override
   Future<Either<AppExceptions, ApiResponse<dynamic>>> setSeeNews(
-    String date,
+    Map<String, String> id,
   ) async {
     try {
-      final response = await _eventsSource.setSeeNews(date);
+      final response = await _eventsSource.setSeeNews(id);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
 
   @override
-  Future<Either<AppExceptions, ApiResponse<EventsModel>>> getNewsList() async {
+  Future<Either<AppExceptions, ApiResponse<List<EventsModel>>>>
+  getNewsList() async {
     try {
       final response = await _eventsSource.getNewsList();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

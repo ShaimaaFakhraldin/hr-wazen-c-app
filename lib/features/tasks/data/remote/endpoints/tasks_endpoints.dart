@@ -17,7 +17,7 @@ class TasksEndpoints {
   static const String replyComment = '${_base}replay-comment';
 
   // ───── Files ─────
-  static const String getFile = '${_base}get-file';
+  static const String getFile = '${_base}get-files';
   static const String uploadFile = '${_base}store-files';
   static const String deleteFile = '${_base}delete-files';
 

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
-import 'package:hr_wazen/features/contact_us_create_task/presentation/screens/contact_us_create_task_screen.dart';
+import 'package:hr_wazen/features/contact/presentation/screens/contact_screen.dart';
 import 'package:hr_wazen/features/dashboard/presentation/screens/dashboard_screen.dart';
 import 'package:hr_wazen/features/events/presentation/screens/events_screen.dart';
 import 'package:hr_wazen/features/language/language.dart';
@@ -21,7 +21,6 @@ import 'package:hr_wazen/features/reports_details/presentation/screen/holidays/h
 import 'package:hr_wazen/features/reports_details/presentation/screen/over_time/over_time_details_screen.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/permission/permission_details_screen.dart';
 import 'package:hr_wazen/features/requests/presentation/screens/requests_screen.dart';
-import 'package:hr_wazen/features/settings/presentation/screens/contact_us_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/faq_screen.dart';
 import 'package:hr_wazen/features/settings/presentation/screens/setting_screen.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
@@ -94,7 +93,7 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(
       path: RoutePaths.contactUs,
-      page: ContactUsCreateTaskRoute.page,
+      page: ContactRoute.page,
     ),
     AutoRoute(path: RoutePaths.home, page: DashboardRoute.page),
 

@@ -26,13 +26,17 @@ class App extends StatelessWidget {
           lazy: false,
           create: (_) => getIt<AttendanceCubit>()
             ..getAttendSummary(true)
-            ..loadCurrentUserModel(),
+            ..getCurrentAttendance()
+            ..loadCurrentUserModel()
+            ..getCurrentLocation(),
         ),
         BlocProvider<NotificationCubit>(
           lazy: false,
           create: (_) => getIt<NotificationCubit>()..loadNotificationList(),
         ),
-        BlocProvider<SettingCubit>(create: (_) => getIt<SettingCubit>()),
+        BlocProvider<SettingCubit>(
+          create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled(),
+        ),
         BlocProvider(
           create: (_) => getIt<LanguageCubit>()..loadLanguage(context: context),
         ),
@@ -57,7 +61,7 @@ class App extends StatelessWidget {
                   },
                   theme: lightTheme(),
                   darkTheme: darkTheme(),
-                  themeMode: themeMode,
+                  themeMode: ThemeMode.light,
                   debugShowCheckedModeBanner: false,
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates: const [

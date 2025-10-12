@@ -32,7 +32,7 @@ export './presentation/screens/tasks_screen.dart';
 export './presentation/widgets/attachment/attachment_item_widget.dart';
 export './presentation/widgets/attachment/attachments_section_widget.dart';
 export './presentation/widgets/builder/section_builder_card_widget.dart';
-export './presentation/widgets/builder/tab_section_widget.dart';
+export '../../shared/project/tab_section_widget.dart';
 export './presentation/widgets/builder/task_section_header_widget.dart';
 export './presentation/widgets/comments/comment_item_widget.dart';
 export './presentation/widgets/comments/comments_section_widget.dart';

@@ -1,8 +1,36 @@
+import 'dart:math';
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 
 part 'notification_model.freezed.dart';
 
 part 'notification_model.g.dart';
+
+/// Predefined color palette
+const List<Color> colorPalette = [
+  Color(0xFF5458F7), // indigo blue
+  Color(0xFF00CC99), // teal green
+  Color(0xFFEB5757), // red
+];
+
+/// Corresponding icons (SVGs) for each color index
+final List<String> icons = [
+  Assets.svg.anyN.path,
+  Assets.svg.approveN.path,
+  Assets.svg.cancelN.path,
+];
+final random = Random();
+int index = random.nextInt(colorPalette.length);
+
+class StyleNotification {
+  StyleNotification({required this.color, required this.iconPath});
+
+  final Color color;
+  final String iconPath;
+}
 
 @freezed
 class NotificationModel with _$NotificationModel {
@@ -49,4 +77,18 @@ class NotificationModel with _$NotificationModel {
     'counter': 3,
     'registered_status': 'Pending',
   });
+}
+
+/// ✅ Optional extension to quickly get a random color & icon
+extension RandomNotification on NotificationModel {
+  StyleNotification randomMock(int index) {
+    // Ensure the index is always valid for both lists
+    final safeColorIndex = index % colorPalette.length;
+    final safeIconIndex = index % icons.length;
+
+    return StyleNotification(
+      color: colorPalette[safeColorIndex],
+      iconPath: icons[safeIconIndex],
+    );
+  }
 }

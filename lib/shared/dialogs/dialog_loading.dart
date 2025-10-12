@@ -4,7 +4,7 @@ import 'package:lottie/lottie.dart';
 // import 'package:lottie/lottie.dart';
 
 class DialogLoading {
-  static final dialogKey = GlobalKey();
+  static final GlobalKey<State<StatefulWidget>> dialogKey = GlobalKey();
 
   static void showLoading({
     required BuildContext context,

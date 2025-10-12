@@ -31,8 +31,9 @@ class TaskDurationSectionWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TaskSectionHeader(
-              title: 'مدة المهمة',
+              title: context.l10n.taskDuration,
               iconPath: Assets.svg.icAlert.path,
+              isLoading: false,
             ),
             const SizedBox(
               height: 10,
@@ -42,10 +43,10 @@ class TaskDurationSectionWidget extends StatelessWidget {
               children: [
                 Expanded(
                   child: DateFieldWidget(
-                    label: 'تبدأ في',
+                    label: context.l10n.startsAt,
                     value: selectedStartDate != null
                         ? selectedStartDate.toString().toFormattedDate()
-                        : 'none',
+                        : context.l10n.none,
                     onTap: () => _pickDate(
                       initialDate: convertDateTimeToAwesomeDateTime(
                         selectedStartDate,
@@ -60,10 +61,10 @@ class TaskDurationSectionWidget extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: DateFieldWidget(
-                    label: 'تنتهي في',
+                    label: context.l10n.endsAt,
                     value: selectedEndDate != null
                         ? selectedEndDate.toString().toFormattedDate()
-                        : 'none',
+                        : context.l10n.none,
                     onTap: () => _pickDate(
                       initialDate: convertDateTimeToAwesomeDateTime(
                         selectedStartDate,

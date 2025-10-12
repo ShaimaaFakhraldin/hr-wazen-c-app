@@ -9,4 +9,5 @@ class StorageKeys {
   static const currentLanguage = ' current_language';
   static const savedActions = ' saved_actions_order';
   static const themeMode = ' theme_mode';
+  static const isNotificationsEnabled = ' isNotificationsEnabled';
 }

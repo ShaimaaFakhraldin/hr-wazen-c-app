@@ -40,7 +40,7 @@ class _FinancialDetailsScreenContent extends StatelessWidget {
        ),
         ),
       body: MainScrollBody(
-        isScrollable: false,
+        onRefresh: () async {},
         header:  Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 20),
           child: GridView.builder(

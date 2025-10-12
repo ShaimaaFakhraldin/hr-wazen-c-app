@@ -15,12 +15,10 @@ import 'package:permission_handler/permission_handler.dart';
 class AttachmentItemWidget extends StatefulWidget {
   const AttachmentItemWidget({
     required this.attachment,
-    required this.onDownload,
     super.key,
   });
 
   final AttachmentModel attachment;
-  final void Function(AttachmentModel) onDownload;
 
   @override
   State<AttachmentItemWidget> createState() => _AttachmentItemWidgetState();
@@ -62,7 +60,13 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
       final status = DownloadTaskStatus.fromInt(data[1] as int);
       final progress = data[2] as int;
 
+      // Check if the download ID matches the current attachment's file path
+      // This assumes `attachment.filePath` is used as the `id` for the download task
+      // If FlutterDownloader uses its own generated ID, this comparison might need adjustment.
+      // A more robust solution would be to store the taskId returned by FlutterDownloader.enqueue
+      // and compare against that.
       if (widget.attachment.filePath.contains(id)) {
+        // This might be problematic if id is not directly from filePath
         _downloadProgress.value = progress;
 
         if (status == DownloadTaskStatus.running) {
@@ -107,20 +111,24 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
   }
 
   @pragma('vm:entry-point')
-  static void downloadCallback(
-    String id,
-    int status,
-    int progress,
-  ) {
+  static void downloadCallback(String id,
+      int status,
+      int progress,) {
     final send = IsolateNameServer.lookupPortByName(
       'downloader_send_port',
     );
     send?.send([id, status, progress]);
   }
 
-  // Step 1: Show confirmation dialog
-  void _showDownloadConfirmationDialog(AttachmentModel attachment) async {
-    final shouldDownload = await showDialog<bool>(
+  Future<void> _handleDownloadRequest(AttachmentModel attachment) async {
+    final confirmed = await _showUnifiedDownloadDialog(attachment);
+    if (confirmed == true) {
+      await _checkAndRequestPermissions(attachment);
+    }
+  }
+
+  Future<bool?> _showUnifiedDownloadDialog(AttachmentModel attachment) async {
+    return showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
@@ -138,15 +146,18 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'هل تريد تحميل الملف "${attachment.fileName}"؟',
+                'هل تريد تحميل الملف "${attachment.fileName}"؟\n\n' +
+                    'سيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.',
                 textAlign: TextAlign.right,
                 style: const TextStyle(
+                  color: Colors.black,
                   fontFamily: 'Bahij TheSansArabic',
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 'حجم الملف: ${attachment.fileSize} ${attachment.fileSize}',
+                // Assuming fileSize is a string with unit
                 textAlign: TextAlign.right,
                 style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
@@ -169,7 +180,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00BCD4),
+                backgroundColor: context.primary,
                 foregroundColor: Colors.white,
               ),
               child: const Text(
@@ -181,65 +192,10 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
         );
       },
     );
-
-    if (shouldDownload == true) {
-      _requestPermissionAndDownload(attachment);
-    }
   }
 
-  // Step 2: Request permission with dialog
-  void _requestPermissionAndDownload(AttachmentModel attachment) async {
-    // Show permission request dialog
-    final shouldRequestPermission = await showDialog<bool>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          title: const Text(
-            'طلب الإذن',
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              fontWeight: FontWeight.w600,
-              color: Colors.black,
-            ),
-          ),
-          content: const Text(
-            'يحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف. هل تريد المتابعة؟',
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
-                ),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00BCD4),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text(
-                'موافق',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-
-    if (shouldRequestPermission != true) return;
-
-    // Request storage permission
-    final status = await Permission.storage.request();
+  Future<void> _checkAndRequestPermissions(AttachmentModel attachment) async {
+    var status = await Permission.storage.status;
 
     if (status.isGranted) {
       if (Platform.isAndroid &&
@@ -251,17 +207,32 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           return;
         }
       }
-      // Permission granted, start download
       _performFileDownload(attachment);
+    } else if (status.isDenied) {
+      status = await Permission.storage.request();
+      if (status.isGranted) {
+        if (Platform.isAndroid &&
+            await Permission.manageExternalStorage.isDenied) {
+          final manageStorageStatus = await Permission.manageExternalStorage
+              .request();
+          if (!manageStorageStatus.isGranted) {
+            _showPermissionDeniedDialog();
+            return;
+          }
+        }
+        _performFileDownload(attachment);
+      } else if (status.isPermanentlyDenied) {
+        _showPermissionPermanentlyDeniedDialog();
+      } else {
+        _showPermissionDeniedDialog();
+      }
     } else if (status.isPermanentlyDenied) {
       _showPermissionPermanentlyDeniedDialog();
-    } else {
-      _showPermissionDeniedDialog();
     }
   }
 
   void _showPermissionDeniedDialog() {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
@@ -278,6 +249,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             'يحتاج التطبيق إلى إذن الوصول للتخزين لتحميل الملفات. يرجى المحاولة مرة أخرى.',
             textAlign: TextAlign.right,
             style: TextStyle(
+              color: Colors.black,
               fontFamily: 'Bahij TheSansArabic',
             ),
           ),
@@ -348,7 +320,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
     );
   }
 
-  // Step 3: Perform download with progress
   void _performFileDownload(AttachmentModel attachment) async {
     if (!mounted) return;
 
@@ -408,27 +379,38 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
     }
   }
 
-  String _getFileTypeColor(String fileType) {
-    switch (fileType.toUpperCase()) {
-      case 'PDF':
-        return Assets.svg.icAttachmentPdf.path; // Red
-      case 'XLS':
-      case 'XLSX':
-        return Assets.svg.icAttachmentXls.path; // Red
-      case 'JPG':
-      case 'JPEG':
-      case 'PNG':
-        return Assets.svg.icAttachmentImage.path; // Red
-      case 'DOC':
-      case 'DOCX':
-        return Assets.svg.icAttachmentPdf.path; // Red
-      default:
-        return Assets.svg.icAttachmentImage.path; // Red
+  ({String iconPath, String name}) _getFileTypeIcon(String fileType) {
+    final type = fileType.toLowerCase();
+
+    // Extract last part after "/" (e.g. "pdf" from "application/pdf")
+    final name = type.split('/').last;
+
+    String iconPath;
+
+    if (type.contains('pdf')) {
+      iconPath = Assets.svg.icAttachmentPdf.path;
+    } else if (type.contains('xls') || type.contains('spreadsheet')) {
+      iconPath = Assets.svg.icAttachmentXls.path;
+    } else if (type.contains('jpg') ||
+        type.contains('jpeg') ||
+        type.contains('png') ||
+        type.contains('image')) {
+      iconPath = Assets.svg.icAttachmentImage.path;
+    } else if (type.contains('doc') ||
+        type.contains('word') ||
+        type.contains('msword')) {
+      iconPath = Assets.svg.icAttachmentPdf.path;
+    } else {
+      iconPath = Assets.svg.icAttachmentImage.path; // default
     }
+
+    return (iconPath: iconPath, name: name);
   }
 
   @override
   Widget build(BuildContext context) {
+    final file = _getFileTypeIcon(widget.attachment.mimeType);
+
     return MainCardWidget(
       child: Column(
         children: [
@@ -440,9 +422,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: SvgPicture.asset(
-                        _getFileTypeColor(widget.attachment.mimeType),
-                      ),
+                      child: SvgPicture.asset(file.iconPath),
                     ),
                     Positioned(
                       bottom: 3,
@@ -450,7 +430,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                       right: 0,
                       child: Center(
                         child: Text(
-                          widget.attachment.mimeType,
+                          file.name,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -482,7 +462,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                   return InkWell(
                     onTap: isDownloading
                         ? null
-                        : () => _showDownloadConfirmationDialog(
+                        : () => _handleDownloadRequest(
                             widget.attachment,
                           ),
                     borderRadius: BorderRadius.circular(12),
@@ -499,30 +479,38 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: isDownloading
-                              ? const SizedBox(
-                                  width: 24,
-                                  height: 24,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2,
-                                  ),
+                              ? ValueListenableBuilder<int>(
+                                  valueListenable: _downloadProgress,
+                                  builder: (context, progress, child) {
+                                    return Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        CircularProgressIndicator(
+                                          value: progress / 100,
+                                          strokeWidth: 3,
+                                          valueColor:
+                                              const AlwaysStoppedAnimation<
+                                                Color
+                                              >(Colors.white),
+                                          backgroundColor: Colors.white
+                                              .withOpacity(0.5),
+                                        ),
+                                        Text(
+                                          '$progress%',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontFamily: 'Bahij TheSansArabic',
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
                                 )
-                              : const Icon(
+                              : Icon(
                                   Icons.download,
                                   color: Colors.white,
-                                  size: 24,
                                 ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${widget.attachment.fileSize} ${widget.attachment.fileSize}',
-                          textAlign: TextAlign.right,
-                          style: const TextStyle(
-                            color: const Color(0xFF4F4F4F),
-                            fontSize: 12,
-                            fontFamily: 'Bahij TheSansArabic',
-                            fontWeight: FontWeight.w500,
-                          ),
                         ),
                       ],
                     ),

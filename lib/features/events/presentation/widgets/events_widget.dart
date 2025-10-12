@@ -1,108 +1,121 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/events/data/models/events_data.dart';
+import 'package:hr_wazen/features/events/data/models/events_model.dart';
+import 'package:hr_wazen/features/events/presentation/cubits/events_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
-import 'package:hr_wazen/shared/widgets/cached_image.dart';
 
 class EventsWidget extends StatelessWidget {
-  const EventsWidget({required this.eventsData, super.key});
+  const EventsWidget({
+    required this.eventsData,
+    required this.onTap,
+    super.key,
+  });
 
-  final EventsData eventsData;
+  final EventsModel eventsData;
+  final GestureTapCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return MainCardWidget(
-      child: SizedBox(
-        width: context.screenWidth * 0.82,
-        child: Row(
+    return InkWell(
+      onTap: onTap,
+      child: MainCardWidget(
+        backgroundColor: eventsData.isSeen
+            ? context.cardColor
+            : context.primary.withValues(
+                alpha: 0.1,
+              ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: AppDimens.p5XL,
-              height: AppDimens.p5XL,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(13),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    const Color(0x0003A5C5),
-                    context.primary,
-                    context.primary,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    const SizedBox(width: AppDimens.pS),
+                    Container(
+                      width: 58,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(13),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            const Color(0x0003A5C5),
+                            context.primary,
+                            context.primary,
+                          ],
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.all(
+                          15,
+                        ),
+                        child: ClipRRect(
+                          child: SvgPicture.asset(Assets.images.screen.path),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppDimens.pL),
                   ],
                 ),
-              ),
-              child: Padding(
-                padding: EdgeInsetsDirectional.all(
-                  eventsData.image.isNotEmpty ? 7 : 15,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(eventsData.image.isNotEmpty ? 13 : 0),
-                  ),
-                  child: CachedImage(
-                    imageUrl: eventsData.image,
-                    placeholder: SvgPicture.asset(Assets.images.screen.path),
-                    radius: 0,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppDimens.x5_5s),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
+                      const SizedBox(
+                        height: 5,
+                      ),
+
+                      Text(
+                        eventsData.eventName ?? 'There is no title',
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: AppDimens.fL,
+                          color: AppColors.titleEventsColor,
+                          overflow: TextOverflow.ellipsis,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(
+                        height: 2,
+                      ),
+                      SizedBox(
+                        width: context.screenWidth * AppDimens.a6,
                         child: Text(
-                          eventsData.title,
-                          maxLines: 1,
+                          eventsData.description ?? 'There is no description',
+                          maxLines: 2,
                           style: const TextStyle(
-                            fontSize: AppDimens.fM,
-                            color: AppColors.titleEventsColor,
+                            fontSize: AppDimens.fS,
+                            color: AppColors.descEventsColor,
                             overflow: TextOverflow.ellipsis,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
-
-                      Text(
-                        eventsData.date,
-                        maxLines: 1,
-                        style: TextStyle(
-                          color: Colors.black.withValues(alpha: 0.60),
-                          fontWeight: FontWeight.w500,
-                          fontSize: AppDimens.fM,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                      const SizedBox(
+                        height: 2,
                       ),
                     ],
                   ),
-                  const SizedBox(
-                    height: 2,
-                  ),
-                  SizedBox(
-                    width: context.screenWidth * AppDimens.a6,
-                    child: Text(
-                      eventsData.desc,
-                      maxLines: 2,
-                      style: const TextStyle(
-                        fontSize: AppDimens.fS,
-                        color: AppColors.descEventsColor,
-                        overflow: TextOverflow.ellipsis,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 2,
-                  ),
-                  Row(
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+
+              children: [
+                const SizedBox(width: 82),
+                Expanded(
+                  child: Row(
                     children: [
                       Text(
                         context.l10n.startAt,
@@ -114,7 +127,11 @@ class EventsWidget extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        eventsData.time,
+                        eventsData.createdAt != null
+                            ? eventsData.createdAt.toString().toFormattedDate(
+                                AppConstants.timeDateFormatPattern,
+                              )
+                            : '--:--',
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 12,
@@ -124,8 +141,8 @@ class EventsWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),

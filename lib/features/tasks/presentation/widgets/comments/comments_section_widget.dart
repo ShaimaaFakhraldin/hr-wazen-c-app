@@ -21,15 +21,23 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
   @override
   void initState() {
     super.initState();
-    context.read<TasksCubit>().loadCommentsList(widget.taskId);
-  }
 
+    // context.read<TasksCubit>().loadCommentsList(widget.taskId);
+  }
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<TasksCubit, TasksState>(
       listener: (previous, current) {
         current.maybeWhen(
           orElse: () {},
+        );
+      },
+      listenWhen: (previous, current) {
+        return current.maybeWhen(
+          commentsLoading: () => true,
+          commentsEmpty: () => true,
+          commentsLoaded: (list) => true,
+          orElse: () => false,
         );
       },
 
@@ -41,25 +49,27 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
       ),
       builder: (context, state) {
         final model = CommentModel.mock();
+        final isLoading = state.maybeWhen(
+          commentsLoading: () => true,
+          orElse: () => false,
+        );
         return state.maybeWhen(
           initial: () => const SizedBox(),
           commentsLoading: () => LoadingListView(
             child: CommentItemWidget(
               comment: model,
+              isLoading: isLoading,
             ),
           ),
-          commentsEmpty: () {
+          commentsLoaded: (list) {
             return _CommentsSectionWidget(
-              comments: const [],
-              onUpdate: (List<CommentModel> p1, String status) {},
+              isLoading: isLoading,
             );
           },
-          commentsLoaded: (list) => _CommentsSectionWidget(
-            comments: list,
-            onUpdate: (List<CommentModel> p1, String status) {},
-          ),
           orElse: () {
-            return const SizedBox.shrink();
+            return _CommentsSectionWidget(
+              isLoading: isLoading,
+            );
           },
         );
       },
@@ -69,44 +79,39 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
 
 class _CommentsSectionWidget extends StatelessWidget {
   const _CommentsSectionWidget({
-    required this.comments,
-    required this.onUpdate,
+    required this.isLoading,
     super.key,
   });
 
-  final List<CommentModel> comments;
-  final void Function(List<CommentModel>, String status) onUpdate;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
+    final tasksCubit = context.read<TasksCubit>();
     return PageContainer(
       verticalPadding: 0,
-      child: Container(
-        padding: const EdgeInsetsGeometry.only(bottom: 16),
-        alignment: Alignment.topCenter,
-        child: comments.isEmpty
-            ? Center(
-                child: Text(
-                  context.l10n.noCommentsYet,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: AppColors.secondaryText,
-                    fontFamily: 'Bahij TheSansArabic',
-                  ),
-                ),
-              )
-            : ListView.separated(
-                itemCount: comments.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 16),
-                itemBuilder: (context, index) {
-                  final comment = comments[index];
-                  return CommentItemWidget(
-                    comment: comment,
-                  );
-                },
+      child: !isLoading && tasksCubit.allComments.isEmpty
+          ? Text(
+              context.l10n.noCommentsYet,
+              style: const TextStyle(
+                fontSize: 16,
+                color: AppColors.secondaryText,
+                fontFamily: 'Bahij TheSansArabic',
               ),
-      ),
+            )
+          : ListView.separated(
+              itemCount: tasksCubit.allComments.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              separatorBuilder: (context, index) => const SizedBox(height: 16),
+              itemBuilder: (context, index) {
+                final comment = tasksCubit.allComments[index];
+                return CommentItemWidget(
+                  comment: comment,
+                  isLoading: isLoading,
+                );
+              },
+            ),
     );
   }
 }

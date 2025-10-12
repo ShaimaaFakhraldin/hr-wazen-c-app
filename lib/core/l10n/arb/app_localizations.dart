@@ -302,6 +302,78 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @addComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Comment'**
+  String get addComment;
+
+  /// No description provided for @comments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get comments;
+
+  /// No description provided for @updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get updates;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
+
+  /// No description provided for @taskDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Duration'**
+  String get taskDuration;
+
+  /// No description provided for @startsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get startsAt;
+
+  /// No description provided for @endsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at'**
+  String get endsAt;
+
+  /// No description provided for @none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get none;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Title'**
+  String get taskTitle;
+
+  /// No description provided for @taskStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Status'**
+  String get taskStatus;
+
+  /// No description provided for @noUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'No updates'**
+  String get noUpdates;
+
+  /// No description provided for @noAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments'**
+  String get noAttachments;
+
   /// No description provided for @noCommentsYet.
   ///
   /// In en, this message translates to:
@@ -572,11 +644,53 @@ abstract class AppLocalizations {
   /// **'Start Work'**
   String get startWork;
 
+  /// No description provided for @noUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events'**
+  String get noUpcomingEvents;
+
+  /// No description provided for @todayTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s tasks'**
+  String get todayTasks;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @latestRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Requests'**
+  String get latestRequests;
+
+  /// No description provided for @updatedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated Successfully'**
+  String get updatedSuccess;
+
+  /// No description provided for @noTasksRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks added recently'**
+  String get noTasksRecently;
+
   /// No description provided for @permission.
   ///
   /// In en, this message translates to:
   /// **'Permission'**
   String get permission;
+
+  /// No description provided for @upcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get upcomingEvents;
 
   /// No description provided for @upComingEvents.
   ///
@@ -761,19 +875,19 @@ abstract class AppLocalizations {
   /// No description provided for @approvalRequests.
   ///
   /// In en, this message translates to:
-  /// **'Approval Requests'**
+  /// **'Approval'**
   String get approvalRequests;
 
   /// No description provided for @acceptedRequests.
   ///
   /// In en, this message translates to:
-  /// **'Accepted Requests'**
+  /// **'Accepted'**
   String get acceptedRequests;
 
   /// No description provided for @declinedRequests.
   ///
   /// In en, this message translates to:
-  /// **'Declined Requests'**
+  /// **'Declined'**
   String get declinedRequests;
 
   /// No description provided for @detailsFound.

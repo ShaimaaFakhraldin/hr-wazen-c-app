@@ -33,9 +33,10 @@ class TaskStatusSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: 'حالة المهمة',
+            title: context.l10n.taskStatus,
             iconPath: Assets.svg.icFlagAlt.path,
             withDirectionalSvg: false,
+            isLoading: false,
           ),
           const SizedBox(
             height: 10,

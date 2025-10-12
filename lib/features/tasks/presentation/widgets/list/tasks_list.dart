@@ -20,10 +20,8 @@ class TasksList extends StatelessWidget {
       return const EmptyTasksView();
     }
     return ListView.builder(
-      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(vertical: AppDimens.x4s),
       itemCount: tasks.length,
-      shrinkWrap: true,
       itemBuilder: (context, index) {
         final task = tasks[index];
         return CustomOpenContainer(
@@ -31,6 +29,16 @@ class TasksList extends StatelessWidget {
             value: tasksCubit,
             child: TaskItem(
               task: task,
+              onChangedStage: (StagesTaskModel stage) {
+                context.read<TasksCubit>().updateTaskData(
+                  isUpdateTaskInfo: false,
+                  updateSelectedTask: false,
+                  TaskFormRequestModel(
+                    stageId: stage!.id,
+                    taskId: task.id,
+                  ),
+                );
+              },
             ),
           ),
           openChild: BlocProvider<TasksCubit>.value(

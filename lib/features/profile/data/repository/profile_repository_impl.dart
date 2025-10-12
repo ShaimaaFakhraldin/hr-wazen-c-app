@@ -19,7 +19,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final response = await _profileSource.getProfileData();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -31,7 +31,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final response = await _profileSource.updateEmployeeImage(file);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

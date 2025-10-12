@@ -1,79 +1,149 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
+import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
-  const NotificationItem({required this.notificationModel, super.key});
+  const NotificationItem({
+    required this.notificationModel,
+    required this.index,
+    this.isLoading = false,
+
+    super.key,
+  });
 
   final NotificationModel notificationModel;
+  final int index;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.2),
-            spreadRadius: 1,
-            blurRadius: 6,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return InkWell(
+      onTap: () {
+        context.read<NotificationCubit>().markNotificationAsSeen(
+          notificationModel.id.toString(),
+        );
+      },
+      child: Column(
+        children: [
+          IntrinsicHeight(
+            child: Row(
               children: [
-                const Icon(
-                  Icons.check_circle,
-                  color: Colors.green,
-                  size: 24,
+                Container(
+                  height: 80,
+                  width: 4,
+                  decoration: ShapeDecoration(
+                    color: notificationModel.randomMock(index).color,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 8),
+
+                // Main card
                 Expanded(
-                  child: Text(
-                    notificationModel.createdAt ?? "",
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.green,
+                  child: Container(
+                    height: 80,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 10,
+                    ),
+                    decoration: ShapeDecoration(
+                      color:
+                          (notificationModel.isSeen
+                                  ? Colors.grey
+                                  : notificationModel.randomMock(index).color)
+                              .withValues(
+                                alpha: 0.1,
+                              ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        // SVG icon
+                        SvgPicture.asset(
+                          notificationModel.randomMock(index).iconPath,
+                          width: 30,
+                          height: 30,
+                          colorFilter: isLoading
+                              ? ColorFilter.mode(
+                                  context.shimmerColor,
+                                  BlendMode.srcIn,
+                                )
+                              : null,
+                        ),
+                        const SizedBox(width: 10),
+
+                        // Texts
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                notificationModel.title ?? 'None Title',
+                                textAlign: TextAlign.right,
+                                style: const TextStyle(
+                                  color: Color(0xFF15131F),
+                                  fontSize: 14,
+                                  fontFamily: 'Bahij TheSansArabic',
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                notificationModel.body ?? 'None Body',
+                                textAlign: TextAlign.right,
+                                style: const TextStyle(
+                                  color: Color(0xFF5D6867),
+                                  fontSize: 10,
+                                  fontFamily: 'Bahij TheSansArabic',
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              notificationModel.title ?? "",
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
+          ),
+          Container(
+            padding: const EdgeInsetsGeometry.only(top: 5, right: 10, left: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  notificationModel.time ?? 'None Time',
+                  style: TextStyle(
+                    color: Colors.black.withValues(alpha: 0.40),
+                    fontSize: 10,
+                    fontFamily: 'Rubik',
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  notificationModel.date ?? 'None Date',
+                  style: TextStyle(
+                    color: Colors.black.withValues(alpha: 0.40),
+                    fontSize: 10,
+                    fontFamily: 'Rubik',
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              notificationModel.title ?? "",
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.black54,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              notificationModel.createdAt ?? "",
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

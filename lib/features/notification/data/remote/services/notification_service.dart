@@ -18,12 +18,12 @@ abstract class NotificationService {
   Future<ApiResponse<List<NotificationModel>>> getHrNotifications();
 
   @POST(NotificationEndpoints.markAsSeen)
-  Future<ApiResponse<dynamic>> setMarkAsSeen(
-    @Body() String id,
+  @FormUrlEncoded()
+  Future<ApiResponse<dynamic>> setMarkAsSeen(@Field('id') String id,
   );
 
   @POST(NotificationEndpoints.markAllAsSeen)
   Future<ApiResponse<dynamic>> setMarkAllAsSeen(
-    @Body() List<int> ids,
+    @Body() Map<String, List<int>> ids,
   );
 }

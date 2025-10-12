@@ -1,30 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/config/constants/app_constants.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_reply.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_form_request_model.dart';
 import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/comments/reply_item_widget.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/comments/user_avatar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/sheets/modal_sheet_wrapper.dart';
 
-class CommentItemWidget extends StatelessWidget {
+class CommentItemWidget extends StatefulWidget {
   const CommentItemWidget({
     required this.comment,
+    required this.isLoading,
     super.key,
   });
 
   final CommentModel comment;
+  final bool isLoading;
+
+  @override
+  State<CommentItemWidget> createState() => _CommentItemWidgetState();
+}
+
+class _CommentItemWidgetState extends State<CommentItemWidget> {
+  bool showReplies = false;
 
   @override
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -33,34 +47,21 @@ class CommentItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // User Info Row with Action Icons
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              margin: const EdgeInsets.symmetric(horizontal: 1),
-              decoration: ShapeDecoration(
-                color: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                shadows: const [
-                  BoxShadow(
-                    color: Color(0x4C9B9B9B),
-                    blurRadius: 5,
-                    spreadRadius: 1,
-                  ),
-                ],
-              ),
+            MainCardWidget(
               child: Column(
                 children: [
                   Row(
                     children: [
                       UserAvatarWidget(
-                          avatarUrl: comment.auther?.avatarUrl ?? "", size: 40),
+                        avatarUrl: '${widget.comment.auther?.avatarUrl}',
+                        size: 40,
+                      ),
                       const SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            comment.auther?.username ?? '',
+                            '${widget.comment.auther?.email}',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -70,7 +71,7 @@ class CommentItemWidget extends StatelessWidget {
                             textAlign: TextAlign.right,
                           ),
                           Text(
-                            comment.comment,
+                            widget.comment.comment,
                             style: TextStyle(
                               fontWeight: FontWeight.normal,
                               fontSize: 12,
@@ -83,10 +84,8 @@ class CommentItemWidget extends StatelessWidget {
                       ),
                       const Spacer(),
                       // Action Icons (Edit and Delete) - Only for current user
-                      if (comment.id == context
-                          .read<AttendanceCubit>()
-                          .userModel
-                          .id)
+                      if (widget.comment.auther?.id ==
+                          context.read<AttendanceCubit>().userModel.operatorId)
                         Row(
                           children: [
                             Container(
@@ -100,11 +99,9 @@ class CommentItemWidget extends StatelessWidget {
                                 onPressed: () {
                                   // Delete comment functionality
                                   _showDeleteCommentDialog(
-                                    comment.id,
+                                    widget.comment,
+                                    tasksCubit,
                                     context,
-                                    () {
-                                      _deleteComment(comment.id, context);
-                                    },
                                   );
                                 },
                                 icon: const Icon(
@@ -125,17 +122,11 @@ class CommentItemWidget extends StatelessWidget {
                               ),
                               child: IconButton(
                                 onPressed: () {
-                                  _showEditCommentDialog(comment, context, (
-                                    commentId,
-                                    newContent,
+                                  _showEditCommentDialog(
+                                    widget.comment,
+                                    tasksCubit,
                                     context,
-                                  ) {
-                                    // _editComment(
-                                    //   comment.id,
-                                    //   newContent,
-                                    //   context,
-                                    // );
-                                  });
+                                  );
                                 },
                                 icon: const Icon(
                                   Icons.edit,
@@ -150,7 +141,6 @@ class CommentItemWidget extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  // Comment Content
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -160,18 +150,17 @@ class CommentItemWidget extends StatelessWidget {
                           assetName: Assets.svg.icHighLight.path,
                           size: 19,
 
-                          // colorFilter: widget.loading
-                          //     ? ColorFilter.mode(
-                          //   context.shimmerColor,
-                          //   BlendMode.srcIn,
-                          // )
-                          //     : null,
+                          colorFilter: widget.isLoading
+                              ? ColorFilter.mode(
+                                  context.shimmerColor,
+                                  BlendMode.srcIn,
+                                )
+                              : null,
                         ),
                       ),
-                      // const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          comment.comment,
+                          widget.comment.comment,
                           textAlign: TextAlign.start,
                           style: const TextStyle(
                             color: Colors.black,
@@ -182,18 +171,14 @@ class CommentItemWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-
-                      // // Timestamp and Reply Button Row
                     ],
                   ),
-                  const SizedBox(height: 12),
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        comment.createdAt,
-                        // formatTimestamp(comment.createdAt.toFormattedDate()),
+                        widget.comment.createdAt.toFormattedDate(
+                          AppConstants.timeDateFormatPattern,
+                        ),
                         style: const TextStyle(
                           color: Color(0xFF636E72) /* Neutral- */,
                           fontSize: 12,
@@ -201,60 +186,120 @@ class CommentItemWidget extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      _buildReplyButton(comment, context),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            showReplies = !showReplies;
+                          });
+                        },
+                        borderRadius: BorderRadius.circular(8),
+                        child: Row(
+                          children: [
+                            Assets.svg.icChat.svg(
+                              width: AppDimens.f2XL,
+                              height: AppDimens.f2XL,
+                              colorFilter: widget.isLoading
+                                  ? ColorFilter.mode(
+                                      context.shimmerColor,
+                                      BlendMode.srcIn,
+                                    )
+                                  : null,
+                            ),
+                            const SizedBox(width: AppDimens.x5s),
+                            Text(
+                              widget.comment.replies.length.toString(),
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.grey[600],
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      _buildReplyButton(widget.comment, tasksCubit, context),
                     ],
                   ),
                 ],
               ),
             ),
-
-            // const SizedBox(height: 12),
           ],
         ),
         // Replies Section
-        if (comment.replies.isNotEmpty)
-          Column(
-            children: [
-              Stack(
-                children: [
-                  Container(
-                    height: 50,
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Text.rich(
-                      TextSpan(
+        if (widget.comment.replies.isNotEmpty)
+          Visibility(
+            visible: showReplies,
+            child: Column(
+              children: [
+                Stack(
+                  children: [
+                    Container(
+                      height: 50,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: context.l10n.replyToCommentTitle,
+                              style: const TextStyle(
+                                color: Color(0xFF636E72) /* Neutral- */,
+                                fontSize: 12,
+                                fontFamily: 'Bahij TheSansArabic',
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            TextSpan(
+                              text: widget.comment.auther?.username,
+                              style: const TextStyle(
+                                color: Color(0xFFEA1C1C),
+                                fontSize: 12,
+                                fontFamily: 'Bahij TheSansArabic',
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.only(
+                        right: 16,
+                        left: 16,
+                      ),
+                      child: Column(
                         children: [
-                          TextSpan(
-                            text: context.l10n.replyToCommentTitle,
-                            style: const TextStyle(
-                              color: Color(0xFF636E72) /* Neutral- */,
-                              fontSize: 12,
-                              fontFamily: 'Bahij TheSansArabic',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const TextSpan(
-                            text: 'حسام محمد',
-                            style: TextStyle(
-                              color: Color(0xFFEA1C1C),
-                              fontSize: 12,
-                              fontFamily: 'Bahij TheSansArabic',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                          ...widget.comment.replies.asMap().entries.map((
+                            entry,
+                          ) {
+                            final i = entry.key;
+                            final reply = entry.value;
+                            return ReplyItemWidget(
+                              reply: reply,
+                              isFirst: i == 0,
+                              isLast: i != widget.comment.replies.length - 1,
+                              currentUserId: context
+                                  .read<AttendanceCubit>()
+                                  .userModel
+                                  .operatorId,
+                              isLoading: widget.isLoading,
+                            );
+                          }),
                         ],
                       ),
-                      textAlign: TextAlign.right,
                     ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.only(right: 16, left: 16),
-                    child: const Column(
-
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
       ],
     );
@@ -262,9 +307,8 @@ class CommentItemWidget extends StatelessWidget {
 
   void _showEditCommentDialog(
     CommentModel comment,
+    TasksCubit tasksCubit,
     BuildContext context,
-    void Function(String commentId, String newContent, BuildContext context)
-    action,
   ) {
     final editController = TextEditingController(text: comment.comment);
 
@@ -308,7 +352,6 @@ class CommentItemWidget extends StatelessWidget {
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                // editController.dispose();
               },
               child: Text(
                 context.l10n.cancel,
@@ -321,10 +364,18 @@ class CommentItemWidget extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 if (editController.text.trim().isNotEmpty) {
-                  // action(comment.id, editController.text.trim(), context);
+                  tasksCubit.onEditeComment(
+                    TaskFormRequestModel(
+                      comment: editController.text.trim(),
+                      commentId: comment.id,
+                      taskId: tasksCubit.selectedTask.id,
+                      mentionedUsersId: <int?>[
+                        comment.auther?.id,
+                      ].where((e) => e != null).cast<int>().toList(),
+                    ),
+                  );
                 }
                 Navigator.of(context).pop();
-                // editController.dispose();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.accentColor,
@@ -341,9 +392,10 @@ class CommentItemWidget extends StatelessWidget {
     );
   }
 
-  void _showDeleteCommentDialog(int commentId,
+  void _showDeleteCommentDialog(
+    CommentModel comment,
+    TasksCubit tasksCubit,
     BuildContext context,
-    void Function() action,
   ) {
     showDialog<void>(
       context: context,
@@ -378,7 +430,12 @@ class CommentItemWidget extends StatelessWidget {
             ),
             ElevatedButton(
               onPressed: () {
-                action();
+                tasksCubit.onDeleteComment(
+                  TaskFormRequestModel(
+                    commentId: comment.id,
+                    taskId: tasksCubit.selectedTask.id,
+                  ),
+                );
                 Navigator.of(context).pop();
               },
               style: ElevatedButton.styleFrom(
@@ -396,37 +453,13 @@ class CommentItemWidget extends StatelessWidget {
     );
   }
 
-  void _editComment(String commentId, String newContent, BuildContext context) {
-    // context.read<TasksCubit>().onUpdateComment(comment, newContent);
-    //
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(
-    //     content: Text(
-    //       'تم تعديل التعليق بنجاح',
-    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-    //     ),
-    //     backgroundColor: AppColors.accentColor,
-    //   ),
-    // );
-  }
-
-  void _deleteComment(int commentId, BuildContext context) {
-    // context.read<TasksCubit>().onDeleteComment(comment);
-    //
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(
-    //     content: Text(
-    //       'تم حذف التعليق بنجاح',
-    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-    //     ),
-    //     backgroundColor: Color(0xFFFF6B6B),
-    //   ),
-    // );
-  }
-
-  Widget _buildReplyButton(CommentModel commentId, BuildContext context) {
+  Widget _buildReplyButton(
+    CommentModel commentId,
+    TasksCubit tasksCubit,
+    BuildContext context,
+  ) {
     return InkWell(
-      onTap: () => _showAddReplyDialog(commentId, context),
+      onTap: () => _showAddReplyDialog(commentId, tasksCubit, context),
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.all(5),
@@ -436,107 +469,91 @@ class CommentItemWidget extends StatelessWidget {
     );
   }
 
-  void _showAddReplyDialog(CommentModel commentId, BuildContext context) {
+  void _showAddReplyDialog(
+    CommentModel comment,
+    TasksCubit tasksCubit,
+    BuildContext context,
+  ) {
     final replyController = TextEditingController();
-    context.openBottomSheet(
-      child: BlocProvider.value(
-        value: context.read<TasksCubit>(),
-        child: ModalSheetWrapper(
-          title: context.l10n.addReplyTitle,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox(height: 20),
-              TextField(
-                controller: replyController,
-                maxLines: 4,
-                decoration: InputDecoration(
-                  hintText: context.l10n.writeYourReplyHere,
-                  hintStyle: const TextStyle(
-                    fontFamily: 'Bahij TheSansArabic',
-                    color: AppColors.secondaryText,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.dividerColor),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: AppColors.accentColor),
-                  ),
-                ),
+
+    ///TODO need to add alll .addAll(comment.mentions!)
+    showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: AppColors.cardBackground,
+          title: Text(
+            context.l10n.addReplyTitle,
+            style: const TextStyle(
+              fontFamily: 'Bahij TheSansArabic',
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryText,
+            ),
+          ),
+          content: TextField(
+            controller: replyController,
+            maxLines: 4,
+            decoration: InputDecoration(
+              hintStyle: const TextStyle(
+                fontFamily: 'Bahij TheSansArabic',
+                color: AppColors.secondaryText,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: AppColors.dividerColor),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: AppColors.accentColor),
+              ),
+            ),
+            style: const TextStyle(
+              fontFamily: 'Bahij TheSansArabic',
+              color: AppColors.primaryText,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text(
+                context.l10n.cancel,
                 style: const TextStyle(
                   fontFamily: 'Bahij TheSansArabic',
-                  color: AppColors.primaryText,
+                  color: AppColors.secondaryText,
                 ),
               ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                // crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      // replyController.dispose();
-                    },
-                    child: Text(
-                      context.l10n.cancel,
-                      style: const TextStyle(
-                        fontFamily: 'Bahij TheSansArabic',
-                        color: AppColors.secondaryText,
-                      ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (replyController.text.trim().isNotEmpty) {
+                  tasksCubit.onAddReplayComment(
+                    TaskFormRequestModel(
+                      comment: replyController.text.trim(),
+                      commentId: comment.id,
+                      taskId: tasksCubit.selectedTask.id,
+                      mentionedUsersId: <int?>[
+                        comment.auther?.id,
+                      ].where((e) => e != null).cast<int>().toList(),
                     ),
-                  ),
-                  PrimaryButton(
-                    onPressed: () {
-                      if (replyController.text.trim().isNotEmpty) {
-                        _addNewReply(
-                          commentId,
-                          replyController.text.trim(),
-                          context,
-                        );
-                      }
-                      Navigator.of(context).pop();
-                      // replyController.dispose();
-                    },
-
-                      text: context.l10n.send
-                  ),
-                ],
+                  );
+                }
+                Navigator.of(context).pop();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.primary,
+                foregroundColor: Colors.white,
               ),
-              const SizedBox(height: 20),
-            ],
-          ),
-        ),
-      ),
+              child: Text(
+                context.l10n.send,
+                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
-  void _addNewReply(
-    CommentModel commentId,
-    String content,
-    BuildContext context,
-  ) {
-    // final newReply = CommentReply(
-    //   id: DateTime.now().millisecondsSinceEpoch.toString(),
-    //   userId: currentUserId,
-    //   userName: 'حسام محمد عبد العزيز',
-    //   userTitle: 'مصمم تجربة المستخدم',
-    //   avatarUrl: 'https://randomuser.me/api/portraits/men/1.jpg',
-    //   content: content,
-    //   timestamp: DateTime.now(),
-    // );
-    // context.read<TasksCubit>().onReplyComment(commentId, newReply);
-    //
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(
-    //     content: Text(
-    //       'تم إضافة الرد بنجاح',
-    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-    //     ),
-    //     backgroundColor: AppColors.accentColor,
-    //   ),
-    // );
-  }
 }

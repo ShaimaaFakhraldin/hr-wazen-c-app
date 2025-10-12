@@ -1,29 +1,41 @@
 part of 'tasks_screen.dart';
 
 class _TasksContent extends StatelessWidget {
-  const _TasksContent({required this.tasks});
+  const _TasksContent();
 
-  final List<TaskModel> tasks;
 
   @override
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
+
     return MainScrollBody(
-      header: DateSelectorWidget(
-        selectedDate: tasksCubit.selectedDate,
-        onDateSelected: (date, focusedDay) {
-          tasksCubit.onDateSelected(date);
-        },
-        mainColor: context.primary,
-        lange: context.l10n.localeName,
-        events: TaskModel.getEventsMap(tasksCubit.allTasks),
-        eventDateKey: 'startDate',
-        eventsColorList: TaskModel.getStatusColorList(tasksCubit.allTasks),
+      onRefresh: () async {
+        await tasksCubit.onDateSelected(tasksCubit.selectedDate);
+      },
+      header: BlocBuilder<TasksCubit, TasksState>(
+          builder: (context, state) {
+            return DateSelectorWidget(
+              selectedDate: tasksCubit.selectedDate,
+              onDateSelected: (date, focusedDay) {
+                tasksCubit.onDateSelected(date);
+              },
+              mainColor: context.primary,
+              lange: context.l10n.localeName,
+              events: TaskModel.getEventsMap(tasksCubit.allTasks),
+              eventDateKey: 'startDate',
+              eventsColorList: TaskModel.getStatusColorList(
+                  tasksCubit.allTasks),
+            );
+          }
       ),
       mainView: PageContainer(
         verticalPadding: 0,
 
-        child: TasksList(tasks: tasksCubit.tasksDay),
+        child: BlocBuilder<TasksCubit, TasksState>(
+            builder: (context, state) {
+              return TasksList(tasks: tasksCubit.tasksDay);
+            }
+        ),
       ),
     );
   }

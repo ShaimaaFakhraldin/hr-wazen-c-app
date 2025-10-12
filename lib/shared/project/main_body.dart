@@ -6,15 +6,15 @@ class MainScrollBody extends StatelessWidget {
   const MainScrollBody({
     required this.header,
     required this.mainView,
+    required this.onRefresh,
     this.isScrollable = false,
     super.key,
-    this.onRefresh,
   });
 
   final Widget header;
   final Widget mainView;
   final bool isScrollable;
-  final RefreshCallback? onRefresh;
+  final RefreshCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +48,14 @@ class MainScrollBody extends StatelessWidget {
                   ),
                 ),
                 child: RefreshIndicator.adaptive(
-                  onRefresh: () async {
-                    if (onRefresh != null) {
-                      await onRefresh!();
-                    }
-                  },
-                  child: SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight:
-                            context.screenHeight + (context.screenHeight * .5),
+                  onRefresh: () async => onRefresh,
+                  child: CustomScrollView(
+                    key: UniqueKey(),
+                    slivers: [
+                      SliverFillRemaining(
+                        child: mainView,
                       ),
-                      child: mainView,
-                    ),
+                    ],
                   ),
                 ),
               ),
@@ -73,11 +68,7 @@ class MainScrollBody extends StatelessWidget {
 
   Widget scrollView(BuildContext context) {
     return RefreshIndicator.adaptive(
-      onRefresh: () async {
-        if (onRefresh != null) {
-          await onRefresh!();
-        }
-      },
+      onRefresh: () async => onRefresh,
       child: SingleChildScrollView(
         child: noScrollView(context),
       ),

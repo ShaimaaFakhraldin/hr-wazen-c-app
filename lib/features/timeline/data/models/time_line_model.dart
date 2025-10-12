@@ -1,15 +1,19 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/events/data/models/events_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/created_by_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/project_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/stages_task_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 
 part 'time_line_model.freezed.dart';
-
 part 'time_line_model.g.dart';
 
 @freezed
 class TimeLineModel with _$TimeLineModel {
   const factory TimeLineModel({
-    TimeLineModelAttendanceModel? attendance,
-    TimeLineModelTaskModel? task,
-    TimeLineModelNewsModel? news,
+    TimeLineAttendanceModel? attendance,
+    TaskModel? task,
+    EventsModel? news,
     @JsonKey(name: 'pending_requests') RequestsModel? pendingRequests,
     @JsonKey(name: 'accepted_requests') RequestsModel? acceptedRequests,
     @JsonKey(name: 'rejected_requests') RequestsModel? rejectedRequests,
@@ -151,157 +155,40 @@ class TimeLineModel with _$TimeLineModel {
 }
 
 @freezed
-class TimeLineModelAttendanceModel with _$TimeLineModelAttendanceModel {
-  const factory TimeLineModelAttendanceModel({
+class TimeLineAttendanceModel with _$TimeLineAttendanceModel {
+  const factory TimeLineAttendanceModel({
     String? date,
     @JsonKey(name: 'shift_no') int? shiftNo,
     @JsonKey(name: 'allow_breaks') int? allowBreaks,
     @JsonKey(name: 'allow_fingerprint_verification')
     int? allowFingerprintVerification,
     @JsonKey(name: 'time_A') String? timeA,
-    @JsonKey(name: 'breaks_first_period') List<dynamic>? breaksFirstPeriod,
+    @JsonKey(name: 'breaks_first_period')
+    @Default([])
+    List<BreaksSecondPeriod> breaksFirstPeriod,
     @JsonKey(name: 'time_B') String? timeB,
     @JsonKey(name: 'time_C') String? timeC,
     @JsonKey(name: 'breaks_second_period')
-    List<TimeLineModelAttendanceBreaksSecondPeriodModel?>? breaksSecondPeriod,
+    @Default([])
+    List<BreaksSecondPeriod> breaksSecondPeriod,
     @JsonKey(name: 'time_D') String? timeD,
-  }) = _TimeLineModelAttendanceModel;
+  }) = _TimeLineAttendanceModel;
 
-  factory TimeLineModelAttendanceModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelAttendanceModelFromJson(json);
+  factory TimeLineAttendanceModel.fromJson(Map<String, dynamic> json) =>
+      _$TimeLineAttendanceModelFromJson(json);
 }
 
 @freezed
-class TimeLineModelAttendanceBreaksSecondPeriodModel
-    with _$TimeLineModelAttendanceBreaksSecondPeriodModel {
-  const factory TimeLineModelAttendanceBreaksSecondPeriodModel({
+class BreaksSecondPeriod with _$BreaksSecondPeriod {
+  const factory BreaksSecondPeriod({
     String? start,
     String? end,
-  }) = _TimeLineModelAttendanceBreaksSecondPeriodModel;
+  }) = _BreaksSecondPeriod;
 
-  factory TimeLineModelAttendanceBreaksSecondPeriodModel.fromJson(
-    Map<String, dynamic> json,) =>
-      _$TimeLineModelAttendanceBreaksSecondPeriodModelFromJson(json);
+  factory BreaksSecondPeriod.fromJson(Map<String, dynamic> json) =>
+      _$BreaksSecondPeriodFromJson(json);
 }
 
-@freezed
-class TimeLineModelTaskModel with _$TimeLineModelTaskModel {
-  const factory TimeLineModelTaskModel({
-    int? id,
-    int? companyId,
-    int? stageId,
-    TimeLineModelTaskStageModel? stage,
-    String? name,
-    String? description,
-    String? startDate,
-    String? endDate,
-    dynamic estimation,
-    dynamic taskId,
-    String? priority,
-    dynamic trackTime,
-    TimeLineModelTaskCreatedByModel? createdBy,
-    int? position,
-    dynamic color,
-    String? createdAt,
-    TimeLineModelTaskProjectModel? project,
-  }) = _TimeLineModelTaskModel;
-
-  factory TimeLineModelTaskModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelTaskModelFromJson(json);
-}
-
-@freezed
-class TimeLineModelTaskStageModel with _$TimeLineModelTaskStageModel {
-  const factory TimeLineModelTaskStageModel({
-    int? id,
-    int? companyId,
-    String? category,
-    dynamic projectId,
-    String? name,
-    String? description,
-    int? isDefault,
-    int? position,
-    String? color,
-    int? percentage,
-    bool? collapsed,
-    dynamic tasksCount,
-  }) = _TimeLineModelTaskStageModel;
-
-  factory TimeLineModelTaskStageModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelTaskStageModelFromJson(json);
-}
-
-@freezed
-class TimeLineModelTaskCreatedByModel with _$TimeLineModelTaskCreatedByModel {
-  const factory TimeLineModelTaskCreatedByModel({
-    int? id,
-    String? username,
-    String? email,
-    String? avatar,
-  }) = _TimeLineModelTaskCreatedByModel;
-
-  factory TimeLineModelTaskCreatedByModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelTaskCreatedByModelFromJson(json);
-}
-
-@freezed
-class TimeLineModelTaskProjectModel with _$TimeLineModelTaskProjectModel {
-  const factory TimeLineModelTaskProjectModel({
-    int? id,
-    int? companyId,
-    String? name,
-    dynamic description,
-    bool? private,
-    dynamic startDate,
-    dynamic endDate,
-    List<TimeLineModelTaskProjectStagesModel?>? stages,
-    dynamic moduleId,
-    dynamic moduleType,
-  }) = _TimeLineModelTaskProjectModel;
-
-  factory TimeLineModelTaskProjectModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelTaskProjectModelFromJson(json);
-}
-
-@freezed
-class TimeLineModelTaskProjectStagesModel
-    with _$TimeLineModelTaskProjectStagesModel {
-  const factory TimeLineModelTaskProjectStagesModel({
-    int? id,
-    int? companyId,
-    String? category,
-    dynamic projectId,
-    String? name,
-    String? description,
-    int? isDefault,
-    int? position,
-    String? color,
-    int? percentage,
-    bool? collapsed,
-    dynamic tasksCount,
-  }) = _TimeLineModelTaskProjectStagesModel;
-
-  factory TimeLineModelTaskProjectStagesModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$TimeLineModelTaskProjectStagesModelFromJson(json);
-}
-
-@freezed
-class TimeLineModelNewsModel with _$TimeLineModelNewsModel {
-  const factory TimeLineModelNewsModel({
-    int? id,
-    @JsonKey(name: 'event_name') String? eventName,
-    @JsonKey(name: 'start_date') String? startDate,
-    @JsonKey(name: 'end_date') String? endDate,
-    @JsonKey(name: 'event_type') String? eventType,
-    String? description,
-    @JsonKey(name: 'see_it') bool? seeIt,
-    @JsonKey(name: 'created_at') String? createdAt,
-  }) = _TimeLineModelNewsModel;
-
-  factory TimeLineModelNewsModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineModelNewsModelFromJson(json);
-}
 
 @freezed
 class RequestsModel with _$RequestsModel {
@@ -309,9 +196,18 @@ class RequestsModel with _$RequestsModel {
     @JsonKey(name: 'data') @Default([]) List<RequestsDataModel> data,
   }) = _RequestsModel;
 
-  factory RequestsModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$RequestsModelFromJson(json);
+  factory RequestsModel.fromJson(Map<String, dynamic> json) =>
+      _$RequestsModelFromJson(json);
+}
+
+// ----------------------------------------
+// Fix for dynamic type mismatch in JSON
+// ----------------------------------------
+int? parseInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is String) return int.tryParse(value);
+  return null;
 }
 
 @freezed
@@ -321,9 +217,9 @@ class RequestsDataModel with _$RequestsDataModel {
     String? name,
     @JsonKey(name: 'company_id') int? companyId,
     @JsonKey(name: 'company_no') int? companyNo,
-    int? type,
+    @JsonKey(fromJson: parseInt) int? type,
     @JsonKey(name: 'type_name') String? typeName,
-    @JsonKey(name: 'transaction_type') int? transactionType,
+    @JsonKey(name: 'transaction_type', fromJson: parseInt) int? transactionType,
     @JsonKey(name: 'transaction_date') String? transactionDate,
     @JsonKey(name: 'request_progress') int? requestProgress,
     @JsonKey(name: 'request_progress_name') String? requestProgressName,
@@ -332,6 +228,6 @@ class RequestsDataModel with _$RequestsDataModel {
     @JsonKey(name: 'created_at') String? createdAt,
   }) = _RequestsDataModel;
 
-  factory RequestsDataModel.fromJson(
-    Map<String, dynamic> json,) => _$RequestsDataModelFromJson(json);
+  factory RequestsDataModel.fromJson(Map<String, dynamic> json) =>
+      _$RequestsDataModelFromJson(json);
 }

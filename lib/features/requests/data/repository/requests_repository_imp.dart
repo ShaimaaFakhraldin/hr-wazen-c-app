@@ -17,7 +17,7 @@ class RequestsRepositoryImpl implements RequestsRepository {
       final response = await _requestsSource.getRequests();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -31,7 +31,7 @@ class RequestsRepositoryImpl implements RequestsRepository {
       print(response);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -45,7 +45,7 @@ class RequestsRepositoryImpl implements RequestsRepository {
       print(response);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }
@@ -59,7 +59,7 @@ class RequestsRepositoryImpl implements RequestsRepository {
       print(response);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions.getDioException(e);
+      final exception = AppExceptions(message: e.toString());
       return Left(exception);
     }
   }

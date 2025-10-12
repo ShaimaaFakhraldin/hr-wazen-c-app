@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/data/models/activities_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/add_comment_form.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:injectable/injectable.dart';
 
@@ -21,7 +22,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.getTasksList(withComments, withFiles);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
@@ -33,7 +34,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.updateTaskStatus(request);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
@@ -45,7 +46,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.updateTaskInfo(request);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
@@ -59,7 +60,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.getCommentsList(taskId);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
@@ -72,7 +73,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.getUpdatesList(taskId);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
@@ -88,43 +89,55 @@ class TasksRepositoryImpl implements TasksRepository {
       );
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
   @override
   Future<Either<AppExceptions, ApiResponse<CommentModel>>> addComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   ) async {
     try {
       final response = await _dataSource.addComment(addCommentForm);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<CommentReplayModel>>> replyComment(
+    TaskFormRequestModel addCommentForm,
+  ) async {
+    try {
+      final response = await _dataSource.replyComment(addCommentForm);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
   @override
   Future<Either<AppExceptions, ApiResponse<CommentModel>>> updateComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   ) async {
     try {
       final response = await _dataSource.updateComment(addCommentForm);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 
   @override
   Future<Either<AppExceptions, ApiResponse<dynamic>>> deleteComment(
-    AddCommentForm addCommentForm,
+    TaskFormRequestModel addCommentForm,
   ) async {
     try {
       final response = await _dataSource.deleteComment(addCommentForm);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions.getDioException(e));
+      return Left(AppExceptions(message: e.toString()));
     }
   }
 }

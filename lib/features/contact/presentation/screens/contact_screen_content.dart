@@ -1,6 +1,6 @@
-part of 'contact_us_create_task_screen.dart';
+part of 'contact_screen.dart';
 
-class _ContactUsCreateTaskScreenContent extends StatelessWidget {
+class _ContactScreenContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

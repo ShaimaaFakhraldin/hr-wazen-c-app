@@ -2,14 +2,12 @@ part of 'timeline_screen.dart';
 
 class TimelineContent extends StatefulWidget {
   const TimelineContent({
-    required this.timeLineModel,
     this.isLoading = false,
     this.isError = false,
     this.error = '',
     super.key,
   });
 
-  final TimeLineModel timeLineModel;
   final bool isLoading;
   final bool isError;
   final String error;
@@ -18,14 +16,9 @@ class TimelineContent extends StatefulWidget {
   State<TimelineContent> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<TimelineContent>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+class _DashboardScreenState extends State<TimelineContent> {
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     return Scaffold(
       body: MainScrollBody(
         onRefresh: () async {

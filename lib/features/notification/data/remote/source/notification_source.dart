@@ -8,7 +8,6 @@ abstract class NotificationSource {
     String id,
   );
 
-  Future<ApiResponse<dynamic>> setMarkAllAsSeen(
-    List<int> ids,
+  Future<ApiResponse<dynamic>> setMarkAllAsSeen(Map<String, List<int>>ids,
   );
 }
