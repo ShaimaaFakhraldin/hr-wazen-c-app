@@ -81,13 +81,16 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                     itemToString: (String x) {
                       return x;
                     },
+                    selectedItem: permissionVal != null
+                        ? permissionMap.keys.firstWhere((k) => permissionMap[k] == permissionVal)
+                        : null,
                     onChanged: (val) {
                       debugPrint(val);
                       debugPrint(permissionMap[val].toString());
                       permissionVal = permissionMap[val];
                       setState(() {});
                     },
-                    hint: context.l10n.chooseRequestType,
+                    hint:  context.l10n.chooseRequestType,
                   ),
                   const SizedBox(height: AppDimens.x2s),
                   if (permissionVal == 3)
