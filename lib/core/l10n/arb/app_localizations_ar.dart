@@ -400,6 +400,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseAttendanceType => 'اختر نوع البصمة';
 
   @override
+  String get vacation => 'اجازة';
+
+  @override
+  String get custody => 'عهدة';
+
+  @override
+  String get advance => 'سلفة';
+
+  @override
+  String get fingerprint => 'بصمة';
+
+  @override
+  String get firstShiftAttendance => 'حضور فترة أولى';
+
+  @override
+  String get firstShiftDeparture => 'انصراف فترة أولى';
+
+  @override
+  String get secondShiftAttendance => 'حضور فترة ثانية';
+
+  @override
+  String get secondShiftDeparture => 'انصراف فترة ثانية';
+
+  @override
+  String get annual => 'سنوية';
+
+  @override
+  String get emergency => 'اضطرارية';
+
+  @override
+  String get sick => 'مرضية';
+
+  @override
+  String get exceptional => 'استثنائية';
+
+  @override
+  String get withoutSalary => 'بدون راتب';
+
+  @override
+  String get maternityLeave => 'اجازة وضع';
+
+  @override
+  String get paternityLeave => 'اجازة مولود';
+
+  @override
+  String get bereavementLeave => 'اجازة وفاة';
+
+  @override
   String get approvalRequests => 'الموافقة';
 
   @override

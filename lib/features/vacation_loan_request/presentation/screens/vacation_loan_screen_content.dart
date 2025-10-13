@@ -24,46 +24,7 @@ class _VacationLoanScreenContentState
   int? permissionVal;
   int? vacationVal;
   String? attendanceVal;
-  Map<String, int> permissionMap = {
-    'اجازة': 6,
-    'عهدة': 7,
-    'سلفة': 8,
-    'بصمة': 9,
-  };
-  List<String> permission = ['اجازة', 'عهدة', 'سلفة', 'بصمة'];
-  Map<String, int> vacationMap = {
-    'سنوية': 1,
-    'اضطرارية': 2,
-    'مرضية': 3,
-    'استثنائية': 4,
-    'بدون راتب': 5,
-    'اجازة وضع': 6,
-    'اجازة مولود': 7,
-    'اجازة وفاة': 8,
-  };
-  List<String> vacationList = [
-    'سنوية',
-    'اضطرارية',
-    'مرضية',
-    'استثنائية',
-    'بدون راتب',
-    'اجازة وضع',
-    'اجازة مولود',
-    'اجازة وفاة',
-  ];
 
-  Map<String, String> attendanceMap = {
-    'حضور فترة اولي': 'A',
-    'انصراف فترة اولي': 'B',
-    'حضور فترة ثانية': 'C',
-    'انصراف فترة ثانية': 'D',
-  };
-  List<String> attendanceList = [
-    'حضور فترة اولي',
-    'انصراف فترة اولي',
-    'حضور فترة ثانية',
-    'انصراف فترة ثانية',
-  ];
 
   @override
   void initState() {
@@ -73,6 +34,46 @@ class _VacationLoanScreenContentState
 
   @override
   Widget build(BuildContext context) {
+    Map<String, int> permissionMap = {
+      context.l10n.vacation: 6,
+      context.l10n.custody: 7,
+      context.l10n.advance: 8,
+      context.l10n.fingerprint: 9,
+    };
+    List<String> permission = [context.l10n.vacation, context.l10n.custody, context.l10n.advance, context.l10n.fingerprint];
+    Map<String, int> vacationMap = {
+      context.l10n.annual:1,
+      context.l10n.emergency:2,
+      context.l10n.sick:3,
+      context.l10n.exceptional:4,
+      context.l10n.withoutSalary:5,
+      context.l10n.maternityLeave:6,
+      context.l10n.paternityLeave:7,
+      context.l10n.bereavementLeave:8
+    };
+    List<String> vacationList = [
+     context.l10n.annual,
+      context.l10n.emergency,
+      context.l10n.sick,
+      context.l10n.exceptional,
+      context.l10n.withoutSalary,
+     context.l10n.maternityLeave,
+      context.l10n.paternityLeave,
+      context.l10n.bereavementLeave,
+    ];
+
+    Map<String, String> attendanceMap = {
+      context.l10n.firstShiftAttendance:'A',
+      context.l10n.firstShiftDeparture:'B',
+      context.l10n.secondShiftAttendance:'C',
+      context.l10n.secondShiftDeparture:'D',
+    };
+    List<String> attendanceList = [
+      context.l10n.firstShiftAttendance,
+     context.l10n.firstShiftDeparture,
+      context.l10n.secondShiftAttendance,
+      context.l10n.secondShiftDeparture,
+    ];
     return BlocConsumer<VacationLoanCubit, VacationLoanState>(
       listener: (context, state) {
         state.maybeWhen(
@@ -96,6 +97,7 @@ class _VacationLoanScreenContentState
           body: MainScrollBody(
             header: SecondaryAppbar(title: context.l10n.createRequest),
             mainView: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
               padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

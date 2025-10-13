@@ -872,6 +872,102 @@ abstract class AppLocalizations {
   /// **'Choose Attendance type'**
   String get chooseAttendanceType;
 
+  /// No description provided for @vacation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get vacation;
+
+  /// No description provided for @custody.
+  ///
+  /// In en, this message translates to:
+  /// **'Custody'**
+  String get custody;
+
+  /// No description provided for @advance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get advance;
+
+  /// No description provided for @fingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint'**
+  String get fingerprint;
+
+  /// No description provided for @firstShiftAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'First Shift Attendance'**
+  String get firstShiftAttendance;
+
+  /// No description provided for @firstShiftDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'First Shift Departure'**
+  String get firstShiftDeparture;
+
+  /// No description provided for @secondShiftAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Shift Attendance'**
+  String get secondShiftAttendance;
+
+  /// No description provided for @secondShiftDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Second Shift Departure'**
+  String get secondShiftDeparture;
+
+  /// No description provided for @annual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get annual;
+
+  /// No description provided for @emergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get emergency;
+
+  /// No description provided for @sick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get sick;
+
+  /// No description provided for @exceptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptional'**
+  String get exceptional;
+
+  /// No description provided for @withoutSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Without Salary'**
+  String get withoutSalary;
+
+  /// No description provided for @maternityLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Maternity Leave'**
+  String get maternityLeave;
+
+  /// No description provided for @paternityLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Paternity Leave'**
+  String get paternityLeave;
+
+  /// No description provided for @bereavementLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Bereavement Leave'**
+  String get bereavementLeave;
+
   /// No description provided for @approvalRequests.
   ///
   /// In en, this message translates to:

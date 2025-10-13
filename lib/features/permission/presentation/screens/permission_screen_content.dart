@@ -23,24 +23,25 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
   bool _showCalendarTo = false;
   final TextEditingController _textController = TextEditingController();
   int? permissionVal;
-  Map<String, int> permissionMap = {
-    'خروج مبكر': 1,
-    'حضور متاخر': 2,
-    'مأمورية عمل': 3,
-    'الخروج و العودة اثناء الدوام': 4,
-    'عدم الحضور': 5,
-  };
-  List<String> permission = [
-    'خروج مبكر',
-    'حضور متاخر',
-    'مأمورية عمل',
-    'الخروج و العودة اثناء الدوام',
-    'عدم الحضور',
-  ];
 
   @override
   Widget build(BuildContext context) {
+    Map<String, int> permissionMap = {
+      context.l10n.earlyExit:1,
+      context.l10n.lateAttendance:2,
+      context.l10n.workErrand:3,
+      context.l10n.exitAndReturn:4,
+      context.l10n.absence:5
+    };
+    List<String> permission = [
+      context.l10n.earlyExit,
+      context.l10n.lateAttendance,
+      context.l10n.workErrand,
+      context.l10n.exitAndReturn,
+      context.l10n.absence,
+    ];
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.lightPrimary,
       //  appBar:SecondaryAppbar (title: context.l10n.createRequest),
       body: MainScrollBody(
@@ -68,7 +69,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
               orElse: () => false,
             );
             return SingleChildScrollView(
-              padding: EdgeInsetsGeometry.symmetric(
+           //   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
+              padding: EdgeInsets.symmetric(
                 horizontal: 28,
                 vertical: 20,
               ),
@@ -82,7 +84,12 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                       return x;
                     },
                     selectedItem: permissionVal != null
-                        ? permissionMap.keys.firstWhere((k) => permissionMap[k] == permissionVal)
+                        ? permissionMap.entries
+                        .firstWhere(
+                          (entry) => entry.value == permissionVal,
+                      orElse: () => const MapEntry('', 0),
+                    )
+                        .key
                         : null,
                     onChanged: (val) {
                       debugPrint(val);
@@ -90,7 +97,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                       permissionVal = permissionMap[val];
                       setState(() {});
                     },
-                    hint:  context.l10n.chooseRequestType,
+                    hint: context.l10n.chooseRequestType,
                   ),
                   const SizedBox(height: AppDimens.x2s),
                   if (permissionVal == 3)

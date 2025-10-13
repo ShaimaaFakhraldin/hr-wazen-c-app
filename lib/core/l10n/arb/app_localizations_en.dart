@@ -403,6 +403,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseAttendanceType => 'Choose Attendance type';
 
   @override
+  String get vacation => 'Vacation';
+
+  @override
+  String get custody => 'Custody';
+
+  @override
+  String get advance => 'Advance';
+
+  @override
+  String get fingerprint => 'Fingerprint';
+
+  @override
+  String get firstShiftAttendance => 'First Shift Attendance';
+
+  @override
+  String get firstShiftDeparture => 'First Shift Departure';
+
+  @override
+  String get secondShiftAttendance => 'Second Shift Attendance';
+
+  @override
+  String get secondShiftDeparture => 'Second Shift Departure';
+
+  @override
+  String get annual => 'Annual';
+
+  @override
+  String get emergency => 'Emergency';
+
+  @override
+  String get sick => 'Sick';
+
+  @override
+  String get exceptional => 'Exceptional';
+
+  @override
+  String get withoutSalary => 'Without Salary';
+
+  @override
+  String get maternityLeave => 'Maternity Leave';
+
+  @override
+  String get paternityLeave => 'Paternity Leave';
+
+  @override
+  String get bereavementLeave => 'Bereavement Leave';
+
+  @override
   String get approvalRequests => 'Approval';
 
   @override
