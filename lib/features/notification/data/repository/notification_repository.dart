@@ -13,4 +13,8 @@ abstract class NotificationRepository {
   Future<Either<AppExceptions, ApiResponse<dynamic>>> setMarkAllAsSeen(
     Map<String, List<int>> ids,
   );
+
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> sendFcmTokenToBackend(
+      String token,
+      );
 }

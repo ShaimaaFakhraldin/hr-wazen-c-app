@@ -25,6 +25,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		B49B96990B8567B29A0630C3 /* devProfile.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 93CF92AAA4093AD7CB15B313 /* devProfile.xcconfig */; };
 		D42447C5E59EC772E36142CA /* stagingLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 488063A589DE4CA631E9EFA2 /* stagingLaunchScreen.storyboard */; };
+		F40B6FB22E9D28BE00C6D46E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F40B6FB12E9D28BE00C6D46E /* GoogleService-Info.plist */; };
 		F9770A7195F904374A7BFEAE /* devRelease.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 31D0EE3F66EE3E8DD9FC3BD3 /* devRelease.xcconfig */; };
 /* End PBXBuildFile section */
 
@@ -78,6 +79,7 @@
 		B9890D73A0FBB9CCA3DE3B5B /* prodRelease.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = prodRelease.xcconfig; path = Flutter/prodRelease.xcconfig; sourceTree = "<group>"; };
 		C45A561FABEB3CA6ABAC3040 /* prodLaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = prodLaunchScreen.storyboard; path = Runner/prodLaunchScreen.storyboard; sourceTree = "<group>"; };
 		E833CB0525650F08457D0CF1 /* prodDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = prodDebug.xcconfig; path = Flutter/prodDebug.xcconfig; sourceTree = "<group>"; };
+		F40B6FB12E9D28BE00C6D46E /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FE229EC98EEB825F8A30533B /* stagingProfile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = stagingProfile.xcconfig; path = Flutter/stagingProfile.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -130,6 +132,7 @@
 				6D847BDD4673EEFC69FBFFD6 /* devLaunchScreen.storyboard */,
 				488063A589DE4CA631E9EFA2 /* stagingLaunchScreen.storyboard */,
 				C45A561FABEB3CA6ABAC3040 /* prodLaunchScreen.storyboard */,
+				F40B6FB12E9D28BE00C6D46E /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -260,6 +263,7 @@
 				03DB72127AC9E84589B7FEA4 /* stagingRelease.xcconfig in Resources */,
 				0AD50A10664DB6F51C62CC9A /* prodDebug.xcconfig in Resources */,
 				0A66B9851AE7ED8711F071D3 /* prodProfile.xcconfig in Resources */,
+				F40B6FB22E9D28BE00C6D46E /* GoogleService-Info.plist in Resources */,
 				8219F4E1330527D83453F49F /* prodRelease.xcconfig in Resources */,
 				5E3351C3A2977656BAB1AF87 /* devLaunchScreen.storyboard in Resources */,
 				D42447C5E59EC772E36142CA /* stagingLaunchScreen.storyboard in Resources */,
@@ -1351,6 +1355,69 @@
 			};
 			name = "Release-prod";
 		};
+		F40B6FA82E9D27F900C6D46E /* Debug-dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Debug-dev";
+		};
+		F40B6FA92E9D27F900C6D46E /* Profile-dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Profile-dev";
+		};
+		F40B6FAA2E9D27F900C6D46E /* Release-dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Release-dev";
+		};
+		F40B6FAB2E9D27F900C6D46E /* Debug-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Debug-staging";
+		};
+		F40B6FAC2E9D27F900C6D46E /* Profile-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Profile-staging";
+		};
+		F40B6FAD2E9D27F900C6D46E /* Release-staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Release-staging";
+		};
+		F40B6FAE2E9D27F900C6D46E /* Debug-prod */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Debug-prod";
+		};
+		F40B6FAF2E9D27F900C6D46E /* Profile-prod */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Profile-prod";
+		};
+		F40B6FB02E9D27F900C6D46E /* Release-prod */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = RunnerTests;
+			};
+			name = "Release-prod";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1360,6 +1427,15 @@
 				331C8088294A63A400263BE5 /* Debug */,
 				331C8089294A63A400263BE5 /* Release */,
 				331C808A294A63A400263BE5 /* Profile */,
+				F40B6FA82E9D27F900C6D46E /* Debug-dev */,
+				F40B6FA92E9D27F900C6D46E /* Profile-dev */,
+				F40B6FAA2E9D27F900C6D46E /* Release-dev */,
+				F40B6FAB2E9D27F900C6D46E /* Debug-staging */,
+				F40B6FAC2E9D27F900C6D46E /* Profile-staging */,
+				F40B6FAD2E9D27F900C6D46E /* Release-staging */,
+				F40B6FAE2E9D27F900C6D46E /* Debug-prod */,
+				F40B6FAF2E9D27F900C6D46E /* Profile-prod */,
+				F40B6FB02E9D27F900C6D46E /* Release-prod */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
