@@ -85,11 +85,12 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
             ),
           ],
           DropdownButtonFormField<T>(
-            value: _selectedItem,
+            initialValue: _selectedItem,
+            alignment: AlignmentDirectional.topStart,
             enableFeedback: false,
-            dropdownColor: AppColors.lightPrimary,
+            dropdownColor: AppColors.white,
             decoration: InputDecoration(
-              fillColor: AppColors.lightPrimary.withValues(alpha: 0.2),
+              fillColor: AppColors.white.withValues(alpha: 0.2),
               // focusColor: AppColors.lightPrimary,
               focusedBorder: decoration.enabledBorder,
               disabledBorder: InputBorder.none,

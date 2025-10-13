@@ -242,20 +242,16 @@ class _VacationLoanScreenContentState
                       children: [
                         Text('${context.l10n.amount} ⓘ'),
                         const SizedBox(height: AppDimens.x5_5s),
-                        TextFormField(
+                        InputField(
                           keyboardType: TextInputType.number,
                           controller: _loanController,
-                          decoration: InputDecoration(
-                            hint: Text(
-                              context.l10n.enterAmount,
-                              style: const TextStyle(color: AppColors.hintGray),
-                            ),
-                            filled: true,
-                            fillColor: AppColors.lightPrimary.withValues(
+                            hint:context.l10n.enterAmount,
+                           // filled: true,
+                            fillColor: AppColors.white.withValues(
                               alpha: AppDimens.a2,
                             ),
                           ),
-                        ),
+
                         const SizedBox(height: AppDimens.x2s),
                       ],
                     ),
@@ -326,23 +322,16 @@ class _VacationLoanScreenContentState
                   const SizedBox(height: AppDimens.p4XL),
                   Text('${context.l10n.desc} ⓘ'),
                   const SizedBox(height: AppDimens.x5_5s),
-                  TextFormField(
+                  InputField(
                     maxLines: 6,
                     controller: _textController,
-                    decoration: InputDecoration(
-                      hint: Text(
+                      hint:
                         context.l10n.descHint,
-                        style: const TextStyle(color: AppColors.hintGray),
-                      ),
-                      filled: true,
                       fillColor: AppColors.lightPrimary.withValues(
-                        alpha: AppDimens.a2,
+                        alpha: AppDimens.a1,
                       ),
                     ),
-                  ),
-                  // const SizedBox(height: AppDimens.c4XL),
 
-                  //const SizedBox(height: AppDimens.p4XL),
                 ],
               ),
             ),
@@ -445,9 +434,9 @@ class _VacationLoanScreenContentState
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
+        color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
-          color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
+          color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
         borderRadius: AppBorders.borderRadiusSm,
       ),
@@ -476,9 +465,9 @@ class _VacationLoanScreenContentState
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
+        color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
-          color: AppColors.lightPrimary.withValues(alpha: AppDimens.a2),
+          color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
         borderRadius: AppBorders.borderRadiusSm,
       ),
