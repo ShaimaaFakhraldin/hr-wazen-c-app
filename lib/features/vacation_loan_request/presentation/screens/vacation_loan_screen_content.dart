@@ -94,249 +94,507 @@ class _VacationLoanScreenContentState
         );
         return Scaffold(
           backgroundColor: AppColors.lightPrimary,
-          body: MainScrollBody(
-            header: SecondaryAppbar(title: context.l10n.createRequest),
-            mainView: SingleChildScrollView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
-              padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DropdownWidget(
-                    label: '${context.l10n.requestType} ⓘ',
-                    items: permission,
-                    itemToString: (String x) {
-                      return x;
-                    },
-                    selectedItem: permissionVal != null
-                        ? permissionMap.keys.firstWhere(
-                            (k) => permissionMap[k] == permissionVal,
-                          )
-                        : null,
-                    onChanged: (val) {
-                      vacationVal = null;
-                      attendanceVal = null;
-                      print(attendanceVal);
-                      print(vacationVal);
-                      debugPrint(val);
-                      debugPrint(permissionMap[val].toString());
-                      permissionVal = permissionMap[val];
-                      setState(() {});
-                    },
-                    hint: context.l10n.chooseRequestType,
+          body:Column(
+            children: [
+              SecondaryAppbar(title: context.l10n.createRequest),
+              Expanded(child: ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(AppDimens.r3XL),
+                    topRight: Radius.circular(AppDimens.r3XL),
                   ),
-                  const SizedBox(height: AppDimens.x2s),
-                  if (permissionVal == 6)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        state.maybeWhen(
-                          attendanceVacationLoading: () => const Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.lightPrimary,
-                            ),
+                child: Container(
+                    decoration: BoxDecoration(
+                      color: context.surface,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(AppDimens.sm),
+                        topRight: Radius.circular(AppDimens.sm),
+                      ),
+                    ),child: SingleChildScrollView(
+                     physics: ClampingScrollPhysics(),
+                      padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DropdownWidget(
+                            label: '${context.l10n.requestType} ⓘ',
+                            items: permission,
+                            itemToString: (String x) {
+                              return x;
+                            },
+                            selectedItem: permissionVal != null
+                                ? permissionMap.keys.firstWhere(
+                                    (k) => permissionMap[k] == permissionVal,
+                                  )
+                                : null,
+                            onChanged: (val) {
+                              vacationVal = null;
+                              attendanceVal = null;
+                              print(attendanceVal);
+                              print(vacationVal);
+                              debugPrint(val);
+                              debugPrint(permissionMap[val].toString());
+                              permissionVal = permissionMap[val];
+                              setState(() {});
+                            },
+                            hint: context.l10n.chooseRequestType,
                           ),
-                          getAttendanceVacationData: (attendanceVacationModel) {
-                            return DropdownWidget(
-                              label: '${context.l10n.vacationType} ⓘ',
-                              items:
-                                  attendanceVacationModel.data!.vacationsTypes!,
-                              itemToString:
-                                  (
-                                    VacationAndAttendanceModelDataVacationsTypes?
-                                    x,
-                                  ) {
-                                    return x!.name.toString();
-                                  },
-                              selectedItem: attendanceVacationModel.data!.vacationsTypes!
-                                  .firstWhere(
-                                    (item) => item?.id == vacationVal,
-                                orElse: () => null,
-                              ),
-                              onChanged: (val) {
-                                debugPrint(val?.id.toString());
-                                // debugPrint(vacationMap[val].toString());
-                                vacationVal = val?.id;
-                                debugPrint(vacationVal.toString());
-                                setState(() {});
-                              },
-
-                              hint: context.l10n.chooseVacationType,
-                            );
-                          },
-                          orElse: () {
-                            return DropdownWidget(
-                              label: context.l10n.vacationType,
-                              items: vacationList,
-                              itemToString: (String x) {
-                                return x;
-                              },
-                              selectedItem: vacationVal != null
-                                  ? vacationMap.keys.firstWhere(
-                                      (k) => vacationMap[k] == vacationVal,
-                                    )
-                                  : null,
-                              onChanged: (val) {
-                                // debugPrint(val);
-                                // debugPrint(vacationMap[val].toString());
-                                vacationVal = vacationMap[val];
-                                setState(() {});
-                              },
-                              hint: context.l10n.chooseVacationType,
-                            );
-                          },
-                        ),
-
-                        const SizedBox(
-                          height: AppDimens.x2s,
-                        ),
-                        Row(
-                          children: [
+                          const SizedBox(height: AppDimens.x2s),
+                          if (permissionVal == 6)
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(context.l10n.fromDate),
-                                const SizedBox(height: AppDimens.x5_5s),
-                                InkWell(
-                                  onTap: () {
-                                    setState(() {
-                                      _showCalendarFrom = !_showCalendarFrom;
-                                    });
-                                    if (kDebugMode) {
-                                      print(_showCalendarFrom);
-                                    }
+                                state.maybeWhen(
+                                  attendanceVacationLoading: () => const Center(
+                                    child: CircularProgressIndicator(
+                                      color: AppColors.lightPrimary,
+                                    ),
+                                  ),
+                                  getAttendanceVacationData: (attendanceVacationModel) {
+                                    return DropdownWidget(
+                                      label: '${context.l10n.vacationType} ⓘ',
+                                      items:
+                                          attendanceVacationModel.data!.vacationsTypes!,
+                                      itemToString:
+                                          (
+                                            VacationAndAttendanceModelDataVacationsTypes?
+                                            x,
+                                          ) {
+                                            return x!.name.toString();
+                                          },
+                                      selectedItem: attendanceVacationModel.data!.vacationsTypes!
+                                          .firstWhere(
+                                            (item) => item?.id == vacationVal,
+                                        orElse: () => null,
+                                      ),
+                                      onChanged: (val) {
+                                        debugPrint(val?.id.toString());
+                                        // debugPrint(vacationMap[val].toString());
+                                        vacationVal = val?.id;
+                                        debugPrint(vacationVal.toString());
+                                        setState(() {});
+                                      },
+
+                                      hint: context.l10n.chooseVacationType,
+                                    );
                                   },
-                                  child: _buildCalendarFrom(),
+                                  orElse: () {
+                                    return DropdownWidget(
+                                      label: context.l10n.vacationType,
+                                      items: vacationList,
+                                      itemToString: (String x) {
+                                        return x;
+                                      },
+                                      selectedItem: vacationVal != null
+                                          ? vacationMap.keys.firstWhere(
+                                              (k) => vacationMap[k] == vacationVal,
+                                            )
+                                          : null,
+                                      onChanged: (val) {
+                                        // debugPrint(val);
+                                        // debugPrint(vacationMap[val].toString());
+                                        vacationVal = vacationMap[val];
+                                        setState(() {});
+                                      },
+                                      hint: context.l10n.chooseVacationType,
+                                    );
+                                  },
                                 ),
-                                const SizedBox(height: AppDimens.x2s),
+
+                                const SizedBox(
+                                  height: AppDimens.x2s,
+                                ),
+                                Row(
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(context.l10n.fromDate),
+                                        const SizedBox(height: AppDimens.x5_5s),
+                                        InkWell(
+                                          onTap: () {
+                                            setState(() {
+                                              _showCalendarFrom = !_showCalendarFrom;
+                                            });
+                                            if (kDebugMode) {
+                                              print(_showCalendarFrom);
+                                            }
+                                          },
+                                          child: _buildCalendarFrom(),
+                                        ),
+                                        const SizedBox(height: AppDimens.x2s),
+                                      ],
+                                    ),
+                                    const Spacer(),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(context.l10n.toDate),
+                                        const SizedBox(height: AppDimens.x5_5s),
+                                        InkWell(
+                                          onTap: () {
+                                            setState(() {
+                                              _showCalendarTo = !_showCalendarTo;
+                                            });
+                                            if (kDebugMode) {
+                                              print(_showCalendarTo);
+                                            }
+                                          },
+                                          child: _buildCalendarTo(),
+                                        ),
+                                        const SizedBox(height: AppDimens.x2s),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                            const Spacer(),
+
+                          if (permissionVal == 7 || permissionVal == 8)
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(context.l10n.toDate),
+                                Text('${context.l10n.amount} ⓘ'),
                                 const SizedBox(height: AppDimens.x5_5s),
-                                InkWell(
-                                  onTap: () {
-                                    setState(() {
-                                      _showCalendarTo = !_showCalendarTo;
-                                    });
-                                    if (kDebugMode) {
-                                      print(_showCalendarTo);
-                                    }
-                                  },
-                                  child: _buildCalendarTo(),
-                                ),
+                                InputField(
+                                  keyboardType: TextInputType.number,
+                                  controller: _loanController,
+                                    hint:context.l10n.enterAmount,
+                                   // filled: true,
+                                    fillColor: AppColors.white.withValues(
+                                      alpha: AppDimens.a2,
+                                    ),
+                                  ),
+
                                 const SizedBox(height: AppDimens.x2s),
                               ],
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
-
-                  if (permissionVal == 7 || permissionVal == 8)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('${context.l10n.amount} ⓘ'),
-                        const SizedBox(height: AppDimens.x5_5s),
-                        InputField(
-                          keyboardType: TextInputType.number,
-                          controller: _loanController,
-                            hint:context.l10n.enterAmount,
-                           // filled: true,
-                            fillColor: AppColors.white.withValues(
-                              alpha: AppDimens.a2,
-                            ),
-                          ),
-
-                        const SizedBox(height: AppDimens.x2s),
-                      ],
-                    ),
-                  if (permissionVal == 9)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        state.maybeWhen(
-                          attendanceVacationLoading: () => const Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.lightPrimary,
-                            ),
-                          ),
-                          getAttendanceVacationData: (attendanceVacationModel) {
-                            return AttendanceDropdownWidget(
-                              label: context.l10n.attendanceType,
-                              items:
-                                  attendanceVacationModel.data!.attendanceType!,
-                              itemToString:
-                                  (
-                                    VacationAndAttendanceModelDataAttendanceType?
-                                    x,
-                                  ) {
-                                    return x!.name.toString();
+                          if (permissionVal == 9)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                state.maybeWhen(
+                                  attendanceVacationLoading: () => const Center(
+                                    child: CircularProgressIndicator(
+                                      color: AppColors.lightPrimary,
+                                    ),
+                                  ),
+                                  getAttendanceVacationData: (attendanceVacationModel) {
+                                    return AttendanceDropdownWidget(
+                                      label: context.l10n.attendanceType,
+                                      items:
+                                          attendanceVacationModel.data!.attendanceType!,
+                                      itemToString:
+                                          (
+                                            VacationAndAttendanceModelDataAttendanceType?
+                                            x,
+                                          ) {
+                                            return x!.name.toString();
+                                          },
+                                      selectedItem: attendanceVacationModel.data!.attendanceType!
+                                          .firstWhere(
+                                            (item) => item?.id == attendanceVal,
+                                        orElse: () => null,
+                                      ),
+                                      onChanged: (val) {
+                                        debugPrint(val?.id.toString());
+                                        // debugPrint(vacationMap[val].toString());
+                                        attendanceVal = val?.id;
+                                        debugPrint(attendanceVal.toString());
+                                        setState(() {});
+                                      },
+                                      hint: context.l10n.chooseAttendanceType,
+                                    );
                                   },
-                              selectedItem: attendanceVacationModel.data!.attendanceType!
-                                  .firstWhere(
-                                    (item) => item?.id == attendanceVal,
-                                orElse: () => null,
-                              ),
-                              onChanged: (val) {
-                                debugPrint(val?.id.toString());
-                                // debugPrint(vacationMap[val].toString());
-                                attendanceVal = val?.id;
-                                debugPrint(attendanceVal.toString());
-                                setState(() {});
-                              },
-                              hint: context.l10n.chooseAttendanceType,
-                            );
-                          },
-                          orElse: () {
-                            return AttendanceDropdownWidget(
-                              label: '${context.l10n.attendanceType} ⓘ',
-                              items: attendanceList,
-                              itemToString: (String x) {
-                                return x;
-                              },
-                              selectedItem: attendanceVal != null
-                                  ? attendanceMap.keys.firstWhere(
-                                      (k) => attendanceMap[k] == attendanceVal,
-                                    )
-                                  : null,
-                              onChanged: (val) {
-                                debugPrint(val);
-                                debugPrint(attendanceMap[val].toString());
-                                attendanceVal = attendanceMap[val];
-                                setState(() {});
-                              },
-                              hint: context.l10n.chooseAttendanceType,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                                  orElse: () {
+                                    return AttendanceDropdownWidget(
+                                      label: '${context.l10n.attendanceType} ⓘ',
+                                      items: attendanceList,
+                                      itemToString: (String x) {
+                                        return x;
+                                      },
+                                      selectedItem: attendanceVal != null
+                                          ? attendanceMap.keys.firstWhere(
+                                              (k) => attendanceMap[k] == attendanceVal,
+                                            )
+                                          : null,
+                                      onChanged: (val) {
+                                        debugPrint(val);
+                                        debugPrint(attendanceMap[val].toString());
+                                        attendanceVal = attendanceMap[val];
+                                        setState(() {});
+                                      },
+                                      hint: context.l10n.chooseAttendanceType,
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
 
-                  if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
-                  if (_showCalendarTo) _buildFullWidthCalendarTo(),
-                  const SizedBox(height: AppDimens.p4XL),
-                  Text('${context.l10n.desc} ⓘ'),
-                  const SizedBox(height: AppDimens.x5_5s),
-                  InputField(
-                    maxLines: 6,
-                    controller: _textController,
-                      hint:
-                        context.l10n.descHint,
-                      fillColor: AppColors.lightPrimary.withValues(
-                        alpha: AppDimens.a1,
+                          if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
+                          if (_showCalendarTo) _buildFullWidthCalendarTo(),
+                          const SizedBox(height: AppDimens.p4XL),
+                          Text('${context.l10n.desc} ⓘ'),
+                          const SizedBox(height: AppDimens.x5_5s),
+                          InputField(
+                            maxLines: 6,
+                            controller: _textController,
+                              hint:
+                                context.l10n.descHint,
+                              fillColor: AppColors.lightPrimary.withValues(
+                                alpha: AppDimens.a1,
+                              ),
+                            ),
+
+                        ],
                       ),
                     ),
-
-                ],
-              ),
-            ),
-            onRefresh: () async {},
+                ),
+              ))
+            ],
           ),
+          //body : MainScrollBody(
+          //   header: SecondaryAppbar(title: context.l10n.createRequest),
+          //   mainView: SingleChildScrollView(
+          //     keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
+          //     padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+          //     child: Column(
+          //       crossAxisAlignment: CrossAxisAlignment.start,
+          //       children: [
+          //         DropdownWidget(
+          //           label: '${context.l10n.requestType} ⓘ',
+          //           items: permission,
+          //           itemToString: (String x) {
+          //             return x;
+          //           },
+          //           selectedItem: permissionVal != null
+          //               ? permissionMap.keys.firstWhere(
+          //                   (k) => permissionMap[k] == permissionVal,
+          //                 )
+          //               : null,
+          //           onChanged: (val) {
+          //             vacationVal = null;
+          //             attendanceVal = null;
+          //             print(attendanceVal);
+          //             print(vacationVal);
+          //             debugPrint(val);
+          //             debugPrint(permissionMap[val].toString());
+          //             permissionVal = permissionMap[val];
+          //             setState(() {});
+          //           },
+          //           hint: context.l10n.chooseRequestType,
+          //         ),
+          //         const SizedBox(height: AppDimens.x2s),
+          //         if (permissionVal == 6)
+          //           Column(
+          //             crossAxisAlignment: CrossAxisAlignment.start,
+          //             children: [
+          //               state.maybeWhen(
+          //                 attendanceVacationLoading: () => const Center(
+          //                   child: CircularProgressIndicator(
+          //                     color: AppColors.lightPrimary,
+          //                   ),
+          //                 ),
+          //                 getAttendanceVacationData: (attendanceVacationModel) {
+          //                   return DropdownWidget(
+          //                     label: '${context.l10n.vacationType} ⓘ',
+          //                     items:
+          //                         attendanceVacationModel.data!.vacationsTypes!,
+          //                     itemToString:
+          //                         (
+          //                           VacationAndAttendanceModelDataVacationsTypes?
+          //                           x,
+          //                         ) {
+          //                           return x!.name.toString();
+          //                         },
+          //                     selectedItem: attendanceVacationModel.data!.vacationsTypes!
+          //                         .firstWhere(
+          //                           (item) => item?.id == vacationVal,
+          //                       orElse: () => null,
+          //                     ),
+          //                     onChanged: (val) {
+          //                       debugPrint(val?.id.toString());
+          //                       // debugPrint(vacationMap[val].toString());
+          //                       vacationVal = val?.id;
+          //                       debugPrint(vacationVal.toString());
+          //                       setState(() {});
+          //                     },
+          //
+          //                     hint: context.l10n.chooseVacationType,
+          //                   );
+          //                 },
+          //                 orElse: () {
+          //                   return DropdownWidget(
+          //                     label: context.l10n.vacationType,
+          //                     items: vacationList,
+          //                     itemToString: (String x) {
+          //                       return x;
+          //                     },
+          //                     selectedItem: vacationVal != null
+          //                         ? vacationMap.keys.firstWhere(
+          //                             (k) => vacationMap[k] == vacationVal,
+          //                           )
+          //                         : null,
+          //                     onChanged: (val) {
+          //                       // debugPrint(val);
+          //                       // debugPrint(vacationMap[val].toString());
+          //                       vacationVal = vacationMap[val];
+          //                       setState(() {});
+          //                     },
+          //                     hint: context.l10n.chooseVacationType,
+          //                   );
+          //                 },
+          //               ),
+          //
+          //               const SizedBox(
+          //                 height: AppDimens.x2s,
+          //               ),
+          //               Row(
+          //                 children: [
+          //                   Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(context.l10n.fromDate),
+          //                       const SizedBox(height: AppDimens.x5_5s),
+          //                       InkWell(
+          //                         onTap: () {
+          //                           setState(() {
+          //                             _showCalendarFrom = !_showCalendarFrom;
+          //                           });
+          //                           if (kDebugMode) {
+          //                             print(_showCalendarFrom);
+          //                           }
+          //                         },
+          //                         child: _buildCalendarFrom(),
+          //                       ),
+          //                       const SizedBox(height: AppDimens.x2s),
+          //                     ],
+          //                   ),
+          //                   const Spacer(),
+          //                   Column(
+          //                     crossAxisAlignment: CrossAxisAlignment.start,
+          //                     children: [
+          //                       Text(context.l10n.toDate),
+          //                       const SizedBox(height: AppDimens.x5_5s),
+          //                       InkWell(
+          //                         onTap: () {
+          //                           setState(() {
+          //                             _showCalendarTo = !_showCalendarTo;
+          //                           });
+          //                           if (kDebugMode) {
+          //                             print(_showCalendarTo);
+          //                           }
+          //                         },
+          //                         child: _buildCalendarTo(),
+          //                       ),
+          //                       const SizedBox(height: AppDimens.x2s),
+          //                     ],
+          //                   ),
+          //                 ],
+          //               ),
+          //             ],
+          //           ),
+          //
+          //         if (permissionVal == 7 || permissionVal == 8)
+          //           Column(
+          //             crossAxisAlignment: CrossAxisAlignment.start,
+          //             children: [
+          //               Text('${context.l10n.amount} ⓘ'),
+          //               const SizedBox(height: AppDimens.x5_5s),
+          //               InputField(
+          //                 keyboardType: TextInputType.number,
+          //                 controller: _loanController,
+          //                   hint:context.l10n.enterAmount,
+          //                  // filled: true,
+          //                   fillColor: AppColors.white.withValues(
+          //                     alpha: AppDimens.a2,
+          //                   ),
+          //                 ),
+          //
+          //               const SizedBox(height: AppDimens.x2s),
+          //             ],
+          //           ),
+          //         if (permissionVal == 9)
+          //           Column(
+          //             crossAxisAlignment: CrossAxisAlignment.start,
+          //             children: [
+          //               state.maybeWhen(
+          //                 attendanceVacationLoading: () => const Center(
+          //                   child: CircularProgressIndicator(
+          //                     color: AppColors.lightPrimary,
+          //                   ),
+          //                 ),
+          //                 getAttendanceVacationData: (attendanceVacationModel) {
+          //                   return AttendanceDropdownWidget(
+          //                     label: context.l10n.attendanceType,
+          //                     items:
+          //                         attendanceVacationModel.data!.attendanceType!,
+          //                     itemToString:
+          //                         (
+          //                           VacationAndAttendanceModelDataAttendanceType?
+          //                           x,
+          //                         ) {
+          //                           return x!.name.toString();
+          //                         },
+          //                     selectedItem: attendanceVacationModel.data!.attendanceType!
+          //                         .firstWhere(
+          //                           (item) => item?.id == attendanceVal,
+          //                       orElse: () => null,
+          //                     ),
+          //                     onChanged: (val) {
+          //                       debugPrint(val?.id.toString());
+          //                       // debugPrint(vacationMap[val].toString());
+          //                       attendanceVal = val?.id;
+          //                       debugPrint(attendanceVal.toString());
+          //                       setState(() {});
+          //                     },
+          //                     hint: context.l10n.chooseAttendanceType,
+          //                   );
+          //                 },
+          //                 orElse: () {
+          //                   return AttendanceDropdownWidget(
+          //                     label: '${context.l10n.attendanceType} ⓘ',
+          //                     items: attendanceList,
+          //                     itemToString: (String x) {
+          //                       return x;
+          //                     },
+          //                     selectedItem: attendanceVal != null
+          //                         ? attendanceMap.keys.firstWhere(
+          //                             (k) => attendanceMap[k] == attendanceVal,
+          //                           )
+          //                         : null,
+          //                     onChanged: (val) {
+          //                       debugPrint(val);
+          //                       debugPrint(attendanceMap[val].toString());
+          //                       attendanceVal = attendanceMap[val];
+          //                       setState(() {});
+          //                     },
+          //                     hint: context.l10n.chooseAttendanceType,
+          //                   );
+          //                 },
+          //               ),
+          //             ],
+          //           ),
+          //
+          //         if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
+          //         if (_showCalendarTo) _buildFullWidthCalendarTo(),
+          //         const SizedBox(height: AppDimens.p4XL),
+          //         Text('${context.l10n.desc} ⓘ'),
+          //         const SizedBox(height: AppDimens.x5_5s),
+          //         InputField(
+          //           maxLines: 6,
+          //           controller: _textController,
+          //             hint:
+          //               context.l10n.descHint,
+          //             fillColor: AppColors.lightPrimary.withValues(
+          //               alpha: AppDimens.a1,
+          //             ),
+          //           ),
+          //
+          //       ],
+          //     ),
+          //   ),
+          //   onRefresh: () async {},
+          // ),
           bottomNavigationBar:
               BlocBuilder<VacationLoanCubit, VacationLoanState>(
                 builder: (context, state) {
