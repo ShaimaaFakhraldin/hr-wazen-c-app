@@ -33,31 +33,43 @@ class BoardingContentWidget extends StatelessWidget {
         color: Colors.white,
         borderRadius: AppBorders.borderRadiusRounded,
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            page.title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: AppDimens.x2s,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
-          ),
-          Text(
-            page.description,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow:  TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: AppDimens.fL,
-              color: AppColors.kCommentDateColor,
-            ),
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
+      child: LayoutBuilder(
+          builder: (context, constraint) {
+            return Column(
+              children: [
+                Expanded(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        minHeight: constraint.maxHeight),
+                    child: SingleChildScrollView(
+                      child: IntrinsicHeight(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              page.title,
+                              textAlign: TextAlign.center,
+                              style: context.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 10,),
+                            Text(
+                              page.description,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.titleSmall?.copyWith(
+                                color: AppColors.textGrayColor,
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               BoardingPageIndicator(
                 currentPage: currentPage,
                 pagesLength: pages.length,
@@ -69,8 +81,8 @@ class BoardingContentWidget extends StatelessWidget {
                 onFinish: onFinish,
               ),
             ],
-          ),
-        ],
+            );
+          }
       ),
     );
   }

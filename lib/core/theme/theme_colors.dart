@@ -39,8 +39,8 @@ class ThemeColors {
   // Dark Theme - Main Colors
   static const darkBackground = Color(0xFF141218);
   static const darkSurface = Color(0xFF1E1E1E);
-  static const darkPrimary = Color(0xFF90CAF9);
-  static const darkSecondary = Color(0xFFFFB74D);
+  static const darkPrimary = Color(0xFF32D4AA);
+  static const darkSecondary = Color(0xFF68FCD6);
 
   // Dark Theme - On Colors
   static const darkOnPrimary = Color(0xFF000000);

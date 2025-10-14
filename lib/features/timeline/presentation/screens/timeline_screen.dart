@@ -24,8 +24,59 @@ class TimelineScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<TimelineCubit>(
       create: (_) => getIt<TimelineCubit>()..loadTimeLine(),
-      child: const Scaffold(
-        body: _TimelineView(),
+      child: Scaffold(
+        body: MainScrollBody(
+          onRefresh: () async {
+            await context.read<TimelineCubit>().loadTimeLine();
+          },
+          header: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const CustomAppBar(),
+              BlocConsumer<AttendanceCubit, AttendanceState>(
+                builder: (context, state) {
+                  final model = context
+                      .read<AttendanceCubit>()
+                      .attendanceSummaryModel;
+                  return CustomActionAppBarWidget(
+                    statistics: [
+                      {
+                        'number': '${model.days}',
+                        'unit': context.l10n.days,
+                        'label': context.l10n.late,
+                      },
+                      {
+                        'number': '${model.delayHours}',
+                        'unit': context.l10n.hours,
+                        'label': context.l10n.early,
+                      },
+                      {
+                        'number': '${model.absenceDays}',
+                        'unit': context.l10n.days,
+                        'label': context.l10n.absent,
+                      },
+                    ],
+                    onDateSelected:
+                        (DateTime selectedDay, DateTime focusedDay) {
+                          context.read<AttendanceCubit>().getAttendSummary(
+                            false,
+                            datetime: selectedDay,
+                          );
+                        },
+                  );
+                },
+                listener: (BuildContext context, AttendanceState state) {},
+              ),
+              const StartWorkSection(),
+              const SizedBox(
+                height: 10,
+              ),
+
+              // Main view
+            ],
+          ),
+          mainView: const _TimelineView(),
+        ),
       ),
     );
   }
@@ -77,7 +128,7 @@ class _TimelineView extends StatelessWidget {
           },
           timeLineLError: (error) => TimelineContent(
             isError: true,
-            error: error.message ?? 'Something went wrong',
+            error: error.message ?? context.l10n.somethingWentWrong,
           ),
           timeLineLLoaded: (timeline) => const TimelineContent(),
           orElse: () {

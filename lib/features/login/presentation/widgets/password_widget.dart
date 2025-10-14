@@ -18,6 +18,7 @@ class PasswordField extends StatelessWidget {
       builder: (context, state) {
         return InputField(
           hint: context.l10n.enterYourPassword,
+          label: context.l10n.password,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           obscureText: state.isPasswordHidden,
           controller: controller,

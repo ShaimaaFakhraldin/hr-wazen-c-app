@@ -105,7 +105,7 @@ class _InputFieldState extends State<InputField> {
               );
             },
           ),
-          const SizedBox(height: AppDimens.x6s),
+          const SizedBox(height: AppDimens.x7s),
         },
         TextFormField(
           initialValue: widget.initValue,
@@ -208,11 +208,12 @@ class InputFieldHelper {
         borderRadius: BorderRadius.circular(AppDimens.x4s),
         borderSide: const BorderSide(color: ThemeColors.boxBorderGray2),
       ),
-      labelStyle: textTheme.bodyLarge?.copyWith(
+
+      labelStyle: textTheme.bodySmall?.copyWith(
         color: const Color(0xFF262422),
         fontWeight: FontWeight.w500,
       ),
-      hintStyle: textTheme.bodyMedium?.copyWith(
+      hintStyle: textTheme.bodySmall?.copyWith(
         color: ThemeColors.neutral700,
         fontWeight: FontWeight.w500,
         height: 1.20,

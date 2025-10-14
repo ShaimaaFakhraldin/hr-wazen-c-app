@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/app.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 
@@ -26,8 +27,8 @@ class StartWorkWidget extends StatelessWidget {
         height: context.screenHeight * AppDimens.a05,
         decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
-            side: const BorderSide(
-              color: Color(0x59E4E4FA),
+            side: BorderSide(
+              color: ThemeColors.ghostWhite.withValues(alpha: .20),
             ),
             borderRadius: BorderRadius.circular(AppDimens.fXS),
           ),
@@ -39,8 +40,8 @@ class StartWorkWidget extends StatelessWidget {
             SizedBox(
               child: Text(
                 title,
-                style: const TextStyle(
-                  color: AppColors.supportiveLight,
+                style: context.labelMedium?.copyWith(
+                  color: AppColors.white,
                   fontSize: AppDimens.fL,
                   overflow: TextOverflow.ellipsis,
                 ),

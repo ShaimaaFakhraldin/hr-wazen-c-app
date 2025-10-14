@@ -48,7 +48,7 @@ class TaskSectionHeader extends StatelessWidget {
         ),
         Text(
           title,
-          style: const TextStyle(
+          style: context.labelMedium?.copyWith(
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),

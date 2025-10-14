@@ -68,7 +68,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                     crossAxisAlignment: CrossAxisAlignment
                                         .stretch,
                                     children: [
-                                      Assets.images.companyLogo.image(
+                                      Assets.images.bgLogo.image(
                                         fit: BoxFit.fill,
                                       ),
                                       const SizedBox(height: AppDimens.x3s),
@@ -84,24 +84,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                       ),
 
                                       const SizedBox(height: AppDimens.x2s),
-                                      Text(
-                                          context.l10n.email,
-                                          style: const TextStyle(
-                                            fontSize: AppDimens.x4s,
-                                            fontWeight: FontWeight.w500,
-                                          )
-
-                                      ),
-                                      const SizedBox(height: AppDimens.x5s),
                                       EmailField(controller: emailController),
-                                      const SizedBox(height: AppDimens.x3s),
-                                      Text(
-                                        context.l10n.password,
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontStyle: FontStyle.normal,
-                                            fontSize: 15),
-                                      ),
                                       const SizedBox(height: AppDimens.x5s),
                                       PasswordField
                                         (controller:passwordController),

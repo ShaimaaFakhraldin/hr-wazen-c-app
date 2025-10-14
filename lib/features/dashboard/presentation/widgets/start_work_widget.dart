@@ -38,8 +38,8 @@ class StartWorkWidget extends StatelessWidget {
             SizedBox(
               child: Text(
                 title,
-                style: const TextStyle(
-                  color: AppColors.supportiveLight,
+                style: context.titleSmall!.copyWith(
+                  color: AppColors.white,
                   fontSize: AppDimens.fL,
                   overflow: TextOverflow.ellipsis,
                 ),

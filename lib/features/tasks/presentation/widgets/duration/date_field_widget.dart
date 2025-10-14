@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_description_widget.dart';
 
@@ -26,7 +27,7 @@ class DateFieldWidget extends StatelessWidget {
             children: [
               const Icon(
                 Icons.info_outline,
-                color: AppColors.secondaryText,
+                // color: AppColors.secondaryText,
                 size: 16,
               ),
               const SizedBox(width: 4),
@@ -35,7 +36,7 @@ class DateFieldWidget extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
-                  color: AppColors.secondaryText,
+                  // color: AppColors.secondaryText,
                 ),
               ),
             ],
@@ -48,10 +49,9 @@ class DateFieldWidget extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   value,
-                  style: const TextStyle(
-                    color: Color(0xFF666666),
+                  style: context.labelSmall!.copyWith(
+                    // color: Color(0xFF666666),
                     fontSize: 13,
-                    fontFamily: 'Bahij TheSansArabic',
                     fontWeight: FontWeight.w500,
                     height: 1.60,
                   ),

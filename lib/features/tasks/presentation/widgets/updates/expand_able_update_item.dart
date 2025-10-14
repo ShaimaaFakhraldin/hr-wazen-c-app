@@ -5,6 +5,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 
 class ExpandableUpdateItem extends StatefulWidget {
   const ExpandableUpdateItem({
@@ -28,18 +29,7 @@ class _ExpandableUpdateItemState extends State<ExpandableUpdateItem> {
     final update = widget.update;
     final isExpanded = _expandedUpdates[widget.index] ?? false;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x1A000000),
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
+    return MainCardWidget(
       child: Column(
         children: [
           // Header (always visible)
@@ -61,11 +51,10 @@ class _ExpandableUpdateItemState extends State<ExpandableUpdateItem> {
                         Text(
                           '${update.causer?.username} ${update.action} ${update.newValue} ',
                           textAlign: TextAlign.right,
-                          style: const TextStyle(
+                          style: context.labelSmall!.copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primaryText,
-                            fontFamily: 'Bahij TheSansArabic',
+                            color: context.primary,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -74,11 +63,12 @@ class _ExpandableUpdateItemState extends State<ExpandableUpdateItem> {
                             AppConstants.timeDateFormatPattern,
                           ),
                           textAlign: TextAlign.right,
-                          style: const TextStyle(
+                          style: context.labelSmall!.copyWith(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
-                            color: AppColors.secondaryText,
-                            fontFamily: 'Bahij TheSansArabic',
+                            color: context.colorScheme.onSurface.withValues(
+                              alpha: .5,
+                            ),
                           ),
                         ),
                       ],
@@ -117,7 +107,6 @@ class _ExpandableUpdateItemState extends State<ExpandableUpdateItem> {
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                       color: AppColors.primaryText,
-                      fontFamily: 'Bahij TheSansArabic',
                       height: 1.4,
                     ),
                   ),
@@ -130,5 +119,4 @@ class _ExpandableUpdateItemState extends State<ExpandableUpdateItem> {
       ),
     );
   }
-
 }

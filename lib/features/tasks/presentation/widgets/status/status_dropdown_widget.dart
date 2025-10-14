@@ -57,7 +57,6 @@ class StatusDropdownWidget extends StatelessWidget {
               style: const TextStyle(
                 color: Color(0xFF666666),
                 fontSize: 16,
-                fontFamily: 'Cairo',
                 fontWeight: FontWeight.w400,
                 height: 1.43,
               ),
@@ -83,7 +82,6 @@ class StatusDropdownWidget extends StatelessWidget {
                           style: const TextStyle(
                             color: Color(0xFF666666),
                             fontSize: 16,
-                            fontFamily: 'Cairo',
                             fontWeight: FontWeight.w400,
                             height: 1.43,
                           ),
@@ -106,7 +104,6 @@ class StatusDropdownWidget extends StatelessWidget {
                         style: const TextStyle(
                           color: Color(0xFF666666),
                           fontSize: 16,
-                          fontFamily: 'Cairo',
                           fontWeight: FontWeight.w400,
                           height: 1.43,
                         ),

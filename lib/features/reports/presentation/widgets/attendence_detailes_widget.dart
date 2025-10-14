@@ -56,7 +56,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.containerColor,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child: Column(

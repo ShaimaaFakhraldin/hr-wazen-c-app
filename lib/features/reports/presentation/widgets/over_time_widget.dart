@@ -60,7 +60,7 @@ class OverTimeWidget extends StatelessWidget {
                     ),
 
                     decoration: BoxDecoration(
-                      color: AppColors.containerColor,
+                      color: AppColors.textFieldColor,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Column(

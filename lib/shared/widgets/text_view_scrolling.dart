@@ -10,7 +10,6 @@ class TextViewScrolling extends StatelessWidget {
     this.textStyle = const TextStyle(
       color: Color(0xFF333F51),
       fontSize: 18,
-      fontFamily: 'Bahij TheSansArabic',
       fontWeight: FontWeight.bold,
       height: 1.22,
     ),

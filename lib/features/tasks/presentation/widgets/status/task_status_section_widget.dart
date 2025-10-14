@@ -46,6 +46,7 @@ class TaskStatusSectionWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: GenericDropdownWidget<StagesTaskModel?>(
+                  key: UniqueKey(),
                   label: context.l10n.status,
                   currentValue: stagesTaskModel,
                   items: items,
@@ -60,11 +61,9 @@ class TaskStatusSectionWidget extends StatelessWidget {
                   ),
                   itemBuilder: (StagesTaskModel? status) {
                     return Text(
-                      status?.name ?? 'none',
-                      style: const TextStyle(
-                        color: Color(0xFF666666),
+                      status?.name ?? context.l10n.none,
+                      style: context.labelSmall?.copyWith(
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),
@@ -72,11 +71,10 @@ class TaskStatusSectionWidget extends StatelessWidget {
                   },
                   selectedItemBuilder: (StagesTaskModel? status) {
                     return Text(
-                      status?.name ?? 'none',
-                      style: const TextStyle(
-                        color: Color(0xFFFFFFFF),
+                      status?.name ?? context.l10n.none,
+                      style: context.labelSmall?.copyWith(
+                        color: AppColors.white,
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),
@@ -88,24 +86,21 @@ class TaskStatusSectionWidget extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: GenericDropdownWidget<TaskPriorityEnum>(
-                  label: 'Priority',
+                  label: context.l10n.priority,
                   currentValue: TaskPriorityEnum.getTaskPriority(
                     priority,
                   ),
                   items: TaskPriorityEnum.values,
-                  hint: 'Choose a priority',
+                  hint: context.l10n.choosePriority,
                   labelIcon: const Icon(
                     Icons.info_outline,
                     size: 16,
-                    color: AppColors.secondaryText,
                   ),
                   itemBuilder: (TaskPriorityEnum priority) {
                     return Text(
                       priority.getLocalizedTitle(context),
-                      style: const TextStyle(
-                        color: Color(0xFF666666),
+                      style: context.labelSmall?.copyWith(
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),
@@ -114,10 +109,8 @@ class TaskStatusSectionWidget extends StatelessWidget {
                   selectedItemBuilder: (TaskPriorityEnum priority) {
                     return Text(
                       priority.getLocalizedTitle(context),
-                      style: const TextStyle(
-                        color: Color(0xFF666666),
+                      style: context.labelSmall?.copyWith(
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),

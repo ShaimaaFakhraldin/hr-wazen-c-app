@@ -96,22 +96,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalOverTime => 'إجمالي العمل الإضافي';
 
   @override
-  String get hours => 'ساعات';
-
-  @override
-  String get days => 'أيام';
-
-  @override
   String get appTitle => 'المهام';
 
   @override
   String get task => 'مهمة';
 
   @override
+  String get somethingWentWrong => 'حدث خطأ ما';
+
+  @override
+  String get taskDetails => 'تفاصيل المهمة';
+
+  @override
   String get delete => 'حذف';
 
   @override
+  String get days => 'أيام';
+
+  @override
+  String get hours => 'ساعات';
+
+  @override
+  String get late => 'تأخر';
+
+  @override
+  String get early => 'مبكر';
+
+  @override
+  String get absent => 'غياب';
+
+  @override
+  String get noNameFound => 'لا يوجد اسم';
+
+  @override
   String get addComment => 'إضافة تعليق';
+
+  @override
+  String get noDateFound => 'No date found';
 
   @override
   String get comments => 'التعليقات';
@@ -296,6 +317,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get latestRequests => 'أحدث الطلبات';
+
+  @override
+  String get priority => 'الأولوية';
+
+  @override
+  String get choosePriority => 'اختر أولوية';
 
   @override
   String get updatedSuccess => 'تم التحديث بنجاح';

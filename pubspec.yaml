@@ -8,100 +8,97 @@ environment:
   sdk: ^3.9.0
 
 dependencies:
+  animations: ^2.0.11
+  app_settings: ^6.1.1
+  auto_route: ^10.1.0+1
+  badges: ^3.1.2
+  bloc: ^9.0.1
+  bot_toast: ^4.1.3
+  cached_network_image: ^3.4.1
+  calendar_date_picker2: ^2.0.1
+  awesome_datetime_picker: ^0.1.1
+  carousel_slider: ^5.1.1
+  change_app_package_name: ^1.5.0
+  chewie: ^1.12.1
+  collection: ^1.19.1
+  connectivity_plus: ^6.1.4
+  crypto: ^3.0.6
+  device_info_plus: ^11.5.0
+  device_preview: ^1.2.0
+  dio: ^5.9.0
+  dropdown_search: ^6.0.2
+  event_bus: ^2.0.1
+  file_picker: ^10.2.0
+  fl_chart: ^1.0.0
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_dotenv: ^5.2.1
+  flutter_downloader: ^1.11.1
   flutter_localizations:
     sdk: flutter
-  dio: ^5.8.0+1
-  bloc: ^9.0.0
-  flutter_bloc: ^9.1.1
-  intl: ^0.20.2
-  get_it: ^8.0.3
-  logger: ^2.6.1
-  fpdart: ^1.1.1
+  flutter_native_splash: ^2.4.6
   flutter_secure_storage: ^9.2.4
-  injectable: ^2.5.0
-  freezed_annotation: ^2.4.4
-  json_annotation: ^4.9.0
-  event_bus: ^2.0.1
-  collection: ^1.19.1
   flutter_svg: ^2.2.0
-  permission_handler: ^12.0.1
-  auto_route: ^10.1.0+1
-  pretty_dio_logger: ^1.4.0
-  flutter_dotenv: ^5.2.1
+  flutter_udid: ^4.0.0
+  flutter_widget_from_html: ^0.17.0
+  freezed_annotation: ^2.4.4
+  fpdart: ^1.1.1
+  font_awesome_flutter: ^10.8.0
+  geolocator: ^14.0.2
+  get_it: ^8.0.3
+  google_fonts: ^6.2.1
+  google_maps_flutter: ^2.12.3
   http_certificate_pinning: ^3.0.1
-  retrofit: ^4.6.0
-  device_info_plus: ^11.5.0
-  connectivity_plus: ^6.1.4
-  package_info_plus: ^8.3.0
-  crypto: ^3.0.6
+  image_picker: ^1.1.2
+  infinite_scroll_pagination: ^4.1.0
+  injectable: ^2.5.0
+  intl: ^0.20.2
+  json_annotation: ^4.9.0
   local_auth: ^2.3.0
   local_auth_android: ^1.0.50
   local_auth_darwin: ^1.5.0
-  cached_network_image: ^3.4.1
-  infinite_scroll_pagination: ^4.1.0
-  video_player: ^2.10.0
-  app_settings: ^6.1.1
-  google_fonts: ^6.2.1
-  mrx_charts: ^0.1.3
-  carousel_slider: ^5.1.1
-  smooth_page_indicator: ^1.2.1
-  vibration: ^3.1.3
-  bot_toast: ^4.1.3
-  smart_auth: ^3.2.0
-  pinput: ^5.0.1
-  animations: ^2.0.11
-  flutter_widget_from_html: ^0.17.0
-  skeletonizer: ^2.1.0+1
-  url_launcher: ^6.3.2
-  photo_view: ^0.15.0
+  logger: ^2.6.1
   lottie: ^3.3.1
-  image_picker: ^1.1.2
-  file_picker: ^10.2.0
-  calendar_date_picker2: ^2.0.1
-  font_awesome_flutter: ^10.8.0
-  device_preview: ^1.2.0
-  chewie: ^1.12.1
+  mrx_charts: ^0.1.3
+  package_info_plus: ^8.3.0
   path_provider:
-  pdfx: ^2.9.2
-  fl_chart: ^1.0.0
+  permission_handler: ^12.0.1
+  photo_view: ^0.15.0
+  pinput: ^5.0.1
+  pretty_dio_logger: ^1.4.0
+  retrofit: ^4.6.0
+  skeletonizer: ^2.1.0+1
+  slide_countdown: ^2.0.2
+  smart_auth: ^3.2.0
+  smooth_page_indicator: ^1.2.1
+  step_progress_indicator: ^1.0.2
+  table_calendar: ^3.2.0
+  url_launcher: ^6.3.2
+  vibration: ^3.1.3
+  video_player: ^2.10.0
+
+  # Firebase
   firebase_core: ^3.15.1
   firebase_messaging: ^15.2.9
   firebase_crashlytics: ^4.3.9
   firebase_analytics: ^11.5.2
-  dropdown_search: ^6.0.2
-  slide_countdown: ^2.0.2
-  geolocator: ^14.0.2
-  table_calendar: ^3.2.0
-  step_progress_indicator: ^1.0.2
-  awesome_datetime_picker: ^0.1.1
-  flutter_native_splash: ^2.4.6
-  badges: ^3.1.2
-  flutter_downloader: ^1.11.1
-  change_app_package_name: ^1.5.0
-  google_maps_flutter: ^2.12.3
-  flutter_udid: ^4.0.0
-
-
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  bloc_test: ^10.0.0
-  mocktail: ^1.0.4
-  very_good_analysis: ^9.0.0
   auto_route_generator: ^10.2.3
-  flutter_launcher_icons: ^0.14.4
-  injectable_generator: ^2.7.0
-  json_serializable: ^6.9.5
+  bloc_test: ^10.0.0
   build_runner: ^2.5.4
-  freezed: ^2.5.7
   flutter_flavorizr: ^2.4.1
   flutter_gen_runner: ^5.11.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+  freezed: ^2.5.7
+  injectable_generator: ^2.7.0
+  json_serializable: ^6.9.5
+  mocktail: ^1.0.4
   retrofit_generator: ^9.7.0
-
-
+  very_good_analysis: ^9.0.0
 
 flutter_gen:
   integrations:
@@ -114,24 +111,67 @@ flutter_gen:
       - .env.dev
       - .env.production
 
-
 flutter:
   uses-material-design: true
   generate: true
   assets:
-    - assets/
-    - assets/images/
-    - assets/svg/
-    - assets/lottie/
     - .env
-    - .env.mock
     - .env.dev
+    - .env.mock
     - .env.production
+    - assets/
+    - assets/fonts/
+    - assets/fonts/Rubik/
+    - assets/images/
+    - assets/images/bg_logo.png
+    - assets/lottie/
+    - assets/svg/
+
+
+
   fonts:
-    - family: BahijTheSansArabic
+    - family: Rubik-Black
       fonts:
-        - asset: assets/fonts/Bahij_TheSansArabic-Plain.ttf
-          weight: 700
+        - asset: assets/fonts/Rubik/Rubik-Black.ttf
+    - family: Rubik-BlackItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-BlackItalic.ttf
+    - family: Rubik-Bold
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Bold.ttf
+    - family: Rubik-BoldItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-BoldItalic.ttf
+    - family: Rubik-ExtraBold
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-ExtraBold.ttf
+    - family: Rubik-ExtraBoldItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-ExtraBoldItalic.ttf
+    - family: Rubik-Italic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Italic.ttf
+    - family: Rubik-Light
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Light.ttf
+    - family: Rubik-LightItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-LightItalic.ttf
+    - family: Rubik-Medium
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Medium.ttf
+    - family: Rubik-MediumItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-MediumItalic.ttf
+    - family: Rubik-Regular
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-Regular.ttf
+    - family: Rubik-SemiBold
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-SemiBold.ttf
+    - family: Rubik-SemiBoldItalic
+      fonts:
+        - asset: assets/fonts/Rubik/Rubik-SemiBoldItalic.ttf
 
 flavorizr:
   app:

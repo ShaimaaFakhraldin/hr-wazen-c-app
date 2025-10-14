@@ -18,7 +18,7 @@ class DateSection extends StatelessWidget {
       children: [
         Container(
           decoration: ShapeDecoration(
-            color: const Color(0xFFEBF6F6),
+            color: context.primary.withValues(alpha: .05),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(7.43),
             ),

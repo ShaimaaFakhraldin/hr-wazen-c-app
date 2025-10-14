@@ -11,6 +11,7 @@ class EmailField extends StatelessWidget {
   Widget build(BuildContext context) {
     return InputField(
       hint: context.l10n.enterYourEmail,
+      label: context.l10n.email,
       validator: (email) =>
           Validation.validateEmail(value: email, context: context),
       floatingLabelBehavior: FloatingLabelBehavior.always,

@@ -10,6 +10,7 @@ import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
+import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -20,6 +21,10 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider<ThemeCubit>(
           create: (_) => getIt<ThemeCubit>()..getThemeMode(),
+          lazy: false,
+        ),
+        BlocProvider<TasksCubit>(
+          create: (_) => getIt<TasksCubit>(),
           lazy: false,
         ),
         BlocProvider<AttendanceCubit>(
@@ -62,6 +67,8 @@ class App extends StatelessWidget {
                   theme: lightTheme(),
                   darkTheme: darkTheme(),
                   themeMode: ThemeMode.light,
+                  // title: AppConstants.appName,
+                  // themeMode: themeMode,
                   debugShowCheckedModeBanner: false,
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates: const [

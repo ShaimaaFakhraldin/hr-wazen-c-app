@@ -109,7 +109,13 @@ class PrimaryButton extends StatelessWidget {
               : null,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [leading, Text(isLoading ? loadingText : text), trailing],
+            children: [
+              leading,
+              Text(
+                isLoading ? loadingText : text,
+              ),
+              trailing,
+            ],
           ),
         ),
       ),

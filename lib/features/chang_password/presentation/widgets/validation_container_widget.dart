@@ -19,7 +19,7 @@ class ValidationContainer extends StatelessWidget {
             vertical: AppDimens.fM,
           ),
           decoration: BoxDecoration(
-            color: AppColors.containerColor,
+            color: AppColors.textFieldColor,
             borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Column(

@@ -38,7 +38,7 @@ class BoardingPageButton extends StatelessWidget {
           shape: const RoundedRectangleBorder(
             borderRadius: AppBorders.borderRadiusMd,
           ),
-          backgroundColor: AppColors.lightPrimary,
+          backgroundColor: context.primary,
         ),
         child: Text(
           currentPage == pagesLength - 1

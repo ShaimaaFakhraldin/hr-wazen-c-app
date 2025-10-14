@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class MainDescriptionWidget extends StatelessWidget {
   const MainDescriptionWidget({
@@ -20,9 +21,12 @@ class MainDescriptionWidget extends StatelessWidget {
           containerPadding ??
           const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
+        border: Border.all(
+          color: context.theme.inputDecorationTheme.border!.borderSide.color,
+        ),
         color:
             backgroundColor ??
-            Theme.of(context).colorScheme.primary.withValues(alpha: 0.19),
+            Theme.of(context).colorScheme.surface.withValues(alpha: 0.19),
         borderRadius: BorderRadius.circular(8),
       ),
       child: child,

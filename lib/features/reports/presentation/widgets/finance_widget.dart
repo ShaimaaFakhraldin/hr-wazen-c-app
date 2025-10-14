@@ -88,7 +88,7 @@ class _FinanceCard extends StatelessWidget {
             vertical: AppDimens.fXS,
           ),
           decoration: BoxDecoration(
-            color: AppColors.containerColor,
+            color: AppColors.textFieldColor,
             borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Row(
@@ -134,7 +134,7 @@ class _FinanceCard extends StatelessWidget {
         // //   padding: const EdgeInsets.symmetric
         // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
         // //   decoration: BoxDecoration(
-        // //     color: AppColors.containerColor,
+        // //     color: AppColors.textFieldColor,
         // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
         // //   ),
         // //   child: Row(
@@ -172,7 +172,7 @@ class _FinanceCard extends StatelessWidget {
         // //   padding: const EdgeInsets.symmetric
         // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
         // //   decoration: BoxDecoration(
-        // //     color: AppColors.containerColor,
+        // //     color: AppColors.textFieldColor,
         // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
         // //   ),
         // //   child: Row(
@@ -210,7 +210,7 @@ class _FinanceCard extends StatelessWidget {
         //   padding: const EdgeInsets.symmetric
         //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
         //   decoration: BoxDecoration(
-        //     color: AppColors.containerColor,
+        //     color: AppColors.textFieldColor,
         //     borderRadius: BorderRadius.circular(AppDimens.fXL),
         //   ),
         //   child: Row(
@@ -248,7 +248,7 @@ class _FinanceCard extends StatelessWidget {
         //   padding: const EdgeInsets.symmetric
         //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
         //   decoration: BoxDecoration(
-        //     color: AppColors.containerColor,
+        //     color: AppColors.textFieldColor,
         //     borderRadius: BorderRadius.circular(AppDimens.fXL),
         //   ),
         //   child: Row(

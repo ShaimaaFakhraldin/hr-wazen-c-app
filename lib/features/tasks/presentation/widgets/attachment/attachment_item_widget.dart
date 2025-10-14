@@ -79,7 +79,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               SnackBar(
                 content: Text(
                   'تم تحميل الملف "${widget.attachment.fileName}" بنجاح',
-                  style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
                 ),
                 backgroundColor: const Color(0xFF66BB6A),
                 duration: const Duration(seconds: 3),
@@ -94,7 +93,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               SnackBar(
                 content: Text(
                   'فشل تحميل الملف "${widget.attachment.fileName}"',
-                  style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
                 ),
                 backgroundColor: Colors.red,
                 duration: const Duration(seconds: 3),
@@ -136,7 +134,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           title: const Text(
             'تحميل الملف',
             style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
@@ -151,7 +148,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                 textAlign: TextAlign.right,
                 style: const TextStyle(
                   color: Colors.black,
-                  fontFamily: 'Bahij TheSansArabic',
                 ),
               ),
               const SizedBox(height: 8),
@@ -160,7 +156,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                 // Assuming fileSize is a string with unit
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                   fontSize: 12,
                   color: Colors.grey,
                 ),
@@ -173,7 +168,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               child: const Text(
                 'إلغاء',
                 style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                 ),
               ),
             ),
@@ -185,7 +179,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               ),
               child: const Text(
                 'بدء التحميل',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -240,7 +233,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           title: const Text(
             'الإذن مطلوب',
             style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
@@ -250,7 +242,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             textAlign: TextAlign.right,
             style: TextStyle(
               color: Colors.black,
-              fontFamily: 'Bahij TheSansArabic',
             ),
           ),
           actions: [
@@ -259,7 +250,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               child: const Text(
                 'موافق',
                 style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                 ),
               ),
             ),
@@ -278,7 +268,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           title: const Text(
             'الإذن مطلوب',
             style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: Colors.black,
             ),
@@ -286,9 +275,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           content: const Text(
             'تم رفض إذن الوصول للتخزين بشكل دائم. يرجى الذهاب إلى إعدادات التطبيق لتفعيل الإذن.',
             textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-            ),
           ),
           actions: [
             TextButton(
@@ -296,7 +282,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               child: const Text(
                 'إلغاء',
                 style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                 ),
               ),
             ),
@@ -311,7 +296,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               ),
               child: const Text(
                 'فتح الإعدادات',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -330,7 +314,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
       SnackBar(
         content: Text(
           'جاري تحميل الملف "${attachment.fileName}"...',
-          style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
         ),
         backgroundColor: const Color(0xFF00BCD4),
         duration: const Duration(seconds: 2),
@@ -354,7 +337,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             const SnackBar(
               content: Text(
                 'فشل في الحصول على مجلد التحميل',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
               backgroundColor: Colors.red,
               duration: Duration(seconds: 3),
@@ -369,7 +351,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
           SnackBar(
             content: Text(
               'حدث خطأ أثناء التحميل: ${e.toString()}',
-              style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
             ),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
@@ -435,7 +416,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
-                            fontFamily: 'Bahij TheSansArabic',
                           ),
                         ),
                       ),
@@ -450,7 +430,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                   style: const TextStyle(
                     color: Color(0xFF333333),
                     fontSize: 18,
-                    fontFamily: 'Bahij TheSansArabic',
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -500,7 +479,6 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
-                                            fontFamily: 'Bahij TheSansArabic',
                                           ),
                                         ),
                                       ],

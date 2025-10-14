@@ -62,9 +62,8 @@ class TaskItem extends StatelessWidget {
                     itemBuilder: (StagesTaskModel status) => Text(
                       status.name,
                       style: const TextStyle(
-                        color: Color(0xFF666666),
+                        // color: Color(0xFF666666),
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),
@@ -74,7 +73,6 @@ class TaskItem extends StatelessWidget {
                       style: const TextStyle(
                         color: Color(0xFFFFFFFF),
                         fontSize: 13,
-                        fontFamily: 'Bahij TheSansArabic',
                         fontWeight: FontWeight.w500,
                         height: 1.60,
                       ),
@@ -110,16 +108,13 @@ class TaskItem extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    task.name,
+                    task.name.isNotEmpty ? task.name : context.l10n.noNameFound,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.start,
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: context.labelMedium?.copyWith(
                       fontSize: 14,
-                      fontFamily: 'Bahij TheSansArabic',
-                      fontWeight: FontWeight.w500,
-                      height: 1.50,
+                        color: Colors.black
                     ),
                   ),
                 ),
@@ -134,10 +129,9 @@ class TaskItem extends StatelessWidget {
               textAlign: TextAlign.start,
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
-              style: const TextStyle(
-                color: Colors.black,
+              style: context.labelMedium?.copyWith(
                 fontSize: 10,
-                fontFamily: 'Bahij TheSansArabic',
+                // color: Colors.black,
                 fontWeight: FontWeight.w500,
                 height: 1.60,
               ),
@@ -173,7 +167,6 @@ class TaskItem extends StatelessWidget {
                       onMoreAvatarTap: () {},
                     ),
                   ),
-                  const Spacer(),
                   Row(
                     children: [
                       Assets.svg.icLink.svg(
@@ -189,9 +182,11 @@ class TaskItem extends StatelessWidget {
                       const SizedBox(width: AppDimens.x5s),
                       Text(
                         task.attachments.length.toString(),
-                        style: TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: 14,
-                          color: Colors.grey[600],
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -213,9 +208,11 @@ class TaskItem extends StatelessWidget {
                       const SizedBox(width: AppDimens.x5s),
                       Text(
                         task.comments.length.toString(),
-                        style: TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: 14,
-                          color: Colors.grey[600],
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
                           fontWeight: FontWeight.w500,
                         ),
                       ),

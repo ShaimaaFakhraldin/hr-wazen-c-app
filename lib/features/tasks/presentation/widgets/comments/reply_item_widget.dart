@@ -38,7 +38,14 @@ class ReplyItemWidget extends StatelessWidget {
           IntrinsicHeight(
             child: Stack(
               children: [
-                DirectionalSvg(assetName: Assets.svg.replyRow.path, size: 110),
+                DirectionalSvg(
+                  assetName: Assets.svg.replyRow.path,
+                  colorFilter: ColorFilter.mode(
+                    context.primary,
+                    BlendMode.srcIn,
+                  ),
+                  size: 110,
+                ),
 
                 // svg(height: 110),
                 Visibility(
@@ -48,10 +55,9 @@ class ReplyItemWidget extends StatelessWidget {
                     start: 7,
                     bottom: 0,
                     child: Container(
-                      // margin: const EdgeInsetsGeometry.directional(end: 5),
                       width: 1.2,
                       // 00B894
-                      color: const Color(0xFF00B894),
+                      color: context.primary,
                     ),
                   ),
                 ),
@@ -94,23 +100,21 @@ class ReplyItemWidget extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                reply.comment ?? 'No data',
-                                style: TextStyle(
+                                reply.comment ?? context.l10n.none,
+                                style: context.labelSmall!.copyWith(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
                                   color: context.primary,
-                                  fontFamily: 'Bahij TheSansArabic',
                                 ),
                                 textAlign: TextAlign.right,
                               ),
 
                               Text(
                                 reply.auther?.username ?? '',
-                                style: TextStyle(
+                                style: context.labelSmall!.copyWith(
                                   fontWeight: FontWeight.normal,
                                   fontSize: 12,
                                   color: context.colorScheme.secondary,
-                                  fontFamily: 'Bahij TheSansArabic',
                                 ),
                                 textAlign: TextAlign.right,
                               ),
@@ -189,12 +193,10 @@ class ReplyItemWidget extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(
-                              reply.comment ?? 'no data',
+                              reply.comment ?? context.l10n.none,
                               textAlign: TextAlign.start,
-                              style: const TextStyle(
-                                color: Colors.black,
+                              style: context.labelSmall!.copyWith(
                                 fontSize: 14,
-                                fontFamily: 'Bahij TheSansArabic',
                                 fontWeight: FontWeight.w500,
                                 height: 1.50,
                               ),
@@ -210,10 +212,11 @@ class ReplyItemWidget extends StatelessWidget {
                           Text(
                             reply.createdAt ?? '',
                             // formatTimestamp(reply.timestamp),
-                            style: const TextStyle(
-                              color: Color(0xFF636E72),
+                            style: context.labelSmall!.copyWith(
+                              color: context.colorScheme.onSurface.withValues(
+                                alpha: .5,
+                              ),
                               fontSize: 12,
-                              fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -230,161 +233,4 @@ class ReplyItemWidget extends StatelessWidget {
     );
   }
 
-  void _showEditReplyDialog(CommentReplayModel reply, BuildContext context) {
-    final editController = TextEditingController(text: reply.comment);
-
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: AppColors.cardBackground,
-          title: const Text(
-            'تعديل الرد',
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
-            ),
-          ),
-          content: TextField(
-            controller: editController,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintText: 'عدّل ردك هنا...',
-              hintStyle: const TextStyle(
-                fontFamily: 'Bahij TheSansArabic',
-                color: AppColors.secondaryText,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: AppColors.dividerColor),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: AppColors.accentColor),
-              ),
-            ),
-            style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              color: AppColors.primaryText,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-                editController.dispose();
-              },
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
-                  color: AppColors.secondaryText,
-                ),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                if (editController.text.trim().isNotEmpty) {
-                  // _editReply(reply.id, editController.text.trim(), context);
-                }
-                Navigator.of(context).pop();
-                editController.dispose();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.accentColor,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text(
-                'حفظ',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  // Reply management functions
-
-  void _showDeleteReplyDialog(String replyId, BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: AppColors.cardBackground,
-          title: const Text(
-            'حذف الرد',
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
-            ),
-          ),
-          content: const Text(
-            'هل أنت متأكد من حذف هذا الرد؟',
-            style: TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              color: AppColors.primaryText,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
-                'إلغاء',
-                style: TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
-                  color: AppColors.secondaryText,
-                ),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                _deleteReply(replyId, context);
-                Navigator.of(context).pop();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF6B6B),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text(
-                'حذف',
-                style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  void _editReply(String replyId, String newContent, BuildContext context) {
-    // context.read<TasksCubit>().onEditReplay(replyId, newContent);
-    //
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(
-    //     content: Text(
-    //       'تم تعديل الرد بنجاح',
-    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-    //     ),
-    //     backgroundColor: AppColors.accentColor,
-    //   ),
-    // );
-  }
-
-  void _deleteReply(String replyId, BuildContext context) {
-    // context.read<TasksCubit>().onDeleteReplay(replyId);
-    //
-    // ScaffoldMessenger.of(context).showSnackBar(
-    //   const SnackBar(
-    //     content: Text(
-    //       'تم حذف الرد بنجاح',
-    //       style: TextStyle(fontFamily: 'Bahij TheSansArabic'),
-    //     ),
-    //     backgroundColor: Color(0xFFFF6B6B),
-    //   ),
-    // );
-  }
 }

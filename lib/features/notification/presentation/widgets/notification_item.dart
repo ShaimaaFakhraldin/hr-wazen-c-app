@@ -53,7 +53,7 @@ class NotificationItem extends StatelessWidget {
                     ),
                     decoration: ShapeDecoration(
                       color:
-                          (notificationModel.isSeen
+                          (notificationModel.seen == 1
                                   ? Colors.grey
                                   : notificationModel.randomMock(index).color)
                               .withValues(
@@ -91,7 +91,6 @@ class NotificationItem extends StatelessWidget {
                                 style: const TextStyle(
                                   color: Color(0xFF15131F),
                                   fontSize: 14,
-                                  fontFamily: 'Bahij TheSansArabic',
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -102,7 +101,6 @@ class NotificationItem extends StatelessWidget {
                                 style: const TextStyle(
                                   color: Color(0xFF5D6867),
                                   fontSize: 10,
-                                  fontFamily: 'Bahij TheSansArabic',
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -126,7 +124,6 @@ class NotificationItem extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.black.withValues(alpha: 0.40),
                     fontSize: 10,
-                    fontFamily: 'Rubik',
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -136,7 +133,6 @@ class NotificationItem extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.black.withValues(alpha: 0.40),
                     fontSize: 10,
-                    fontFamily: 'Rubik',
                     fontWeight: FontWeight.w300,
                   ),
                 ),

@@ -42,6 +42,10 @@ class AppRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     AutoRoute(path: RoutePaths.splash, page: SplashRoute.page, initial: true),
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
+    AutoRoute(
+      path: RoutePaths.requestDetailsRoute,
+      page: TaskDetailsRoute.page,
+    ),
     AutoRoute(path: RoutePaths.language, page: LanguageRoute.page),
     AutoRoute(
       path: RoutePaths.reportDetails,
@@ -99,7 +103,6 @@ class AppRouter extends RootStackRouter {
 
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
     AutoRoute(path: RoutePaths.forgetPassword, page: ForgetPasswordRoute.page),
-
   ];
 
   @override

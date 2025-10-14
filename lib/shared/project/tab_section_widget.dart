@@ -48,16 +48,14 @@ class TabSectionWidget extends StatelessWidget {
               ),
               labelColor: context.primary,
               unselectedLabelColor: AppColors.secondaryText,
-              labelStyle: const TextStyle(
-                color: Color(0xFF2DD4BF),
+              labelStyle: context.labelSmall!.copyWith(
+                color: context.primary,
                 fontSize: 16,
-                fontFamily: 'Bahij TheSansArabic',
                 fontWeight: FontWeight.w500,
               ),
-              unselectedLabelStyle: const TextStyle(
-                color: Color(0xFF929292),
+              unselectedLabelStyle: context.labelSmall!.copyWith(
+                color: Colors.grey,
                 fontSize: 16,
-                fontFamily: 'Bahij TheSansArabic',
                 fontWeight: FontWeight.w500,
               ),
               labelPadding: const EdgeInsets.symmetric(

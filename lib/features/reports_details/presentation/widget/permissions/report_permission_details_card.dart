@@ -87,7 +87,6 @@ class PermissionDetailsCard extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 12,
-                  fontFamily: '29LT Bukra',
                   fontWeight: FontWeight.w400,
                   letterSpacing: 0.02,
                 ),
@@ -100,7 +99,6 @@ class PermissionDetailsCard extends StatelessWidget {
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,
-                        fontFamily: '29LT Bukra',
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,
                       ),
@@ -110,7 +108,6 @@ class PermissionDetailsCard extends StatelessWidget {
                       style: TextStyle(
                         color: Color(0xFF8A8A8A),
                         fontSize: 12,
-                        fontFamily: '29LT Bukra',
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0.02,
                       ),
@@ -120,7 +117,6 @@ class PermissionDetailsCard extends StatelessWidget {
                       style: const TextStyle(
                         color: Color(0xFF8A8A8A),
                         fontSize: 12,
-                        fontFamily: '29LT Bukra',
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,
                       ),

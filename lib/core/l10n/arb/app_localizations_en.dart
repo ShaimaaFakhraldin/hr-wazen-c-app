@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSuccess => 'Login Success';
 
   @override
-  String get password => 'password';
+  String get password => 'Password';
 
   @override
   String get emailValidation => 'Email field is required';
@@ -96,22 +96,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalOverTime => 'Total overtime';
 
   @override
-  String get hours => 'Hours';
-
-  @override
-  String get days => 'Days';
-
-  @override
   String get appTitle => 'Tasks';
 
   @override
   String get task => 'task';
 
   @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get taskDetails => 'Task details';
+
+  @override
   String get delete => 'Delete';
 
   @override
+  String get days => 'Days';
+
+  @override
+  String get hours => 'Hrs';
+
+  @override
+  String get late => 'Late';
+
+  @override
+  String get early => 'Early';
+
+  @override
+  String get absent => 'Absent';
+
+  @override
+  String get noNameFound => 'No name found';
+
+  @override
   String get addComment => 'Add Comment';
+
+  @override
+  String get noDateFound => 'No date found';
 
   @override
   String get comments => 'Comments';
@@ -299,6 +320,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get latestRequests => 'Latest Requests';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get choosePriority => 'Choose a priority';
 
   @override
   String get updatedSuccess => 'Updated Successfully';

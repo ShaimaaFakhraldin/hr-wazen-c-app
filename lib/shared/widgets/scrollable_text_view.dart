@@ -129,8 +129,8 @@ class _ScrollableTextViewDynamicState extends State<ScrollableTextViewDynamic> {
     return Stack(
       children: [
         // Main scrollable content with directional padding
-        Padding(
-          padding: EdgeInsetsDirectional.only(
+        Container(
+          margin: EdgeInsetsDirectional.only(
             start: widget.padding.start,
             top: widget.padding.top,
             bottom: widget.padding.bottom,
@@ -162,6 +162,7 @@ class _ScrollableTextViewDynamicState extends State<ScrollableTextViewDynamic> {
           top: widget.paddingTrackEnd.top,
           bottom: widget.paddingTrackEnd.bottom,
           child: _CustomScrollbarDynamic(
+            paddingTrackEnd: widget.paddingTrackEnd,
             controller: _scrollController,
             borderRadiusScrollbar: widget.borderRadiusScrollbar,
             thickness: widget.scrollbarThickness,
@@ -201,6 +202,7 @@ class _CustomScrollbarDynamic extends StatefulWidget {
     required this.trackColor,
     required this.thumbColor,
     required this.containerHeight,
+    required this.paddingTrackEnd,
     this.borderRadiusScrollbar,
   });
   final ScrollController controller;
@@ -209,7 +211,7 @@ class _CustomScrollbarDynamic extends StatefulWidget {
   final Color thumbColor;
   final double containerHeight;
   final BorderRadiusGeometry? borderRadiusScrollbar;
-
+  final EdgeInsetsDirectional paddingTrackEnd;
   @override
   State<_CustomScrollbarDynamic> createState() =>
       _CustomScrollbarDynamicState();
@@ -294,6 +296,7 @@ class _CustomScrollbarDynamicState extends State<_CustomScrollbarDynamic> {
     return Container(
       width: widget.thickness,
       height: widget.containerHeight,
+
       decoration: BoxDecoration(
         color: widget.trackColor,
         borderRadius:
@@ -304,6 +307,7 @@ class _CustomScrollbarDynamicState extends State<_CustomScrollbarDynamic> {
         children: [
           Positioned(
             top: _thumbPosition,
+            bottom: widget.paddingTrackEnd.bottom,
             child: GestureDetector(
               onPanStart: _onPanStart,
               onPanUpdate: _onPanUpdate,

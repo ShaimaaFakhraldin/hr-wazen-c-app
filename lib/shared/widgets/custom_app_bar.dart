@@ -6,6 +6,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
+import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
@@ -102,7 +103,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     width: AppDimens.p4XL,
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: AppColors.notificationBorder.withValues(
+                        color: AppColors.white.withValues(
                           alpha: AppDimens.a35,
                         ),
                       ),
@@ -148,7 +149,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         width: AppDimens.p4XL,
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: AppColors.notificationBorder.withValues(
+                            color: AppColors.white.withValues(
                               alpha: AppDimens.a35,
                             ),
                           ),
@@ -156,7 +157,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         child: badges.Badge(
                           badgeContent: Text(
-                            '${notifications?.length ?? 0}',
+                            '${NotificationModel.getUnseen(notifications ?? [])?.length ?? 0}',
                             style: const TextStyle(
                               fontSize: 8,
                               color: AppColors.white,

@@ -81,7 +81,6 @@ class LoadingReportWidget extends StatelessWidget {
                                     style: TextStyle(
                                       color: Color(0xFF333333),
                                       fontSize: 14,
-                                      fontFamily: 'Bahij TheSansArabic',
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -89,11 +88,10 @@ class LoadingReportWidget extends StatelessWidget {
                                     height: 5,
                                   ),
                                   Text(
-                                    'llllllllllllklklkllkkl',
+                                    '__',
                                     style: TextStyle(
                                       color: Color(0xFF656565),
                                       fontSize: 12,
-                                      fontFamily: 'Bahij TheSansArabic',
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -109,7 +107,6 @@ class LoadingReportWidget extends StatelessWidget {
                             style: TextStyle(
                               color: Color(0xFF4F4F4F),
                               fontSize: 12,
-                              fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -228,4 +225,3 @@ class LoadingReportWidget extends StatelessWidget {
     );
   }
 }
-

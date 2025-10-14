@@ -68,7 +68,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         // update local list
         notifications = notifications.map((n) {
           if (n.id.toString() == id) {
-            return n.copyWith(isSeen: true);
+            return n.copyWith(seen: 1);
           }
           return n;
         }).toList();
@@ -97,9 +97,7 @@ class NotificationCubit extends Cubit<NotificationState> {
       (failure) => emit(NotificationState.markAllAsSeenError(failure)),
       (_) async {
         // mark all locally as seen
-        notifications = notifications
-            .map((n) => n.copyWith(isSeen: true))
-            .toList();
+        notifications = notifications.map((n) => n.copyWith(seen: 1)).toList();
 
         emit(const NotificationState.markAllAsSeenSuccess());
         emit(NotificationState.notificationListLoaded(notifications));

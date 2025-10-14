@@ -29,8 +29,7 @@ class StartWorkSection extends StatelessWidget {
                 showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
-                  // allows custom height
-                  backgroundColor: Colors.white,
+                  backgroundColor: context.surface,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.vertical(
                         top: Radius.circular(16)),
@@ -56,7 +55,7 @@ class StartWorkSection extends StatelessWidget {
               title: context.l10n.permission,
               image: Assets.images.flagAlt.path,
               onTap: () {
-                context.router.pushNamed(RoutePaths.permission);
+                context.router.pushPath(RoutePaths.permission);
               },
             ),
           ),

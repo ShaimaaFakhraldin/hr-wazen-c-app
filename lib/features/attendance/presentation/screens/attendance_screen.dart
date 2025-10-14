@@ -117,7 +117,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 38,
-                      fontFamily: 'Manrope',
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -129,7 +128,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         style: const TextStyle(
                           color: Color(0xFF888888),
                           fontSize: 14,
-                          fontFamily: 'Manrope',
                           fontWeight: FontWeight.w600,
                           height: 1.60,
                         ),
@@ -143,7 +141,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         style: const TextStyle(
                           color: Color(0xFF888888),
                           fontSize: 14,
-                          fontFamily: 'Manrope',
                           fontWeight: FontWeight.w600,
                           height: 1.60,
                         ),
@@ -280,7 +277,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       ? Colors.black
                       : const Color(0xFFABABAB),
                   fontSize: 18,
-                  fontFamily: '29LT Bukra',
                   fontWeight: FontWeight.w400,
                   height: 1.60,
                 ),
@@ -295,7 +291,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       ? const Color(0xFF888888)
                       : const Color(0xFFABABAB),
                   fontSize: 14,
-                  fontFamily: 'Manrope',
                   fontWeight: FontWeight.w600,
                   height: 1.60,
                 ),

@@ -38,7 +38,7 @@ class SecondaryAppbar extends StatelessWidget {
                 IconButton(
                   icon: const Icon(
                     Icons.arrow_back,
-                    color: AppColors.whiteText,
+                    color: AppColors.white,
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -61,7 +61,7 @@ class SecondaryAppbar extends StatelessWidget {
                     IconButton(
                       icon: const Icon(
                         Icons.more_vert,
-                        color: AppColors.whiteText,
+                        color: AppColors.white,
                       ),
                       onPressed: () {},
                     )

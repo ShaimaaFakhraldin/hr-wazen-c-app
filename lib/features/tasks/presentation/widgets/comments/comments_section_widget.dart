@@ -93,10 +93,9 @@ class _CommentsSectionWidget extends StatelessWidget {
       child: !isLoading && tasksCubit.allComments.isEmpty
           ? Text(
               context.l10n.noCommentsYet,
-              style: const TextStyle(
+              style: context.labelSmall?.copyWith(
                 fontSize: 16,
-                color: AppColors.secondaryText,
-                fontFamily: 'Bahij TheSansArabic',
+                // color: AppColors.secondaryText,
               ),
             )
           : ListView.separated(

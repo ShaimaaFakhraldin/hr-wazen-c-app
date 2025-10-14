@@ -8,8 +8,7 @@ ThemeData lightTheme() {
   final textTheme = ThemeTypography.getLocalizedTextTheme();
 
   return ThemeData(
-    // Primary color scheme
-    fontFamily: 'BahijTheSansArabic',
+    fontFamily: 'Rubik',
     primaryColor: ThemeColors.primary,
     primaryColorLight: ThemeColors.primaryLight,
     primaryColorDark: ThemeColors.primaryDark,
@@ -66,7 +65,7 @@ ThemeData lightTheme() {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: ThemeColors.secondary,
-        textStyle: ThemeTypography.getButton2(),
+        textStyle: ThemeTypography.getButton1(),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(

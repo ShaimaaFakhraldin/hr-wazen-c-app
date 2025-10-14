@@ -23,4 +23,5 @@ class RoutePaths {
   static String contactUs = '/contactUs_route';
   static String notificationScreen = '/notificationScreen';
   static String timelineScreen = '/TimelineScreen';
+  static String requestDetailsRoute = '/RequestDetailsRoute';
 }

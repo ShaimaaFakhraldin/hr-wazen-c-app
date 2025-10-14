@@ -25,7 +25,7 @@ class CreateRequest extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: AppBorders.borderRadiusSm10,
                 border: Border.all(
-                  color: AppColors.notificationBorder.withValues(
+                  color: AppColors.borderColor.withValues(
                     alpha: AppDimens.a35,
                   ),
                 ),

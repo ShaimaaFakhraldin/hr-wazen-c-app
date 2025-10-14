@@ -27,7 +27,7 @@ class PageContainer extends StatelessWidget {
   const PageContainer({
     required this.child,
     super.key,
-    this.fL,
+    this.horizontalPadding,
     this.verticalPadding,
     this.decoration,
   });
@@ -36,21 +36,19 @@ class PageContainer extends StatelessWidget {
   ///
   /// This child will be wrapped with [SafeArea] and padding specified in
   final Widget child;
-  final double? fL;
+  final double? horizontalPadding;
   final double? verticalPadding;
   final Decoration? decoration;
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        decoration: decoration,
-        padding: EdgeInsets.symmetric(
-          horizontal: fL ?? AppDimens.x3s,
-          vertical: verticalPadding ?? AppDimens.x3s,
-        ),
-        child: child,
+    return Container(
+      decoration: decoration,
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding ?? AppDimens.x3s,
+        vertical: verticalPadding ?? AppDimens.x3s,
       ),
+      child: child,
     );
   }
 }

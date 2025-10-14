@@ -7,8 +7,10 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/scrollable_text_view.dart';
 
 class TaskDescriptionSectionWidget extends StatelessWidget {
-  const TaskDescriptionSectionWidget(
-      {required this.textDescriptions, super.key});
+  const TaskDescriptionSectionWidget({
+    required this.textDescriptions,
+    super.key,
+  });
 
   final String textDescriptions;
 
@@ -35,20 +37,23 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
               bottom: 5,
             ),
             scrollbarThickness: 13,
-            backgroundColor: context.primary.withValues(alpha: 0.19),
+            backgroundColor: context.primary.withValues(alpha: 0.06),
             paddingTrackEnd: const EdgeInsetsDirectional.only(
               top: 10,
               start: 15,
               end: 15,
               bottom: 10,
             ),
-            borderColor: const Color(0xFFE8F5E8),
+            borderColor: context
+                .theme
+                .inputDecorationTheme
+                .enabledBorder
+                ?.borderSide
+                .color,
             scrollbarThumbColor: const Color(0xFFCCCECE),
             scrollbarTrackColor: const Color(0xFFD8E0E2),
-            textStyle: const TextStyle(
-              color: Colors.black,
+            textStyle: context.labelMedium?.copyWith(
               fontSize: 13,
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w500,
               height: 1.60,
             ),

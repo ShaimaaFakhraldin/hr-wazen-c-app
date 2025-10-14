@@ -13,112 +13,136 @@ class _SettingContentState extends State<_SettingContent> {
   final controllerNotification = ValueNotifier<bool>(false);
 
   @override
+  void initState() {
+    super.initState();
+
+    controllerThem.addListener(() {
+      setState(() {
+        if (controllerThem.value) {
+          isDarkModeEnabled = true;
+        } else {
+          isDarkModeEnabled = false;
+        }
+        context.read<ThemeCubit>().saveThemeMode(
+          isDarkModeEnabled ? ThemeMode.dark : ThemeMode.light,
+        );
+        print("shaimaa value");
+        print(isDarkModeEnabled);
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: MainScrollBody(
         onRefresh: () async {},
         header: const CustomAppBar(),
-        mainView: PageContainer(
-          verticalPadding: 0,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildSectionTitle(context.l10n.settingProfile),
-              const SizedBox(height: 16),
-              // Personal Information Section
-              _buildSettingsCard([
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icUser.path,
-                  title: context.l10n.personalInfo,
-                  subtitle: context.l10n.personalTitle,
-                  onTap: () {
-                    context.router.pushPath(RoutePaths.profile);
-                  },
-                ),
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icScurity.path,
-                  title: context.l10n.security,
-                  subtitle: context.l10n.securityTitle,
-                  onTap: () {
-                    context.router.pushPath(RoutePaths.changePasswordScreen);
-                  },
-                ),
-              ]),
-              const SizedBox(height: 16),
-              // // Preferences Section
-              _buildSectionTitle(context.l10n.favourite),
-              const SizedBox(height: 16),
+        mainView: Container(
+          margin: const EdgeInsetsGeometry.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildSectionTitle(context.l10n.settingProfile),
+                const SizedBox(height: 16),
+                _buildSettingsCard([
+                  _buildSettingsItem(
+                    iconPath: Assets.svg.icUser.path,
+                    title: context.l10n.personalInfo,
+                    subtitle: context.l10n.personalTitle,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.profile);
+                    },
+                  ),
+                  _buildSettingsItem(
+                    iconPath: Assets.svg.icScurity.path,
+                    title: context.l10n.security,
+                    subtitle: context.l10n.securityTitle,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.changePasswordScreen);
+                    },
+                  ),
+                ]),
+                const SizedBox(height: 16),
+                // // Preferences Section
+                _buildSectionTitle(context.l10n.favourite),
+                const SizedBox(height: 16),
 
-              _buildSettingsCard([
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icWorled.path,
-                  title: context.l10n.appLanguage,
-                  subtitle: context.l10n.languageTitle,
-                  onTap: () {
-                    _showLanguageSelection(context);
-                  },
-                ),
-                _buildToggleItem(
-                  iconPath: Assets.svg.icMoon.path,
-                  title: context.l10n.darkMode,
-                  subtitle: context.l10n.darkTitle,
-                  value: isDarkModeEnabled,
-                  onChanged: (value) {
-                    context.read<ThemeCubit>().saveThemeMode(
-                      value ? ThemeMode.dark : ThemeMode.light,
-                    );
-                    setState(() {
-                      isDarkModeEnabled = value;
-                    });
-                  },
+                _buildSettingsCard([
+                  _buildSettingsItem(
+                    iconPath: Assets.svg.icWorled.path,
+                    title: context.l10n.appLanguage,
+                    subtitle: context.l10n.languageTitle,
+                    onTap: () {
+                      _showLanguageSelection(context);
+                    },
+                  ),
+                  _buildToggleItem(
+                    iconPath: Assets.svg.icMoon.path,
+                    title: context.l10n.darkMode,
+                    subtitle: context.l10n.darkTitle,
+                    value: isDarkModeEnabled,
+                    onChanged: (value) {
+                      print("shaimaa value");
+                      print(value);
+                      setState(() {
+                        isDarkModeEnabled = value;
+                      });
+                    },
 
-                  controller: controllerThem,
-                ),
-                _buildToggleItem(
-                  iconPath: Assets.svg.icBell.path,
-                  title: context.l10n.notification,
-                  subtitle: context.l10n.notificationTitle,
-                  value: context.read<SettingCubit>().isNotificationsEnabled,
-                  controller: controllerNotification,
-                  onChanged: (value) {
-                    context.read<SettingCubit>().saveIsNotificationsEnabled(
-                      value,
-                    );
-                    setState(() {
-                      context.read<SettingCubit>().isNotificationsEnabled =
-                          value;
-                    });
-                  },
-                ),
-              ]),
+                    controller: controllerThem,
+                  ),
+                  _buildToggleItem(
+                    iconPath: Assets.svg.icBell.path,
+                    title: context.l10n.notification,
+                    subtitle: context.l10n.notificationTitle,
+                    value: context.read<SettingCubit>().isNotificationsEnabled,
+                    controller: controllerNotification,
+                    onChanged: (value) {
+                      context.read<SettingCubit>().saveIsNotificationsEnabled(
+                        value,
+                      );
+                      setState(() {
+                        context.read<SettingCubit>().isNotificationsEnabled =
+                            value;
+                      });
+                    },
+                  ),
+                ]),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-              // Help & Support Section
-              _buildSectionTitle(context.l10n.support),
-              const SizedBox(height: 16),
+                // Help & Support Section
+                _buildSectionTitle(context.l10n.support),
+                const SizedBox(height: 16),
 
-              _buildSettingsCard([
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icQuestion.path,
-                  title: context.l10n.faq,
-                  subtitle: context.l10n.commonTitle,
-                  onTap: () {
-                    context.router.pushPath(RoutePaths.faqData);
-                  },
-                ),
-                _buildSettingsItem(
-                  iconPath: Assets.svg.icSend.path,
-                  title: context.l10n.contact,
-                  subtitle: context.l10n.contactTitle,
-                  onTap: () {
-                    context.router.pushPath(RoutePaths.contactUs);
-                  },
-                ),
-              ]),
-              // Logout Section
-              _buildLogoutCard(context),
-            ],
+                _buildSettingsCard([
+                  _buildSettingsItem(
+                    iconPath: Assets.svg.icQuestion.path,
+                    title: context.l10n.faq,
+                    subtitle: context.l10n.commonTitle,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.faqData);
+                    },
+                  ),
+                  _buildSettingsItem(
+                    iconPath: Assets.svg.icSend.path,
+                    title: context.l10n.contact,
+                    subtitle: context.l10n.contactTitle,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.contactUs);
+                    },
+                  ),
+                ]),
+                // Logout Section
+                _buildLogoutCard(context),
+                const SizedBox(width: 50),
+              ],
+            ),
           ),
         ),
       ),
@@ -197,7 +221,6 @@ class _SettingContentState extends State<_SettingContent> {
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 14,
-                      fontFamily: '29LT Bukra',
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0.02,
                     ),
@@ -208,7 +231,6 @@ class _SettingContentState extends State<_SettingContent> {
                     style: const TextStyle(
                       color: Color(0xFF878787),
                       fontSize: 12,
-                      fontFamily: '29LT Bukra',
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0.02,
                     ),
@@ -268,7 +290,6 @@ class _SettingContentState extends State<_SettingContent> {
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 14,
-                    fontFamily: '29LT Bukra',
                     fontWeight: FontWeight.w400,
                     letterSpacing: 0.02,
                   ),
@@ -279,7 +300,6 @@ class _SettingContentState extends State<_SettingContent> {
                   style: const TextStyle(
                     color: Color(0xFF878787),
                     fontSize: 12,
-                    fontFamily: '29LT Bukra',
                     fontWeight: FontWeight.w400,
                     letterSpacing: 0.02,
                   ),
@@ -295,6 +315,7 @@ class _SettingContentState extends State<_SettingContent> {
               controller: controller,
               initialValue: value,
               onChanged: (value) => onChanged,
+
               inactiveColor: Colors.grey,
               activeColor: const Color(0xFFFFBB00),
             ),

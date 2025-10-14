@@ -37,8 +37,6 @@ class TaskTitleSectionWidget extends StatelessWidget {
             height: 5,
           ),
           InputField(
-            enabledBorderColor: context.primary.withValues(alpha: 0.19),
-            fillColor: context.primary.withValues(alpha: 0.19),
             floatingLabelBehavior: FloatingLabelBehavior.always,
             onEditingComplete: onEditingComplete,
             controller: controller,

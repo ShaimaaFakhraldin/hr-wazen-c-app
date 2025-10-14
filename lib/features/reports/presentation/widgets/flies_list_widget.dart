@@ -53,7 +53,6 @@ class FilesListWidget extends StatelessWidget {
                             style: const TextStyle(
                               color: Color(0xFF333333),
                               fontSize: 14,
-                              fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -65,7 +64,6 @@ class FilesListWidget extends StatelessWidget {
                              style: const TextStyle(
                               color: Color(0xFF656565),
                               fontSize: 12,
-                              fontFamily: 'Bahij TheSansArabic',
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -81,7 +79,6 @@ class FilesListWidget extends StatelessWidget {
                     style: const TextStyle(
                       color: Color(0xFF4F4F4F),
                       fontSize: 12,
-                      fontFamily: 'Bahij TheSansArabic',
                       fontWeight: FontWeight.w500,
                     ),
                   ),

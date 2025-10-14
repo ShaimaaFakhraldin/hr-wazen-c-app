@@ -25,7 +25,7 @@ class TimeContainer extends StatelessWidget {
         borderRadius: AppBorders.borderRadiusXl,
         boxShadow: [
           BoxShadow(
-            color: AppColors.shadowColor,
+            color: AppColors.filesBoxShadowColor,
             blurRadius: 25,
             spreadRadius: 6,
           ),
@@ -38,7 +38,7 @@ class TimeContainer extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: AppDimens.f2XL,
-              color: textColor ?? AppColors.lightGrayColor,
+              color: textColor ?? AppColors.textGrayColor,
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.center,
@@ -50,7 +50,7 @@ class TimeContainer extends StatelessWidget {
               //   startTime,
               //   style: const TextStyle(
               //     fontSize: AppDimens.x3s,
-              //     color: AppColors.lightGrayColor,
+              //     color: AppColors.textGrayColor,
               //     fontWeight: FontWeight.w400,
               //   ),
               //   textAlign: TextAlign.center,
@@ -62,7 +62,7 @@ class TimeContainer extends StatelessWidget {
               //   endTime,
               //   style: const TextStyle(
               //     fontSize: AppDimens.x3s,
-              //     color: AppColors.lightGrayColor,
+              //     color: AppColors.textGrayColor,
               //     fontWeight: FontWeight.w400,
               //   ),
               //   textAlign: TextAlign.center,

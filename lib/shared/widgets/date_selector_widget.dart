@@ -179,7 +179,6 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 20,
-                  fontFamily: 'Bahij TheSansArabic',
                   fontWeight: FontWeight.w500,
                   height: 0.80,
                 ),
@@ -275,7 +274,6 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
-                          fontFamily: 'Bahij TheSansArabic',
                           fontWeight: FontWeight.w500,
                           height: 0.80,
                         ),

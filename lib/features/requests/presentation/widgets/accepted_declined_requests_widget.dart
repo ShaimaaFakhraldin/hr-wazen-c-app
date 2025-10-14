@@ -33,17 +33,17 @@ class AcceptedDeclinedRequestsWidget extends StatelessWidget {
             horizontal: AppDimens.x3s,
             vertical: AppDimens.x6s),
         decoration:  BoxDecoration(
-          color: AppColors.supportiveLight,
+          color: AppColors.white,
           borderRadius: AppBorders.borderx4sg,
           boxShadow: [
             BoxShadow(
-              color: AppColors.shadowxColor.withValues(alpha: 0.1),
+              color: AppColors.shadowGray.withValues(alpha: 0.1),
               offset: const Offset(-2, -4),
               blurRadius: 5,
               spreadRadius: 1,
             ),
             BoxShadow(
-              color: AppColors.shadowxColor.withValues(alpha: 0.1),
+              color: AppColors.shadowGray.withValues(alpha: 0.1),
               offset: const Offset(0, 4), // Bottom shadow
               blurRadius: 5,
               spreadRadius: 1,

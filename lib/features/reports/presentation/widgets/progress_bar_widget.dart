@@ -136,7 +136,6 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
               style: TextStyle(
                 color: Colors.black.withValues(alpha: 0.70),
                 fontSize: 12,
-                fontFamily: 'Cairo',
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.02,
               ),

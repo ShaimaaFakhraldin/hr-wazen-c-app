@@ -27,7 +27,7 @@ export './domain/use_cases/update_task_info_use_case.dart';
 export './domain/use_cases/update_task_status_use_case.dart';
 export './presentation/cubits/tasks_cubit.dart';
 export './presentation/cubits/tasks_state.dart';
-export './presentation/screens/request_details_screen.dart';
+export './presentation/screens/task_details_screen.dart';
 export './presentation/screens/tasks_screen.dart';
 export './presentation/widgets/attachment/attachment_item_widget.dart';
 export './presentation/widgets/attachment/attachments_section_widget.dart';

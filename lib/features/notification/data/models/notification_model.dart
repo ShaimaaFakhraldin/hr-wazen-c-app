@@ -1,12 +1,10 @@
 import 'dart:math';
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 part 'notification_model.freezed.dart';
-
 part 'notification_model.g.dart';
 
 /// Predefined color palette
@@ -22,8 +20,8 @@ final List<String> icons = [
   Assets.svg.approveN.path,
   Assets.svg.cancelN.path,
 ];
+
 final random = Random();
-int index = random.nextInt(colorPalette.length);
 
 class StyleNotification {
   StyleNotification({required this.color, required this.iconPath});
@@ -37,11 +35,10 @@ class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     int? id,
     @JsonKey(name: 'company_id') int? companyId,
-    @JsonKey(name: 'isSeen') @Default(false) bool isSeen,
     @JsonKey(name: 'employee_id') int? employeeId,
     String? title,
     String? body,
-    int? seen,
+    @Default(0) int seen,
     String? screen,
     @JsonKey(name: 'attendance_type') String? attendanceType,
     int? registered,
@@ -57,11 +54,9 @@ class NotificationModel with _$NotificationModel {
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);
 
-  /// 🧪 Mock notification data for testing & UI demos.
   factory NotificationModel.mock() => NotificationModel.fromJson({
     'id': 1001,
     'company_id': 1,
-    'isSeen': false,
     'employee_id': 200,
     'title': 'Attendance Reminder',
     'body': 'Don’t forget to check in for your morning shift!',
@@ -77,6 +72,11 @@ class NotificationModel with _$NotificationModel {
     'counter': 3,
     'registered_status': 'Pending',
   });
+
+  /// 🧭 Get all unseen notifications (seen == 0)
+  static List<NotificationModel> getUnseen(List<NotificationModel> list) {
+    return list.where((n) => n.seen == 0).toList();
+  }
 }
 
 /// ✅ Optional extension to quickly get a random color & icon

@@ -88,7 +88,6 @@ class _AttachmentsSectionWidget extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 16,
                       color: AppColors.secondaryText,
-                      fontFamily: 'Bahij TheSansArabic',
                     ),
                   ),
                 ],

@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
-  /// **'password'**
+  /// **'Password'**
   String get password;
 
   /// No description provided for @emailValidation.
@@ -272,18 +272,6 @@ abstract class AppLocalizations {
   /// **'Total overtime'**
   String get totalOverTime;
 
-  /// No description provided for @hours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours'**
-  String get hours;
-
-  /// No description provided for @days.
-  ///
-  /// In en, this message translates to:
-  /// **'Days'**
-  String get days;
-
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
@@ -296,17 +284,71 @@ abstract class AppLocalizations {
   /// **'task'**
   String get task;
 
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @taskDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Task details'**
+  String get taskDetails;
+
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get days;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hrs'**
+  String get hours;
+
+  /// No description provided for @late.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get late;
+
+  /// No description provided for @early.
+  ///
+  /// In en, this message translates to:
+  /// **'Early'**
+  String get early;
+
+  /// No description provided for @absent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get absent;
+
+  /// No description provided for @noNameFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No name found'**
+  String get noNameFound;
+
   /// No description provided for @addComment.
   ///
   /// In en, this message translates to:
   /// **'Add Comment'**
   String get addComment;
+
+  /// No description provided for @noDateFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No date found'**
+  String get noDateFound;
 
   /// No description provided for @comments.
   ///
@@ -667,6 +709,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Latest Requests'**
   String get latestRequests;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @choosePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a priority'**
+  String get choosePriority;
 
   /// No description provided for @updatedSuccess.
   ///

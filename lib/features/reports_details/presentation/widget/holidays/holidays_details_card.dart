@@ -93,7 +93,6 @@ class HolidaysDetailsCard extends StatelessWidget {
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 12,
-                    fontFamily: '29LT Bukra',
                     fontWeight: FontWeight.w400,
                     letterSpacing: 0.02,
                   ),
@@ -106,7 +105,6 @@ class HolidaysDetailsCard extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 12,
-                          fontFamily: '29LT Bukra',
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.02,
                         ),

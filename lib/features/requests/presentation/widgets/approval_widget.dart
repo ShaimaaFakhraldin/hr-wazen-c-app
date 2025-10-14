@@ -30,7 +30,7 @@ class ApprovalWidget extends StatelessWidget {
             vertical: hasPadding ? 0 : AppDimens.x3s,
           ),
           decoration: const BoxDecoration(
-            color: AppColors.supportiveLight,
+            color: AppColors.white,
             borderRadius: AppBorders.borderx4sg,
           ),
           child: Row(

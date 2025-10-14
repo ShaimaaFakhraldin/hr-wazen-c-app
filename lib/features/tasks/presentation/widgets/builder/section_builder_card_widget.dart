@@ -16,19 +16,6 @@ class SectionBuilderCardWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: withShadow
-            ? [
-                BoxShadow(
-                  color: context.primary.withValues(alpha: 0.29),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ]
-            : null,
-      ),
       child: child,
     );
   }

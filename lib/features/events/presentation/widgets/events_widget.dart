@@ -122,7 +122,6 @@ class EventsWidget extends StatelessWidget {
                         style: TextStyle(
                           color: Colors.black.withValues(alpha: 0.60),
                           fontSize: 12,
-                          fontFamily: 'Bahij TheSansArabic',
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -135,7 +134,6 @@ class EventsWidget extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 12,
-                          fontFamily: 'Bahij TheSansArabic',
                           fontWeight: FontWeight.w500,
                         ),
                       ),

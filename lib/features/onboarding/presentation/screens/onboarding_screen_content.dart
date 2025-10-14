@@ -33,7 +33,7 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
                 return Column(
                   children: [
                     Expanded(
-                      flex: 3,
+                      flex: 2,
                       child: PageView.builder(
                         controller: _pageController,
                         itemCount: pages.length,

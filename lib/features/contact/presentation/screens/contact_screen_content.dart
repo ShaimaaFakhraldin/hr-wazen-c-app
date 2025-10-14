@@ -64,7 +64,8 @@ class _ContactScreenContent extends StatelessWidget {
                       ),
                       Text(
                         context.l10n.sendEmailToUs,
-                        style: const TextStyle(color: AppColors.textBlueColor),
+                        style: context.titleSmall!.copyWith(
+                            color: context.primary),
                       ),
                       const SizedBox(
                         height: AppDimens.iM,
@@ -107,7 +108,8 @@ class _ContactScreenContent extends StatelessWidget {
                       ),
                       Text(
                         context.l10n.followSocialMedia,
-                        style: const TextStyle(color: AppColors.textBlueColor),
+                        style: context.titleSmall!.copyWith(
+                            color: context.primary),
                       ),
                       const SizedBox(
                         height: AppDimens.iM,

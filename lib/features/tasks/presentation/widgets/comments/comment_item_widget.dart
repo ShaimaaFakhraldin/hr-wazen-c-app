@@ -14,6 +14,7 @@ import 'package:hr_wazen/features/tasks/presentation/widgets/comments/reply_item
 import 'package:hr_wazen/features/tasks/presentation/widgets/comments/user_avatar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
+import 'package:hr_wazen/shared/input_fields/input_field.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/sheets/modal_sheet_wrapper.dart';
@@ -62,21 +63,19 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                         children: [
                           Text(
                             '${widget.comment.auther?.email}',
-                            style: TextStyle(
+                            style: context.labelSmall!.copyWith(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                               color: context.primary,
-                              fontFamily: 'Bahij TheSansArabic',
                             ),
                             textAlign: TextAlign.right,
                           ),
                           Text(
                             widget.comment.comment,
-                            style: TextStyle(
+                            style: context.labelSmall!.copyWith(
                               fontWeight: FontWeight.normal,
                               fontSize: 12,
                               color: context.colorScheme.secondary,
-                              fontFamily: 'Bahij TheSansArabic',
                             ),
                             textAlign: TextAlign.right,
                           ),
@@ -162,10 +161,8 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                         child: Text(
                           widget.comment.comment,
                           textAlign: TextAlign.start,
-                          style: const TextStyle(
-                            color: Colors.black,
+                          style: context.labelSmall!.copyWith(
                             fontSize: 14,
-                            fontFamily: 'Bahij TheSansArabic',
                             fontWeight: FontWeight.w500,
                             height: 1.50,
                           ),
@@ -179,10 +176,11 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                         widget.comment.createdAt.toFormattedDate(
                           AppConstants.timeDateFormatPattern,
                         ),
-                        style: const TextStyle(
-                          color: Color(0xFF636E72) /* Neutral- */,
+                        style: context.labelSmall!.copyWith(
+                          color: context.colorScheme.onSurface.withValues(
+                            alpha: .5,
+                          ),
                           fontSize: 12,
-                          fontFamily: 'Bahij TheSansArabic',
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -215,9 +213,11 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                             const SizedBox(width: AppDimens.x5s),
                             Text(
                               widget.comment.replies.length.toString(),
-                              style: TextStyle(
+                              style: context.labelSmall!.copyWith(
                                 fontSize: 14,
-                                color: Colors.grey[600],
+                                color: context.colorScheme.onSurface.withValues(
+                                  alpha: .5,
+                                ),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -252,7 +252,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                               style: const TextStyle(
                                 color: Color(0xFF636E72) /* Neutral- */,
                                 fontSize: 12,
-                                fontFamily: 'Bahij TheSansArabic',
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -261,7 +260,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                               style: const TextStyle(
                                 color: Color(0xFFEA1C1C),
                                 fontSize: 12,
-                                fontFamily: 'Bahij TheSansArabic',
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -321,7 +319,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
           title: Text(
             context.l10n.editCommentTitle,
             style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: AppColors.primaryText,
             ),
@@ -331,7 +328,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
             maxLines: 4,
             decoration: InputDecoration(
               hintStyle: const TextStyle(
-                fontFamily: 'Bahij TheSansArabic',
                 color: AppColors.secondaryText,
               ),
               border: OutlineInputBorder(
@@ -344,7 +340,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               ),
             ),
             style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               color: AppColors.primaryText,
             ),
           ),
@@ -356,7 +351,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               child: Text(
                 context.l10n.cancel,
                 style: const TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -383,7 +377,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               ),
               child: Text(
                 context.l10n.send,
-                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -405,7 +398,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
           title: Text(
             context.l10n.deleteCommentTitle,
             style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               fontWeight: FontWeight.w600,
               color: AppColors.primaryText,
             ),
@@ -413,7 +405,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
           content: Text(
             context.l10n.deleteCommentConfirmation,
             style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
               color: AppColors.primaryText,
             ),
           ),
@@ -423,7 +414,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               child: Text(
                 context.l10n.cancel,
                 style: const TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
               ),
@@ -444,7 +434,6 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               ),
               child: Text(
                 context.l10n.delete,
-                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
               ),
             ),
           ],
@@ -481,35 +470,23 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: AppColors.cardBackground,
+          backgroundColor: context.surface,
           title: Text(
             context.l10n.addReplyTitle,
-            style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
+            style: context.titleLarge!.copyWith(
               fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
+              color: context.primary,
             ),
           ),
-          content: TextField(
-            controller: replyController,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintStyle: const TextStyle(
-                fontFamily: 'Bahij TheSansArabic',
-                color: AppColors.secondaryText,
+          content: SizedBox(
+            height: 300,
+            width: context.screenWidth,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: InputField(
+                controller: replyController,
+                maxLines: 10,
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: AppColors.dividerColor),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: AppColors.accentColor),
-              ),
-            ),
-            style: const TextStyle(
-              fontFamily: 'Bahij TheSansArabic',
-              color: AppColors.primaryText,
             ),
           ),
           actions: [
@@ -520,12 +497,11 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               child: Text(
                 context.l10n.cancel,
                 style: const TextStyle(
-                  fontFamily: 'Bahij TheSansArabic',
                   color: AppColors.secondaryText,
                 ),
               ),
             ),
-            ElevatedButton(
+            PrimaryButton(
               onPressed: () {
                 if (replyController.text.trim().isNotEmpty) {
                   tasksCubit.onAddReplayComment(
@@ -541,19 +517,12 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
                 }
                 Navigator.of(context).pop();
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: context.primary,
-                foregroundColor: Colors.white,
-              ),
-              child: Text(
-                context.l10n.send,
-                style: const TextStyle(fontFamily: 'Bahij TheSansArabic'),
-              ),
+
+              text: context.l10n.send,
             ),
           ],
         );
       },
     );
   }
-
 }

@@ -100,6 +100,7 @@ class TasksCubit extends Cubit<TasksState> {
   }
 
   void updateTask(TaskModel updatedTask, List<TaskModel> list) {
+    onSelectedTask(updatedTask);
     final index = list.indexWhere((task) => task.id == updatedTask.id);
     if (index != -1) {
       list[index] = updatedTask;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class SectionTitleWidget extends StatelessWidget {
   const SectionTitleWidget({
@@ -17,15 +18,15 @@ class SectionTitleWidget extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: context.labelLarge?.copyWith(
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
         Text(
           action,
-          style: const TextStyle(
-            color: AppColors.lightPrimary,
+          style: context.labelLarge?.copyWith(
+            color: context.primary,
             fontSize: 12,
             fontWeight: FontWeight.bold,
           ),
