@@ -27,11 +27,11 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
   @override
   Widget build(BuildContext context) {
     Map<String, int> permissionMap = {
-      context.l10n.earlyExit:1,
-      context.l10n.lateAttendance:2,
-      context.l10n.workErrand:3,
-      context.l10n.exitAndReturn:4,
-      context.l10n.absence:5
+      context.l10n.earlyExit: 1,
+      context.l10n.lateAttendance: 2,
+      context.l10n.workErrand: 3,
+      context.l10n.exitAndReturn: 4,
+      context.l10n.absence: 5,
     };
     List<String> permission = [
       context.l10n.earlyExit,
@@ -70,10 +70,12 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                       listener: (context, state) {
                         state.maybeWhen(
                           setPermissionRequest: (permissionResponse) {
-                            context.successToast(message: '${permissionResponse.message}');
-                            //   navigation
-                            // context.router.navigateNamed(RoutePaths.home);
-                            context.router.pushPath(RoutePaths.home);
+                            context.successToast(
+                              message: '${permissionResponse.message}',
+                            );
+                            //  context.router.replace(DashboardRoute());
+                            // context.router.pushPath(RoutePaths.home);
+                            context.router.pop(true);
                           },
                           errorResponse: (message) {
                             context.errorToast(
@@ -89,7 +91,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                           orElse: () => false,
                         );
                         return SingleChildScrollView(
-                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.manual,
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.manual,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 28,
                             vertical: 20,
@@ -105,11 +108,12 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                 },
                                 selectedItem: permissionVal != null
                                     ? permissionMap.entries
-                                    .firstWhere(
-                                      (entry) => entry.value == permissionVal,
-                                  orElse: () => const MapEntry('', 0),
-                                )
-                                    .key
+                                          .firstWhere(
+                                            (entry) =>
+                                                entry.value == permissionVal,
+                                            orElse: () => const MapEntry('', 0),
+                                          )
+                                          .key
                                     : null,
                                 onChanged: (val) {
                                   debugPrint(val);
@@ -126,14 +130,18 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                     Row(
                                       children: [
                                         Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text('${context.l10n.date} ⓘ'),
-                                            const SizedBox(height: AppDimens.x5_5s),
+                                            const SizedBox(
+                                              height: AppDimens.x5_5s,
+                                            ),
                                             InkWell(
                                               onTap: () {
                                                 setState(() {
-                                                  _showCalendarFrom = !_showCalendarFrom;
+                                                  _showCalendarFrom =
+                                                      !_showCalendarFrom;
                                                 });
                                                 if (kDebugMode) {
                                                   print(_showCalendarFrom);
@@ -141,19 +149,25 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                               },
                                               child: _buildCalendarFrom(),
                                             ),
-                                            const SizedBox(height: AppDimens.x2s),
+                                            const SizedBox(
+                                              height: AppDimens.x2s,
+                                            ),
                                           ],
                                         ),
                                         const Spacer(),
                                         Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(context.l10n.date),
-                                            const SizedBox(height: AppDimens.x5_5s),
+                                            const SizedBox(
+                                              height: AppDimens.x5_5s,
+                                            ),
                                             InkWell(
                                               onTap: () {
                                                 setState(() {
-                                                  _showCalendarTo = !_showCalendarTo;
+                                                  _showCalendarTo =
+                                                      !_showCalendarTo;
                                                 });
                                                 if (kDebugMode) {
                                                   print(_showCalendarTo);
@@ -161,7 +175,9 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                               },
                                               child: _buildCalendarTo(),
                                             ),
-                                            const SizedBox(height: AppDimens.x2s),
+                                            const SizedBox(
+                                              height: AppDimens.x2s,
+                                            ),
                                           ],
                                         ),
                                       ],
@@ -189,7 +205,8 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                   ],
                                 ),
                               if (_showCalendar) _buildFullWidthCalendar(),
-                              if (_showCalendarFrom) _buildFullWidthCalendarFrom(),
+                              if (_showCalendarFrom)
+                                _buildFullWidthCalendarFrom(),
                               if (_showCalendarTo) _buildFullWidthCalendarTo(),
                               if (permissionVal == 5)
                                 const SizedBox()
@@ -201,9 +218,10 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                     const SizedBox(height: AppDimens.x5_5s),
                                     InkWell(
                                       onTap: () async {
-                                        formattedTimerOne = await _buildTimePicker(
-                                          formattedTimerOne,
-                                        );
+                                        formattedTimerOne =
+                                            await _buildTimePicker(
+                                              formattedTimerOne,
+                                            );
                                         setState(() {});
                                         if (kDebugMode) {
                                           print(formattedTimerOne);
@@ -219,15 +237,17 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                 Row(
                                   children: [
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text('${context.l10n.fromTime} ⓘ'),
                                         const SizedBox(height: AppDimens.x5_5s),
                                         InkWell(
                                           onTap: () async {
-                                            formattedTimerOne = await _buildTimePicker(
-                                              formattedTimerOne,
-                                            );
+                                            formattedTimerOne =
+                                                await _buildTimePicker(
+                                                  formattedTimerOne,
+                                                );
                                             setState(() {});
                                             if (kDebugMode) {
                                               print(formattedTimerOne);
@@ -239,15 +259,17 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                     ),
                                     const Spacer(),
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text('${context.l10n.toTime} ⓘ'),
                                         const SizedBox(height: AppDimens.x5_5s),
                                         InkWell(
                                           onTap: () async {
-                                            formattedTimerTwo = await _buildTimePicker(
-                                              formattedTimerTwo,
-                                            );
+                                            formattedTimerTwo =
+                                                await _buildTimePicker(
+                                                  formattedTimerTwo,
+                                                );
                                             setState(() {});
                                             if (kDebugMode) {
                                               print(formattedTimerTwo);
@@ -268,7 +290,9 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                                 decoration: InputDecoration(
                                   hint: Text(
                                     context.l10n.descHint,
-                                    style: const TextStyle(color: AppColors.hintGray),
+                                    style: const TextStyle(
+                                      color: AppColors.hintGray,
+                                    ),
                                   ),
                                   filled: true,
                                   fillColor: AppColors.lightPrimary.withValues(
@@ -527,22 +551,38 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
                 isLoading: isLoading,
                 onPressed: () {
                   debugPrint(_textController.text);
-                  context.read<PermissionCubit>().sendPermissionRequestsData(
-                    SendPermissionData(
-                      requestType: permissionVal,
-                      dateFrom: DateFormat(
-                        'yyyy-MM-dd',
-                        'en',
-                      ).format(_focusedDayFrom),
-                      dateTo: DateFormat(
-                        'yyyy-MM-dd',
-                        'en',
-                      ).format(_focusedDayTo),
-                      timeFrom: formatTimeOfDay(formattedTimerOne),
-                      timeTo: formatTimeOfDay(formattedTimerTwo),
-                      note: _textController.text,
-                    ),
-                  );
+                  if (permissionVal != 3) {
+                    context.read<PermissionCubit>().sendPermissionRequestsData(
+                      SendPermissionData(
+                        requestType: permissionVal,
+                        dateFrom: DateFormat(
+                          'yyyy-MM-dd',
+                          'en',
+                        ).format(_selectedDay ?? _focusedDayFrom),
+                        dateTo: '',
+                        timeFrom: formatTimeOfDay(formattedTimerOne),
+                        timeTo: formatTimeOfDay(formattedTimerTwo),
+                        note: _textController.text,
+                      ),
+                    );
+                  } else {
+                    context.read<PermissionCubit>().sendPermissionRequestsData(
+                      SendPermissionData(
+                        requestType: permissionVal,
+                        dateFrom: DateFormat(
+                          'yyyy-MM-dd',
+                          'en',
+                        ).format(_selectedDay ?? _focusedDayFrom),
+                        dateTo: DateFormat(
+                          'yyyy-MM-dd',
+                          'en',
+                        ).format(_selectedDayTo ?? _focusedDayTo),
+                        timeFrom: formatTimeOfDay(formattedTimerOne),
+                        timeTo: formatTimeOfDay(formattedTimerTwo),
+                        note: _textController.text,
+                      ),
+                    );
+                  }
                 },
                 text: context.l10n.send,
                 color: AppColors.lightPrimary,
@@ -826,10 +866,10 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
         lastDay: DateTime.utc(2030, 12, 31),
         focusedDay: _focusedDayFrom,
         calendarFormat: _calendarFormat,
-        selectedDayPredicate: (day) => isSameDay(_selectedDayFrom, day),
+        selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
         onDaySelected: (selectedDayFrom, focusedDayFrom) {
           setState(() {
-            _selectedDayFrom = selectedDayFrom;
+            _selectedDay = selectedDayFrom;
             _focusedDayFrom = focusedDayFrom;
           });
         },
