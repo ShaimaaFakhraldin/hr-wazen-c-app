@@ -29,7 +29,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Container(
         color: context.primary,
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).viewPadding.top + 20,
+          top: MediaQuery.of(context).viewPadding.top + 18,
           bottom: 10,
           right: AppDimens.fL,
           left: AppDimens.fL,

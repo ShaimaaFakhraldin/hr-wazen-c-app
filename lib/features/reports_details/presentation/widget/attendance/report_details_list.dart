@@ -65,8 +65,8 @@ class ReportDetailsListScreen extends StatelessWidget {
               : reportModel.isEmpty
               ? const EmptyReportView()
               : ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                 // shrinkWrap: true,
+                 // physics: const NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.all(AppDimens.x3s),
                   itemCount: reportModel.length,
                   itemBuilder: (context, index) {
