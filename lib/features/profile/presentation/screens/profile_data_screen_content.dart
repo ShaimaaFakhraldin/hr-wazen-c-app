@@ -46,34 +46,10 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
             nationalIdController.text = data.data?.username ?? '';
           },
           imageUpdated: (msg) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Center(child: Text(msg)),
-                backgroundColor: Colors.green,
-                behavior: SnackBarBehavior.fixed,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(10),
-                    topLeft: Radius.circular(10),
-                  ),
-                ),
-              ),
-            );
+            context.successToast(message: msg);
           },
           error: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Center(child: Text(message)),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.fixed,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(10),
-                    topLeft: Radius.circular(10),
-                  ),
-                ),
-              ),
-            );
+            context.errorToast(message: message);
           },
           orElse: () {},
         );

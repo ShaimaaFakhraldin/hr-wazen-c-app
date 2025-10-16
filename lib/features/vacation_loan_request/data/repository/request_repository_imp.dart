@@ -16,7 +16,7 @@ class RequestRepositoryImpl implements RequestRepository {
       final response = await _requestSource.setPostRequest(sendRequestData);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions(message: e.toString());
+      final exception = AppExceptions.getDioException(e);
       return Left(exception);
     }
   }
@@ -28,7 +28,7 @@ class RequestRepositoryImpl implements RequestRepository {
       final response = await _requestSource.getAttendanceVacationData();
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions(message: e.toString());
+      final exception = AppExceptions.getDioException(e);
       return Left(exception);
     }
   }

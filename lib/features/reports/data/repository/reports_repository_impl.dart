@@ -20,7 +20,7 @@ class ReportsRepositoryImpl implements ReportsRepository{
       return Right(response);
     }
     catch(e) {
-      final exception = AppExceptions(message: e.toString());
+      final exception = AppExceptions.getDioException(e);
       return Left(exception);
     }
   }
