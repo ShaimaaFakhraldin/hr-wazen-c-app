@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.wazen.hr.dev</string>
+	<string>com.wazen.hr</string>
 	<key>PROJECT_ID</key>
 	<string>wazen-hr</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:690416085363:ios:a065b93ef3773f59e77d06</string>
+	<string>1:690416085363:ios:56f087d6234ac2bbe77d06</string>
 </dict>
 </plist>

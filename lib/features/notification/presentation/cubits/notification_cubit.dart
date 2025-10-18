@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/bootstrap.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/core/local/local_storage.dart';
 import 'package:hr_wazen/core/local/storage_keys.dart';
@@ -51,6 +54,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         (success) async {
           if (success.data != null && success.data!.isNotEmpty) {
             notifications = success.data!;
+            await showLocalNotificationsFromServerResponse(notifications);
             emit(NotificationState.notificationListLoaded(success.data!));
           } else {
             emit(const NotificationState.notificationListEmpty());
@@ -130,68 +134,50 @@ class NotificationCubit extends Cubit<NotificationState> {
   }
 
   // ---------------------------------------------------------------------------
-  // 🚀 Main initialization flow
+  //  Main initialization flow
   // ---------------------------------------------------------------------------
   Future<void> initializeNotifications() async {
-    // ✅ 1. طلب إذن الإشعارات من النظام
-    final granted = await NotificationService.instance.requestPermission();
+    // await NotificationService.instance.init();
+    // await NotificationService.instance.requestPermissionN();
 
-    // ✅ 2. إرسال الـ FCM Token للباك‌اند بعد الحصول على الإذن
-    if (granted) {
-      final token = await NotificationService.instance.getToken();
-      if (token != null) {
-        final response = await sendFcmTokenUseCase.execute(token);
-        response.fold(
-              (failure) => debugPrint('❌ Failed to send FCM Token: $failure'),
-              (data) => debugPrint('✅ FCM Token sent: ${data.message}'),
-        );
-      }
-    } else {
-      debugPrint('🔕 Notifications permission denied');
-    }
-
-    // ✅ 3. تفعيل المستمعين (listeners)
     await NotificationService.instance.configure(
       onMessage: (RemoteMessage message) async {
-        debugPrint('📩 Foreground message: ${message.notification?.title}');
-        await loadNotificationList(); // إعادة تحميل الإشعارات
+        await loadNotificationList();
       },
       onMessageOpenedApp: (RemoteMessage message) {
-        debugPrint('📬 Notification clicked: ${message.data}');
-        // هنا ممكن تعمل navigation حسب البيانات القادمة من السيرفر
+        //  data['screen']
       },
     );
 
-    // ✅ 4. تحميل الإشعارات أول مرة
     await loadNotificationList();
   }
 
 
 
-  // ---------------------------------------------------------------------------
-  // 🔔 FCM Token registration
-  // ---------------------------------------------------------------------------
-  // Future<void> _registerFcmToken() async {
-  //   final token = await FirebaseMessaging.instance.getToken();
-  //   if (token == null) {
-  //     debugPrint('Failed to get FCM Token');
-  //     return;
-  //   }
-  //
-  //   final response = await sendFcmTokenUseCase.execute(token);
-  //   response.fold(
-  //         (failure) => debugPrint(' Failed to send FCM Token'),
-  //         (data) => debugPrint('FCM Token sent successfully: ${data.message}'),
-  //   );
-  // }
 
-  // ---------------------------------------------------------------------------
-  // Listen to FCM messages
-  // ---------------------------------------------------------------------------
-  Future<void> _initializeFcmListeners() async {
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      debugPrint('📩 New FCM message: ${message.notification?.title}');
-    });
+
+  Future<void> showLocalNotificationsFromServerResponse(List<NotificationModel> jsonResponse) async {
+    try {
+      if (jsonResponse.isNotEmpty) {
+        for (final item in jsonResponse) {
+          if (item.seen == 1) {
+          final title = item.title ?? 'تنبيه';
+          final body = item.body ?? "";
+          await NotificationService.instance.showLocalNotification(
+            RemoteMessage(
+              data: {'title': title, 'body': body},
+            ),
+          );}
+        }
+      } else {
+        print('⚠️ لا توجد بيانات في الـ response');
+      }
+    } catch (e, st) {
+      print(' خطأ في عرض الإشعار: $e');
+      print(st);
+    }
   }
+
+
 }
 

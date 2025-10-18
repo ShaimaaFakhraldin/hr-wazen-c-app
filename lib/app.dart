@@ -14,6 +14,7 @@ import 'package:hr_wazen/features/settings/settings.dart';
 class App extends StatelessWidget {
   const App({super.key});
 
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -34,7 +35,7 @@ class App extends StatelessWidget {
           lazy: false,
           create: (_) => getIt<NotificationCubit>()
                 ..initializeNotifications()
-                ..loadNotificationList(),
+               // ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
           create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled(),
