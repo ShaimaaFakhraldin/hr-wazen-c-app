@@ -20,7 +20,9 @@ class LanguageWidget extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppDimens.x6s),
-          const SwitchLanguageWidget(isScrollable: false),
+          const SizedBox(
+              height: 300,
+              child: SwitchLanguageWidget(isScrollable: true)),
           const SizedBox(height: AppDimens.x4s),
           ContinueLanguageButtonWidget(isFromSetting: isFromSetting),
           if (!isFromSetting) ...{const SizedBox(height: AppDimens.cL)},
