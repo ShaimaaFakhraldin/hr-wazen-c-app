@@ -151,6 +151,13 @@ class _SettingContentState extends State<_SettingContent> {
 
   void _showLanguageSelection(BuildContext context) {
     context.openBottomSheet(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: const ModalSheetWrapper(
         title: '',
         hasCloseButton: false,

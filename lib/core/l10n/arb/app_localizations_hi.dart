@@ -72,13 +72,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chooseItem => 'कृपया एक आइटम चुनें';
 
   @override
-  String get english => 'English';
+  String get english => 'अंग्रेज़ी';
 
   @override
-  String get arabic => 'اللغة العربية';
+  String get arabic => 'अरबी';
 
   @override
-  String get hindi => 'हिन्दी';
+  String get hindi => 'हिंदी';
 
   @override
   String get nepali => 'नेपाली भाषा';
