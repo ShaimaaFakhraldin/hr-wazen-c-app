@@ -16,7 +16,7 @@ class PermissionRepositoryImpl implements PermissionRepository {
       final response = await _permissionSource.setPermissionRequest(sendPermissionData);
       return Right(response);
     } catch (e) {
-      final exception = AppExceptions(message: e.toString());
+      final exception = AppExceptions.getDioException(e);
       return Left(exception);
     }
   }
