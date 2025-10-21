@@ -48,4 +48,18 @@ class NotificationRepositoryImpl implements NotificationRepository {
       return Left(exception);
     }
   }
+
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> sendFcmTokenToBackend(
+      String token,
+      ) async {
+    try {
+      final response = await _notificationSource.sendFcmToken(token);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions(message: e.toString());
+      return Left(exception);
+    }
+  }
 }

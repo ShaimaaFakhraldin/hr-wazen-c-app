@@ -24,7 +24,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<NotificationCubit>().loadNotificationList();
+    context.read<NotificationCubit>().initializeNotifications();
   }
 
   @override
