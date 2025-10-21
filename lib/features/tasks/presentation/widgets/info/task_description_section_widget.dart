@@ -24,6 +24,7 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
             title: context.l10n.taskDescriptionTitle,
             iconPath: Assets.svg.icContainer.path,
             isLoading: false,
+            isWhiteColor: context.isDarkMode,
           ),
 
           const SizedBox(

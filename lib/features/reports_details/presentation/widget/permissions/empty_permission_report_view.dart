@@ -31,10 +31,10 @@ class EmptyReportView extends StatelessWidget {
             const SizedBox(height: AppDimens.f4XL),
             Text(
               context.l10n.detailsFound,
-              style: TextStyle(
+              style: context.labelMedium?.copyWith(
                 fontSize: AppDimens.f2XL,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textDarkGray.withValues(alpha: 0.7),
+                color: context.labelMedium?.color?.withValues(alpha: 0.3),
                 height: 1.4,
               ),
             ),

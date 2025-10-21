@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
-import 'package:hr_wazen/features/reports_details/presentation/dummy/details_data.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/empty_report_view.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/report_details_card.dart';
 import 'package:hr_wazen/shared/report_details/report_details_model.dart';
@@ -41,14 +41,12 @@ class ReportDetailsListScreen extends StatelessWidget {
               ' d MMMM yyyy ',
               currentLanguage.toString(),
             ).format(selectedDate),
-            style: const TextStyle(
+            style: context.labelLarge?.copyWith(
               fontWeight: FontWeight.w700,
-              color: Colors.black,
               fontSize: AppDimens.fL,
             ),
           ),
         ),
-        // const SizedBox(height: 16),
         Expanded(
           child: isLoading
               ? const Padding(

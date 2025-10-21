@@ -8,9 +8,7 @@ class ReportsSceneContent extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       backgroundColor: context.surface,
-      appBar: const CustomAppBar(
-
-      ),
+      appBar: const CustomAppBar(),
       body: MainScrollBody(
         onRefresh: () async {},
         header: Container(
@@ -28,28 +26,26 @@ class ReportsSceneContent extends StatelessWidget {
                 crossAxisSpacing: 22,
                 childAspectRatio: 1.3,
                 children:
-                [
-                  l10n.attendance,
-                  l10n.permissions,
-                  l10n.holidays,
-                  l10n.finance,
-                  l10n.overTime,
-                  l10n.files,
-                ].map((title) {
-                  return DashboardItem(
-                    title: title,
-                    isSelected:
-                    context
-                        .read<ReportsCubit>()
-                        .selectedItem == title,
-                    onTap: () {
-                      context.read<ReportsCubit>().fetchByItem(
-                        context,
-                        title,
+                    [
+                      l10n.attendance,
+                      l10n.permissions,
+                      l10n.holidays,
+                      l10n.finance,
+                      l10n.overTime,
+                      l10n.files,
+                    ].map((title) {
+                      return DashboardItem(
+                        title: title,
+                        isSelected:
+                            context.read<ReportsCubit>().selectedItem == title,
+                        onTap: () {
+                          context.read<ReportsCubit>().fetchByItem(
+                            context,
+                            title,
+                          );
+                        },
                       );
-                    },
-                  );
-                }).toList(),
+                    }).toList(),
               );
             },
           ),
@@ -61,8 +57,7 @@ class ReportsSceneContent extends StatelessWidget {
               return state.when(
                 initial: () => Center(child: Text(l10n.chooseItem)),
                 attendanceLoaded: (data) =>
-                    _buildBottomContent(context, data, false
-                    ),
+                    _buildBottomContent(context, data, false),
                 holidaysLoaded: (data) =>
                     _buildBottomContent(context, data, false),
                 filesLoaded: (data) =>
@@ -74,11 +69,9 @@ class ReportsSceneContent extends StatelessWidget {
                 permissionsLoaded: (data) =>
                     _buildBottomContent(context, data, false),
                 loading: () =>
-                //const Center(child: CircularProgressIndicator()),
-                _buildBottomContent(context, const [], true
-                ),
-                error: (String message) =>
-                    Center(child: Text(message)),
+                    //const Center(child: CircularProgressIndicator()),
+                    _buildBottomContent(context, const [], true),
+                error: (String message) => Center(child: Text(message)),
               );
             },
           ),
@@ -87,13 +80,13 @@ class ReportsSceneContent extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomContent(BuildContext context,
-      List<ReportsDataDataEntity>? data,
-      bool loading) {
+  Widget _buildBottomContent(
+    BuildContext context,
+    List<ReportsDataDataEntity>? data,
+    bool loading,
+  ) {
     final l10n = context.l10n;
-    final selectedItem = context
-        .read<ReportsCubit>()
-        .selectedItem;
+    final selectedItem = context.read<ReportsCubit>().selectedItem;
     if (loading) {
       return LoadingReportWidget(
         loading: true,
@@ -107,7 +100,17 @@ class ReportsSceneContent extends StatelessWidget {
     }
 
     if (data == null || data.isEmpty) {
-      return Center(child: Text(l10n.detailsFound));
+      return Center(
+        child: Text(
+          l10n.detailsFound,
+          style: context.labelMedium?.copyWith(
+            fontSize: AppDimens.f2XL,
+            fontWeight: FontWeight.w600,
+            color: context.labelMedium?.color?.withValues(alpha: 0.3),
+            height: 1.4,
+          ),
+        ),
+      );
     } else {
       if (selectedItem == l10n.attendance) {
         return AttendanceDetailsScreen(data: data);
@@ -120,7 +123,8 @@ class ReportsSceneContent extends StatelessWidget {
       } else if (selectedItem == l10n.overTime) {
         return OverTimeWidget(data: data);
       } else if (selectedItem == l10n.permissions) {
-        return PermissionsWidget(data: data);;
+        return PermissionsWidget(data: data);
+        ;
       } else {
         return Center(child: Text(l10n.chooseItem));
       }

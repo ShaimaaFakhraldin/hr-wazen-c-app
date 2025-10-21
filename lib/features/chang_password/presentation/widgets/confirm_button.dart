@@ -27,7 +27,9 @@ class ConfirmButton extends StatelessWidget {
           return   Container(
       width: double.infinity,
             margin: const EdgeInsets.only(bottom: AppDimens.x2s),
-      padding: const EdgeInsets.symmetric(horizontal: AppDimens.x3s),
+
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.x3s, vertical: AppDimens.x3s,),
             child: PrimaryButton(
                 key: UniqueKey(),
                 onPressed: () => _onPressed(context),

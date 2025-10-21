@@ -9,7 +9,23 @@
   "password": "كلمة المرور",
   "emailValidation": "حقل البريد الإلكتروني مطلوب",
   "passwordValidation": "الحقل مطلوب",
+  "fileSizeLabel": "File size: {fileSize}",
+  "@fileSizeLabel": {
+    "description": "نص يعرض حجم الملف مع الوحدة",
+    "placeholders": {
+      "fileSize": {}
+    }
+  },
   "rememberMe": "تذكرني",
+  "noneTitle": "بدون عنوان",
+  "noneBody": "بدون محتوى",
+  "noneTime": "بدون وقت",
+  "noneDate": "بدون تاريخ",
+  "comingSoon": "قريباً",
+  "someErrorOccurred": "حدث خطأ ما",
+  "downloadFile": "تحميل الملف",
+  "downloadFileConfirm": "هل تريد تحميل الملف \"{fileName}\"؟\n\nسيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.",
+  "fileSizeLabel": "حجم الملف: {fileSize}",
   "forgetPassword": "نسيت كلمة المرور",
   "enterYourPassword": "ادخل كلمة المرور",
   "enterYourEmail": "ادخل البريد الإلكتروني",

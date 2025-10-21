@@ -6,6 +6,20 @@
   "loginTitle": "LogIn",
   "loginSuccess": "Login Success",
   "password": "Password",
+  "noneBody": "None Body",
+  "noneTime": "None Time",
+  "noneTitle": "None Title",
+  "noneDate": "None Date",
+  "someErrorOccurred": "Some error occurred",
+  "downloadFile": "Download file",
+  "downloadFileConfirm": "Do you want to download the file \"{fileName}\"?\n\nThe app will need storage permission to save the file.",
+  "fileSizeLabel": "File size: {fileSize}",
+  "@fileSizeLabel": {
+    "description": "Label showing the file size with its unit",
+    "placeholders": {
+      "fileSize": {}
+    }
+  },
   "emailValidation": "Email field is required",
   "passwordValidation": "Password field is required",
   "rememberMe": "Remember me",
@@ -83,6 +97,7 @@
   "filterTasks": "Filter Tasks",
   "sortTasks": "Sort Tasks",
   "settings": "Settings",
+  "comingSoon": "Coming soon",
   "searchFunctionality": "Search functionality coming soon",
   "filterFunctionality": "Filter functionality coming soon",
   "sortFunctionality": "Sort functionality coming soon",

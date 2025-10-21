@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
@@ -29,7 +30,7 @@ class PermissionDetailsCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColors.filesBoxShadowColor,
                 borderRadius: BorderRadius.circular(AppDimens.x5s),
               ),
             ),
@@ -43,7 +44,7 @@ class PermissionDetailsCard extends StatelessWidget {
                   height: 12,
 
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -52,7 +53,7 @@ class PermissionDetailsCard extends StatelessWidget {
                   width: 80,
                   height: 12,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -70,7 +71,7 @@ class PermissionDetailsCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: AppColors.imgContainerColor,
+              color: AppColors.filesBoxShadowColor,
               borderRadius: BorderRadius.circular(AppDimens.x5s),
             ),
             child: Assets.svg.icFlage.svg(
@@ -84,8 +85,7 @@ class PermissionDetailsCard extends StatelessWidget {
             children: [
               Text(
                 detailsModel.typeName ?? '',
-                style: const TextStyle(
-                  color: Colors.black,
+                style: context.labelMedium?.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                   letterSpacing: 0.02,
@@ -96,17 +96,18 @@ class PermissionDetailsCard extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: detailsModel.startTime ?? '',
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: context.labelMedium?.copyWith(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,
                       ),
                     ),
-                    const TextSpan(
+                    TextSpan(
                       text: ': ',
-                      style: TextStyle(
-                        color: Color(0xFF8A8A8A),
+                      style: context.labelMedium?.copyWith(
+                        color: context.labelMedium?.color?.withValues(
+                          alpha: .5,
+                        ),
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0.02,
@@ -114,8 +115,10 @@ class PermissionDetailsCard extends StatelessWidget {
                     ),
                     TextSpan(
                       text: detailsModel.endTime ?? '',
-                      style: const TextStyle(
-                        color: Color(0xFF8A8A8A),
+                      style: context.labelMedium?.copyWith(
+                        color: context.labelMedium?.color?.withValues(
+                          alpha: .5,
+                        ),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,

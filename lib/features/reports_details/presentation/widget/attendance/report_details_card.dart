@@ -163,7 +163,7 @@ class ReportDetailsCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: AppColors.imgContainerColor,
+              color: AppColors.filesBoxShadowColor,
               borderRadius: BorderRadius.circular(AppDimens.x5s),
             ),
             child: SvgPicture.asset(
@@ -181,16 +181,14 @@ class ReportDetailsCard extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
-                  color: Colors.black,
+                style: context.labelMedium?.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
               ),
               Text(
                 time,
-                style: const TextStyle(
-                  color: Colors.black,
+                style: context.labelMedium?.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class DashboardItem extends StatelessWidget {
   const DashboardItem({
@@ -8,9 +9,11 @@ class DashboardItem extends StatelessWidget {
     this.onTap,
     super.key,
   });
+
   final String title;
   final bool isSelected;
   final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -19,15 +22,15 @@ class DashboardItem extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
-            end: Alignment.bottomCenter,
+            end: Alignment.bottomRight,
             colors: isSelected
                 ? [
-                    const Color(0xFF00B5A6).withValues(alpha: 0),
-                    const Color(0xFF00B5A6),
+                    context.secondary.withValues(alpha: 0.05),
+                    context.secondary,
                   ]
                 : [
-                    AppColors.lightPrimary,
-                    AppColors.lightPrimary.withValues(alpha: 0.9),
+                    context.primary.withValues(alpha: .05),
+                    context.primary,
                   ],
           ),
           borderRadius: BorderRadius.circular(AppDimens.fM),
@@ -36,7 +39,7 @@ class DashboardItem extends StatelessWidget {
         child: Center(
           child: Text(
             title,
-            style: const TextStyle(
+            style: context.labelMedium?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.w500,
             ),

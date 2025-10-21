@@ -6,8 +6,8 @@ class _RequestsScreenContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.lightPrimary,
-      appBar: const CustomAppBar(),
+      backgroundColor: context.primary,
+      appBar: CustomAppBar(),
       body: Column(
         children: [
           BlocConsumer<AttendanceCubit, AttendanceState>(

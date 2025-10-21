@@ -30,8 +30,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: context.primary,
         padding: EdgeInsets.only(
           top: MediaQuery.of(context).viewPadding.top + 20,
-          bottom: 10,
           right: AppDimens.fL,
+          bottom: AppDimens.fM,
           left: AppDimens.fL,
         ),
         child: Row(
@@ -65,20 +65,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                               context.isArabic
                                   ? (userModel.nameAr ?? 'مستخدم')
                                   : (userModel.nameEn ?? 'User name'),
-                              style: const TextStyle(
-                                fontSize: AppDimens.fM,
-                                color: AppColors.ghostWhite,
-                                fontWeight: FontWeight.w500,
+                              style: context.labelLarge?.copyWith(
+                                color: AppColors.white,
+                                fontWeight: FontWeight.bold,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             Text(
                               context.isArabic
-                                  ? (userModel.jobNameAr ?? '')
+                                  ? (userModel.jobNameAr ?? 'موظف')
                                   : (userModel.jobNameEn ?? 'Employee'),
-                              style: const TextStyle(
-                                fontSize: AppDimens.fXS,
-                                color: AppColors.ghostWhite,
+                              style: context.labelLarge?.copyWith(
+                                color: AppColors.white,
                                 overflow: TextOverflow.ellipsis,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -96,7 +94,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 InkWell(
                   onTap: () {
-                    context.infoToast(message: 'Coming soon');
+                    context.infoToast(message: context.l10n.comingSoon);
                   },
                   child: Container(
                     height: AppDimens.p4XL,
@@ -110,15 +108,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       borderRadius: AppBorders.borderRadiusSm10,
                     ),
                     child: badges.Badge(
-                      badgeContent: const Text(
+                      badgeContent: Text(
                         '0',
-                        style: TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: 8,
                           color: AppColors.white,
                         ),
                       ),
                       position: badges.BadgePosition.topStart(
-                        start: 5,
+                        start: 2,
                       ),
                       child: Center(
                         child: Assets.images.message1.svg(),
@@ -158,13 +156,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         child: badges.Badge(
                           badgeContent: Text(
                             '${NotificationModel.getUnseen(notifications ?? [])?.length ?? 0}',
-                            style: const TextStyle(
+                            style: context.labelMedium?.copyWith(
                               fontSize: 8,
                               color: AppColors.white,
                             ),
                           ),
                           position: badges.BadgePosition.topStart(
-                            start: 8,
+                            start: 2,
                           ),
                           child: Center(
                             child: Assets.images.notification1.svg(),
@@ -183,5 +181,5 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(65); // standard AppBar height
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 20);
 }

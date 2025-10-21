@@ -15,6 +15,7 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 
 class OverTimeWidget extends StatelessWidget {
   const OverTimeWidget({required this.data, super.key});
+
   final List<ReportsDataDataEntity> data;
 
   @override
@@ -22,68 +23,64 @@ class OverTimeWidget extends StatelessWidget {
     final l10n = context.l10n;
     return BlocProvider(
       create: (_) => getIt<OverTimeReportDetailsCubit>(),
-  child: Scaffold(
-      backgroundColor: Colors.white,
-      body:SizedBox(
-        height: context.screenHeight * .53,
-        child: ListView.builder(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
-          itemCount: 1,
-          itemBuilder: (context, index) {
-            final monthData = data[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.x5s,
-                vertical: AppDimens.x5s,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DateDetailsRowWidget(
-                    monthData: monthData.yearMonth,
-                    onTap: () {
-                      if (monthData.yearMonth != null) {
-                        context.router.pushPath(
-                          '${RoutePaths.reportOverTimeDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
-                        );
-                      } else {
-                        debugPrint('️ monthData.yearMonth is null, cannot navigate');
-                      }
-                    },
+      child: ListView.builder(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
+        itemCount: 1,
+        itemBuilder: (context, index) {
+          final monthData = data[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.x5s,
+              vertical: AppDimens.x5s,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DateDetailsRowWidget(
+                  monthData: monthData.yearMonth,
+                  onTap: () {
+                    if (monthData.yearMonth != null) {
+                      context.router.pushPath(
+                        '${RoutePaths.reportOverTimeDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
+                      );
+                    } else {
+                      debugPrint(
+                        '️ monthData.yearMonth is null, cannot navigate',
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: AppDimens.fM),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimens.fM,
+                    vertical: AppDimens.fXS,
                   ),
-                  const SizedBox(height: AppDimens.fM),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppDimens.fM,
-                      vertical: AppDimens.fXS,
-                    ),
 
-                    decoration: BoxDecoration(
-                      color: AppColors.textFieldColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      children: [
-                        ProgressbarWidget(
-                          loading: false,
-                          label: l10n.totalOverTime,
-                          value: '${monthData.overtimesHours}/${monthData.totalOvertime}',
-                          img: Assets.svg.ring.path,
-                          totalSteps: monthData.totalOvertime!.toInt(),
-                          currentStep: monthData.overtimesHours!.toInt(),
-
-                        ),
-                      ],
-                    ),
+                  decoration: BoxDecoration(
+                    color: AppColors.filesBoxShadowColor,
+                    borderRadius: BorderRadius.circular(16),
                   ),
-                ],
-              ),
-            );
-          },
-        ),
+                  child: Column(
+                    children: [
+                      ProgressbarWidget(
+                        loading: false,
+                        label: l10n.totalOverTime,
+                        value:
+                            '${monthData.overtimesHours}/${monthData.totalOvertime}',
+                        img: Assets.svg.ring.path,
+                        totalSteps: monthData.totalOvertime!.toInt(),
+                        currentStep: monthData.overtimesHours!.toInt(),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
-    ),
-);
+    );
   }
 }

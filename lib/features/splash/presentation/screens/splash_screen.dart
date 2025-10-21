@@ -5,7 +5,9 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/splash/splash.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/shared.dart';
+import 'package:lottie/lottie.dart';
 
 part 'splash_screen_content.dart';
 

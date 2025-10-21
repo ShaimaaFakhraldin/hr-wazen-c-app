@@ -38,9 +38,8 @@ class OverTimeDetailsList extends StatelessWidget {
               child: Text(
                 DateFormat(' d MMMM yyyy ', currentLanguage.toString())
                     .format(selectedDate),
-                style: const TextStyle(
+                style: context.labelLarge?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
                   fontSize: AppDimens.fL,
                 ),
               ),

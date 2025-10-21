@@ -16,8 +16,7 @@ class DateDetailsRowWidget extends StatelessWidget {
       children: [
         Text(
           monthData!,
-          style: const TextStyle(
-            color: Colors.black,
+          style: context.labelMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -29,8 +28,8 @@ class DateDetailsRowWidget extends StatelessWidget {
             children: [
               Text(
                 context.l10n.details,
-                style: const TextStyle(
-                  color: AppColors.lightPrimary,
+                style: context.labelMedium?.copyWith(
+                  color: context.primary,
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                 ),

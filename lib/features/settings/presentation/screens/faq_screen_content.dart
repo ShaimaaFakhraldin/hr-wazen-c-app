@@ -40,8 +40,8 @@ class _FaqDataScreenContent extends StatelessWidget {
     return Skeletonizer(
       enabled: loading,
       effect: ShimmerEffect(
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
+        baseColor: context.shimmerColor,
+        highlightColor: context.shimmerColor,
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),

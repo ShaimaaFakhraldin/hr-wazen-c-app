@@ -153,9 +153,7 @@ class TimelineMainView extends StatelessWidget {
             if (timeLineModel.acceptedRequests != null &&
                 timeLineModel.acceptedRequests!.data.isNotEmpty)
               SizedBox(
-                height: context.screenHeight > 855
-                    ? context.screenHeight * AppDimens.a09
-                    : context.screenHeight * AppDimens.a12,
+                height: 120,
                 child: ListView.builder(
                   shrinkWrap: true,
                   itemCount: timeLineModel.acceptedRequests!.data.length,

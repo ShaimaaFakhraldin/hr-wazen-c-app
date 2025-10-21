@@ -35,8 +35,8 @@ class ProfileAvatar extends StatelessWidget {
             child: Skeletonizer(
               enabled: isLoading,
               effect: ShimmerEffect(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
+                baseColor: context.shimmerColor,
+                highlightColor: context.shimmerColor,
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppDimens.x4s),

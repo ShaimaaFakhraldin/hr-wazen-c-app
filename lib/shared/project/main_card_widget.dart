@@ -16,6 +16,9 @@ class MainCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color =
+        backgroundColor ??
+        (context.isDarkMode ? const Color(0xff0D0D0D) : context.cardColor);
     return Container(
       margin: const EdgeInsets.all(5),
       padding:
@@ -25,7 +28,8 @@ class MainCardWidget extends StatelessWidget {
             vertical: AppDimens.fXS,
           ),
       decoration: ShapeDecoration(
-        color: backgroundColor ?? context.cardColor,
+        color: color,
+
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         shadows: const [
           BoxShadow(

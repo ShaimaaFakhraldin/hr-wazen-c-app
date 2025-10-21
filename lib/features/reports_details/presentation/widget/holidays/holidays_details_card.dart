@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
@@ -43,7 +44,7 @@ class HolidaysDetailsCard extends StatelessWidget {
                   height: 12,
 
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -52,7 +53,7 @@ class HolidaysDetailsCard extends StatelessWidget {
                   width: 80,
                   height: 12,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -67,8 +68,8 @@ class HolidaysDetailsCard extends StatelessWidget {
     return Skeletonizer(
       enabled: loading,
       effect: ShimmerEffect(
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
+        baseColor: context.shimmerColor,
+        highlightColor: context.shimmerColor,
       ),
       child: MainCardWidget(
         child: Row(
@@ -76,7 +77,7 @@ class HolidaysDetailsCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: AppColors.imgContainerColor,
+                color: AppColors.filesBoxShadowColor,
                 borderRadius: BorderRadius.circular(AppDimens.x5s),
               ),
               child: Assets.svg.endBreak.svg(
@@ -90,10 +91,9 @@ class HolidaysDetailsCard extends StatelessWidget {
               children: [
                 Text(
                   detailsModel.typeName ?? '',
-                  style: const TextStyle(
-                    color: Colors.black,
+                  style: context.labelMedium?.copyWith(
                     fontSize: 12,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 0.02,
                   ),
                 ),
@@ -102,10 +102,9 @@ class HolidaysDetailsCard extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: detailsModel.noteAr ?? '',
-                        style: const TextStyle(
-                          color: Colors.black,
+                        style: context.labelMedium?.copyWith(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w400,
                           letterSpacing: 0.02,
                         ),
                       ),

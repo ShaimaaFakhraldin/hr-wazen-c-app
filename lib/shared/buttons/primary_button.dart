@@ -113,6 +113,7 @@ class PrimaryButton extends StatelessWidget {
               leading,
               Text(
                 isLoading ? loadingText : text,
+                style: context.labelMedium?.copyWith(),
               ),
               trailing,
             ],

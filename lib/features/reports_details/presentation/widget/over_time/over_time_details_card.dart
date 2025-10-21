@@ -30,7 +30,7 @@ class OverTimeDetailsCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: AppColors.filesBoxShadowColor,
                 borderRadius: BorderRadius.circular(AppDimens.x5s),
               ),
             ),
@@ -44,7 +44,7 @@ class OverTimeDetailsCard extends StatelessWidget {
                   height: 12,
 
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -53,7 +53,7 @@ class OverTimeDetailsCard extends StatelessWidget {
                   width: 80,
                   height: 12,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.x3s),
                   ),
                 ),
@@ -71,7 +71,7 @@ class OverTimeDetailsCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              color: AppColors.imgContainerColor,
+              color: AppColors.filesBoxShadowColor,
               borderRadius: BorderRadius.circular(AppDimens.x5s),
             ),
             child: Assets.svg.endWork.svg(
@@ -85,8 +85,7 @@ class OverTimeDetailsCard extends StatelessWidget {
             children: [
               Text(
                 context.l10n.overTime,
-                style:  TextStyle(
-                  color: Colors.black,
+                style: context.labelMedium?.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                   letterSpacing: 0.02,
@@ -97,17 +96,18 @@ class OverTimeDetailsCard extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: detailsModel.start ?? '',
-                      style: const TextStyle(
-                        color: Colors.black,
+                      style: context.labelMedium?.copyWith(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,
                       ),
                     ),
-                    const TextSpan(
+                    TextSpan(
                       text: '  :  ',
-                      style: TextStyle(
-                        color: Color(0xFF8A8A8A),
+                      style: context.labelMedium?.copyWith(
+                        color: context.labelMedium?.color?.withValues(
+                          alpha: .5,
+                        ),
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         letterSpacing: 0.02,
@@ -115,8 +115,10 @@ class OverTimeDetailsCard extends StatelessWidget {
                     ),
                     TextSpan(
                       text: detailsModel.end ?? '',
-                      style: const TextStyle(
-                        color: Color(0xFF8A8A8A),
+                      style: context.labelMedium?.copyWith(
+                        color: context.labelMedium?.color?.withValues(
+                          alpha: .5,
+                        ),
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.02,

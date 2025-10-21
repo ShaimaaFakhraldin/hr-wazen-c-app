@@ -85,7 +85,6 @@ class BuildContent extends StatelessWidget {
           ),
 
           child: Container(
-            color: Colors.white,
             width: context.screenWidth,
             padding: const EdgeInsets.all(16),
 

@@ -9,25 +9,25 @@ class _SettingContent extends StatefulWidget {
 
 class _SettingContentState extends State<_SettingContent> {
   bool isDarkModeEnabled = false;
-  final controllerThem = ValueNotifier<bool>(false);
+  late ValueNotifier<bool> controllerThem;
   final controllerNotification = ValueNotifier<bool>(false);
 
   @override
   void initState() {
     super.initState();
-
+    isDarkModeEnabled =
+        context.read<ThemeCubit>().currentMode == ThemeMode.dark;
+    controllerThem = ValueNotifier<bool>(isDarkModeEnabled);
     controllerThem.addListener(() {
+      context.read<ThemeCubit>().saveThemeMode(
+        controllerThem.value ? ThemeMode.dark : ThemeMode.light,
+      );
       setState(() {
         if (controllerThem.value) {
           isDarkModeEnabled = true;
         } else {
           isDarkModeEnabled = false;
         }
-        context.read<ThemeCubit>().saveThemeMode(
-          isDarkModeEnabled ? ThemeMode.dark : ThemeMode.light,
-        );
-        print("shaimaa value");
-        print(isDarkModeEnabled);
       });
     });
   }
@@ -87,11 +87,7 @@ class _SettingContentState extends State<_SettingContent> {
                     subtitle: context.l10n.darkTitle,
                     value: isDarkModeEnabled,
                     onChanged: (value) {
-                      print("shaimaa value");
-                      print(value);
-                      setState(() {
-                        isDarkModeEnabled = value;
-                      });
+                      print("Shimaaaaaaa");
                     },
 
                     controller: controllerThem,
@@ -170,14 +166,7 @@ class _SettingContentState extends State<_SettingContent> {
   }
 
   Widget _buildSettingsCard(List<Widget> children) {
-    return Container(
-      decoration: ShapeDecoration(
-        color: const Color(0xFFFBFBFB),
-        shape: RoundedRectangleBorder(
-          side: const BorderSide(color: Color(0xCCF3F2F1)),
-          borderRadius: BorderRadius.circular(16),
-        ),
-      ),
+    return MainCardWidget(
       child: Column(children: children),
     );
   }
@@ -192,7 +181,10 @@ class _SettingContentState extends State<_SettingContent> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.only(right: 16, left: 16, bottom: 10),
+        padding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 16,
+        ),
         child: Row(
           children: [
             Container(
@@ -211,6 +203,7 @@ class _SettingContentState extends State<_SettingContent> {
                 ),
               ),
             ),
+            const SizedBox(width: 10),
             Expanded(
               flex: 6,
               child: Column(
@@ -218,8 +211,7 @@ class _SettingContentState extends State<_SettingContent> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: context.labelMedium?.copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0.02,
@@ -228,8 +220,10 @@ class _SettingContentState extends State<_SettingContent> {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      color: Color(0xFF878787),
+                    style: context.labelMedium?.copyWith(
+                      color: context.labelMedium?.color?.withValues(
+                        alpha: .5,
+                      ),
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0.02,
@@ -243,7 +237,6 @@ class _SettingContentState extends State<_SettingContent> {
               assetName: Assets.svg.icArrowGo.path,
               size: 16,
             ),
-            // Assets.svg.icArrowGo.svg(height: 16, width: 16),
           ],
         ),
       ),
@@ -287,8 +280,7 @@ class _SettingContentState extends State<_SettingContent> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    color: Colors.black,
+                  style: context.labelMedium?.copyWith(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                     letterSpacing: 0.02,
@@ -297,8 +289,10 @@ class _SettingContentState extends State<_SettingContent> {
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                    color: Color(0xFF878787),
+                  style: context.labelMedium?.copyWith(
+                    color: context.labelMedium?.color?.withValues(
+                      alpha: .5,
+                    ),
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     letterSpacing: 0.02,
@@ -339,7 +333,7 @@ class _SettingContentState extends State<_SettingContent> {
         child: Center(
           child: Text(
             context.l10n.logOut,
-            style: const TextStyle(
+            style: context.labelLarge?.copyWith(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: Color(0xFFFF4D4D),

@@ -24,6 +24,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get password => 'كلمة المرور';
 
   @override
+  String get noneBody => 'بدون محتوى';
+
+  @override
+  String get noneTime => 'بدون وقت';
+
+  @override
+  String get noneTitle => 'بدون عنوان';
+
+  @override
+  String get noneDate => 'بدون تاريخ';
+
+  @override
+  String get someErrorOccurred => 'حدث خطأ ما';
+
+  @override
+  String get downloadFile => 'تحميل الملف';
+
+  @override
+  String downloadFileConfirm(Object fileName) {
+    return 'هل تريد تحميل الملف \"$fileName\"؟\n\nسيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.';
+  }
+
+  @override
+  String fileSizeLabel(Object fileSize) {
+    return 'حجم الملف: $fileSize';
+  }
+
+  @override
   String get emailValidation => 'حقل البريد الإلكتروني مطلوب';
 
   @override
@@ -251,6 +279,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings => 'الإعدادات';
+
+  @override
+  String get comingSoon => 'قريباً';
 
   @override
   String get searchFunctionality => 'وظيفة البحث قريباً';

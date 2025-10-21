@@ -31,7 +31,7 @@ class AttendanceReportDetailsScreen extends StatelessWidget {
           newMonth.toString(),
           withLoading: true,
         ),
-      child: const Scaffold(body: _AttendanceReportDetailsScreenContent()),
+      child: const _AttendanceReportDetailsScreenContent(),
     );
   }
 }

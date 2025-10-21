@@ -86,20 +86,22 @@ class NotificationItem extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                notificationModel.title ?? 'None Title',
+                                notificationModel.title ??
+                                    context.l10n.noneTitle,
                                 textAlign: TextAlign.right,
-                                style: const TextStyle(
-                                  color: Color(0xFF15131F),
+                                style: context.labelMedium?.copyWith(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                notificationModel.body ?? 'None Body',
+                                notificationModel.body ?? context.l10n.noneBody,
                                 textAlign: TextAlign.right,
-                                style: const TextStyle(
-                                  color: Color(0xFF5D6867),
+                                style: context.labelMedium?.copyWith(
+                                  color: context.labelMedium?.color?.withValues(
+                                    alpha: .5,
+                                  ),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -120,18 +122,22 @@ class NotificationItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  notificationModel.time ?? 'None Time',
-                  style: TextStyle(
-                    color: Colors.black.withValues(alpha: 0.40),
+                  notificationModel.time ?? context.l10n.noneTime,
+                  style: context.labelMedium?.copyWith(
+                    color: context.labelMedium?.color?.withValues(
+                      alpha: .5,
+                    ),
                     fontSize: 10,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
                 const Spacer(),
                 Text(
-                  notificationModel.date ?? 'None Date',
-                  style: TextStyle(
-                    color: Colors.black.withValues(alpha: 0.40),
+                  notificationModel.date ?? context.l10n.noneDate,
+                  style: context.labelMedium?.copyWith(
+                    color: context.labelMedium?.color?.withValues(
+                      alpha: .5,
+                    ),
                     fontSize: 10,
                     fontWeight: FontWeight.w300,
                   ),

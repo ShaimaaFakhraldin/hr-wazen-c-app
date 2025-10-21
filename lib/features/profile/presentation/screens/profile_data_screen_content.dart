@@ -28,7 +28,7 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
     return Scaffold(
       backgroundColor: context.primary,
       body: MainScrollBody(
-        header: const SecondaryAppbar(title: 'Profile'),
+        header: SecondaryAppbar(title: context.l10n.profile),
         mainView: mainView(context),
         onRefresh: () async {},
       ),
@@ -93,8 +93,8 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
         return Skeletonizer(
           enabled: isLoading,
           effect: ShimmerEffect(
-            baseColor: Colors.grey.shade300,
-            highlightColor: Colors.grey.shade100,
+            baseColor: context.shimmerColor,
+            highlightColor: context.shimmerColor,
           ),
           child: PageContainer(
             child: SingleChildScrollView(
@@ -109,16 +109,17 @@ class _ProfileDataScreenContentState extends State<_ProfileDataScreenContent> {
                   const SizedBox(height: AppDimens.x3s),
                   Text(
                     profile?.data?.employeeNameEn ?? '',
-                    style: const TextStyle(
+                    style: context.labelMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: Colors.black,
                       fontSize: AppDimens.f2XL,
                     ),
                   ),
                   Text(
                     profile?.data?.jobNameEn ?? '',
-                    style: const TextStyle(
-                      color: Color(0xff5A5858),
+                    style: context.labelMedium?.copyWith(
+                      color: context.labelMedium?.color?.withValues(
+                        alpha: .5,
+                      ),
                       fontWeight: FontWeight.w500,
                       fontSize: AppDimens.fL,
                     ),

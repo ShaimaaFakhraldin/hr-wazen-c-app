@@ -12,11 +12,13 @@ class EventsWidget extends StatelessWidget {
   const EventsWidget({
     required this.eventsData,
     required this.onTap,
+    this.isLoading = false,
     super.key,
   });
 
   final EventsModel eventsData;
   final GestureTapCallback onTap;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,7 @@ class EventsWidget extends StatelessWidget {
       onTap: onTap,
       child: MainCardWidget(
         backgroundColor: eventsData.isSeen
-            ? context.cardColor
+            ? (context.isDarkMode ? const Color(0xff0D0D0D) : context.cardColor)
             : context.primary.withValues(
                 alpha: 0.1,
               ),
@@ -58,7 +60,14 @@ class EventsWidget extends StatelessWidget {
                           15,
                         ),
                         child: ClipRRect(
-                          child: SvgPicture.asset(Assets.images.screen.path),
+                          child: Assets.images.screen.svg(
+                            colorFilter: isLoading
+                                ? ColorFilter.mode(
+                                    context.shimmerColor,
+                                    BlendMode.srcIn,
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
                     ),
@@ -77,9 +86,8 @@ class EventsWidget extends StatelessWidget {
                       Text(
                         eventsData.eventName ?? 'There is no title',
                         maxLines: 1,
-                        style: const TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: AppDimens.fL,
-                          color: AppColors.titleEventsColor,
                           overflow: TextOverflow.ellipsis,
                           fontWeight: FontWeight.bold,
                         ),
@@ -93,9 +101,8 @@ class EventsWidget extends StatelessWidget {
                         child: Text(
                           eventsData.description ?? 'There is no description',
                           maxLines: 2,
-                          style: const TextStyle(
+                          style: context.labelMedium?.copyWith(
                             fontSize: AppDimens.fS,
-                            color: AppColors.descEventsColor,
                             overflow: TextOverflow.ellipsis,
                             fontWeight: FontWeight.w500,
                           ),
@@ -119,8 +126,10 @@ class EventsWidget extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.startAt,
-                        style: TextStyle(
-                          color: Colors.black.withValues(alpha: 0.60),
+                        style: context.labelMedium?.copyWith(
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: 0.60,
+                          ),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -131,8 +140,10 @@ class EventsWidget extends StatelessWidget {
                                 AppConstants.timeDateFormatPattern,
                               )
                             : '--:--',
-                        style: const TextStyle(
-                          color: Colors.black,
+                        style: context.labelMedium?.copyWith(
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: 0.60,
+                          ),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),

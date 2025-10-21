@@ -41,8 +41,8 @@ class FinanceCard extends StatelessWidget {
             child: Skeletonizer(
               enabled: isLoading,
               effect: ShimmerEffect(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
+                baseColor: context.shimmerColor,
+                highlightColor: context.shimmerColor,
               ),
               child: Column(
                 children: [
@@ -52,7 +52,7 @@ class FinanceCard extends StatelessWidget {
                     width: 120,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
+                      color: AppColors.filesBoxShadowColor,
                       borderRadius: BorderRadius.circular(6),
                     ),
                   ),
@@ -70,7 +70,7 @@ class FinanceCard extends StatelessWidget {
                               width: 30,
                               height: 30,
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
+                                color: AppColors.filesBoxShadowColor,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                             ),
@@ -83,7 +83,7 @@ class FinanceCard extends StatelessWidget {
                                   width: 120,
                                   height: 12,
                                   decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
+                                    color: AppColors.filesBoxShadowColor,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                 ),
@@ -92,7 +92,7 @@ class FinanceCard extends StatelessWidget {
                                   width: 80,
                                   height: 12,
                                   decoration: BoxDecoration(
-                                    color: Colors.grey.shade300,
+                                    color: AppColors.filesBoxShadowColor,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                 ),
@@ -115,15 +115,15 @@ class FinanceCard extends StatelessWidget {
           return Skeletonizer(
             enabled: isLoading,
             effect: ShimmerEffect(
-              baseColor: Colors.grey.shade300,
-              highlightColor: Colors.grey.shade100,
+              baseColor: context.shimmerColor,
+              highlightColor: context.shimmerColor,
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25,vertical: 10),
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                 
@@ -133,9 +133,8 @@ class FinanceCard extends StatelessWidget {
                           'MMMM yyyy ',
                           currentLanguage.toString(),
                         ).format(selectedDate),
-                        style: const TextStyle(
+                        style: context.labelLarge?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
                           fontSize: AppDimens.fL,
                         ),
                       ),
@@ -150,7 +149,7 @@ class FinanceCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: AppColors.imgContainerColor,
+                              color: AppColors.filesBoxShadowColor,
                               borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
                             child: Assets.images.moneyGreen.image(
@@ -166,18 +165,16 @@ class FinanceCard extends StatelessWidget {
                             children: [
                               Text(
                                 context.l10n.netSalary,
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
                               const SizedBox(height: AppDimens.rS),
                               Text(
                                 '${data?.netSalary ?? ''}  ${context.l10n.sr}',
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -198,7 +195,7 @@ class FinanceCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: AppColors.imgContainerColor,
+                              color: AppColors.filesBoxShadowColor,
                               borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
                             child: Assets.images.redMoney.image(
@@ -214,18 +211,16 @@ class FinanceCard extends StatelessWidget {
                             children: [
                               Text(
                                 context.l10n.insuranceDeduct,
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
                               const SizedBox(height: AppDimens.rS),
                               Text(
                                 '${data?.insuranceDeduct ?? ''} ${context.l10n.sr}',
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -245,7 +240,7 @@ class FinanceCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: AppColors.imgContainerColor,
+                              color: AppColors.filesBoxShadowColor,
                               borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
                             child: Assets.images.moneyGreen.image(
@@ -261,18 +256,16 @@ class FinanceCard extends StatelessWidget {
                             children: [
                               Text(
                                 context.l10n.taxDeduct,
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
                               //const SizedBox(height: AppDimens.rS),
                               Text(
                                 '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -292,7 +285,7 @@ class FinanceCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: AppColors.imgContainerColor,
+                              color: AppColors.filesBoxShadowColor,
                               borderRadius: BorderRadius.circular(AppDimens.x5s),
                             ),
                             child: Assets.images.moneyGreen.image(
@@ -308,18 +301,16 @@ class FinanceCard extends StatelessWidget {
                             children: [
                               Text(
                                 context.l10n.totalSalary,
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w400,
                                 ),
                               ),
                               //const SizedBox(height: AppDimens.rS),
                               Text(
                                 '${data?.basicSalary ?? ''} ${context.l10n.sr}',
-                                style: const TextStyle(
+                                style: context.labelMedium?.copyWith(
                                   fontSize: AppDimens.fM,
-                                  color: Colors.black,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),

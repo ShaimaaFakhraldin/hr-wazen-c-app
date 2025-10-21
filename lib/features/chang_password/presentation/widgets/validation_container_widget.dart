@@ -19,7 +19,7 @@ class ValidationContainer extends StatelessWidget {
             vertical: AppDimens.fM,
           ),
           decoration: BoxDecoration(
-            color: AppColors.textFieldColor,
+            color: AppColors.filesBoxShadowColor,
             borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Column(
@@ -67,7 +67,7 @@ class ValidationContainer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Text(
         '• $text',
-        style: TextStyle(
+        style: context.labelMedium?.copyWith(
           fontSize: 14,
           color: met ? context.primary : Colors.grey,
           fontWeight: met ? FontWeight.bold : FontWeight.normal,

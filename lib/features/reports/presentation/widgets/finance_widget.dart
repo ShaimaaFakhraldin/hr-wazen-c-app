@@ -6,10 +6,10 @@ import 'package:hr_wazen/config/constants/route_paths.dart';
 import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/reports/reports.dart';
- import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
+import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_widget.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/financial_report_details_cubit.dart';
- import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FinanceWidget extends StatelessWidget {
@@ -21,53 +21,48 @@ class FinanceWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<FinancialReportDetailsCubit>(),
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: SizedBox(
-          height: context.screenHeight * .53,
-          child: ListView.builder(
-            shrinkWrap: true,
+      child: ListView.builder(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(vertical: AppDimens.fXS),
+        itemCount: data.length,
+        itemBuilder: (context, index) {
+          final monthData = data[index];
+          return Padding(
             padding: const EdgeInsets.symmetric(
-                vertical: AppDimens.fXS),
-            itemCount: data.length,
-            itemBuilder: (context, index) {
-              final monthData = data[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimens.fXS,
-                  vertical: AppDimens.x5s,
+              horizontal: AppDimens.fXS,
+              vertical: AppDimens.x5s,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DateDetailsRowWidget(
+                  monthData: monthData.yearMonth,
+                  onTap: () {
+                    if (monthData.yearMonth != null) {
+                      context.router.pushPath(
+                        '${RoutePaths.reportfinanceDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
+                      );
+                    } else {
+                      debugPrint(
+                        '️ monthData.yearMonth is null, cannot navigate',
+                      );
+                    }
+                  },
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                const SizedBox(height: AppDimens.fM),
+                Column(
                   children: [
-                    DateDetailsRowWidget(
-                      monthData: monthData.yearMonth,
-                      onTap: () {
-                        if (monthData.yearMonth != null) {
-                          context.router.pushPath(
-                            '${RoutePaths.reportfinanceDetails}?month=${Uri.encodeComponent(monthData.yearMonth!)}',
-                          );
-                        } else {
-                          debugPrint('️ monthData.yearMonth is null, cannot navigate');
-                        }
-                      },
-                    ),
-                    const SizedBox(height: AppDimens.fM),
-                    Column(
-                      children: [
-                        //   for (final item in monthData)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: AppDimens.x5s),
-                          child: _FinanceCard(data: monthData),
-                        ),
-                      ],
+                    //   for (final item in monthData)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppDimens.x5s),
+                      child: _FinanceCard(data: monthData),
                     ),
                   ],
                 ),
-              );
-            },
-          ),
-        ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -84,11 +79,11 @@ class _FinanceCard extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppDimens.x7s,
+            horizontal: AppDimens.fXS,
             vertical: AppDimens.fXS,
           ),
           decoration: BoxDecoration(
-            color: AppColors.textFieldColor,
+            color: AppColors.filesBoxShadowColor,
             borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Row(
@@ -96,194 +91,56 @@ class _FinanceCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: AppColors.imgContainerColor,
+                  color: context.primary.withValues(alpha: 0.180),
                   borderRadius: BorderRadius.circular(AppDimens.x5s),
                 ),
-                child:
-                Assets.images.moneyGreen.image(
-                    width: AppDimens.xs,
-                    height: AppDimens.xs),
+                child: Assets.images.moneyGreen.image(
+                  width: AppDimens.xs,
+                  height: AppDimens.xs,
+                ),
               ),
-              const SizedBox(width: AppDimens.fXS,),
+              const SizedBox(
+                width: AppDimens.fXS,
+              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Text(context.l10n.netSalary, style:
-                      const TextStyle(fontSize: AppDimens.fM,
-                          color: Colors.black, fontWeight: FontWeight.w400)),
+                      Text(
+                        context.l10n.netSalary,
+                        style: const TextStyle(
+                          fontSize: AppDimens.fM,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                       const SizedBox(width: AppDimens.rS),
-                      Text('" ${data.netSalary} " ${context.l10n.sr}', style:
-                      const TextStyle(fontSize: AppDimens.fM,
-                          color: Colors.black, fontWeight: FontWeight.w700)),
+                      Text(
+                        '" ${data.netSalary} " ${context.l10n.sr}',
+                        style: context.labelMedium?.copyWith(
+                          fontSize: AppDimens.fM,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppDimens.rS),
-                  Text('Salary/${data.yearMonth}', style:
-                  const TextStyle(fontSize: AppDimens.fM,
-                      color: Colors.grey)),
+                  Text(
+                    'Salary/${data.yearMonth}',
+                    style: context.labelMedium?.copyWith(
+                      fontSize: AppDimens.fM,
+                      color: context.labelMedium?.color?.withValues(
+                        alpha: 0.70,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               // const Spacer(),
             ],
           ),
         ),
-        // const SizedBox(height: AppDimens.fXS,),
-        // // Container(
-        // //   padding: const EdgeInsets.symmetric
-        // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
-        // //   decoration: BoxDecoration(
-        // //     color: AppColors.textFieldColor,
-        // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
-        // //   ),
-        // //   child: Row(
-        // //     children: [
-        // //       Container(
-        // //         padding: const EdgeInsets.all(6),
-        // //         decoration: BoxDecoration(
-        // //           color: AppColors.imgContainerColor,
-        // //           borderRadius: BorderRadius.circular(AppDimens.x5s),
-        // //         ),
-        // //         child:
-        // //         Assets.images.redMoney.image(
-        // //             width: AppDimens.xs,
-        // //             height: AppDimens.xs),
-        // //       ),
-        // //       const SizedBox(width: AppDimens.fXS,),
-        // //       Column(
-        // //         crossAxisAlignment: CrossAxisAlignment.start,
-        // //         children: [
-        // //           Text('${data.totalDeduction}', style:
-        // //           const TextStyle(fontSize: AppDimens.fM,
-        // //               color: Colors.black,fontWeight: FontWeight.w400)),
-        // //           const SizedBox(height: AppDimens.rS),
-        // //           Text('Deduction/${data.yearMonth}', style:
-        // //           const TextStyle(fontSize: AppDimens.fM,
-        // //               color: Colors.grey)),
-        // //         ],
-        // //       ),
-        // //       // const Spacer(),
-        // //     ],
-        // //   ),
-        // // ),
-        // // const SizedBox(height: AppDimens.fXS,),
-        // // Container(
-        // //   padding: const EdgeInsets.symmetric
-        // //     (horizontal: AppDimens.x7s,vertical: AppDimens.fXS),
-        // //   decoration: BoxDecoration(
-        // //     color: AppColors.textFieldColor,
-        // //     borderRadius: BorderRadius.circular(AppDimens.fXL),
-        // //   ),
-        // //   child: Row(
-        // //     children: [
-        // //       Container(
-        // //         padding: const EdgeInsets.all(6),
-        // //         decoration: BoxDecoration(
-        // //           color: AppColors.imgContainerColor,
-        // //           borderRadius: BorderRadius.circular(AppDimens.x5s),
-        // //         ),
-        // //         child:
-        // //             Assets.images.moneyGreen.image(
-        // //             width: AppDimens.xs,
-        // //             height: AppDimens.xs),
-        // //       ),
-        // //       const SizedBox(width: AppDimens.fXS,),
-        // //       Column(
-        // //         crossAxisAlignment: CrossAxisAlignment.start,
-        // //         children: [
-        // //           Text('${data.totalOverTime}', style:
-        // //           const TextStyle(fontSize: AppDimens.fM,
-        // //               color: Colors.black,fontWeight: FontWeight.w400)),
-        // //           //const SizedBox(height: AppDimens.rS),
-        // //           Text('Bonus/${data.yearMonth}', style:
-        // //           const TextStyle(fontSize: AppDimens.fM,
-        // //               color: Colors.grey)),
-        // //         ],
-        // //       ),
-        // //       // const Spacer(),
-        // //     ],
-        // //   ),
-        // // ),
-        // // const SizedBox(height: AppDimens.fXS,),
-        // Container(
-        //   padding: const EdgeInsets.symmetric
-        //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
-        //   decoration: BoxDecoration(
-        //     color: AppColors.textFieldColor,
-        //     borderRadius: BorderRadius.circular(AppDimens.fXL),
-        //   ),
-        //   child: Row(
-        //     children: [
-        //       Container(
-        //         padding: const EdgeInsets.all(6),
-        //         decoration: BoxDecoration(
-        //           color: AppColors.imgContainerColor,
-        //           borderRadius: BorderRadius.circular(AppDimens.x5s),
-        //         ),
-        //         child:
-        //         Assets.images.redMoney.image(
-        //             width: AppDimens.xs,
-        //             height: AppDimens.xs),
-        //       ),
-        //       const SizedBox(width: AppDimens.fXS,),
-        //       Column(
-        //         crossAxisAlignment: CrossAxisAlignment.start,
-        //         children: [
-        //           Text('${data.totalDeduction}', style:
-        //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.black, fontWeight: FontWeight.w400)),
-        //           const SizedBox(height: AppDimens.rS),
-        //           Text('Deduction/${data.yearMonth}', style:
-        //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.grey)),
-        //         ],
-        //       ),
-        //       // const Spacer(),
-        //     ],
-        //   ),
-        // ),
-        // const SizedBox(height: AppDimens.fXS,),
-        // Container(
-        //   padding: const EdgeInsets.symmetric
-        //     (horizontal: AppDimens.x7s, vertical: AppDimens.fXS),
-        //   decoration: BoxDecoration(
-        //     color: AppColors.textFieldColor,
-        //     borderRadius: BorderRadius.circular(AppDimens.fXL),
-        //   ),
-        //   child: Row(
-        //     children: [
-        //       Container(
-        //         padding: const EdgeInsets.all(6),
-        //         decoration: BoxDecoration(
-        //           color: AppColors.imgContainerColor,
-        //           borderRadius: BorderRadius.circular(AppDimens.x5s),
-        //         ),
-        //         child:
-        //         Assets.images.moneyGreen.image(
-        //             width: AppDimens.xs,
-        //             height: AppDimens.xs),
-        //       ),
-        //       const SizedBox(width: AppDimens.fXS,),
-        //       Column(
-        //         crossAxisAlignment: CrossAxisAlignment.start,
-        //         children: [
-        //           Text('${data.totalOverTime}', style:
-        //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.black, fontWeight: FontWeight.w400)),
-        //           //const SizedBox(height: AppDimens.rS),
-        //           Text('Bonus/${data.yearMonth}', style:
-        //           const TextStyle(fontSize: AppDimens.fM,
-        //               color: Colors.grey)),
-        //         ],
-        //       ),
-        //       // const Spacer(),
-        //     ],
-        //   ),
-        // ),
-        // const SizedBox(height: AppDimens.fXS,),
       ],
     );
   }
-
 }

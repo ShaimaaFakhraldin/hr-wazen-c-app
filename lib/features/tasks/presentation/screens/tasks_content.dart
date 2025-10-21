@@ -13,22 +13,7 @@ class _TasksContent extends StatelessWidget {
         await tasksCubit.onDateSelected(tasksCubit.selectedDate);
       },
       header: Container(),
-      // header: BlocBuilder<TasksCubit, TasksState>(
-      //     builder: (context, state) {
-      //       return DateSelectorWidget(
-      //         selectedDate: tasksCubit.selectedDate,
-      //         onDateSelected: (date, focusedDay) {
-      //           tasksCubit.onDateSelected(date);
-      //         },
-      //         mainColor: context.primary,
-      //         lange: context.l10n.localeName,
-      //         events: TaskModel.getEventsMap(tasksCubit.allTasks),
-      //         eventDateKey: 'startDate',
-      //         eventsColorList: TaskModel.getStatusColorList(
-      //             tasksCubit.allTasks),
-      //       );
-      //     }
-      // ),
+
       mainView: BlocBuilder<TasksCubit, TasksState>(
           builder: (context, state) {
             return SingleChildScrollView(
@@ -51,7 +36,7 @@ class _TasksContent extends StatelessWidget {
                     width: context.screenWidth,
 
                     child: Container(
-                        margin: EdgeInsetsGeometry.only(top: 10),
+                        margin: const EdgeInsetsGeometry.only(top: 10),
                         decoration: BoxDecoration(
                           color: context.surface,
                           borderRadius: const BorderRadius.only(
