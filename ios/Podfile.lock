@@ -448,6 +448,6 @@ SPEC CHECKSUMS:
   wakelock_plus: e29112ab3ef0b318e58cfa5c32326458be66b556
   webview_flutter_wkwebview: 1821ceac936eba6f7984d89a9f3bcb4dea99ebb2
 
-PODFILE CHECKSUM: 30d53d667eaefeababd21a88fcccfc92f1a5004d
+PODFILE CHECKSUM: 0c7d98ea40b50b8e79439d0d361a0e00a4cf69b8
 
 COCOAPODS: 1.16.2

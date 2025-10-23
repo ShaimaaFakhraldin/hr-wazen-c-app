@@ -19,15 +19,15 @@ Future<void> bootstrap(
   BuildConfig buildConfig,
 ) async {
   Bloc.observer = const AppBlocObserver();
-  WidgetsFlutterBinding.ensureInitialized();
+  // WidgetsFlutterBinding.ensureInitialized();
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
   await runZonedGuarded(
     () async {
       await dotenv.load(fileName: buildConfig.getString('env') ?? '');
       await configureDependencies(buildConfig: buildConfig);
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
+      // await Firebase.initializeApp(
+      //   options: DefaultFirebaseOptions.currentPlatform,
+      // );
       await NotificationService.instance.init();
       await NotificationService.instance.requestPermissionN();
       FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
