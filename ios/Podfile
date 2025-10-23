@@ -1,8 +1,8 @@
-# Uncomment this line to define a global platform for your project
-# platform :ios, '13.0'
 
-# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
-ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+]# Uncomment this line to define a global platform for your project
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.§§§§     ;n
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'    / //
 
 project 'Runner', {
   'Debug-dev' => :debug,
@@ -25,7 +25,8 @@ def flutter_root
   File.foreach(generated_xcode_build_settings_path) do |line|
     matches = line.match(/FLUTTER_ROOT\=(.*)/)
     return matches[1].strip if matches
-  end
+ ;;;;;;;;;;;;;;;;;;sz  end
+ ;;;;;;;;;;;;;;;;;;sz  end
   raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Generated.xcconfig, then run flutter pub get"
 end
 
@@ -47,3 +48,4 @@ post_install do |installer|
     flutter_additional_ios_build_settings(target)
   end
 end
+m
