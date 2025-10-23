@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:690416085363:android:40e32cc9df81b2a0e77d06",
         "android_client_info": {
-          "package_name": "com.wazen.hr"
+          "package_name": "com.mywazen.hr"
         }
       },
       "oauth_client": [],
@@ -28,7 +28,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:690416085363:android:b319941413120f16e77d06",
         "android_client_info": {
-          "package_name": "com.wazen.hr.dev"
+          "package_name": "com.mywazen.hr"
         }
       },
       "oauth_client": [],

@@ -7,7 +7,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
+// import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hr_wazen/app_bloc_observer.dart';
 import 'package:hr_wazen/config/config.dart';
@@ -20,7 +20,7 @@ Future<void> bootstrap(
 ) async {
   Bloc.observer = const AppBlocObserver();
   // WidgetsFlutterBinding.ensureInitialized();
-  await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
+  // await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
   await runZonedGuarded(
     () async {
       await dotenv.load(fileName: buildConfig.getString('env') ?? '');
@@ -28,9 +28,9 @@ Future<void> bootstrap(
       // await Firebase.initializeApp(
       //   options: DefaultFirebaseOptions.currentPlatform,
       // );
-      await NotificationService.instance.init();
-      await NotificationService.instance.requestPermissionN();
-      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+      // await NotificationService.instance.init();
+      // await NotificationService.instance.requestPermissionN();
+      // FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
       runApp(await builder());
     },
     (error, stackTrace) {

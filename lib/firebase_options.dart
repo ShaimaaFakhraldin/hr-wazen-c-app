@@ -60,7 +60,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '690416085363',
     projectId: 'wazen-hr',
     storageBucket: 'wazen-hr.firebasestorage.app',
-    iosBundleId: 'com.wazen.hr',
+    iosBundleId: 'com.mywazen.hr',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -69,6 +69,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '690416085363',
     projectId: 'wazen-hr',
     storageBucket: 'wazen-hr.firebasestorage.app',
-    iosBundleId: 'com.wazen.hr',
+    iosBundleId: 'com.mywazen.hr',
   );
 }

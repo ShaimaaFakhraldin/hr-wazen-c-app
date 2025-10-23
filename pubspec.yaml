@@ -179,32 +179,32 @@ flavorizr:
     android:
       flavorDimensions: "flavor-type"
     ios:
-      bundleIdPrefix: "com.wazen.hr"
+      bundleIdPrefix: "com.mywazen.hr"
 
   flavors:
     dev:
       app:
         name: "Wazen Hr Dev"
       android:
-        applicationId: "com.wazen.hr.dev"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr.dev"
+        bundleId: "com.mywazen.hr"
 
     staging:
       app:
         name: "Wazen Hr Staging"
       android:
-        applicationId: "com.wazen.hr.staging"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr.staging"
+        bundleId: "com.mywazen.hr"
 
     prod:
       app:
         name: "Wazen Hr"
       android:
-        applicationId: "com.wazen.hr"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr"
+        bundleId: "com.mywazen.hr"
 
   instructions:
     - assets:download
