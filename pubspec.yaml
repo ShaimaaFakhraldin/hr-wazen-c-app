@@ -83,6 +83,7 @@ dependencies:
   firebase_messaging: ^15.2.9
   firebase_crashlytics: ^4.3.9
   firebase_analytics: ^11.5.2
+  flutter_local_notifications: ^19.4.2
 
 dev_dependencies:
   auto_route_generator: ^10.2.3
@@ -182,32 +183,32 @@ flavorizr:
     android:
       flavorDimensions: "flavor-type"
     ios:
-      bundleIdPrefix: "com.wazen.hr"
+      bundleIdPrefix: "com.mywazen.hr"
 
   flavors:
     dev:
       app:
         name: "Wazen Hr Dev"
       android:
-        applicationId: "com.wazen.hr.dev"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr.dev"
+        bundleId: "com.mywazen.hr"
 
     staging:
       app:
         name: "Wazen Hr Staging"
       android:
-        applicationId: "com.wazen.hr.staging"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr.staging"
+        bundleId: "com.mywazen.hr"
 
     prod:
       app:
         name: "Wazen Hr"
       android:
-        applicationId: "com.wazen.hr"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.wazen.hr"
+        bundleId: "com.mywazen.hr"
 
   instructions:
     - assets:download

@@ -18,7 +18,7 @@ class ContinueLanguageButtonWidget extends StatelessWidget {
         }
         languageCubit.saveLanguage();
       },
-      text: "Save",
+      text: 'Save',
     );
   }
 }

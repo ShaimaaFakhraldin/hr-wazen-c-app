@@ -1,6 +1,6 @@
-#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug-staging.xcconfig"
 #include "Generated.xcconfig"
 
-ASSET_PREFIX=staging
+//ASSET_PREFIX=staging
 BUNDLE_NAME=Wazen Hr Staging
 BUNDLE_DISPLAY_NAME=Wazen Hr Staging

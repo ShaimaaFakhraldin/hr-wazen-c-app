@@ -26,4 +26,9 @@ abstract class NotificationService {
   Future<ApiResponse<dynamic>> setMarkAllAsSeen(
     @Body() Map<String, List<int>> ids,
   );
+
+  @POST(NotificationEndpoints.saveFcm)
+  Future<ApiResponse<dynamic>> sendFcmToken(
+          @Field('fcm_token')  String token,
+      );
 }

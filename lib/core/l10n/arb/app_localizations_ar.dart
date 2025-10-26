@@ -106,6 +106,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get arabic => 'اللغة العربية';
 
   @override
+  String get hindi => 'हिन्दी';
+
+  @override
+  String get nepali => 'नेपाली भाषा';
+
+  @override
+  String get bengali => 'বাংলা';
+
+  @override
+  String get urdu => 'اردو';
+
+  @override
   String get search => 'search';
 
   @override
