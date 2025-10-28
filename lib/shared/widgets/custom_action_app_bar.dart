@@ -48,7 +48,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
             children: [
               _buildCalendarHeader(),
               const SizedBox(
-                width: 10,
+                width: 5,
               ),
               Expanded(
                 child: Row(

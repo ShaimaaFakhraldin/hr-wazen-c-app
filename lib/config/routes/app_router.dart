@@ -12,6 +12,8 @@ import 'package:hr_wazen/features/login/presentation/screens/forget_password_scr
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
 import 'package:hr_wazen/features/notification/presentation/screens/notification_screen.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
 import 'package:hr_wazen/features/profile/presentation/screens/profile_data_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
@@ -100,7 +102,11 @@ class AppRouter extends RootStackRouter {
       page: ContactRoute.page,
     ),
     AutoRoute(path: RoutePaths.home, page: DashboardRoute.page),
-
+    AutoRoute(path: RoutePaths.ownerHome, page: OwnerDashboardRoute.page),
+    AutoRoute(
+      path: RoutePaths.ownerTimeLine,
+      page: OwnerTimelineRoute.page,
+    ),
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
     AutoRoute(path: RoutePaths.forgetPassword, page: ForgetPasswordRoute.page),
   ];

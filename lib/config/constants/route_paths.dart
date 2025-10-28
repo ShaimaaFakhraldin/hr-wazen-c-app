@@ -24,4 +24,6 @@ class RoutePaths {
   static String notificationScreen = '/notificationScreen';
   static String timelineScreen = '/TimelineScreen';
   static String requestDetailsRoute = '/RequestDetailsRoute';
+  static String ownerHome='/owner_home';
+  static String ownerTimeLine='/ownerTimeLineScreen';
 }

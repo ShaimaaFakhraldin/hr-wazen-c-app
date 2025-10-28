@@ -43,8 +43,8 @@ class FilesListWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 5),
-                     Expanded(
+                    const SizedBox(width: AppDimens.fXS),
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
