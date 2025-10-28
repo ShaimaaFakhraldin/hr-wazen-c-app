@@ -10,6 +10,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
 
   final LocalStorage _localStorage;
   late ThemeMode currentMode;
+
   Future<void> getThemeMode() async {
     final mode = await _localStorage.get(StorageKeys.themeMode);
 
@@ -18,13 +19,15 @@ class ThemeCubit extends Cubit<ThemeMode> {
     } else if (mode == AppConstants.dark) {
       currentMode = ThemeMode.dark;
     } else {
-      currentMode = ThemeMode.system;
+      currentMode = ThemeMode.light;
     }
     emit(currentMode);
   }
 
   Future<void> saveThemeMode(ThemeMode mode) async {
     await _localStorage.save(StorageKeys.themeMode, mode.name);
+    currentMode = mode;
+    emit(currentMode);
     emit(mode);
   }
 }

@@ -25,7 +25,6 @@
   "someErrorOccurred": "حدث خطأ ما",
   "downloadFile": "تحميل الملف",
   "downloadFileConfirm": "هل تريد تحميل الملف \"{fileName}\"؟\n\nسيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.",
-  "fileSizeLabel": "حجم الملف: {fileSize}",
   "forgetPassword": "نسيت كلمة المرور",
   "enterYourPassword": "ادخل كلمة المرور",
   "enterYourEmail": "ادخل البريد الإلكتروني",

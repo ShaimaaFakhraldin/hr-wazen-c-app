@@ -9,14 +9,19 @@ class _SettingContent extends StatefulWidget {
 
 class _SettingContentState extends State<_SettingContent> {
   bool isDarkModeEnabled = false;
+  bool isNotificationsEnabled = false;
   late ValueNotifier<bool> controllerThem;
-  final controllerNotification = ValueNotifier<bool>(false);
+  late ValueNotifier<bool> controllerNotification;
 
   @override
   void initState() {
     super.initState();
     isDarkModeEnabled =
         context.read<ThemeCubit>().currentMode == ThemeMode.dark;
+    isNotificationsEnabled = context
+        .read<SettingCubit>()
+        .isNotificationsEnabled;
+    controllerNotification = ValueNotifier<bool>(isNotificationsEnabled);
     controllerThem = ValueNotifier<bool>(isDarkModeEnabled);
     controllerThem.addListener(() {
       context.read<ThemeCubit>().saveThemeMode(
@@ -27,6 +32,18 @@ class _SettingContentState extends State<_SettingContent> {
           isDarkModeEnabled = true;
         } else {
           isDarkModeEnabled = false;
+        }
+      });
+    });
+    controllerNotification.addListener(() {
+      context.read<SettingCubit>().saveIsNotificationsEnabled(
+        controllerNotification.value,
+      );
+      setState(() {
+        if (controllerNotification.value) {
+          isNotificationsEnabled = true;
+        } else {
+          isNotificationsEnabled = false;
         }
       });
     });
@@ -87,7 +104,6 @@ class _SettingContentState extends State<_SettingContent> {
                     subtitle: context.l10n.darkTitle,
                     value: isDarkModeEnabled,
                     onChanged: (value) {
-                      print("Shimaaaaaaa");
                     },
 
                     controller: controllerThem,
@@ -96,17 +112,9 @@ class _SettingContentState extends State<_SettingContent> {
                     iconPath: Assets.svg.icBell.path,
                     title: context.l10n.notification,
                     subtitle: context.l10n.notificationTitle,
-                    value: context.read<SettingCubit>().isNotificationsEnabled,
+                    value: isNotificationsEnabled,
                     controller: controllerNotification,
-                    onChanged: (value) {
-                      context.read<SettingCubit>().saveIsNotificationsEnabled(
-                        value,
-                      );
-                      setState(() {
-                        context.read<SettingCubit>().isNotificationsEnabled =
-                            value;
-                      });
-                    },
+                    onChanged: (value) {},
                   ),
                 ]),
 

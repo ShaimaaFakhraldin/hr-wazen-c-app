@@ -43,7 +43,9 @@ class NotificationCubit extends Cubit<NotificationState> {
   // ---------------------------------------------------------------------------
   Future<void> loadNotificationList() async {
     final token = await localStorage.get(StorageKeys.token);
-
+    final isEnabled = await localStorage.get(
+      StorageKeys.isNotificationsEnabled,
+    );
     if (token != null) {
       emit(const NotificationState.notificationListLoading());
       final response = await getHrNotificationsUseCase.execute();
@@ -54,7 +56,9 @@ class NotificationCubit extends Cubit<NotificationState> {
         (success) async {
           if (success.data != null && success.data!.isNotEmpty) {
             notifications = success.data!;
-            await showLocalNotificationsFromServerResponse(notifications);
+            if (isEnabled == 'true') {
+              await showLocalNotificationsFromServerResponse(notifications);
+            }
             emit(NotificationState.notificationListLoaded(success.data!));
           } else {
             emit(const NotificationState.notificationListEmpty());
@@ -115,7 +119,6 @@ class NotificationCubit extends Cubit<NotificationState> {
     );
   }
 
-
   Future<void> sendFcm() async {
     emit(const NotificationState.notificationListLoading());
     String? token = await NotificationService.instance.getToken();
@@ -123,10 +126,10 @@ class NotificationCubit extends Cubit<NotificationState> {
     if (token != null) {
       final response = await sendFcmTokenUseCase.execute(token);
       response.fold(
-              (failure) => debugPrint('Failed to get FCM Token'),
-              (data) =>debugPrint(data.message));
-       }
-    else {
+        (failure) => debugPrint('Failed to get FCM Token'),
+        (data) => debugPrint(data.message),
+      );
+    } else {
       debugPrint('Failed to get FCM Token');
     }
   }
@@ -150,22 +153,21 @@ class NotificationCubit extends Cubit<NotificationState> {
     await loadNotificationList();
   }
 
-
-
-
-
-  Future<void> showLocalNotificationsFromServerResponse(List<NotificationModel> jsonResponse) async {
+  Future<void> showLocalNotificationsFromServerResponse(
+    List<NotificationModel> jsonResponse,
+  ) async {
     try {
       if (jsonResponse.isNotEmpty) {
         for (final item in jsonResponse) {
           if (item.seen == 1) {
-          final title = item.title ?? 'تنبيه';
-          final body = item.body ?? "";
-          await NotificationService.instance.showLocalNotification(
-            RemoteMessage(
-              data: {'title': title, 'body': body},
-            ),
-          );}
+            final title = item.title ?? 'تنبيه';
+            final body = item.body ?? "";
+            await NotificationService.instance.showLocalNotification(
+              RemoteMessage(
+                data: {'title': title, 'body': body},
+              ),
+            );
+          }
         }
       } else {
         print('⚠️ لا توجد بيانات في الـ response');
@@ -175,7 +177,4 @@ class NotificationCubit extends Cubit<NotificationState> {
       print(st);
     }
   }
-
-
 }
-

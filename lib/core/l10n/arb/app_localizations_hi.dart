@@ -24,6 +24,34 @@ class AppLocalizationsHi extends AppLocalizations {
   String get password => 'पासवर्ड';
 
   @override
+  String get noneBody => 'None Body';
+
+  @override
+  String get noneTime => 'None Time';
+
+  @override
+  String get noneTitle => 'None Title';
+
+  @override
+  String get noneDate => 'None Date';
+
+  @override
+  String get someErrorOccurred => 'Some error occurred';
+
+  @override
+  String get downloadFile => 'Download file';
+
+  @override
+  String downloadFileConfirm(Object fileName) {
+    return 'Do you want to download the file \"$fileName\"?\n\nThe app will need storage permission to save the file.';
+  }
+
+  @override
+  String fileSizeLabel(Object fileSize) {
+    return 'File size: $fileSize';
+  }
+
+  @override
   String get emailValidation => 'ईमेल फ़ील्ड आवश्यक है';
 
   @override
@@ -263,6 +291,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settings => 'सेटिंग्स';
+
+  @override
+  String get comingSoon => 'Coming soon';
 
   @override
   String get searchFunctionality => 'खोज सुविधा शीघ्र ही आ रही है';

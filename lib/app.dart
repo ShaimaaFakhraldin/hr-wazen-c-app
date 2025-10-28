@@ -40,9 +40,10 @@ class App extends StatelessWidget {
           lazy: false,
           create: (_) => getIt<NotificationCubit>()
                 ..initializeNotifications()
-               // ..loadNotificationList(),
+            ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
+          lazy: false,
           create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled(),
         ),
         BlocProvider(

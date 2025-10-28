@@ -48,7 +48,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String fileSizeLabel(Object fileSize) {
-    return 'حجم الملف: $fileSize';
+    return 'File size: $fileSize';
   }
 
   @override
