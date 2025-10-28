@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/contact/presentation/screens/contact_screen.dart';
 import 'package:hr_wazen/features/dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:hr_wazen/features/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/events/presentation/screens/events_screen.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/forget_password_screen.dart';
@@ -103,6 +104,10 @@ class AppRouter extends RootStackRouter {
 
     AutoRoute(path: RoutePaths.reportsRoute, page: ReportsRoute.page),
     AutoRoute(path: RoutePaths.forgetPassword, page: ForgetPasswordRoute.page),
+    AutoRoute(
+      path: RoutePaths.employeeScreen,
+      page: EmployeeRoute.page,
+    ),
   ];
 
   @override

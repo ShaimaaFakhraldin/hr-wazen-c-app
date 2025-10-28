@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/data/models/chart_data_model.dart';
+import 'package:hr_wazen/features/timeline/presentation/widgets/finance_container_header.dart';
+import 'package:hr_wazen/features/timeline/presentation/widgets/home_chart_scetion.dart';
+import 'package:hr_wazen/features/timeline/presentation/widgets/summary_card.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
+import 'package:intl/intl.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
@@ -15,69 +20,58 @@ class FinanceHomeWidget extends StatefulWidget {
   @override
   State<FinanceHomeWidget> createState() => _FinanceHomeWidgetState();
 
-  static PieChartSectionData _pieSection(
-    double percent,
-    Color color,
-    String title,
-    String value, {
-    bool isBig = false,
-  }) {
-    return PieChartSectionData(
-      color: color,
-      value: percent,
-      title: '',
-      radius: isBig ? 50 : 40, // bigger radius for the big slice
-      borderSide: BorderSide(
-        color: Colors.transparent,
-        width: 2,
-      ), // slice border
-      showTitle: false,
-      // Rounded edges only for big slice
-      //borderRadius: isBig ? BorderRadius.circular(30) : BorderRadius.zero,
-    );
-  }
 }
 
-class _ChartData {
-  final String title;
-  final double value;
-  final Color color;
-
-  const _ChartData(this.title, this.value, this.color);
-}
 
 class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
   DateTime _focusedDay = DateTime.now();
   int selectedYear = DateTime.now().year;
   DateTime? _selectedDay;
   bool _showCalendar = false;
+  int selectedTabIndex = 0;
+  // Fake data for the last 6 months
+  final List<TimeSeriesData> data2 = [
+    TimeSeriesData(DateTime(2025, 7), 30),
+    TimeSeriesData(DateTime(2025, 8), 45),
+    TimeSeriesData(DateTime(2025, 9), 25),
+    TimeSeriesData(DateTime(2025, 10), 35),
+    TimeSeriesData(DateTime(2025, 11), 28),
+    TimeSeriesData(DateTime(2025, 12), 50),
+  ];
+
+  final List<TimeSeriesData> data1 = [
+    TimeSeriesData(DateTime(2025, 7), 20),
+    TimeSeriesData(DateTime(2025, 8), 35),
+    TimeSeriesData(DateTime(2025, 9), 40),
+    TimeSeriesData(DateTime(2025, 10), 22),
+    TimeSeriesData(DateTime(2025, 11), 18),
+    TimeSeriesData(DateTime(2025, 12), 45),
+  ];
   @override
   Widget build(BuildContext context) {
     final years = List<int>.generate(10, (index) => 2020 + index);
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
       child: Column(
         children: [
           Row(
             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: _buildSummaryCard(
-                  context,
-                  'إجمالي الإيرادات',
-                  '14,475,739',
-                  Colors.green,
+                child: buildSummaryCard(
+                 title:  'إجمالي الإيرادات',
+                  value: '4,475,739',
+                  color: ThemeColors.primary,
                 ),
               ),
-              SizedBox(
-                width: 20,
+              const SizedBox(
+                width: 9,
               ),
               Expanded(
-                child: _buildSummaryCard(
-                  context,
-                  'إجمالي المصروفات',
-                  '8,000,000',
-                  Colors.red,
+                child: buildSummaryCard(
+                  title: 'إجمالي المصروفات',
+                  value: '8,000,000',
+                  color: ThemeColors.primary,
                 ),
               ),
             ],
@@ -85,152 +79,276 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           const SizedBox(height: 20),
           Row(
             children: [
-              Text('الدخل'),
-              const SizedBox(width: 10),
-              Text('المصروفات'),
-              Spacer(),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedTabIndex = 0;
+                  });
+                },
+                child: Text(
+                  'الدخل',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: selectedTabIndex == 0 ? Colors.black : Colors.grey,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 20),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedTabIndex = 1;
+                  });
+                },
+                child: Text(
+                  'المصروفات',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: selectedTabIndex == 1 ? Colors.black : Colors.grey,
+                  ),
+                ),
+              ),
+              const Spacer(),
               _buildCalendarHeader(context),
             ],
           ),
-          if (_showCalendar) _buildFullWidthCalendar(),
 
-          SizedBox(
-            height: 250,
-            width: 250,
-            child: SfCircularChart(
-              margin: EdgeInsets.zero,
-              annotations: [
-                CircularChartAnnotation(
-                  widget: Builder(
-                    builder: (context) {
-                      // Calculate percentage dynamically
-                      final data = [
-                        _ChartData('مبيعات', 15190, const Color(0xFF3CBAB3)),
-                        _ChartData('استثمار', 13020, const Color(0xFFFFA726)),
-                        _ChartData('أخرى', 2590, const Color(0xFFE57373)),
-                      ];
-                      return const Text(
-                        '65%',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      );
-                    },
+          if (_showCalendar) _buildFullWidthCalendar(),
+          const SizedBox(height: 16),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 400),
+            transitionBuilder: (child, anim) =>
+                FadeTransition(opacity: anim, child: child),
+            child: selectedTabIndex == 0
+                ? Column(
+              key: const ValueKey('incomeSection'),
+              children: [
+                const SizedBox(
+                  height: 250,
+                  width: 250,
+                  child: CircularChart(
+                    data: [
+                      ChartData('مبيعات', 15190, Color(0xFF3CBAB3)),
+                      ChartData('استثمار', 13020, Color(0xFFFFA726)),
+                      ChartData('أخرى', 2590, Color(0xFFE57373)),
+                    ],
+                    centerText: '65%',
+                    innerRadius: '65%',
+                    cornerStyle: CornerStyle.bothFlat,
                   ),
                 ),
-              ],
-              series: <DoughnutSeries<_ChartData, String>>[
-                DoughnutSeries<_ChartData, String>(
-                  // startAngle: 270,
-                  // endAngle: 630,
-                  innerRadius: '70%',
-                  radius: '100%',
-                  explode: false,
-                  dataSource: const [
-                    _ChartData('مبيعات', 15190, Color(0xFF3CBAB3)),
-                    _ChartData('استثمار', 13020, Color(0xFFFFA726)),
-                    _ChartData('أخرى', 2590, Color(0xFFE57373)),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    IndicatorChart(
+                      color: Color(0xFF3CBAB3), // Teal for مبيعات
+                      title: 'مبيعات',
+                      value: '15,190',
+                      img: Assets.svg.icSar.path,
+                    ),
+                    IndicatorChart(
+                      color: Color(0xFFFFA726), // Orange for استثمار
+                      title: 'استثمار',
+                      value: '13,020',
+                      img: Assets.svg.icSar.path,
+                    ),
+                    IndicatorChart(
+                      color: Color(0xFFE57373), // Red for أخرى
+                      title: 'أخرى',
+                      value: '2,590',
+                      img: Assets.svg.icSar.path,
+                    ),
                   ],
-                  xValueMapper: (_ChartData data, _) => data.title,
-                  yValueMapper: (_ChartData data, _) => data.value,
-                  pointColorMapper: (_ChartData data, _) => data.color,
-
-                  // 🔹 Make the largest value thicker (bigger radius)
-                  pointRadiusMapper: (_ChartData data, _) {
-                    final maxValue = [
-                      15190,
-                      13020,
-                      2590,
-                    ].reduce((a, b) => a > b ? a : b);
-                    return data.value == maxValue ? '100%' : '95%';
-                  },
-                  cornerStyle: CornerStyle.bothFlat,
+                ),
+              ],
+            )
+                : Column(
+              key: const ValueKey('expensesSection'),
+              children: [
+                const SizedBox(
+                  height: 250,
+                  width: 250,
+                  child: CircularChart(
+                    data: [
+                      ChartData('رواتب', 7500, Color(0xFF3F51B5)),
+                      ChartData('إيجارات', 4500, Color(0xFFFF7043)),
+                      ChartData('خدمات', 2200, Color(0xFF8BC34A)),
+                    ],
+                    centerText: '35%',
+                    innerRadius: '65%',
+                    cornerStyle: CornerStyle.bothFlat,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    IndicatorChart(
+                      color: Color(0xFF3F51B5),
+                      title: 'رواتب',
+                      value: '7,500',
+                      img: Assets.svg.icSar.path,
+                    ),
+                    IndicatorChart(
+                      color: Color(0xFFFF7043),
+                      title: 'إيجارات',
+                      value: '4,500',
+                      img: Assets.svg.icSar.path,
+                    ),
+                    IndicatorChart(
+                      color: Color(0xFF8BC34A),
+                      title: 'خدمات',
+                      value: '2,200',
+                      img: Assets.svg.icSar.path,
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          SizedBox(
-            height: 30,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: const [
-              IndicatorChart(
-                color: Color(0xFF3CBAB3), // Teal for مبيعات
-                title: 'مبيعات',
-                value: '15,190',
-              ),
-              IndicatorChart(
-                color: Color(0xFFFFA726), // Orange for استثمار
-                title: 'استثمار',
-                value: '13,020',
-              ),
-              IndicatorChart(
-                color: Color(0xFFE57373), // Red for أخرى
-                title: 'أخرى',
-                value: '2,590',
-              ),
-            ],
-          ),
+
           const SizedBox(height: 24),
-          Row(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'الصحة المالية',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                  ),
-                  Text(
-                    'ملخص النمو لاخر 6 أشهر',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.grey,
+          FinancialContainerHeader(title: 'الصحة المالية', subtitle: 'ملخص النمو لاخر 6 أشهر',widget: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 6,
+            ),
+            decoration: BoxDecoration(
+              border: Border.all(color: context.primary, width: 1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: DropdownButton<int>(
+              value: selectedYear,
+              icon: Icon(
+                Icons.keyboard_arrow_down,
+                color: context.primary,
+              ),
+              underline: const SizedBox(), // removes default underline
+              isDense: true,
+              items: years.map((year) {
+                return DropdownMenuItem<int>(
+                  value: year,
+                  child: Text(
+                    '$year',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
                     ),
+                  ),
+                );
+              }).toList(),
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    selectedYear = value;
+                  });
+                }
+              },
+            ),
+          ),),
+          const SizedBox(
+            height: 20,
+          ),
+          AspectRatio(
+            aspectRatio: 1.3,
+
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
                   ),
                 ],
               ),
-              Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  border: Border.all(color: context.primary, width: 1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: DropdownButton<int>(
-                  value: selectedYear,
-                  icon:  Icon(Icons.keyboard_arrow_down,color: context.primary,),
-                  underline: const SizedBox(), // removes default underline
-                  isDense: true,
-                  items: years.map((year) {
-                    return DropdownMenuItem<int>(
-                      value: year,
-                      child: Text(
-                        '$year',
-                        style:  TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: SfCartesianChart(
+                  enableSideBySideSeriesPlacement: false,
+                  plotAreaBorderWidth: 0,
+                  primaryXAxis: DateTimeAxis(
+                    intervalType: DateTimeIntervalType.months,
+                    maximumLabels: 12,
+                    dateFormat: DateFormat.MMM('ar'),
+                    axisLine: const AxisLine(width: 0, color: Colors.transparent),
+                    majorGridLines: const MajorGridLines(width: 0.5,color: Colors.grey,dashArray: [9,8]),
+                    labelStyle: const TextStyle(fontSize: 14),
+                    plotBands: <PlotBand>[
+                      // Vertical dashed line for November
+                      PlotBand(
+                        isVisible: true,
+                        start: DateTime(2025, 11, 1),
+                        end: DateTime(2025, 11, 1),
+                        borderColor: Colors.teal,
+                        borderWidth: 2,
+                        dashArray: const <double>[0, 0],
                       ),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    if (value != null) {
-                      setState(() {
-                        selectedYear = value;
-                      });
-                    }
-                  },
+                    ],
+                  ),
+                  primaryYAxis: NumericAxis(isVisible: false),
+
+                  // ✳️ Smoother, cleaner spline areas
+                  series: <CartesianSeries>[
+                    SplineAreaSeries<TimeSeriesData, DateTime>(
+                      dataSource: data1,
+                      xValueMapper: (data, _) => data.date,
+                      yValueMapper: (data, _) => data.value,
+                      borderColor: const Color(0xFFE91E63),
+                      borderWidth: 2.5,
+                      splineType: SplineType.cardinal,
+                      cardinalSplineTension: 0.5,
+                      opacity: 0.3,
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFFE91E63).withOpacity(0.7),
+                          const Color(0xFFE91E63).withOpacity(0.01),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                    ),
+                    SplineAreaSeries<TimeSeriesData, DateTime>(
+                      dataSource: data2,
+                      xValueMapper: (data, _) => data.date,
+                      yValueMapper: (data, _) => data.value,
+                      borderColor: const Color(0xFF009688),
+                      borderWidth: 2,
+                      splineType: SplineType.cardinal,
+                      cardinalSplineTension: 0.5,
+                      opacity: 0.5,
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFF009688).withOpacity(1),
+                          const Color(0xFF009688).withOpacity(0.08),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                    ),
+
+                  ],
+
+                  // Circle annotation at November bottom
+                  annotations: <CartesianChartAnnotation>[
+                    CartesianChartAnnotation(
+                      widget: const CircleAvatar(
+                        radius: 5,
+                        backgroundColor: Color(0xFF009688),
+                      ),
+                      coordinateUnit: CoordinateUnit.point,
+                      x: DateTime(2025, 11, 1),
+                      y: 0,
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ],
       ),
@@ -297,49 +415,8 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
     );
   }
 
-  Widget _buildSummaryCard(
-    BuildContext context,
-    String title,
-    String value,
-    Color color,
-  ) {
-    return Container(
-      // width: 120,
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: context.primary.withValues(alpha: 0.2),
-          width: 1,
-        ),
-        // boxShadow: [
-        //   BoxShadow(color: context.primary.withOpacity(0.01)),
-        // ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: TextStyle(fontSize: 14)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Text(
-                value,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              SvgPicture.asset(
-                Assets.svg.icSar.path,
-                width: 32,
-                height: 34,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+
+
 }
+
+

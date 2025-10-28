@@ -7,12 +7,13 @@ class IndicatorChart extends StatelessWidget {
     required this.color,
     required this.title,
     required this.value,
-    super.key,
+    required this.img, super.key,
   });
 
   final Color color;
   final String title;
   final String value;
+  final String? img;
 
   @override
   Widget build(BuildContext context) {
@@ -54,11 +55,13 @@ class IndicatorChart extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
+              if(img !=null) ...[
                 SvgPicture.asset(
-                  Assets.svg.icSar.path,
+                 img!,
                   width: 10,
                   height: 10,
                 ),
+              ]
               ],
             ),
           ],

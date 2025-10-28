@@ -10,7 +10,7 @@ ThemeData darkTheme() {
   );
 
   return ThemeData(
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik-Medium',
     brightness: Brightness.dark,
     primaryColor: ThemeColors.darkPrimary,
     primaryColorLight: ThemeColors.primary,
