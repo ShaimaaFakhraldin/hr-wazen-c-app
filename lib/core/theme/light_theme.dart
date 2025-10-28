@@ -8,7 +8,7 @@ ThemeData lightTheme() {
   final textTheme = ThemeTypography.getLocalizedTextTheme();
 
   return ThemeData(
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik-Medium',
     primaryColor: ThemeColors.primary,
     primaryColorLight: ThemeColors.primaryLight,
     primaryColorDark: ThemeColors.primaryDark,

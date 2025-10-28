@@ -29,7 +29,8 @@ dependencies:
   dropdown_search: ^6.0.2
   event_bus: ^2.0.1
   file_picker: ^10.2.0
-  fl_chart: ^1.0.0
+  fl_chart: ^1.1.1
+  syncfusion_flutter_charts: ^31.2.3
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
