@@ -11,16 +11,19 @@ class LanguageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageContainer(
+      verticalPadding: 0,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const SizedBox(height: AppDimens.x6s),
+         // const SizedBox(height: AppDimens.x6s),
           Text(
             context.l10n.appLanguage,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppDimens.x6s),
-          const SwitchLanguageWidget(isScrollable: false),
+          SizedBox(
+              height: context.screenHeight * 0.3,
+              child: const SwitchLanguageWidget(isScrollable: true)),
           const SizedBox(height: AppDimens.x4s),
           ContinueLanguageButtonWidget(isFromSetting: isFromSetting),
           if (!isFromSetting) ...{const SizedBox(height: AppDimens.cL)},

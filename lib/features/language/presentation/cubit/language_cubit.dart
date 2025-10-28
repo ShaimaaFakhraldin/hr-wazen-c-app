@@ -17,7 +17,7 @@ class LanguageCubit extends Cubit<LanguageState> {
   List<LocalizationModel> appLocales = [];
 
   void loadListLanguage(BuildContext context) {
-    appLocales = AppLocalizations.supportedLocales.reversed
+    appLocales = AppLocalizations.supportedLocales
         .map(
           (Locale locale) => LocalizationModel(
             language: locale.languageName(context),

@@ -10,4 +10,8 @@ abstract class NotificationSource {
 
   Future<ApiResponse<dynamic>> setMarkAllAsSeen(Map<String, List<int>>ids,
   );
+
+  Future<ApiResponse<dynamic>> sendFcmToken(
+      String token,
+      );
 }

@@ -27,4 +27,11 @@ class NotificationSourceImpl implements NotificationSource {
   ) {
     return _notificationService.setMarkAllAsSeen(ids);
   }
+
+  @override
+  Future<ApiResponse<dynamic>> sendFcmToken(
+      String token,
+      ) {
+    return _notificationService.sendFcmToken(token);
+  }
 }

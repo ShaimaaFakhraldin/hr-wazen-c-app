@@ -13,6 +13,14 @@ extension LocalNameExtensions on Locale {
         return context.l10n.english;
       case 'ar':
         return context.l10n.arabic;
+      case 'bn':
+        return context.l10n.bengali;
+      case 'hi':
+        return context.l10n.hindi;
+      case 'ne':
+        return context.l10n.nepali;
+      case 'ur':
+        return context.l10n.urdu;
     }
     return context.l10n.english;
   }
@@ -23,6 +31,14 @@ extension LocalNameExtensions on Locale {
         return Assets.svg.icUsdFlag.path;
       case 'ar':
         return Assets.svg.icFlagOfSaud.path;
+      case 'bn':
+        return Assets.svg.flagOfBangladesh.path;
+      case 'hi':
+        return Assets.svg.flagOfIndia.path;
+      case 'ne':
+        return Assets.svg.flagOfNepal.path;
+      case 'ur':
+        return Assets.svg.flagOfPakistanSvg.path;
     }
     return Assets.svg.icEnFlag.path;
   }

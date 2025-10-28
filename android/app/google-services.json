@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "690416085363",
+    "project_id": "wazen-hr",
+    "storage_bucket": "wazen-hr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:690416085363:android:40e32cc9df81b2a0e77d06",
+        "android_client_info": {
+          "package_name": "com.wazen.hr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_cwGncPd8NAJRENmS7ysdUqlf8hCPQLk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:690416085363:android:b319941413120f16e77d06",
+        "android_client_info": {
+          "package_name": "com.wazen.hr.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_cwGncPd8NAJRENmS7ysdUqlf8hCPQLk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
