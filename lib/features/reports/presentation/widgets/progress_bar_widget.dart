@@ -52,7 +52,79 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
       colors: widget.progressGradient.colors,
       stops: getAdjustedStops(percent, widget.progressGradient.colors.length),
     );
-    return Row(
+    return
+      widget.img==''
+          ?Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.label,
+                  textAlign: isArabic ? TextAlign.end : TextAlign.start,
+                  style: const TextStyle(
+                    fontSize: AppDimens.fL,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                    letterSpacing: 0.02,
+                  ),
+                ),
+                const SizedBox(height: AppDimens.x5s),
+                Directionality(
+                  textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
+                  child: StepProgressIndicator(
+                    totalSteps: widget.totalSteps,
+                    currentStep: widget.currentStep.round()
+                        .clamp(0, widget.totalSteps),
+                    padding: 0,
+                    size: 7,
+                    progressDirection: isArabic
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    roundedEdges: const Radius.circular(AppDimens.fXS),
+                    selectedGradientColor: gradient,
+                    unselectedGradientColor: LinearGradient(
+                      begin: isArabic ? Alignment.topLeft : Alignment.topRight,
+                      end: isArabic
+                          ? Alignment.bottomRight
+                          : Alignment.bottomLeft,
+                      colors: [
+                        Colors.pink[50] ?? Colors.pink,
+                        Colors.pink[50] ?? Colors.pink,
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            width: 10,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: AppDimens.fL),
+            child: SizedBox(
+              child:Text(
+                widget.value,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.black.withValues(alpha: 0.70),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.02,
+                ),
+              ),
+            ),
+          ),
+        ],
+      )
+          :Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
