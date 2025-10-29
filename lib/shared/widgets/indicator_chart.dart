@@ -7,7 +7,7 @@ class IndicatorChart extends StatelessWidget {
     required this.color,
     required this.title,
     required this.value,
-    required this.img, super.key,
+     this.img, super.key,
   });
 
   final Color color;

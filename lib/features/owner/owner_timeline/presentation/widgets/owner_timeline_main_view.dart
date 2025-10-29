@@ -140,13 +140,13 @@ class TabButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isSelected = selectedIndex == index;
     return GestureDetector(
-      onTap: () => context.read<OwnerTimelineCubit>()
-          .changeTab(index)
+      onTap:onTap
       ,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 10),
+        width: context.screenWidth*0.2,
+       // padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : Colors.transparent,
           borderRadius: BorderRadius.circular(40),
@@ -156,7 +156,7 @@ class TabButton extends StatelessWidget {
           title,
           style: TextStyle(
             color: isSelected ? Colors.black : Colors.white,
-            fontSize: AppDimens.fL,
+            fontSize: AppDimens.fM,
             fontFamily: 'Rubik',
             fontWeight: FontWeight.w700,
           ),

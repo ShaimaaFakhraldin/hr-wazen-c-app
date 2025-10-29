@@ -37,7 +37,6 @@ class FinancialContainerHeader extends StatelessWidget {
           ],
         ),
         const Spacer(),
-        // Right-side widget (icon/dropdown/custom)
         if (widget != null) widget!,
       ],
     );

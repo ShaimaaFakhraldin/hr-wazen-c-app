@@ -9,13 +9,14 @@ class CustomActionAppBarWidget extends StatefulWidget {
   const CustomActionAppBarWidget({
     required this.statistics,
     required this.onDateSelected,
-    super.key,
+    this.showCalendarByDefault=true, super.key,
     this.backgroundColor,
   });
 
   final List<Map<String, String>> statistics;
   final void Function(DateTime selectedDay, DateTime focusedDay) onDateSelected;
   final Color? backgroundColor;
+  final bool? showCalendarByDefault;
 
   @override
   State<CustomActionAppBarWidget> createState() =>
@@ -46,7 +47,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
         children: [
           Row(
             children: [
-              _buildCalendarHeader(),
+             if( widget.showCalendarByDefault ?? false) _buildCalendarHeader(),
               const SizedBox(
                 width: 5,
               ),
@@ -82,7 +83,6 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
     return Expanded(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -97,9 +97,9 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(width: 4),
-              Container(
-                margin: const EdgeInsetsGeometry.only(top: 1),
+              const SizedBox(width: 2),
+              Transform.translate(
+                offset: const Offset(0, -4),
                 child: Text(
                   item['unit'] ?? '',
                   style: TextStyle(
@@ -115,7 +115,7 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
           Text(
             item['label'] ?? '',
             style: const TextStyle(
-              fontSize: AppDimens.x4s,
+              fontSize: AppDimens.fXS,
               color: Colors.white,
             ),
           ),

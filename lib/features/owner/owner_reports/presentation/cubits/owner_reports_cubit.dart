@@ -4,5 +4,10 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class OwnerReportsCubit extends Cubit<OwnerReportsState> {
-  OwnerReportsCubit() : super(const OwnerReportsState.initial());
+  OwnerReportsCubit() : super(const OwnerReportsState());
+
+
+  void changeTab(int index) {
+    emit(state.copyWith(selectedIndex: index));
+  }
 }

@@ -5,7 +5,7 @@ Widget buildSummaryCard({
   required String title,
   required String value,
   required Color color,
-  required bool  svgPic
+   bool?  svgPic
 }) {
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
@@ -23,7 +23,7 @@ Widget buildSummaryCard({
           children: [
             Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
             SizedBox(width: 5),
-            if (svgPic != false) SvgPicture.asset(Assets.svg.icSar.path, height: 28),
+            if (svgPic ?? true) SvgPicture.asset(Assets.svg.icSar.path, height: 28),
           ],
         ),
       ],

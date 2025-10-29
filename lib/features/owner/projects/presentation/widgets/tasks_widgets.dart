@@ -22,28 +22,25 @@ class TasksWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 IndicatorChart(
-                  color: Color(0xFF3CBAB3), // Teal for مبيعات
+                  color: Color(0xFF3CBAB3),
                   title: 'مكتملة',
                   value: '15,190',
-                  img: '',
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 IndicatorChart(
-                  color: Color(0xFFFFA726), // Orange for استثمار
+                  color: Color(0xFFFFA726),
                   title: 'قيد التنفيذ',
                   value: '13,020',
-                  img: '',
                 ),
                 SizedBox(
                   height: 20,
                 ),
                 IndicatorChart(
-                  color: Color(0xFFE57373), // Red for أخرى
+                  color: Color(0xFFE57373),
                   title: 'معلقة',
                   value: '2,190',
-                  img: '',
                 ),
               ],
             ),

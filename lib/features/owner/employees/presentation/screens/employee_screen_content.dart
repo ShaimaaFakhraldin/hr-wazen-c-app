@@ -20,19 +20,24 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
         header: CustomActionAppBarWidget(
           statistics: const [
             {
-              'number': '25',
-              'unit': 'مشروع',
-              'label': 'المشاريع الحالية',
+              'number': '250',
+              'unit': 'موظف',
+              'label': 'إجمالي الموظفين',
             },
             {
               'number': '250',
               'unit':'موظف',
-              'label': 'عدد الموظفين',
+              'label': 'النشطين اليوم',
             },
             {
-              'number': '14,475',
-              'unit': ' ريال ',
-              'label': 'إجمالي الإيرادات',
+              'number': '92%',
+              'unit': '',
+              'label': 'نسبة الحضور',
+            },
+            {
+              'number': '8.6',
+              'unit': '\\10',
+              'label': 'متوسط الأداء',
             },
           ],
           onDateSelected:
@@ -41,7 +46,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
               false,
               datetime: selectedDay,
             );
-          },
+          }, showCalendarByDefault: false,
         ),
         mainView: SingleChildScrollView(
           padding: EdgeInsets.symmetric(vertical: 23, horizontal: 20),
@@ -113,22 +118,19 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   IndicatorChart(
-                    color: Color(0xFF3CBAB3), // Teal for مبيعات
+                    color: Color(0xFF3CBAB3),
                     title: 'حضور',
                     value: '156',
-                    img: '',
                   ),
                   IndicatorChart(
-                    color: Color(0xFFFFA726), // Orange for استثمار
+                    color: Color(0xFFFFA726),
                     title: 'إجازات',
                     value: '2',
-                    img: '',
                   ),
                   IndicatorChart(
-                    color: Color(0xFFE57373), // Red for أخرى
+                    color: Color(0xFFE57373),
                     title: 'غياب',
                     value: '50',
-                    img: '',
                   ),
                 ],
               ),
@@ -179,7 +181,8 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                           width: 50,
                             height: 50,
                             color: Color(0xff9B9B9B).withValues(alpha: 0.15),
-                            child: Image.asset(emp.imageUrl)),
+                            child: Image.asset(emp.imageUrl)
+                        ),
                       ),
                       title: Text(
                         emp.name,

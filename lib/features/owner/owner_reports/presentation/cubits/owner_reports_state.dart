@@ -4,5 +4,8 @@ part  'owner_reports_state.freezed.dart';
 
 @freezed
 class OwnerReportsState with _$OwnerReportsState {
-  const factory OwnerReportsState.initial() = _Initial;
+  const factory OwnerReportsState({
+    @Default(0) int selectedIndex,
+    @Default(false) bool isLoading,
+  }) = _OwnerReportsState;
 }
