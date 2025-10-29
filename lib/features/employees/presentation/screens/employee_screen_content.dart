@@ -17,7 +17,32 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
       appBar: const CustomAppBar(),
       body: MainScrollBody(
         onRefresh: () async {},
-        header: const CustomAppBar(),
+        header: CustomActionAppBarWidget(
+          statistics: const [
+            {
+              'number': '25',
+              'unit': 'مشروع',
+              'label': 'المشاريع الحالية',
+            },
+            {
+              'number': '250',
+              'unit':'موظف',
+              'label': 'عدد الموظفين',
+            },
+            {
+              'number': '14,475',
+              'unit': ' ريال ',
+              'label': 'إجمالي الإيرادات',
+            },
+          ],
+          onDateSelected:
+              (DateTime selectedDay, DateTime focusedDay) {
+            context.read<AttendanceCubit>().getAttendSummary(
+              false,
+              datetime: selectedDay,
+            );
+          },
+        ),
         mainView: SingleChildScrollView(
           padding: EdgeInsets.symmetric(vertical: 23, horizontal: 20),
           child: Column(

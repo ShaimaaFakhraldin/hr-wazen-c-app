@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 
 class FinancialContainerHeader extends StatelessWidget {
   const FinancialContainerHeader({
@@ -24,6 +25,7 @@ class FinancialContainerHeader extends StatelessWidget {
               title,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
+            const SizedBox(height: AppDimens.eL),
             Text(
               subtitle,
               style: const TextStyle(

@@ -5,9 +5,10 @@ Widget buildSummaryCard({
   required String title,
   required String value,
   required Color color,
+  required bool  svgPic
 }) {
   return Container(
-    padding: const EdgeInsets.symmetric(vertical: 8.5, horizontal: 14),
+    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
@@ -16,13 +17,13 @@ Widget buildSummaryCard({
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.grey)),
+        Text(title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.grey,)),
         const SizedBox(height: 10),
         Row(
           children: [
             Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
             SizedBox(width: 5),
-            SvgPicture.asset(Assets.svg.icSar.path, height: 28),
+            if (svgPic != false) SvgPicture.asset(Assets.svg.icSar.path, height: 28),
           ],
         ),
       ],

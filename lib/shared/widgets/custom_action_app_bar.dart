@@ -36,8 +36,8 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-        right: 10,
-        left: 10,
+        right: 5,
+        left: 5,
         bottom: _showCalendar ? 0 : 10,
       ),
       color: widget.backgroundColor ?? context.primary,

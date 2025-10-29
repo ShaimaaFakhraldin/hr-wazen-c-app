@@ -7,7 +7,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_stat
 import 'package:hr_wazen/features/tasks/presentation/widgets/list/empty_tasks_view.dart';
 import 'package:hr_wazen/features/timeline/data/models/time_line_model.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
-import 'package:hr_wazen/features/timeline/presentation/widgets/finance_home_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/finance_home_widget.dart';
 import 'package:hr_wazen/features/timeline/timeline.dart';
 import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
