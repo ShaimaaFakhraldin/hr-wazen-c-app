@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/finance_container_header.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/home_chart_scetion.dart';
+import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
+import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';

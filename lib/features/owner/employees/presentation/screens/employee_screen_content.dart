@@ -109,7 +109,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
               SizedBox(
                 height: 20,
               ),
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   IndicatorChart(

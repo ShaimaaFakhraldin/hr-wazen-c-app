@@ -1,14 +1,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
-import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/achievment_card_widget.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/finance_container_header.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/projects_content_widget.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/summary_card.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 class ProjectsWidget extends StatelessWidget {
   const ProjectsWidget({super.key});
 

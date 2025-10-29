@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:hr_wazen/features/employees/presentation/cubits/employee_state.dart';
+import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:injectable/injectable.dart';
 
 

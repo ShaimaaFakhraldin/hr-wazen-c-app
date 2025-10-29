@@ -1,16 +1,13 @@
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/finance_container_header.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/home_chart_scetion.dart' show CircularChart;
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/summary_card.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
+import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart' show CircularChart;
+import 'package:hr_wazen/shared/owner_chart/summary_card.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
-import 'package:intl/intl.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
