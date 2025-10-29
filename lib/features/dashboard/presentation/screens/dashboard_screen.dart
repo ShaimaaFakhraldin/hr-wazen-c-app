@@ -9,6 +9,7 @@ import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit
 import 'package:hr_wazen/features/dashboard/presentation/widgets/home_bottom_nav.dart';
 import 'package:hr_wazen/features/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
+import 'package:hr_wazen/features/owner_reports/presentation/screens/owner_report_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/requests/requests.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
@@ -79,7 +80,8 @@ class _HomeScreenState extends State<DashboardScreen>
               TasksScreen(),
               EmployeeScreen(),
               //ReportsScreen(),
-              RequestsScreen(),
+             // RequestsScreen(),
+              OwnerReportScreen(),
               SettingScreen(),
             ],
           ),

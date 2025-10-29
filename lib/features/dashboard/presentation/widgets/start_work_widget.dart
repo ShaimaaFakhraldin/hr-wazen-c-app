@@ -9,11 +9,13 @@ class StartWorkWidget extends StatelessWidget {
     required this.image,
     required this.onTap,
     this.needToTransform = false,
-    super.key,
+    super.key, this.width, this.height,
   });
   final String title;
   final String image;
   final VoidCallback onTap;
+  final double? width;
+  final double? height;
   final bool needToTransform;
 
   @override
@@ -21,8 +23,8 @@ class StartWorkWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        width: context.screenWidth * AppDimens.a45,
-        height: context.screenHeight * AppDimens.a05,
+        width:width?? context.screenWidth * AppDimens.a45,
+        height:height?? context.screenHeight * AppDimens.a05,
         decoration: ShapeDecoration(
           shape: RoundedRectangleBorder(
             side: const BorderSide(

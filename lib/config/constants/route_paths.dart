@@ -25,4 +25,7 @@ class RoutePaths {
   static String timelineScreen = '/TimelineScreen';
   static String requestDetailsRoute = '/RequestDetailsRoute';
   static String employeeScreen = '/EmployeeScreen';
+  static String ownerReportScreen = '/OwnerReportScreen';
+
+
 }
