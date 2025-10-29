@@ -24,8 +24,8 @@ class IndicatorChart extends StatelessWidget {
         // The small colored line
         Container(
           width: 25,
-          height: 4,
-          margin: const EdgeInsets.only(top: 8),
+          height: 6,
+          margin: const EdgeInsets.only(top: 10),
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(4),

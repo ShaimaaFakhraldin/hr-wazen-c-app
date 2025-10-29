@@ -28,5 +28,6 @@ class RoutePaths {
   static String ownerTimeLine='/ownerTimeLineScreen';
   static String employeeScreen = '/EmployeeScreen';
   static String projectScreen = '/ProjectScreen';
+  static String ownerReportScreen = '/OwnerReportScreen';
 
 }
