@@ -8,25 +8,63 @@ import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/proj
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/summary_card.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 class ProjectsWidget extends StatelessWidget {
   const ProjectsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AchievementCard(),
-        SizedBox(height: AppDimens.f5XL),
+        const AchievementCard(),
+        const SizedBox(height: AppDimens.f5XL),
 
         FinancialContainerHeader(
           title: 'المشاريع',
           subtitle: 'تقدر تتابع حالة المشاريع الحالية',
-          widget: null,
+          widget: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xffCBCBDC)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(
+                  child:
+                    Assets.svg.icSearch.svg(
+                    width: 24,
+                    height: 24,
+                  ),
+                ),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xffCBCBDC)),
+                  borderRadius:  BorderRadius.circular(10),
+                ),
+                child:  Center(
+                  child: Assets.svg.icSort.svg(
+                    width: 24,
+                    height: 24,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        SizedBox(height:AppDimens.f5XL),
+        const SizedBox(height:AppDimens.f5XL),
 
-        CustomProgressBarCard(value: '%56',
+        const CustomProgressBarCard(value: '%56',
           totalSteps: 100,
            currentStep: 65,
           loading: false,

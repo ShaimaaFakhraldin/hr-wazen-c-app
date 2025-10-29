@@ -9,6 +9,7 @@ import 'package:hr_wazen/features/notification/presentation/cubits/notification_
 import 'package:hr_wazen/features/owner/owner_dashboard/owner_dashboard.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/screens/projects_screen.dart';
+import 'package:hr_wazen/features/owner_reports/presentation/screens/owner_report_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/requests/requests.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
@@ -76,10 +77,8 @@ class _HomeScreenState extends State<OwnerDashboardScreen>
             children: const [
               OwnerTimelineScreen(),
               ProjectsScreen(),
-              //TasksScreen(),
-              ReportsScreen(),
+              OwnerReportScreen(),
               EmployeeScreen(),
-             // RequestsScreen(),
               SettingScreen(),
             ],
           ),

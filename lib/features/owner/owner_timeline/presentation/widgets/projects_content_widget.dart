@@ -79,10 +79,24 @@ class ProjectsContent extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppDimens.f5XL),
-        const FinancialContainerHeader(
+        FinancialContainerHeader(
           title: 'المشاريع',
           subtitle: 'تقدر تتابع حالة المشاريع الحالية',
-          widget: null,
+          widget: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: const Color(0xffCBCBDC)),
+              borderRadius:  BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: Assets.svg.icSort.svg(
+                width: 24,
+                height: 24,
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: AppDimens.f5XL),
         Row(

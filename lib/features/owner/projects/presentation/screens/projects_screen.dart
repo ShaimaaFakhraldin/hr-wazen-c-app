@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/dashboard/presentation/widgets/start_work_widget.dart';
@@ -27,7 +28,6 @@ class ProjectsScreen extends StatelessWidget {
               //await context.read<TimelineCubit>().loadTimeLine();
             },
             header: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const CustomAppBar(),
 
@@ -57,18 +57,19 @@ class ProjectsScreen extends StatelessWidget {
                     );
                   },
                 ),
-                Center(
-                  child: StartWorkWidget(
-                    needToTransform: true,
-
-                    title: 'إضافة مشروع',
-                    image: Assets.svg.addCircle.path,
-                    onTap: () {
-                    },
-                  ),
-                ),
                 const SizedBox(
                   height: 10,
+                ),
+                StartWorkWidget(
+                  needToTransform: true,
+                  width: context.screenWidth * AppDimens.a9,
+                  title: 'إضافة مشروع',
+                  image: Assets.svg.addCircle.path,
+                  onTap: () {
+                  },
+                ),
+                const SizedBox(
+                  height: 20,
                 ),
 
                 // Main view
