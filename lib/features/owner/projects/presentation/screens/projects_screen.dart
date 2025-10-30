@@ -64,7 +64,7 @@ class ProjectsScreen extends StatelessWidget {
                 StartWorkWidget(
                   needToTransform: true,
                   width: context.screenWidth * AppDimens.a9,
-                  title: 'إضافة مشروع',
+                  title: 'إضافة مهمة',
                   image: Assets.svg.addCircle.path,
                   onTap: () {
                   },

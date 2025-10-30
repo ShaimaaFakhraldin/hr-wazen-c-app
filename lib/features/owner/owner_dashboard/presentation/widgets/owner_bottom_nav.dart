@@ -52,8 +52,8 @@ class OwnerHomeBottomNav extends StatelessWidget {
                 ),
                 _buildNavItem(
                   context: context,
-                  assetPathInActive: Assets.svg.icTasksInactive.path,
-                  assetPathActive: Assets.svg.icTasksActive.path,
+                  assetPathInActive: Assets.svg.icPerformanceInactive.path,
+                  assetPathActive: Assets.svg.icPerformanceActive.path,
                   label:context.l10n.performance,
                   isSelected: selectedIndex == 1,
                   withIndicator: withIndicator,
@@ -70,8 +70,8 @@ class OwnerHomeBottomNav extends StatelessWidget {
                 ),
                 _buildNavItem(
                   context: context,
-                  assetPathInActive: Assets.svg.icRequestsInactive.path,
-                  assetPathActive: Assets.svg.icRequestsActive.path,
+                  assetPathInActive: Assets.svg.employeeInactive.path,
+                  assetPathActive: Assets.svg.employeeActive.path,
                   label:context.l10n.employees,
                   isSelected: selectedIndex == 3,
                   withIndicator: withIndicator,
