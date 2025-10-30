@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:hr_wazen/app_bloc_observer.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -26,12 +25,12 @@ Future<void> bootstrap(
     () async {
       await dotenv.load(fileName: buildConfig.getString('env') ?? '');
       await configureDependencies(buildConfig: buildConfig);
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
-      await NotificationService.instance.init();
-      await NotificationService.instance.requestPermissionN();
-      FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+      // await Firebase.initializeApp(
+      //   options: DefaultFirebaseOptions.currentPlatform,
+      // );
+      // await NotificationService.instance.init();
+      // await NotificationService.instance.requestPermissionN();
+      // FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
       runApp(await builder());
     },
     (error, stackTrace) {
