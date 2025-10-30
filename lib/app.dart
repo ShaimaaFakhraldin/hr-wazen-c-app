@@ -13,6 +13,7 @@ import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owne
 import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -58,6 +59,9 @@ class App extends StatelessWidget {
         ),
         BlocProvider<ProjectsCubit>(
           create: (context) => getIt.get<ProjectsCubit>(),
+        ),
+        BlocProvider<TimelineCubit>(
+          create: (context) => getIt.get<TimelineCubit>(),
         ),
       ],
       child: GestureDetector(

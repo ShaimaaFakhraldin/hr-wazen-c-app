@@ -66,7 +66,7 @@ class AchievementCard extends StatelessWidget {
                           style: TextStyle(
                             color: Colors.black,
                             fontSize: 12,
-                            fontFamily: 'Rubik',
+                            fontFamily: 'Rubik-Medium',
                             fontWeight: FontWeight.w400,
                           ),
                         ),

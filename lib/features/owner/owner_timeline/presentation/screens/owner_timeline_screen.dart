@@ -43,7 +43,7 @@ class OwnerTimelineScreen extends StatelessWidget {
                         'label': 'عدد الموظفين',
                       },
                       {
-                        'number': '14,475',
+                        'number': '4,475',
                         'unit': ' ريال ',
                         'label': 'إجمالي الإيرادات',
                       },

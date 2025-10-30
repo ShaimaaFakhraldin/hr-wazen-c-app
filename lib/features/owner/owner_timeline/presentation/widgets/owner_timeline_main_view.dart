@@ -92,13 +92,13 @@ class OwnerTimelineMainView extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TabButton(title: 'المشاريع',index:0,
+                    TapButton(title: 'المشاريع',index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () { context.read<OwnerTimelineCubit>()
                           .changeTab(0) ;},),
                     const SizedBox(width: 8),
-                    TabButton(title:'المالية',index:1,
+                    TapButton(title:'المالية',index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () { context.read<OwnerTimelineCubit>()
@@ -124,8 +124,8 @@ class OwnerTimelineMainView extends StatelessWidget {
 
 
 
-class TabButton extends StatelessWidget {
-  const TabButton({required this.context,
+class TapButton extends StatelessWidget {
+  const TapButton({required this.context,
     required this.title,
     required this.index,
     required this.selectedIndex,
@@ -157,7 +157,7 @@ class TabButton extends StatelessWidget {
           style: TextStyle(
             color: isSelected ? Colors.black : Colors.white,
             fontSize: AppDimens.fM,
-            fontFamily: 'Rubik',
+            fontFamily: 'Rubik-Medium',
             fontWeight: FontWeight.w700,
           ),
         ),

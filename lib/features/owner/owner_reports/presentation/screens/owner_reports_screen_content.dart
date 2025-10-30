@@ -68,13 +68,13 @@ class _OwnreReportScreenContent extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      TabButton(title: 'الأعتمادات',index:0,
+                      TapButton(title: 'الأعتمادات',index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()
                             .changeTab(0) ;},),
                       const SizedBox(width: 8),
-                      TabButton(title:'التقارير',index:1,
+                      TapButton(title:'التقارير',index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()

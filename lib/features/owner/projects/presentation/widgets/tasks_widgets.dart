@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/comment_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/avatar/avatar_model.dart';
+import 'package:hr_wazen/shared/avatar/avatar_section_widget.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
-import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/directional_svg.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
@@ -11,10 +21,9 @@ class TasksWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final timeLineModel = context.watch<TimelineCubit>().timeLineModel;
     return Column(
       children: [
-
-
         const Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
@@ -106,7 +115,257 @@ class TasksWidget extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(
+          height: 19,
+        ),
+        const TaskItemWidget(
+          task: TaskModel(
+            id: 3,
+            companyId: 1895,
+            stageId: 1,
+            ///stage: [],
+            name: "تصميم شاشة \"تفاصيل الطلب\" الموارد البشرية",
+            description: "إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.",
+            startDate: "2025-09-16",
+            endDate: "2025-09-16",
+            priority: "منخفض",
+            comments: [
+              CommentModel(
+               id: 6,
+    ),
+
+
+            ],
+          ),
+        )
       ],
+    );
+  }
+}
+class TaskItemWidget extends StatelessWidget {
+  const TaskItemWidget({
+    required this.task,
+   // required this.onChangedStage,
+    this.loading = false,
+    super.key,
+  //  this.onStatusChanged,
+  });
+
+   final TaskModel task;
+  final bool loading;
+  // final void Function(AssignedUsersModel)? onStatusChanged;
+  // final void Function(StagesTaskModel stage) onChangedStage;
+
+  @override
+  Widget build(BuildContext context) {
+    return MainCardWidget(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppDimens.x3s),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// Header Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CircleAvatar(
+                  radius: 26,
+                  backgroundColor: Colors.transparent,
+                  child: ClipOval(
+                    child: SizedBox(
+                        width:30,
+                        height:30,
+                        child: Assets.images.profile.image()),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                  'مشروع الملكية الفكرية',
+                  textAlign: TextAlign.start,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  style: context.labelMedium?.copyWith(
+                    fontSize: 14,
+                    fontFamily: 'Rubik-Medium',
+                    color: const Color(0xFF222222),
+                    fontWeight: FontWeight.w600,
+                    height: 1.71,
+                  ),
+                 ),
+                ),
+                // DateSection(
+                //   data:'15 اغسطس 2025',
+                //   loading: loading,
+                // ),
+        Padding(
+          padding: const EdgeInsets.all(AppDimens.x5_5s),
+          child: Assets.svg.icAlert.svg(
+            width: AppDimens.f2XL,
+            height: AppDimens.f2XL,
+            colorFilter: ColorFilter.mode(
+              loading ? context.shimmerColor : const Color(0xFFFF6969),
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppDimens.x5_5s),
+        child: Text(
+          '15 اغسطس 2025',
+          style: context.labelMedium!.copyWith(
+            fontWeight: FontWeight.w400,
+            fontSize: 12,
+            fontFamily: 'Rubik-Medium',
+          ),
+        ),
+      ),
+
+              ],
+            ),
+
+            const SizedBox(height: AppDimens.x5s),
+
+            /// Title Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: AppDimens.x6s,
+                    top: AppDimens.x5s,
+                    end: AppDimens.x5s,
+                  ),
+                  child: DirectionalSvg(
+                    assetName: Assets.svg.icHighLight.path,
+                    size: 19,
+                    colorFilter: loading
+                        ? ColorFilter.mode(
+                      context.shimmerColor,
+                      BlendMode.srcIn,
+                    )
+                        : null,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    task.name.isNotEmpty ? task.name : context.l10n.noNameFound,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.start,
+                    style: context.labelMedium?.copyWith(
+                        fontSize: 14,
+                        color: Colors.black
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: AppDimens.x5s),
+
+            /// Description
+            Text(
+              task.description,
+              textAlign: TextAlign.start,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
+              style: context.labelMedium?.copyWith(
+                fontSize: 10,
+                // color: Colors.black,
+                fontWeight: FontWeight.w500,
+                height: 1.60,
+              ),
+            ),
+
+            const SizedBox(height: AppDimens.x5s),
+
+            Flexible(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: AvatarSectionWidget(
+                      addButtonColor: Colors.white,
+                      borderWidth: 1.2,
+                      avatarSize: 28,
+                      addButtonBoarderColor: context.primary,
+                      moreAvatarColor: context.primary,
+                      moreBorderColor: context.primary,
+                      userBorderColor: Colors.transparent,
+                      maxVisibleAvatars: task.comments.length > 3
+                          ? 3
+                          : task.comments.length,
+                      avatars: task.comments
+                          .map(
+                            (user) => AvatarModel(
+                          id: '${user.auther?.id}',
+                          name: user.auther?.username ?? 'Wazen',
+                          imageUrl: user.auther?.avatarUrl,
+                        ),
+                      )
+                          .toList(),
+                      onAddUser: () {},
+                      onMoreAvatarTap: () {},
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Assets.svg.icLink.svg(
+                        width: AppDimens.f2XL,
+                        height: AppDimens.f2XL,
+                        colorFilter: loading
+                            ? ColorFilter.mode(
+                          context.shimmerColor,
+                          BlendMode.srcIn,
+                        )
+                            : null,
+                      ),
+                      const SizedBox(width: AppDimens.x5s),
+                      Text(
+                        task.attachments.length.toString(),
+                        style: context.labelMedium?.copyWith(
+                          fontSize: 14,
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: AppDimens.x6s),
+                  Row(
+                    children: [
+                      Assets.svg.icChat.svg(
+                        width: AppDimens.f2XL,
+                        height: AppDimens.f2XL,
+                        colorFilter: loading
+                            ? ColorFilter.mode(
+                          context.shimmerColor,
+                          BlendMode.srcIn,
+                        )
+                            : null,
+                      ),
+                      const SizedBox(width: AppDimens.x5s),
+                      Text(
+                        task.comments.length.toString(),
+                        style: context.labelMedium?.copyWith(
+                          fontSize: 14,
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

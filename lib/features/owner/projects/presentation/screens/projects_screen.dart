@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/dashboard/presentation/widgets/start_work_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/owner_timeline_main_view.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -44,7 +45,7 @@ class ProjectsScreen extends StatelessWidget {
                       'label': 'عدد الموظفين',
                     },
                     {
-                      'number': '14,475',
+                      'number': '4,475',
                       'unit': ' ريال ',
                       'label': 'إجمالي الإيرادات',
                     },

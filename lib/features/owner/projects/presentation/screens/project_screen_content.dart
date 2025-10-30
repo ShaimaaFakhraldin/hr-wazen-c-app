@@ -79,14 +79,20 @@ class ProjectScreenContent extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TabButton(title: 'المهام',index:0,
+                    TapButton(title: 'المهام',index:0,
                         context: context,
                         selectedIndex: selectedIndex,
+                      onTap: () { context.read<ProjectsCubit>()
+                          .changeTab(0); },
                       ),
                     const SizedBox(width: 8),
-                    TabButton(title:'المشاريع',index:1,
+                    TapButton(title:'المشاريع',index:1,
                         context: context,
-                        selectedIndex: selectedIndex
+                        selectedIndex: selectedIndex,
+                      onTap: () {
+                        context.read<ProjectsCubit>()
+                            .changeTab(1);
+                      },
                        ),
                   ],
                 ),
@@ -105,43 +111,43 @@ class ProjectScreenContent extends StatelessWidget {
     );
   }
 }
-class TabButton extends StatelessWidget {
-  const TabButton({required this.context,
-    required this.title,
-    required this.index,
-    required this.selectedIndex,
-
-    super.key});
-  final String title;
-  final int index;
-  final BuildContext context;
-  final int selectedIndex;
-  @override
-  Widget build(BuildContext context) {
-    final bool isSelected = selectedIndex == index;
-    return GestureDetector(
-      onTap: () => context.read<ProjectsCubit>()
-          .changeTab(index)
-      ,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 10),
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(40),
-          //border: Border.all(color: Colors.white, width: 2),
-        ),
-        child: Text(
-          title,
-          style: TextStyle(
-            color: isSelected ? Colors.black : Colors.white,
-            fontSize: AppDimens.fL,
-            fontFamily: 'Rubik',
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
-  }
-}
+// class TabButton extends StatelessWidget {
+//   const TabButton({required this.context,
+//     required this.title,
+//     required this.index,
+//     required this.selectedIndex,
+//
+//     super.key});
+//   final String title;
+//   final int index;
+//   final BuildContext context;
+//   final int selectedIndex;
+//   @override
+//   Widget build(BuildContext context) {
+//     final bool isSelected = selectedIndex == index;
+//     return GestureDetector(
+//       onTap: () => context.read<ProjectsCubit>()
+//           .changeTab(index)
+//       ,
+//       child: AnimatedContainer(
+//         duration: const Duration(milliseconds: 200),
+//         alignment: Alignment.center,
+//         padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 10),
+//         decoration: BoxDecoration(
+//           color: isSelected ? Colors.white : Colors.transparent,
+//           borderRadius: BorderRadius.circular(40),
+//           //border: Border.all(color: Colors.white, width: 2),
+//         ),
+//         child: Text(
+//           title,
+//           style: TextStyle(
+//             color: isSelected ? Colors.black : Colors.white,
+//             fontSize: AppDimens.fL,
+//             fontFamily: 'Rubik',
+//             fontWeight: FontWeight.w700,
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }

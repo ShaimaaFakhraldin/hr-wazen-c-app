@@ -31,9 +31,8 @@ class _DashboardScreenState extends State<TimelineContent> {
               ),
             ],
           )
-        :const FinanceHomeWidget();
-    // TimelineMainView(
-    //         isLoading: widget.isLoading,
-    //       );
+        : TimelineMainView(
+            isLoading: widget.isLoading,
+          );
   }
 }
