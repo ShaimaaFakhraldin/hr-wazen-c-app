@@ -250,5 +250,6 @@
   "more" : "More",
   "@@OwnerDashBord": "*****************************************************",
   "employees": "Employees",
-  "projects": "Projects"
+  "projects": "Projects",
+  "performance": "Performance"
 }

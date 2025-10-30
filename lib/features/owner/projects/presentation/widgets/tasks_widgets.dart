@@ -167,7 +167,7 @@ class TaskItemWidget extends StatelessWidget {
           children: [
             /// Header Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 CircleAvatar(
                   radius: 26,
@@ -181,19 +181,23 @@ class TaskItemWidget extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 1,
-                  child: Text(
-                  'مشروع الملكية الفكرية',
-                  textAlign: TextAlign.start,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  style: context.labelMedium?.copyWith(
-                    fontSize: 14,
-                    fontFamily: 'Rubik-Medium',
-                    color: const Color(0xFF222222),
-                    fontWeight: FontWeight.w600,
-                    height: 1.71,
+                  child: Row(
+                    children: [
+                      Text(
+                      'مشروع الملكية الفكرية',
+                      textAlign: TextAlign.start,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: context.labelMedium?.copyWith(
+                        fontSize: 14,
+                        fontFamily: 'Rubik-Medium',
+                        color: const Color(0xFF222222),
+                        fontWeight: FontWeight.w600,
+                        height: 1.71,
+                      ),
+                                       ),
+                    ],
                   ),
-                 ),
                 ),
                 // DateSection(
                 //   data:'15 اغسطس 2025',

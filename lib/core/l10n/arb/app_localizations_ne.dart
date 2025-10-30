@@ -712,4 +712,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get projects => 'Projects';
+
+  @override
+  String get performance => 'Performance';
 }

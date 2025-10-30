@@ -708,4 +708,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projects => 'المشاريع';
+
+  @override
+  String get performance => 'الآداء';
 }
