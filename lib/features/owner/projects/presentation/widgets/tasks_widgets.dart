@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
@@ -167,23 +168,16 @@ class TaskItemWidget extends StatelessWidget {
           children: [
             /// Header Row
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 26,
-                  backgroundColor: Colors.transparent,
-                  child: ClipOval(
-                    child: SizedBox(
-                        width:30,
-                        height:30,
-                        child: Assets.images.profile.image()),
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Row(
-                    children: [
-                      Text(
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 15,
+                      backgroundColor: Colors.transparent,
+                      child: Assets.images.profile.image(),
+                    ),
+                    SizedBox(width: 2,),
+                    Text(
                       'مشروع الملكية الفكرية',
                       textAlign: TextAlign.start,
                       overflow: TextOverflow.ellipsis,
@@ -195,36 +189,29 @@ class TaskItemWidget extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                         height: 1.71,
                       ),
-                                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                // DateSection(
-                //   data:'15 اغسطس 2025',
-                //   loading: loading,
-                // ),
-        Padding(
-          padding: const EdgeInsets.all(AppDimens.x5_5s),
-          child: Assets.svg.icAlert.svg(
-            width: AppDimens.f2XL,
-            height: AppDimens.f2XL,
-            colorFilter: ColorFilter.mode(
-              loading ? context.shimmerColor : const Color(0xFFFF6969),
-              BlendMode.srcIn,
-            ),
-          ),
-        ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppDimens.x5_5s),
-        child: Text(
-          '15 اغسطس 2025',
-          style: context.labelMedium!.copyWith(
-            fontWeight: FontWeight.w400,
-            fontSize: 12,
-            fontFamily: 'Rubik-Medium',
-          ),
-        ),
-      ),
+              // SizedBox(width: 5,),
+               Spacer(),
+               Row(
+                 children: [
+                   SvgPicture.asset(Assets.svg.icAlert.path,  width: AppDimens.f2XL,
+                     height: AppDimens.f2XL,colorFilter:ColorFilter.mode(
+                         loading ? context.shimmerColor : const Color(0xFFFF6969),
+                         BlendMode.srcIn,
+                       ), ),
+                   SizedBox(width: 2,),
+                   Text(
+                     '15 اغسطس 2025',
+                     style: context.labelMedium!.copyWith(
+                       fontWeight: FontWeight.w400,
+                       fontSize: 12,
+                       fontFamily: 'Rubik-Medium',
+                     ),
+                   ),
+                 ],
+               )
 
               ],
             ),

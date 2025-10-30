@@ -67,17 +67,15 @@ class _ProgressbarWidgetState extends State<CustomProgressBarCard> {
                   ),
                 ),
                 const SizedBox(width: 14),
-                // المحتوى المركزي: عنوان + حالة + شريط التقدم
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // السطر الأول: عنوان المشروع (أكبر سمك)
                       const Text(
                         'مشروع الملكية الفكرية',
                         style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                           color: Color(0xFF0F1724),
                           height: 1.05,
                         ),
