@@ -702,4 +702,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get more => 'المزيد';
+
+  @override
+  String get employees => 'الموظفين';
+
+  @override
+  String get projects => 'المشاريع';
 }

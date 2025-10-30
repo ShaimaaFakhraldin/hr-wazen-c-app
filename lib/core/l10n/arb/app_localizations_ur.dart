@@ -700,4 +700,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get more => 'مزید';
+
+  @override
+  String get employees => 'Employees';
+
+  @override
+  String get projects => 'Projects';
 }

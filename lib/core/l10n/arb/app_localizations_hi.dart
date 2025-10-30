@@ -702,4 +702,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get more => 'और अधिक';
+
+  @override
+  String get employees => 'Employees';
+
+  @override
+  String get projects => 'Projects';
 }

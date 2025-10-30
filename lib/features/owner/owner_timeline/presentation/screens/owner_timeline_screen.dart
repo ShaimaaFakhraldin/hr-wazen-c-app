@@ -33,17 +33,17 @@ class OwnerTimelineScreen extends StatelessWidget {
                    CustomActionAppBarWidget(
                     statistics: const [
                       {
-                        'number': '25',
+                        'number': '2',
                         'unit': 'مشروع',
                         'label': 'المشاريع الحالية',
                       },
                       {
-                        'number': '250',
+                        'number': '20',
                         'unit':'موظف',
                         'label': 'عدد الموظفين',
                       },
                       {
-                        'number': '14,475',
+                        'number': '14K',
                         'unit': ' ريال ',
                         'label': 'إجمالي الإيرادات',
                       },

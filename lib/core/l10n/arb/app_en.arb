@@ -247,5 +247,8 @@
   "main": "Home",
   "reports": "Reports",
   "request" : "Requests",
-  "more" : "More"
+  "more" : "More",
+  "@@OwnerDashBord": "*****************************************************",
+  "employees": "Employees",
+  "projects": "Projects"
 }
