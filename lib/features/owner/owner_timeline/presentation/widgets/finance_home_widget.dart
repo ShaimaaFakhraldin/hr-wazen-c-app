@@ -295,7 +295,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text('إيجابي'),
+                          Text('إيجابي',style: TextStyle(color: Colors.grey),),
                         ],
                       ),
                       SizedBox(
@@ -314,7 +314,9 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text('سلبي'),
+                          Text('سلبي',style: TextStyle(
+                            color: Colors.grey
+                          ),),
                         ],
                       ),
                     ],
