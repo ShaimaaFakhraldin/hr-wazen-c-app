@@ -7,9 +7,17 @@ class _EmployeeScrennContent extends StatefulWidget {
   State<_EmployeeScrennContent> createState() => _EmployeeScrennContentState();
 }
 
-int selectedYear = DateTime.now().year;
 
 class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
+  int selectedYear = DateTime.now().year;
+  String selectedValue = 'شهري';
+
+  final List<String> options = [
+    'شهري',
+    'ربع سنوي',
+    'نصف سنوي',
+    'سنوي',
+  ];
   final years = List<int>.generate(10, (index) => 2020 + index);
   @override
   Widget build(BuildContext context) {
@@ -56,43 +64,50 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                 title: 'معدل الحضور',
                 subtitle: 'الحضور ممتاز والالتزام واضح',
                 widget: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
+                  height: context.screenHeight*0.06,
+                   width:  context.screenHeight*0.14,
+                  //padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                    border: Border.all(color: context.primary, width: 1),
-                    borderRadius: BorderRadius.circular(8),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: context.primary.withValues(alpha: 0.3), width: 1.5),
                   ),
-                  child: DropdownButton<int>(
-                    value: selectedYear,
-                    icon: Icon(
-                      Icons.keyboard_arrow_down,
-                      color: context.primary,
-                    ),
-                    underline: const SizedBox(), // removes default underline
-                    isDense: true,
-                    items: years.map((year) {
-                      return DropdownMenuItem<int>(
-                        value: year,
-                        child: Text(
-                          '$year',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      value: selectedValue,
+                      icon: Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: context.primary,
+                        size: 24,
+                      ),
+                      style:  TextStyle(
+                        fontSize: AppDimens.fS,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                      items: options.map((value) {
+                        return DropdownMenuItem<String>(
+                          value: value,
+                          child: Center(
+                            child: Text(
+                              value,
+                              style: const TextStyle(fontSize: 14),
+                            ),
                           ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          selectedYear = value;
-                        });
-                      }
-                    },
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() {
+                            selectedValue = value;
+                          });
+                        }
+                      },
+                    ),
                   ),
                 ),
+
               ),
               SizedBox(
                 height: 20,

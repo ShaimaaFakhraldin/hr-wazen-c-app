@@ -8,11 +8,11 @@ Widget buildSummaryCard({
    bool?  svgPic
 }) {
   return Container(
-    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: color.withOpacity(0.2), width: 1),
+      border: Border.all(color: color.withValues(alpha: 0.2), width: 1),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

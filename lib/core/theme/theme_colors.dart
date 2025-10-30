@@ -83,6 +83,13 @@ class ThemeColors {
   static const chineseBronze = Color(0xFFCC842A);
   static const shadowBlue = Color(0xFF7e8da6);
 
+  // colors in chart
+
+  static const chartOrange = Color(0xFFFFBF1A);
+  static const chartRed =Color(0xffF77677);
+  static const chartPositive =Color(0xff14B8A6);
+  static const chartNegative =Color(0xffFE6464);
+
   // Gradients
   static const gradient = RadialGradient(
     center: Alignment.bottomLeft,
