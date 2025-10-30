@@ -701,4 +701,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get more => 'আরও';
+
+  @override
+  String get employees => 'Employees';
+
+  @override
+  String get projects => 'Projects';
 }

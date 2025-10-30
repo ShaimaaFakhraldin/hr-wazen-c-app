@@ -704,4 +704,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get more => 'More';
+
+  @override
+  String get employees => 'Employees';
+
+  @override
+  String get projects => 'Projects';
 }

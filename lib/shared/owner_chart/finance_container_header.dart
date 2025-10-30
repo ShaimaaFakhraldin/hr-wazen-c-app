@@ -23,7 +23,7 @@ class FinancialContainerHeader extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: AppDimens.eL),
             Text(
@@ -31,7 +31,7 @@ class FinancialContainerHeader extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
-                color: Colors.grey,
+                color: Colors.grey,overflow: TextOverflow.ellipsis,
               ),
             ),
           ],

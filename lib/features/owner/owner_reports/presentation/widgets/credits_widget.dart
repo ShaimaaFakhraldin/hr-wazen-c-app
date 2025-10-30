@@ -107,12 +107,12 @@ class CreditsWidget extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 20,
+          height: 15,
         ),
         ListView.separated(
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
-          itemCount: 5,
+          itemCount: 2,
           itemBuilder: (context, index) {
             return DocumentCard(
               documentNumber: '8583920#',

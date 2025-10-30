@@ -40,12 +40,12 @@ class ProjectsScreen extends StatelessWidget {
                       'label': 'المشاريع الحالية',
                     },
                     {
-                      'number': '250',
+                      'number': '20',
                       'unit':'موظف',
                       'label': 'عدد الموظفين',
                     },
                     {
-                      'number': '4,475',
+                      'number': '14k',
                       'unit': ' ريال ',
                       'label': 'إجمالي الإيرادات',
                     },
