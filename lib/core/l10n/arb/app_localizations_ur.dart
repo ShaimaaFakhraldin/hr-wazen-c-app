@@ -626,6 +626,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get totalSalary => 'کل تنخواہ';
 
   @override
+  String get newProject => 'New Project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectDescription => 'Project description';
+
+  @override
+  String get projectStatus => 'Project status';
+
+  @override
+  String get durationOfProjectCompletion => 'Duration of project completion';
+
+  @override
+  String get initialBudget => 'Initial budget';
+
+  @override
+  String get team => 'Team';
+
+  @override
   String get startFirstPeriod => 'پہلی شفٹ شروع کریں';
 
   @override

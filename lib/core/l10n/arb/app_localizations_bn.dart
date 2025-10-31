@@ -627,6 +627,27 @@ class AppLocalizationsBn extends AppLocalizations {
   String get totalSalary => 'মোট বেতন';
 
   @override
+  String get newProject => 'New Project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectDescription => 'Project description';
+
+  @override
+  String get projectStatus => 'Project status';
+
+  @override
+  String get durationOfProjectCompletion => 'Duration of project completion';
+
+  @override
+  String get initialBudget => 'Initial budget';
+
+  @override
+  String get team => 'Team';
+
+  @override
   String get startFirstPeriod => 'প্রথম সময়ের কাজ শুরু';
 
   @override

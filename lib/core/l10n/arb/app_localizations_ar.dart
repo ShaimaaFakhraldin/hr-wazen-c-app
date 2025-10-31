@@ -628,6 +628,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalSalary => 'إجمالي مستحقات';
 
   @override
+  String get newProject => 'مشروع جديد';
+
+  @override
+  String get projectName => 'اسم المشروع';
+
+  @override
+  String get projectDescription => 'وصف المشروع';
+
+  @override
+  String get projectStatus => 'حالة المشروع';
+
+  @override
+  String get durationOfProjectCompletion => 'مدة إنجاز المشروع';
+
+  @override
+  String get initialBudget => 'الميزانية المبدئية';
+
+  @override
+  String get team => 'الفريق';
+
+  @override
   String get startFirstPeriod => 'بدء دوام فترة أولي';
 
   @override

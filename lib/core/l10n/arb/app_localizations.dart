@@ -1324,6 +1324,48 @@ abstract class AppLocalizations {
   /// **'Total Salary'**
   String get totalSalary;
 
+  /// No description provided for @newProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New Project'**
+  String get newProject;
+
+  /// No description provided for @projectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get projectName;
+
+  /// No description provided for @projectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Project description'**
+  String get projectDescription;
+
+  /// No description provided for @projectStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Project status'**
+  String get projectStatus;
+
+  /// No description provided for @durationOfProjectCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration of project completion'**
+  String get durationOfProjectCompletion;
+
+  /// No description provided for @initialBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial budget'**
+  String get initialBudget;
+
+  /// No description provided for @team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get team;
+
   /// No description provided for @startFirstPeriod.
   ///
   /// In en, this message translates to:

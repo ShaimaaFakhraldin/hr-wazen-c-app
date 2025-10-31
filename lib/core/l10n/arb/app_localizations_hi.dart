@@ -628,6 +628,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String get totalSalary => 'कुल वेतन';
 
   @override
+  String get newProject => 'New Project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectDescription => 'Project description';
+
+  @override
+  String get projectStatus => 'Project status';
+
+  @override
+  String get durationOfProjectCompletion => 'Duration of project completion';
+
+  @override
+  String get initialBudget => 'Initial budget';
+
+  @override
+  String get team => 'Team';
+
+  @override
   String get startFirstPeriod => 'पहली अवधि की उपस्थिति प्रारंभ';
 
   @override
