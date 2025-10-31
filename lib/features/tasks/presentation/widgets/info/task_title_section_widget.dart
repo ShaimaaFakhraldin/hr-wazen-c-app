@@ -11,15 +11,17 @@ import 'package:hr_wazen/shared/project/main_description_widget.dart';
 
 class TaskTitleSectionWidget extends StatelessWidget {
   const TaskTitleSectionWidget({
-    required this.taskModel,
+    required this.title,
     required this.controller,
     required this.onEditingComplete,
+    this.withIcon = false,
     super.key,
   });
 
   final VoidCallback? onEditingComplete;
   final TextEditingController controller;
-  final TaskModel taskModel;
+  final String title;
+  final bool withIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: context.l10n.taskTitle,
+            title: title,
             iconPath: Assets.svg.icHighLight.path,
             isLoading: false,
           ),
@@ -39,6 +41,14 @@ class TaskTitleSectionWidget extends StatelessWidget {
           InputField(
             floatingLabelBehavior: FloatingLabelBehavior.always,
             onEditingComplete: onEditingComplete,
+            suffix: withIcon
+                ? Container(
+                    padding: const EdgeInsets.all(11),
+                    height: 15,
+                    width: 15,
+                    child: Assets.images.rayal.image(),
+                  )
+                : null,
             controller: controller,
           ),
         ],
