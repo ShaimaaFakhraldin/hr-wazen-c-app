@@ -12,12 +12,14 @@ class TaskDurationSectionWidget extends StatelessWidget {
   const TaskDurationSectionWidget({
     required this.selectedStartDate,
     required this.selectedEndDate,
+    required this.title,
     this.onStartDateSelected,
     this.onEndDateSelected,
     super.key,
   });
 
   final DateTime? selectedStartDate;
+  final String title;
   final DateTime? selectedEndDate;
   final ValueChanged<DateTime>? onStartDateSelected;
   final ValueChanged<DateTime>? onEndDateSelected;
@@ -31,7 +33,7 @@ class TaskDurationSectionWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TaskSectionHeader(
-              title: context.l10n.taskDuration,
+              title: title,
               iconPath: Assets.svg.icAlert.path,
               isLoading: false,
             ),
