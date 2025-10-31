@@ -98,11 +98,25 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
     List<Map<String, dynamic>> events,
   ) {
     final map = <DateTime, Set<Map<String, dynamic>>>{};
+
     for (final item in events) {
-      final eventDate = DateTime.parse(item[widget.eventDateKey] as String);
-      final date = DateTime(eventDate.year, eventDate.month, eventDate.day);
-      map.putIfAbsent(date, () => <Map<String, dynamic>>{}).add(item);
+      final rawDate = item[widget.eventDateKey];
+
+      // Skip if null or not a valid string
+      if (rawDate == null || rawDate is! String || rawDate.trim().isEmpty) {
+        continue;
+      }
+
+      try {
+        final eventDate = DateTime.parse(rawDate.trim());
+        final date = DateTime(eventDate.year, eventDate.month, eventDate.day);
+        map.putIfAbsent(date, () => <Map<String, dynamic>>{}).add(item);
+      } catch (e) {
+        // Skip invalid or malformed dates
+        continue;
+      }
     }
+
     return map;
   }
 
