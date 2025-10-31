@@ -41,7 +41,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
     final taskId = '${widget.task.id}';
     tasksCubit
       ..onSelectedTask(widget.task)
-      ..loadCommentsList(taskId)
+      // ..loadCommentsList(taskId)
       ..loadActivitiesList(taskId)
       ..loadAttachmentsList(taskId, 'tm_task');
 
@@ -138,8 +138,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
         children: [
           const SizedBox(height: 20),
           TaskTitleSectionWidget(
+            title: context.l10n.taskTitle,
             controller: _titleController,
-            taskModel: task,
             onEditingComplete: () =>
                 _updateTask(name: _titleController.text.trim()),
           ),
@@ -147,11 +147,13 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
           InkWell(
             onTap: () => _showUpdateDescriptionDialog(context),
             child: TaskDescriptionSectionWidget(
+              title: context.l10n.taskDescriptionTitle,
               textDescriptions: task.description,
             ),
           ),
           const SizedBox(height: 20),
           TaskStatusSectionWidget(
+            title: context.l10n.taskStatus,
             stagesTaskModel: task.stage,
             priority: TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
             items: task.project?.stages ?? [],
@@ -168,6 +170,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
           ),
           const SizedBox(height: 20),
           TaskDurationSectionWidget(
+            title: context.l10n.taskDuration,
             selectedStartDate: task.startDate.isNotEmpty
                 ? parseFlexibleDate(task.startDate)
                 : null,
