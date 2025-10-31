@@ -48,5 +48,5 @@ export './presentation/widgets/list/task_item.dart';
 export './presentation/widgets/list/tasks_list.dart';
 export './presentation/widgets/priority/priority_dropdown_widget.dart';
 export './presentation/widgets/status/task_status_section_widget.dart';
-export './presentation/widgets/updates/expand_able_update_item.dart';
-export './presentation/widgets/updates/updates_section_widget.dart';
+export 'presentation/widgets/updates/expand_able_update_item.dart';
+export 'presentation/widgets/updates/updates_section_widget.dart';
