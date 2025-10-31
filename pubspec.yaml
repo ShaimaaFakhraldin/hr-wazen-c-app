@@ -131,6 +131,7 @@ flutter:
     - assets/images/bg_logo.png
     - assets/images/dark_background.png
     - assets/images/facebook.svg
+    - assets/images/rayal.png
     - assets/lottie/
     - assets/svg/
     - assets/svg/flag_of_India.svg
@@ -138,6 +139,9 @@ flutter:
     - assets/svg/flag_of_nepal.svg
     - assets/svg/flag_of_pakistan.svg.svg
     - assets/svg/ic_icon_calender.svg
+    - assets/svg/ic_rayal.svg
+    - assets/svg/ic_setting.svg
+    - assets/svg/notebook.svg
 
 
 
