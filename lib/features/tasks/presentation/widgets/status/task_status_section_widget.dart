@@ -13,6 +13,7 @@ class TaskStatusSectionWidget extends StatelessWidget {
   const TaskStatusSectionWidget({
     required this.stagesTaskModel,
     required this.priority,
+    required this.title,
     required this.items,
     required this.onStatusChanged,
     required this.onPriorityChanged,
@@ -22,6 +23,7 @@ class TaskStatusSectionWidget extends StatelessWidget {
   final StagesTaskModel? stagesTaskModel;
   final List<StagesTaskModel> items;
   final String priority;
+  final String title;
 
   final void Function(StagesTaskModel?) onStatusChanged;
   final void Function(TaskPriorityEnum?) onPriorityChanged;
@@ -33,7 +35,7 @@ class TaskStatusSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: context.l10n.taskStatus,
+            title: title,
             iconPath: Assets.svg.icFlagAlt.path,
             withDirectionalSvg: false,
             isLoading: false,
