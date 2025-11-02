@@ -32,8 +32,8 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false, // 👈 prevents button from moving
       body: MainScrollBody(
+
         header: SecondaryAppbar(
           title: 'تنبيه عام',
           withMore: false,
@@ -41,23 +41,23 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
         mainView: _buildMainContent(context),
         onRefresh: () async {},
       ),
-      // bottomNavigationBar: Container(
-      //   color: context.surface,
-      //   padding: const EdgeInsets.symmetric(
-      //     horizontal: 28,
-      //     vertical: 5,
-      //   ),
-      //   child: SafeArea(
-      //     top: false,
-      //     child: PrimaryButton(
-      //       onPressed: () {
-      //         // handle send
-      //       },
-      //       text: context.l10n.send,
-      //       color: context.primary,
-      //     ),
-      //   ),
-      // ),
+      bottomNavigationBar: Container(
+        color: context.surface,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 28,
+          vertical: 5,
+        ),
+        child: SafeArea(
+          top: false,
+          child: PrimaryButton(
+            onPressed: () {
+              // handle send
+            },
+            text: context.l10n.send,
+            color: context.primary,
+          ),
+        ),
+      ),
     );
   }
 
@@ -65,43 +65,40 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
-      child: SizedBox(
-        height: context.screenHeight * 0.7,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TaskTitleSectionWidget(
-              title: 'عنوان التنبيه',
-              controller: _titleController,
-              onEditingComplete: () {},
-            ),
-            const SizedBox(height: 20),
-            DescrptionWidget(
-              title: 'وصف قصير',
-              textController: _discController,
-            ),
-            const SizedBox(height: 20),
-            CustomDepartmentWidget(
-              title: 'القسم / الإدارة ⓘ',
-              width: double.infinity,
-              selectedValue: selectedValue,
-              options: options,
-              onChanged: (value) {
-                setState(() {
-                  selectedValue = value!;
-                });
-              },
-            ),
-            const Spacer(),
-            PrimaryButton(
-              onPressed: () {
-                // handle send
-              },
-              text: context.l10n.send,
-              color: context.primary,
-            ),
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TaskTitleSectionWidget(
+            title: 'عنوان التنبيه',
+            controller: _titleController,
+            onEditingComplete: () {},
+          ),
+          const SizedBox(height: 20),
+          DescrptionWidget(
+            title: 'وصف قصير',
+            textController: _discController,
+          ),
+          const SizedBox(height: 20),
+          CustomDepartmentWidget(
+            title: 'القسم / الإدارة ⓘ',
+            width: double.infinity,
+            selectedValue: selectedValue,
+            options: options,
+            onChanged: (value) {
+              setState(() {
+                selectedValue = value!;
+              });
+            },
+          ),
+          // const Spacer(),
+          // PrimaryButton(
+          //   onPressed: () {
+          //     // handle send
+          //   },
+          //   text: context.l10n.send,
+          //   color: context.primary,
+          // ),
+        ],
       ),
     );
   }

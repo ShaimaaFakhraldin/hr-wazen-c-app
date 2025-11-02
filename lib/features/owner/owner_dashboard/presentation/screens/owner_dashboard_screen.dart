@@ -74,8 +74,7 @@ class _HomeScreenState extends State<OwnerDashboardScreen>
             },
             children: const [
               OwnerTimelineScreen(),
-             // ProjectsScreen(),
-              GeneralAlertScreen(),
+              ProjectsScreen(),
               OwnerReportScreen(),
               EmployeeScreen(),
               SettingScreen(),
