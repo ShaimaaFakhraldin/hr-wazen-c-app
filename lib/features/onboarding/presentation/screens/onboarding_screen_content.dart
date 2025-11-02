@@ -10,18 +10,18 @@ class _OnBoardingSceneContent extends StatefulWidget {
 class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
   final PageController _pageController = PageController();
 
-  // Image.asset(Assets.images.onboarding.path, fit: BoxFit.cover),
-  //
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blueAccent, // Replace with AppColors.lightPrimary
+      backgroundColor: context.surface, // Replace with AppColors.lightPrimary
       body: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(Assets.images.onboarding.path), // your image path
+            image: context.isDarkMode
+                ? AssetImage(Assets.images.darkBackground.path)
+                : AssetImage(Assets.images.onboarding.path), // your image path
             fit: BoxFit.cover,
           ),
         ),

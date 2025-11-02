@@ -30,23 +30,12 @@ class EmptyTasksView extends StatelessWidget {
             const SizedBox(height: AppDimens.f4XL),
             Text(
               context.l10n.noTasksForDate,
-              style: TextStyle(
+              style: context.labelMedium?.copyWith(
                 fontSize: AppDimens.f2XL,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textDarkGray.withValues(alpha: 0.7),
+                color: context.labelMedium?.color?.withValues(alpha: 0.3),
                 height: 1.4,
               ),
-            ),
-            const SizedBox(height: AppDimens.x5s),
-            Text(
-              context.l10n.addTaskHint,
-              style: TextStyle(
-                fontSize: AppDimens.fL,
-                fontWeight: FontWeight.w400,
-                color: AppColors.textDarkGray.withValues(alpha: 0.5),
-                height: 1.5,
-              ),
-              textAlign: TextAlign.center,
             ),
           ],
         ),

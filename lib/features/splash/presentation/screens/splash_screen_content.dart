@@ -8,7 +8,7 @@ class _SplashScreenContent extends StatelessWidget {
     final splashCubit = context.read<SplashCubit>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -20,16 +20,38 @@ class _SplashScreenContent extends StatelessWidget {
                 },
                 builder: (context, state) {
                   return state.when(
-                    initial: () => const Center(
-                      child: CircularProgressIndicator(
-                        backgroundColor: ThemeColors.primary,
-                        color: ThemeColors.primaryLight,
+                    initial: () => Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 100),
+                            child: Lottie.asset(
+                              Assets.lottie.animationLoading,
+                              repeat: true,
+                              animate: true,
+                              width: 150,
+                              height: 150,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    loading: () => const Center(
-                      child: CircularProgressIndicator(
-                        backgroundColor: ThemeColors.primary,
-                        color: ThemeColors.primaryLight,
+                    loading: () => Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 100),
+                            child: Lottie.asset(
+                              Assets.lottie.animationLoading,
+                              repeat: true,
+                              animate: true,
+                              width: 150,
+                              height: 150,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     error: (error) {

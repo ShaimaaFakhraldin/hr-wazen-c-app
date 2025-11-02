@@ -57,7 +57,7 @@ class PermissionsWidget extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.textFieldColor,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child: Column(

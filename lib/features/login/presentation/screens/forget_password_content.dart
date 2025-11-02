@@ -40,9 +40,14 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
               return Stack(
                   fit: StackFit.expand,
                   children: [
-                    Assets.images.onboarding.image(
-                      fit: BoxFit.cover,
-                    ),
+                    if (context.isDarkMode)
+                      Assets.images.darkBackground.image(
+                        fit: BoxFit.cover,
+                      )
+                    else
+                      Assets.images.onboarding.image(
+                        fit: BoxFit.cover,
+                      ),
                     SafeArea(
                       child: Center(
                         child: SingleChildScrollView(
@@ -52,13 +57,9 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Container(
+                              MainCardWidget(
                                 padding: const EdgeInsets.all(AppDimens.x2s),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(
-                                      AppDimens.x3s),
-                                ),
+
                                 child: Form(
                                   key: formKey,
                                   child: Column(
@@ -82,15 +83,7 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
                                           ),textAlign: TextAlign.center,
 
                                       ),
-                                      const SizedBox(height: AppDimens.sm),
-                                      Text(
-                                          context.l10n.email,
-                                          style: const TextStyle(
-                                            fontSize: AppDimens.x4s,
-                                            fontWeight: FontWeight.w500,
-                                          )
 
-                                      ),
                                       const SizedBox(height: AppDimens.f2XL),
                                       EmailField(controller: emailController),
                                       const SizedBox(height: AppDimens.sm),

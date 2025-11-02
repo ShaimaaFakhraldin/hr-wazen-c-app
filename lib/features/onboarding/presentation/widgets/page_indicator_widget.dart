@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class BoardingPageIndicator extends StatelessWidget {
   const BoardingPageIndicator({
@@ -21,7 +22,7 @@ class BoardingPageIndicator extends StatelessWidget {
           width: currentPage == index ? 16 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: currentPage == index ? AppColors.lightPrimary : Colors.grey,
+            color: currentPage == index ? context.primary : Colors.grey,
             borderRadius: BorderRadius.circular(4),
           ),
         );

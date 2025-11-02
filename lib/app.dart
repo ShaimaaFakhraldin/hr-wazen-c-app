@@ -43,9 +43,10 @@ class App extends StatelessWidget {
           lazy: false,
           create: (_) => getIt<NotificationCubit>()
                 ..initializeNotifications()
-               // ..loadNotificationList(),
+            ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
+          lazy: false,
           create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled(),
         ),
         BlocProvider(
@@ -81,9 +82,7 @@ class App extends StatelessWidget {
                   },
                   theme: lightTheme(),
                   darkTheme: darkTheme(),
-                  themeMode: ThemeMode.light,
-                  // title: AppConstants.appName,
-                  // themeMode: themeMode,
+                  themeMode: themeMode,
                   debugShowCheckedModeBanner: false,
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates: const [

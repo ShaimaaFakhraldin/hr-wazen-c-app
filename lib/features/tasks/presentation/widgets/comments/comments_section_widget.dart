@@ -9,9 +9,10 @@ import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:hr_wazen/shared/widgets/page_container.dart';
 
 class CommentsSectionWidget extends StatefulWidget {
-  const CommentsSectionWidget({required this.taskId, super.key});
-
+  const CommentsSectionWidget(
+      {required this.taskId, this.isFromTasks = false, super.key});
   final String taskId;
+  final bool isFromTasks;
 
   @override
   State<CommentsSectionWidget> createState() => _CommentsSectionWidgetState();
@@ -21,9 +22,11 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
   @override
   void initState() {
     super.initState();
-
-    // context.read<TasksCubit>().loadCommentsList(widget.taskId);
+    if (widget.isFromTasks) {
+      context.read<TasksCubit>().loadCommentsList(widget.taskId);
+    }
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<TasksCubit, TasksState>(
@@ -64,11 +67,14 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
           commentsLoaded: (list) {
             return _CommentsSectionWidget(
               isLoading: isLoading,
+              isFromTasks: widget.isFromTasks,
             );
           },
           orElse: () {
             return _CommentsSectionWidget(
               isLoading: isLoading,
+              isFromTasks: widget.isFromTasks,
+
             );
           },
         );
@@ -80,16 +86,17 @@ class _CommentsSectionWidgetState extends State<CommentsSectionWidget> {
 class _CommentsSectionWidget extends StatelessWidget {
   const _CommentsSectionWidget({
     required this.isLoading,
+    required this.isFromTasks,
     super.key,
   });
 
   final bool isLoading;
-
+  final bool isFromTasks;
   @override
   Widget build(BuildContext context) {
     final tasksCubit = context.read<TasksCubit>();
-    return PageContainer(
-      verticalPadding: 0,
+    return Container(
+      alignment: Alignment.topCenter,
       child: !isLoading && tasksCubit.allComments.isEmpty
           ? Text(
               context.l10n.noCommentsYet,
@@ -99,18 +106,20 @@ class _CommentsSectionWidget extends StatelessWidget {
               ),
             )
           : ListView.separated(
-              itemCount: tasksCubit.allComments.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              separatorBuilder: (context, index) => const SizedBox(height: 16),
-              itemBuilder: (context, index) {
-                final comment = tasksCubit.allComments[index];
-                return CommentItemWidget(
-                  comment: comment,
-                  isLoading: isLoading,
-                );
-              },
-            ),
+        padding: const EdgeInsets.all(16),
+        itemCount: tasksCubit.allComments.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        separatorBuilder: (context, index) =>
+        const SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          final comment = tasksCubit.allComments[index];
+          return CommentItemWidget(
+            comment: comment,
+            isLoading: isLoading,
+          );
+        },
+      ),
     );
   }
 }

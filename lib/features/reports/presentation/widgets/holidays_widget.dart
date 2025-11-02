@@ -33,13 +33,9 @@ class HolidaysWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // HolidaysReportDetailsScreen
                 DateDetailsRowWidget(
                   monthData: monthData.yearMonth,
                   onTap: () {
-                    // context.router.push(
-                    //   HolidaysDetailsRoute(month: monthData.yearMonth),
-                    // );
 
                     if (monthData.yearMonth != null) {
                       context.router.pushPath(
@@ -59,7 +55,7 @@ class HolidaysWidget extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.textFieldColor,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(
                       AppDimens.fXL,
                     ),
@@ -72,14 +68,12 @@ class HolidaysWidget extends StatelessWidget {
                         value:
                         '${monthData.vacationsDaysCount}/${monthData
                             .leaveBalance}',
-                        // img:Assets.images.drinkLight.path,
                         totalSteps: monthData.leaveBalance!,
                         currentStep: monthData.vacationsDaysCount!,
                         img: Assets.svg.icDrinkLight.path,
                         progressGradient: const LinearGradient(
                           colors: [Color(0xFF7FDD53), Color(0xFFFFBF1A)],
                         ),
-                        // backgroundColor: const Color(0xFFE8F5E9),
                       ),
                       const SizedBox(height: AppDimens.fXL),
                     ],

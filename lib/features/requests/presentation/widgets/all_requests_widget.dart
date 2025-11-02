@@ -43,7 +43,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         horizontal: AppDimens.fXS,
                       ),
                       child: Text(context.l10n.acceptedRequests,
-                        style: const TextStyle(
+                        style: context.labelLarge?.copyWith(
                             fontSize: AppDimens.iDefault,
                             fontWeight: FontWeight.bold
                         ),),
@@ -51,8 +51,6 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                     SizedBox(
                       height:
-                      // context.screenHeight > 855 ?
-                      // context.screenHeight * AppDimens.alpha09 :
                       context.screenHeight * AppDimens.a12,
                       child: ListView.builder(
                         shrinkWrap: true,
@@ -74,7 +72,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         horizontal: AppDimens.fXS,
                       ),
                       child: Text(context.l10n.declinedRequests,
-                        style: const TextStyle(
+                        style: context.labelLarge?.copyWith(
                             fontSize: AppDimens.iDefault,
                             fontWeight: FontWeight.bold
                         ),),
@@ -82,8 +80,6 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                      SizedBox(
                       height:
-                      // context.screenHeight > 855 ?
-                      // context.screenHeight * AppDimens.alpha09 :
                       context.screenHeight * AppDimens.a12,
                       child: ListView.builder(
                         shrinkWrap: true,
@@ -105,7 +101,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         horizontal: AppDimens.fXS,
                       ),
                       child: Text(context.l10n.pendingRequests,
-                        style: const TextStyle(
+                        style: context.labelLarge?.copyWith(
                             fontSize: AppDimens.iDefault,
                             fontWeight: FontWeight.bold
                         ),),
@@ -113,8 +109,6 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                       SizedBox(
                       height:
-                      // context.screenHeight > 855 ?
-                      // context.screenHeight * AppDimens.alpha09 :
                       context.screenHeight * AppDimens.a12,
                       child: ListView.builder(
                         shrinkWrap: true,
@@ -150,7 +144,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       horizontal: AppDimens.fXS,
                     ),
                     child: Text(context.l10n.acceptedRequests,
-                      style: const TextStyle(
+                      style: context.labelLarge?.copyWith(
                           fontSize: AppDimens.iDefault,
                           fontWeight: FontWeight.bold
                       ),),
@@ -160,8 +154,6 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                      Center(child: Text(context.l10n.noAcceptedRequests))
                   else SizedBox(
                     height:
-                    // context.screenHeight > 855 ?
-                    // context.screenHeight * AppDimens.alpha09 :
                     context.screenHeight * AppDimens.a12,
                     child: ListView.builder(
                       shrinkWrap: true,
@@ -187,7 +179,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       horizontal: AppDimens.fXS,
                     ),
                     child: Text(context.l10n.declinedRequests,
-                      style: const TextStyle(
+                      style: context.labelLarge?.copyWith(
                           fontSize: AppDimens.iDefault,
                           fontWeight: FontWeight.bold
                       ),),
@@ -224,7 +216,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                       horizontal: AppDimens.fXS,
                     ),
                     child: Text(context.l10n.pendingRequests,
-                      style: const TextStyle(
+                      style: context.labelLarge?.copyWith(
                           fontSize: AppDimens.iDefault,
                           fontWeight: FontWeight.bold
                       ),),

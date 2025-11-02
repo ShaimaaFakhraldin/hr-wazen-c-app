@@ -62,7 +62,7 @@ class LoadingReportWidget extends StatelessWidget {
                                 children: [
                                   Positioned.fill(
                                       child:Container(decoration: ShapeDecoration(
-                                        color:Colors.grey.shade300 ,
+                                        color: context.shimmerColor,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(8),
                                         ),
@@ -77,7 +77,7 @@ class LoadingReportWidget extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'llllll',
+                                    '',
                                     style: TextStyle(
                                       color: Color(0xFF333333),
                                       fontSize: 14,
@@ -143,7 +143,7 @@ class LoadingReportWidget extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.filesBoxShadowColor,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child:type==l10n.attendance
@@ -158,8 +158,8 @@ class LoadingReportWidget extends StatelessWidget {
                         img: Assets.svg.icDrinkLight.path,
                         progressGradient: LinearGradient(
                           colors: [
-                            Colors.grey.shade300,
-                            Colors.grey.shade100,
+                            context.primary.withValues(alpha: 0.180),
+                            context.primary.withValues(alpha: 0.180),
                           ],
                         ),
                       ),
@@ -173,8 +173,8 @@ class LoadingReportWidget extends StatelessWidget {
                         img: Assets.svg.icDrinkLight.path,
                         progressGradient: LinearGradient(
                           colors: [
-                            Colors.grey.shade300,
-                            Colors.grey.shade100,
+                            context.shimmerColor,
+                            context.shimmerColor,
                           ],
                         ),
                       ),
@@ -188,8 +188,8 @@ class LoadingReportWidget extends StatelessWidget {
                         img: Assets.svg.icDrinkLight.path,
                         progressGradient: LinearGradient(
                           colors: [
-                            Colors.grey.shade300,
-                            Colors.grey.shade100,
+                            context.shimmerColor,
+                            context.shimmerColor,
                           ],
                         ),
                       ),
@@ -207,8 +207,8 @@ class LoadingReportWidget extends StatelessWidget {
                         img: Assets.svg.icDrinkLight.path,
                         progressGradient: LinearGradient(
                           colors: [
-                            Colors.grey.shade300,
-                            Colors.grey.shade100,
+                            context.shimmerColor,
+                            context.shimmerColor,
                           ],
                         ),
                       ),

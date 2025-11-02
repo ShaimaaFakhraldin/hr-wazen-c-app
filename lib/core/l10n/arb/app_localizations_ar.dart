@@ -24,6 +24,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get password => 'كلمة المرور';
 
   @override
+  String get noneBody => 'بدون محتوى';
+
+  @override
+  String get noneTime => 'بدون وقت';
+
+  @override
+  String get noneTitle => 'بدون عنوان';
+
+  @override
+  String get noneDate => 'بدون تاريخ';
+
+  @override
+  String get someErrorOccurred => 'حدث خطأ ما';
+
+  @override
+  String get downloadFile => 'تحميل الملف';
+
+  @override
+  String downloadFileConfirm(Object fileName) {
+    return 'هل تريد تحميل الملف \"$fileName\"؟\n\nسيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.';
+  }
+
+  @override
+  String fileSizeLabel(Object fileSize) {
+    return 'File size: $fileSize';
+  }
+
+  @override
   String get emailValidation => 'حقل البريد الإلكتروني مطلوب';
 
   @override
@@ -263,6 +291,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings => 'الإعدادات';
+
+  @override
+  String get comingSoon => 'قريباً';
 
   @override
   String get searchFunctionality => 'وظيفة البحث قريباً';
@@ -595,6 +626,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get totalSalary => 'إجمالي مستحقات';
+
+  @override
+  String get newProject => 'مشروع جديد';
+
+  @override
+  String get projectName => 'اسم المشروع';
+
+  @override
+  String get projectDescription => 'وصف المشروع';
+
+  @override
+  String get projectStatus => 'حالة المشروع';
+
+  @override
+  String get durationOfProjectCompletion => 'مدة إنجاز المشروع';
+
+  @override
+  String get initialBudget => 'الميزانية المبدئية';
+
+  @override
+  String get team => 'الفريق';
 
   @override
   String get startFirstPeriod => 'بدء دوام فترة أولي';

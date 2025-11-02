@@ -6,7 +6,7 @@ import 'package:hr_wazen/features/reports/reports.dart';
 import 'package:hr_wazen/shared/widgets/custom_calender_header_widgets.dart';
 
 class FilesWidgets extends StatelessWidget {
-  const FilesWidgets({super.key, required this.data});
+  const FilesWidgets({required this.data, super.key});
   final List<ReportsDataDataEntity> data;
 
   @override
@@ -21,8 +21,7 @@ class FilesWidgets extends StatelessWidget {
           const SizedBox(height: AppDimens.f2XL),
            Text(
            context.l10n.files,
-            style:const TextStyle(
-              color: Colors.black,
+            style: context.labelLarge?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),

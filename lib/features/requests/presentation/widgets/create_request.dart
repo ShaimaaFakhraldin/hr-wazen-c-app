@@ -14,28 +14,31 @@ class CreateRequest extends StatelessWidget {
       onTap: () async {
         final result = await context.router.pushPath(RoutePaths.vacationLoan);
         if (result == true && context.mounted) {
-          context.read<RequestsCubit>().loadAllRequestsData();}
+          context.read<RequestsCubit>().loadAllRequestsData();
+        }
       },
       child: Center(
-          child: Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 10,vertical: 10),
-              margin: const EdgeInsets.symmetric(
-                  horizontal: 20,vertical: 20),
-              decoration: BoxDecoration(
-                borderRadius: AppBorders.borderRadiusSm10,
-                border: Border.all(
-                  color: AppColors.borderColor.withValues(
-                    alpha: AppDimens.a35,
-                  ),
-                ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          decoration: BoxDecoration(
+            borderRadius: AppBorders.borderRadiusSm10,
+            border: Border.all(
+              color: AppColors.borderColor.withValues(
+                alpha: AppDimens.a35,
               ),
-              width: context.screenWidth,
-              child:  Text(context.l10n.createRequest,
-                  style: const TextStyle(color: AppColors.white,fontSize: 18),
-                  textAlign: TextAlign.center
-              )
-          )
+            ),
+          ),
+          width: context.screenWidth,
+          child: Text(
+            context.l10n.createRequest,
+            style: context.labelMedium?.copyWith(
+              color: AppColors.white,
+              fontSize: 18,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
       ),
     );
   }

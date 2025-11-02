@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/login/login.dart';
 import 'package:hr_wazen/features/login/presentation/widgets/login_button_widget.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 
 part 'login_scene_content.dart';
 

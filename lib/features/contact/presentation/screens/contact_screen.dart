@@ -7,6 +7,8 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/services/email_service.dart';
 import 'package:hr_wazen/features/contact/presentation/cubits/contact_us_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/main_body.dart';
+import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 
 part 'contact_screen_content.dart';
 

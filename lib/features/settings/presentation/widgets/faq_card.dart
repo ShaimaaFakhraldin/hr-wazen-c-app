@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/settings/data/models/faq_model.dart';
 
 class FAQCard extends StatefulWidget {
@@ -24,14 +25,14 @@ class _FAQCardState extends State<FAQCard> {
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
+      decoration: ShapeDecoration(
+        color: context.isDarkMode ? const Color(0xff0D0D0D) : context.cardColor,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shadows: const [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 6),
+            color: Color(0x269B9B9B),
+            blurRadius: 5,
+            spreadRadius: 1,
           ),
         ],
       ),
@@ -42,26 +43,25 @@ class _FAQCardState extends State<FAQCard> {
             onTap: loading ? null : () => setState(() => _open = !_open),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-              color: const Color(0xFFF5F8F8),
               child: Row(
                 children: [
                   Expanded(
                     child: loading
                         ? Container(
-                      height: 16,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    )
+                            height: 16,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: context.shimmerColor,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          )
                         : Text(
-                      widget.dataModel.question ?? '',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                            widget.dataModel.question ?? '',
+                            style: context.labelMedium?.copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                   ),
                   const Spacer(),
                   Container(
@@ -69,21 +69,21 @@ class _FAQCardState extends State<FAQCard> {
                     height: 44,
                     decoration: BoxDecoration(
                       color: loading
-                          ? Colors.grey.shade300
+                          ? context.shimmerColor
                           : const Color(0xFF2FA1A1),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: loading
                         ? const SizedBox()
                         : AnimatedRotation(
-                      turns: _open ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 300),
-                      child: const Icon(
-                        Icons.keyboard_arrow_up,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
+                            turns: _open ? 0.5 : 0,
+                            duration: const Duration(milliseconds: 300),
+                            child: const Icon(
+                              Icons.keyboard_arrow_up,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                          ),
                   ),
                 ],
               ),
@@ -92,16 +92,34 @@ class _FAQCardState extends State<FAQCard> {
           AnimatedCrossFade(
             firstChild: const SizedBox.shrink(),
             secondChild: Container(
-              color: const Color(0xFFF5F8F8),
-              padding:
-              const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+              decoration: ShapeDecoration(
+                color: context.labelMedium?.color?.withValues(
+                  alpha: .5,
+                ),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
+                  ),
+                ),
+                shadows: const [
+                  BoxShadow(
+                    color: Color(0x269B9B9B),
+                    blurRadius: 5,
+                    spreadRadius: 1,
+                  ),
+                ],
+              ),
+
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
               child: Text(
                 '. ${widget.dataModel.answer ?? ''}',
                 style: const TextStyle(fontSize: 15, height: 1.4),
               ),
             ),
-            crossFadeState:
-            _open ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+            crossFadeState: _open
+                ? CrossFadeState.showSecond
+                : CrossFadeState.showFirst,
             duration: const Duration(milliseconds: 300),
           ),
         ],

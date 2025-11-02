@@ -51,6 +51,7 @@ class BoardingContentWidget extends StatelessWidget {
                               textAlign: TextAlign.center,
                               style: context.titleLarge?.copyWith(
                                 fontWeight: FontWeight.w700,
+                                  color: Colors.black
                               ),
                             ),
                             const SizedBox(height: 10,),

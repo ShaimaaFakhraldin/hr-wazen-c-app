@@ -78,7 +78,6 @@ class _UpdatesSectionWidget extends StatelessWidget {
                 context.l10n.noUpdates,
                 style: const TextStyle(
                   fontSize: 16,
-                  color: AppColors.secondaryText,
                 ),
               ),
             )

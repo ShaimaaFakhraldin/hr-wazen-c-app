@@ -7,6 +7,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:hr_wazen/features/login/presentation/widgets/send_button_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 
 part 'forget_password_content.dart';
 

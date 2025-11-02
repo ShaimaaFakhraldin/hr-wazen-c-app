@@ -30,14 +30,10 @@ class _FinancialDetailsScreenContent extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.surface,
      appBar: AppBar(
-        title: Text(context.l10n.finance,style: const TextStyle(
-          color: Colors.white
-        ),),
+        title: Text(context.l10n.finance, style: context.labelLarge),
         centerTitle: true,
         backgroundColor: context.primary,
-       iconTheme: const IconThemeData(
-         color: Colors.white,
-       ),
+        iconTheme: IconThemeData(color: context.labelLarge?.color),
         ),
       body: MainScrollBody(
         onRefresh: () async {},
@@ -72,13 +68,13 @@ class _FinancialDetailsScreenContent extends StatelessWidget {
                       end: Alignment.bottomCenter,
                       colors: isSelected
                           ? [
-                        const Color(0xFF00B5A6).withValues(alpha: 0),
-                        const Color(0xFF00B5A6),
-                      ]
+                              context.secondary.withValues(alpha: 0.05),
+                              context.secondary,
+                            ]
                           : [
-                        AppColors.lightPrimary,
-                        AppColors.lightPrimary.withValues(alpha: 0.9),
-                      ],
+                              context.primary.withValues(alpha: .05),
+                              context.primary,
+                            ],
                     ),
                     borderRadius: BorderRadius.circular(AppDimens.fM),
                     border: Border.all(color: AppColors.white.withAlpha(35)),

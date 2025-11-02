@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_constants.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
@@ -36,7 +37,6 @@ class TaskItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// Header Row
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -57,24 +57,18 @@ class TaskItem extends StatelessWidget {
                     showLabel: false,
                     hint: context.l10n.chooseAStatus,
                     backgroundColor: colorFromHex(task.stage!.color),
-                    textColorOnBackground: Colors.white,
+                    textColorOnBackground: AppColors.white,
                     labelIcon: const Icon(Icons.flag, size: AppDimens.x3s),
                     itemBuilder: (StagesTaskModel status) => Text(
                       status.name,
-                      style: const TextStyle(
-                        // color: Color(0xFF666666),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.60,
+                      style: context.labelSmall?.copyWith(
+                        color: AppColors.white,
                       ),
                     ),
                     selectedItemBuilder: (StagesTaskModel status) => Text(
                       status.name,
-                      style: const TextStyle(
-                        color: Color(0xFFFFFFFF),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.60,
+                      style: context.labelSmall?.copyWith(
+                        color: AppColors.white,
                       ),
                     ),
                     onChanged: (value) => onChangedStage(value!),
@@ -114,7 +108,6 @@ class TaskItem extends StatelessWidget {
                     textAlign: TextAlign.start,
                     style: context.labelMedium?.copyWith(
                       fontSize: 14,
-                        color: Colors.black
                     ),
                   ),
                 ),
@@ -125,13 +118,13 @@ class TaskItem extends StatelessWidget {
 
             /// Description
             Text(
-              task.description,
+              task.description.isNotEmpty
+                  ? task.description
+                  : context.l10n.noDateFound,
               textAlign: TextAlign.start,
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
               style: context.labelMedium?.copyWith(
-                fontSize: 10,
-                // color: Colors.black,
                 fontWeight: FontWeight.w500,
                 height: 1.60,
               ),

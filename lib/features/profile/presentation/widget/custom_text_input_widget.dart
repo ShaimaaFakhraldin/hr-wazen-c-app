@@ -19,22 +19,9 @@ class ProfileInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: Color(0xFF262422),
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            height: 1.20,
-            letterSpacing: 0.03,
-          ),
-        ),
-        const SizedBox(height: 10),
-        InputField(
+    return InputField(
           hint: hint,
+      label: label,
           readOnly: readOnly ?? false,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           onChanged: onChanged,
@@ -55,8 +42,6 @@ class ProfileInputField extends StatelessWidget {
           controller: controller,
          enabledBorderColor: AppColors.borderContainer,
          // focusNode: focusNode
-        ),
-      ],
     );
   }
 

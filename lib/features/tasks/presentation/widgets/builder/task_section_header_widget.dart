@@ -9,6 +9,7 @@ class TaskSectionHeader extends StatelessWidget {
     required this.title,
     required this.isLoading,
     this.withDirectionalSvg = true,
+    this.isWhiteColor = false,
     super.key,
   });
 
@@ -16,6 +17,7 @@ class TaskSectionHeader extends StatelessWidget {
   final bool withDirectionalSvg;
   final String title;
   final bool isLoading;
+  final bool isWhiteColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,11 @@ class TaskSectionHeader extends StatelessWidget {
                           context.shimmerColor,
                           BlendMode.srcIn,
                         )
+                      : isWhiteColor
+                      ? const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        )
                       : null,
                 )
               : SvgPicture.asset(
@@ -41,6 +48,11 @@ class TaskSectionHeader extends StatelessWidget {
                   colorFilter: isLoading
                       ? ColorFilter.mode(
                           context.shimmerColor,
+                          BlendMode.srcIn,
+                        )
+                      : isWhiteColor
+                      ? const ColorFilter.mode(
+                          Colors.white,
                           BlendMode.srcIn,
                         )
                       : null,

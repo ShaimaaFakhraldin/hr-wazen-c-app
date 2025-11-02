@@ -16,7 +16,6 @@ class FilesListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.separated(
       shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (context, index) =>
           const SizedBox(height: AppDimens.fXS),
       itemCount: docModel.length,
@@ -50,8 +49,7 @@ class FilesListWidget extends StatelessWidget {
                         children: [
                           Text(
                             '${data.attachableType}',
-                            style: const TextStyle(
-                              color: Color(0xFF333333),
+                            style: context.labelMedium?.copyWith(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -61,8 +59,10 @@ class FilesListWidget extends StatelessWidget {
                           ),
                           Text(
                             '${data.description}',
-                             style: const TextStyle(
-                              color: Color(0xFF656565),
+                            style: context.labelSmall?.copyWith(
+                              color: context.labelSmall?.color?.withValues(
+                                alpha: .5,
+                              ),
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                             ),
@@ -76,8 +76,10 @@ class FilesListWidget extends StatelessWidget {
                   alignment: AlignmentDirectional.centerEnd,
                   child:Text(
                     '${data.sizeInMb}',
-                    style: const TextStyle(
-                      color: Color(0xFF4F4F4F),
+                    style: context.labelSmall?.copyWith(
+                      color: context.labelSmall?.color?.withValues(
+                        alpha: .5,
+                      ),
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),

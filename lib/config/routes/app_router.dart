@@ -3,6 +3,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
+import 'package:hr_wazen/features/add_project/presentation/screens/add_project_screen.dart';
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/contact/presentation/screens/contact_screen.dart';
 import 'package:hr_wazen/features/dashboard/presentation/screens/dashboard_screen.dart';
@@ -71,6 +72,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.reportfinanceDetails,
       page: FinancialDetailsRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.addProjectScreen,
+      page: AddProjectRoute.page,
     ),
     AutoRoute(
       path: RoutePaths.reportOverTimeDetails,

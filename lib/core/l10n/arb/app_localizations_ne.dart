@@ -24,6 +24,34 @@ class AppLocalizationsNe extends AppLocalizations {
   String get password => 'पासवर्ड';
 
   @override
+  String get noneBody => 'None Body';
+
+  @override
+  String get noneTime => 'None Time';
+
+  @override
+  String get noneTitle => 'None Title';
+
+  @override
+  String get noneDate => 'None Date';
+
+  @override
+  String get someErrorOccurred => 'Some error occurred';
+
+  @override
+  String get downloadFile => 'Download file';
+
+  @override
+  String downloadFileConfirm(Object fileName) {
+    return 'Do you want to download the file \"$fileName\"?\n\nThe app will need storage permission to save the file.';
+  }
+
+  @override
+  String fileSizeLabel(Object fileSize) {
+    return 'File size: $fileSize';
+  }
+
+  @override
   String get emailValidation => 'इमेल फिल्ड आवश्यक छ';
 
   @override
@@ -263,6 +291,9 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get settings => 'सेटिङहरू';
+
+  @override
+  String get comingSoon => 'Coming soon';
 
   @override
   String get searchFunctionality => 'खोज सुविधा चाँडै आउनेछ';
@@ -597,6 +628,27 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get totalSalary => 'कुल तलब';
+
+  @override
+  String get newProject => 'New Project';
+
+  @override
+  String get projectName => 'Project name';
+
+  @override
+  String get projectDescription => 'Project description';
+
+  @override
+  String get projectStatus => 'Project status';
+
+  @override
+  String get durationOfProjectCompletion => 'Duration of project completion';
+
+  @override
+  String get initialBudget => 'Initial budget';
+
+  @override
+  String get team => 'Team';
 
   @override
   String get startFirstPeriod => 'पहिलो पालाको समय सुरु';

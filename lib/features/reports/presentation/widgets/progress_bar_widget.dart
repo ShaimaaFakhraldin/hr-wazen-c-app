@@ -6,13 +6,13 @@ import 'package:skeletonizer/skeletonizer.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
 
 class ProgressbarWidget extends StatefulWidget {
-   ProgressbarWidget({
+  ProgressbarWidget({
     required this.label,
     required this.value,
     required this.img,
     required this.totalSteps,
     required this.currentStep,
-     required this.loading,
+    required this.loading,
     this.progressGradient = const LinearGradient(
       colors: [Color(0xFFFF4080), Color(0xFFFFBF1A)],
     ),
@@ -20,6 +20,7 @@ class ProgressbarWidget extends StatefulWidget {
 
     super.key,
   });
+
   final String label;
   final String value;
   final String img;
@@ -27,7 +28,8 @@ class ProgressbarWidget extends StatefulWidget {
   final int currentStep;
   final LinearGradient progressGradient;
   final Color backgroundColor;
-   bool loading;
+  bool loading;
+
   @override
   State<ProgressbarWidget> createState() => _ProgressbarWidgetState();
 }
@@ -41,14 +43,13 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = Directionality.of(context) == TextDirection.rtl;
     final percent = widget.totalSteps == 0
         ? 0.0
         : widget.currentStep / widget.totalSteps;
 
     final gradient = LinearGradient(
-      begin: isArabic ? Alignment.topLeft : Alignment.topRight,
-      end: isArabic ? Alignment.bottomRight : Alignment.bottomLeft,
+      begin: context.isArabic ? Alignment.topLeft : Alignment.topRight,
+      end: context.isArabic ? Alignment.bottomRight : Alignment.bottomLeft,
       colors: widget.progressGradient.colors,
       stops: getAdjustedStops(percent, widget.progressGradient.colors.length),
     );
@@ -128,27 +129,24 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
-          Container(
-            padding: const EdgeInsets.all(AppDimens.x4s),
-            decoration: ShapeDecoration(
-              color: widget.loading
-                  ? Colors.grey.shade300
-                  :context.primary.withValues(alpha: 0.180),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
+        Container(
+          padding: const EdgeInsets.all(AppDimens.x4s),
+          decoration: ShapeDecoration(
+            color: widget.loading
+                ? context.shimmerColor
+                : context.primary.withValues(alpha: 0.180),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
             ),
-            child:
-            widget.loading
-                ? const SizedBox(width: AppDimens.x2s, height: AppDimens.x2s)
-                : SvgPicture.asset(
-                    widget.img,
-                    width: AppDimens.x2s,
-                    height: AppDimens.x2s,
-
-                  ),
           ),
+          child: widget.loading
+              ? const SizedBox(width: AppDimens.x2s, height: AppDimens.x2s)
+              : SvgPicture.asset(
+                  widget.img,
+                  width: AppDimens.x2s,
+                  height: AppDimens.x2s,
+                ),
+        ),
 
         const SizedBox(
           width: 10,
@@ -159,29 +157,31 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
             children: [
               Text(
                 widget.label,
-                textAlign: isArabic ? TextAlign.end : TextAlign.start,
-                style: const TextStyle(
+                textAlign: context.isArabic ? TextAlign.end : TextAlign.start,
+                style: context.labelMedium?.copyWith(
                   fontSize: AppDimens.fM,
                   fontWeight: FontWeight.w400,
-                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: AppDimens.x5s),
               Directionality(
-                textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
+                textDirection: context.isArabic
+                    ? TextDirection.ltr
+                    : TextDirection.ltr,
                 child: StepProgressIndicator(
                   totalSteps: widget.totalSteps,
-                  currentStep: widget.currentStep.round()
-                      .clamp(0, widget.totalSteps),
+                  currentStep: widget.currentStep.clamp(0, widget.totalSteps),
                   padding: 0,
-                  progressDirection: isArabic
+                  progressDirection: context.isArabic
                       ? TextDirection.rtl
                       : TextDirection.ltr,
                   roundedEdges: const Radius.circular(AppDimens.fXS),
                   selectedGradientColor: gradient,
                   unselectedGradientColor: LinearGradient(
-                    begin: isArabic ? Alignment.topLeft : Alignment.topRight,
-                    end: isArabic
+                    begin: context.isArabic
+                        ? Alignment.topLeft
+                        : Alignment.topRight,
+                    end: context.isArabic
                         ? Alignment.bottomRight
                         : Alignment.bottomLeft,
                     colors: [
@@ -200,13 +200,13 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
         Padding(
           padding: const EdgeInsets.only(top: AppDimens.fL),
           child: SizedBox(
-            child:Text(
+            child: Text(
               widget.value,
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.black.withValues(alpha: 0.70),
+              style: context.labelMedium?.copyWith(
+                color: context.labelMedium?.color?.withValues(alpha: 0.70),
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.02,

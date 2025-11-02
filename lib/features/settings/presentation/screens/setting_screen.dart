@@ -10,6 +10,7 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/flutter_advanced_switch.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/shared.dart';
 
 part 'setting_content.dart';

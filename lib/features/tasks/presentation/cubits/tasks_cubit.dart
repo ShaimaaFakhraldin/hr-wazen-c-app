@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/constants/app_constants.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_replay_model.dart';
 import 'package:hr_wazen/features/tasks/domain/use_cases/add_comment_use_case.dart';
@@ -43,29 +44,31 @@ class TasksCubit extends Cubit<TasksState> {
   DateTime _selectedDate = DateTime.now();
   late TaskModel _selectedTask;
 
-  // Getters for state access
   List<TaskModel> get tasksDay =>
-      _allTasks
-          .where(
-            (task) =>
-        DateTime(
-          DateTime
-              .parse(task.startDate)
-              .year,
-          DateTime
-              .parse(task.startDate)
-              .month,
-          DateTime
-              .parse(task.startDate)
-              .day,
-        ) ==
-            DateTime(
-              _selectedDate.year,
-              _selectedDate.month,
-              _selectedDate.day,
-            ),
-      )
-          .toList();
+      _allTasks.where((task) {
+        final startDateStr = task.startDate.trim();
+
+        // Skip if startDate is null or empty
+        if (startDateStr.isEmpty) return false;
+
+        try {
+          final parsedDate = DateTime.parse(
+            startDateStr.toFormattedDate(AppConstants.serverDateFormatPattern),
+          );
+
+          // Compare only year, month, and day
+          final taskDate = DateTime(
+              parsedDate.year, parsedDate.month, parsedDate.day);
+          final selectedDate = DateTime(
+              _selectedDate.year, _selectedDate.month, _selectedDate.day);
+
+          return taskDate == selectedDate;
+        } catch (e) {
+          // Skip if parsing fails (invalid format)
+          return false;
+        }
+      }).toList();
+
 
   List<TaskModel> get allTasks => _allTasks;
 
@@ -159,7 +162,6 @@ class TasksCubit extends Cubit<TasksState> {
     );
   }
 
-
   /// Update task data (status or info)
   Future<void> updateTaskData(
     TaskFormRequestModel request, {
@@ -217,10 +219,10 @@ class TasksCubit extends Cubit<TasksState> {
             );
 
             // ✅ Create a mutable copy of replies list
-            final replies = List<CommentReplayModel>.from(
+            final replies =
+            List<CommentReplayModel>.from(
               newComment.replies ?? [],
             )
-
             // ✅ Add the new reply safely
               ..add(
                 CommentReplayModel(
@@ -362,8 +364,11 @@ class TasksCubit extends Cubit<TasksState> {
           emit(TasksState.activitiesListLoaded(_allActivities));
         } else {
           _allActivities = [];
-          emit(TasksState.activitiesListError(
-            AppExceptions(message: 'something wrong'),));
+          emit(
+            TasksState.activitiesListError(
+              AppExceptions(message: 'something wrong'),
+            ),
+          );
         }
       },
     );
@@ -392,6 +397,7 @@ class TasksCubit extends Cubit<TasksState> {
       },
     );
   }
+
   @override
   void emit(TasksState state) {
     if (isClosed) return;

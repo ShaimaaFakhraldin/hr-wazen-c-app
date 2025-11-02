@@ -15,10 +15,12 @@ import 'package:permission_handler/permission_handler.dart';
 class AttachmentItemWidget extends StatefulWidget {
   const AttachmentItemWidget({
     required this.attachment,
+    this.isLoading = false,
     super.key,
   });
 
   final AttachmentModel attachment;
+  final bool isLoading;
 
   @override
   State<AttachmentItemWidget> createState() => _AttachmentItemWidgetState();
@@ -109,9 +111,11 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
   }
 
   @pragma('vm:entry-point')
-  static void downloadCallback(String id,
-      int status,
-      int progress,) {
+  static void downloadCallback(
+    String id,
+    int status,
+    int progress,
+  ) {
     final send = IsolateNameServer.lookupPortByName(
       'downloader_send_port',
     );
@@ -120,7 +124,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
 
   Future<void> _handleDownloadRequest(AttachmentModel attachment) async {
     final confirmed = await _showUnifiedDownloadDialog(attachment);
-    if (confirmed == true) {
+    if (confirmed ?? false) {
       await _checkAndRequestPermissions(attachment);
     }
   }
@@ -131,11 +135,10 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Theme.of(context).colorScheme.surface,
-          title: const Text(
-            'تحميل الملف',
-            style: TextStyle(
+          title: Text(
+            context.l10n.downloadFile,
+            style: context.labelMedium?.copyWith(
               fontWeight: FontWeight.w600,
-              color: Colors.black,
             ),
           ),
           content: Column(
@@ -143,21 +146,16 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'هل تريد تحميل الملف "${attachment.fileName}"؟\n\n' +
-                    'سيحتاج التطبيق إلى إذن للوصول إلى التخزين لحفظ الملف.',
-                textAlign: TextAlign.right,
-                style: const TextStyle(
-                  color: Colors.black,
-                ),
+                context.l10n.downloadFileConfirm(attachment.fileName),
               ),
               const SizedBox(height: 8),
               Text(
-                'حجم الملف: ${attachment.fileSize} ${attachment.fileSize}',
-                // Assuming fileSize is a string with unit
-                textAlign: TextAlign.right,
-                style: const TextStyle(
+                context.l10n.fileSizeLabel('${attachment.fileSize} MB'),
+                style: context.labelMedium?.copyWith(
+                  color: context.labelMedium?.color?.withValues(
+                    alpha: .5,
+                  ),
                   fontSize: 12,
-                  color: Colors.grey,
                 ),
               ),
             ],
@@ -167,8 +165,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               onPressed: () => Navigator.of(context).pop(false),
               child: const Text(
                 'إلغاء',
-                style: TextStyle(
-                ),
+                style: TextStyle(),
               ),
             ),
             ElevatedButton(
@@ -249,8 +246,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               onPressed: () => Navigator.of(context).pop(),
               child: const Text(
                 'موافق',
-                style: TextStyle(
-                ),
+                style: TextStyle(),
               ),
             ),
           ],
@@ -281,8 +277,7 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
               onPressed: () => Navigator.of(context).pop(),
               child: const Text(
                 'إلغاء',
-                style: TextStyle(
-                ),
+                style: TextStyle(),
               ),
             ),
             ElevatedButton(
@@ -393,17 +388,27 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
     final file = _getFileTypeIcon(widget.attachment.mimeType);
 
     return MainCardWidget(
-      child: Column(
+      child: Row(
         children: [
-          Row(
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+
             children: [
               SizedBox(
-                width: 48,
-                height: 48,
+                width: 35,
+                height: 35,
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: SvgPicture.asset(file.iconPath),
+                      child: SvgPicture.asset(
+                        file.iconPath,
+                        colorFilter: widget.isLoading
+                            ? ColorFilter.mode(
+                                context.shimmerColor,
+                                BlendMode.srcIn,
+                              )
+                            : null,
+                      ),
                     ),
                     Positioned(
                       bottom: 3,
@@ -423,79 +428,91 @@ class _AttachmentItemWidgetState extends State<AttachmentItemWidget> {
                   ],
                 ),
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  widget.attachment.fileName,
-                  style: const TextStyle(
-                    color: Color(0xFF333333),
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
+              const SizedBox(
+                height: 8,
+              ),
+              Text(
+                '${widget.attachment.fileSize} MB',
+                style: context.labelMedium?.copyWith(
+                  color: context.labelMedium?.color?.withValues(
+                    alpha: .5,
                   ),
+                  fontSize: 12,
+                  fontFamily: 'Bahij TheSansArabic',
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(width: 16),
-              ValueListenableBuilder<bool>(
-                valueListenable: _isDownloading,
-                builder: (context, isDownloading, child) {
-                  return InkWell(
-                    onTap: isDownloading
-                        ? null
-                        : () => _handleDownloadRequest(
-                            widget.attachment,
-                          ),
-                    borderRadius: BorderRadius.circular(12),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: isDownloading
-                                ? Colors.grey
-                                : context.primary,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: isDownloading
-                              ? ValueListenableBuilder<int>(
-                                  valueListenable: _downloadProgress,
-                                  builder: (context, progress, child) {
-                                    return Stack(
-                                      alignment: Alignment.center,
-                                      children: [
-                                        CircularProgressIndicator(
-                                          value: progress / 100,
-                                          strokeWidth: 3,
-                                          valueColor:
-                                              const AlwaysStoppedAnimation<
-                                                Color
-                                              >(Colors.white),
-                                          backgroundColor: Colors.white
-                                              .withOpacity(0.5),
-                                        ),
-                                        Text(
-                                          '$progress%',
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                )
-                              : Icon(
-                                  Icons.download,
-                                  color: Colors.white,
-                                ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
             ],
+          ),
+          const SizedBox(width: 5),
+          Expanded(
+            child: Text(
+              widget.attachment.fileName,
+              style: context.labelMedium?.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          const SizedBox(width: 5),
+          ValueListenableBuilder<bool>(
+            valueListenable: _isDownloading,
+            builder: (context, isDownloading, child) {
+              return InkWell(
+                onTap: isDownloading
+                    ? null
+                    : () => _handleDownloadRequest(
+                        widget.attachment,
+                      ),
+                borderRadius: BorderRadius.circular(12),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: isDownloading ? Colors.grey : context.primary,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: isDownloading
+                          ? ValueListenableBuilder<int>(
+                              valueListenable: _downloadProgress,
+                              builder: (context, progress, child) {
+                                return Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    CircularProgressIndicator(
+                                      value: progress / 100,
+                                      strokeWidth: 3,
+                                      valueColor:
+                                          const AlwaysStoppedAnimation<Color>(
+                                            Colors.white,
+                                          ),
+                                      backgroundColor: Colors.white.withOpacity(
+                                        0.5,
+                                      ),
+                                    ),
+                                    Text(
+                                      '$progress%',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            )
+                          : Icon(
+                              Icons.download,
+                              color: Colors.white,
+                            ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ],
       ),

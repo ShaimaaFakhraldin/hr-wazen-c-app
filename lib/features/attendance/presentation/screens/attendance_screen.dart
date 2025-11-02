@@ -9,6 +9,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubi
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
 
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/project/tab_section_widget.dart';
 import 'package:intl/intl.dart';
 
@@ -58,7 +59,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           },
           error: (error) {
             context.showSnackBarError(
-              error.message ?? ' some error occurred',
+              error.message ?? context.l10n.someErrorOccurred,
             );
             Navigator.pop(context);
           },
@@ -114,8 +115,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 children: [
                   Text(
                     clockData.formattedTime,
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: context.labelLarge?.copyWith(
                       fontSize: 38,
                       fontWeight: FontWeight.w700,
                     ),
@@ -125,8 +125,10 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       Text(
                         clockData.formattedDate,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          color: Color(0xFF888888),
+                        style: context.labelMedium?.copyWith(
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           height: 1.60,
@@ -138,8 +140,10 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       Text(
                         clockData.utcOffset,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          color: Color(0xFF888888),
+                        style: context.labelMedium?.copyWith(
+                          color: context.labelMedium?.color?.withValues(
+                            alpha: .5,
+                          ),
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           height: 1.60,
@@ -182,29 +186,21 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 secondTabSection: BlocProvider<AttendanceCubit>.value(
                   value: attendanceCubit,
                   child: body([
-                    ShiftData(
+                    const ShiftData(
                       title: 'بدء الدوام',
-                      time:
-                          attendanceCubit.attendenceModelData?.timeA ??
-                          "09:00 AM",
+                      time: '01:00 PM',
                     ),
-                    ShiftData(
+                    const ShiftData(
                       title: 'نهاية الدوام',
-                      time:
-                          attendanceCubit.attendenceModelData?.timeA ??
-                          "09:00 AM",
+                      time: '01:00 PM',
                     ),
-                    ShiftData(
+                    const ShiftData(
                       title: 'بدء الإستراحة',
-                      time:
-                          attendanceCubit.attendenceModelData?.timeA ??
-                          "09:00 AM",
+                      time: '01:00 PM',
                     ),
-                    ShiftData(
+                    const ShiftData(
                       title: 'نهاية الإستراحة',
-                      time:
-                          attendanceCubit.attendenceModelData?.timeA ??
-                          "09:00 AM",
+                      time: '01:00 PM',
                     ),
                   ]),
                 ),
@@ -248,34 +244,19 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       padding: const EdgeInsets.all(16),
       itemCount: list.length,
       itemBuilder: (context, index) {
-        return Container(
-          padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: 10,
-            vertical: 10,
-          ),
-          decoration: ShapeDecoration(
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(27),
-            ),
-            shadows: const [
-              BoxShadow(
-                color: Color(0x0A000000),
-                blurRadius: 25,
-                spreadRadius: 6,
-              ),
-            ],
-          ),
+        return MainCardWidget(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 list[index].title,
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   color: list[index].isCurrent
-                      ? Colors.black
-                      : const Color(0xFFABABAB),
+                      ? context.labelMedium?.color
+                      : context.labelMedium?.color?.withValues(
+                          alpha: .4,
+                        ),
                   fontSize: 18,
                   fontWeight: FontWeight.w400,
                   height: 1.60,
@@ -286,10 +267,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               ),
               Text(
                 list[index].time,
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   color: list[index].isCurrent
-                      ? const Color(0xFF888888)
-                      : const Color(0xFFABABAB),
+                      ? context.labelMedium?.color
+                      : context.labelMedium?.color?.withValues(
+                          alpha: .4,
+                        ),
+
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   height: 1.60,

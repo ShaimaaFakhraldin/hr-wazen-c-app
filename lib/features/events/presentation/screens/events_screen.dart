@@ -72,6 +72,7 @@ class _NotificationView extends StatelessWidget {
           initial: () => const SizedBox(),
           eventsListLoading: () => LoadingListView(
             child: EventsWidget(
+              isLoading: true,
               onTap: () {},
               eventsData: EventsModel.mock(),
             ),

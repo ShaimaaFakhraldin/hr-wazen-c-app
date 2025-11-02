@@ -136,6 +136,54 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get password;
 
+  /// No description provided for @noneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'None Body'**
+  String get noneBody;
+
+  /// No description provided for @noneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'None Time'**
+  String get noneTime;
+
+  /// No description provided for @noneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'None Title'**
+  String get noneTitle;
+
+  /// No description provided for @noneDate.
+  ///
+  /// In en, this message translates to:
+  /// **'None Date'**
+  String get noneDate;
+
+  /// No description provided for @someErrorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'Some error occurred'**
+  String get someErrorOccurred;
+
+  /// No description provided for @downloadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Download file'**
+  String get downloadFile;
+
+  /// No description provided for @downloadFileConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to download the file \"{fileName}\"?\n\nThe app will need storage permission to save the file.'**
+  String downloadFileConfirm(Object fileName);
+
+  /// Label showing the file size with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'File size: {fileSize}'**
+  String fileSizeLabel(Object fileSize);
+
   /// No description provided for @emailValidation.
   ///
   /// In en, this message translates to:
@@ -615,6 +663,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
 
   /// No description provided for @searchFunctionality.
   ///
@@ -1269,6 +1323,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Salary'**
   String get totalSalary;
+
+  /// No description provided for @newProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New Project'**
+  String get newProject;
+
+  /// No description provided for @projectName.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get projectName;
+
+  /// No description provided for @projectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Project description'**
+  String get projectDescription;
+
+  /// No description provided for @projectStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Project status'**
+  String get projectStatus;
+
+  /// No description provided for @durationOfProjectCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration of project completion'**
+  String get durationOfProjectCompletion;
+
+  /// No description provided for @initialBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial budget'**
+  String get initialBudget;
+
+  /// No description provided for @team.
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get team;
 
   /// No description provided for @startFirstPeriod.
   ///

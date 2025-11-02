@@ -17,7 +17,7 @@ class HomeBottomNav extends StatelessWidget {
 
     return SafeArea(
       child: Container(
-        height: 65,
+        height: 70,
         width: context.screenWidth,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
@@ -128,10 +128,11 @@ class HomeBottomNav extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: isSelected ? 28 : 23,
-            width: isSelected ? 28 : 23,
+            height: isSelected ? 32 : 28,
+            width: isSelected ? 32 : 28,
             child: SvgPicture.asset(
               isSelected ? assetPathActive : assetPathInActive,
+              fit: BoxFit.cover,
             ),
           ),
           const SizedBox(height: AppDimens.x6s),

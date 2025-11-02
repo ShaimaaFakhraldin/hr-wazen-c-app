@@ -87,7 +87,6 @@ class _AttachmentsSectionWidget extends StatelessWidget {
                     context.l10n.noAttachments,
                     style: const TextStyle(
                       fontSize: 16,
-                      color: AppColors.secondaryText,
                     ),
                   ),
                 ],

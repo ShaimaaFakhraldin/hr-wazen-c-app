@@ -9,10 +9,12 @@ import 'package:hr_wazen/shared/widgets/scrollable_text_view.dart';
 class TaskDescriptionSectionWidget extends StatelessWidget {
   const TaskDescriptionSectionWidget({
     required this.textDescriptions,
+    required this.title,
     super.key,
   });
 
   final String textDescriptions;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +23,10 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: context.l10n.taskDescriptionTitle,
+            title: title,
             iconPath: Assets.svg.icContainer.path,
             isLoading: false,
+            isWhiteColor: context.isDarkMode,
           ),
 
           const SizedBox(
