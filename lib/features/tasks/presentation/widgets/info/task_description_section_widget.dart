@@ -10,11 +10,12 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
   const TaskDescriptionSectionWidget({
     required this.textDescriptions,
     required this.title,
-    super.key,
+    super.key, this.showScroll,
   });
 
   final String textDescriptions;
   final String title;
+  final bool? showScroll;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +34,7 @@ class TaskDescriptionSectionWidget extends StatelessWidget {
             height: 5,
           ),
           ScrollableTextViewDynamic(
+            showScrollbar: showScroll ?? true ,
             padding: const EdgeInsetsDirectional.only(
               top: 10,
               start: 15,

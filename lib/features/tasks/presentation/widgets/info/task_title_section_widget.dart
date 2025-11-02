@@ -36,7 +36,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
           ),
 
           const SizedBox(
-            height: 5,
+            height: 10,
           ),
           InputField(
             floatingLabelBehavior: FloatingLabelBehavior.always,

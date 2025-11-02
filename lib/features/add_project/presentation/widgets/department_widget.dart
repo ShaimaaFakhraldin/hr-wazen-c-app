@@ -13,10 +13,11 @@ class DepartmentWidget extends StatelessWidget {
   const DepartmentWidget({
     required this.priority,
     required this.onPriorityChanged,
-    super.key,
+    super.key, required this.title,
   });
 
   final String priority;
+  final String title;
 
   final void Function(TaskPriorityEnum?) onPriorityChanged;
 
@@ -27,7 +28,7 @@ class DepartmentWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TaskSectionHeader(
-            title: 'Department/Responsible Department ⓘ',
+            title: title,
             iconPath: Assets.svg.notebook.path,
             isLoading: false,
           ),
