@@ -66,7 +66,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
               children: [
                 Text(
                   widget.label,
-                  textAlign: isArabic ? TextAlign.end : TextAlign.start,
+                  textAlign: context.isArabic ? TextAlign.end : TextAlign.start,
                   style: const TextStyle(
                     fontSize: AppDimens.fL,
                     fontWeight: FontWeight.w600,
@@ -76,21 +76,21 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                 ),
                 const SizedBox(height: AppDimens.x5s),
                 Directionality(
-                  textDirection: isArabic ? TextDirection.ltr : TextDirection.ltr,
+                  textDirection: context.isArabic ? TextDirection.ltr : TextDirection.ltr,
                   child: StepProgressIndicator(
                     totalSteps: widget.totalSteps,
                     currentStep: widget.currentStep.round()
                         .clamp(0, widget.totalSteps),
                     padding: 0,
                     size: 7,
-                    progressDirection: isArabic
+                    progressDirection: context.isArabic
                         ? TextDirection.rtl
                         : TextDirection.ltr,
                     roundedEdges: const Radius.circular(AppDimens.fXS),
                     selectedGradientColor: gradient,
                     unselectedGradientColor: LinearGradient(
-                      begin: isArabic ? Alignment.topLeft : Alignment.topRight,
-                      end: isArabic
+                      begin: context.isArabic ? Alignment.topLeft : Alignment.topRight,
+                      end: context.isArabic
                           ? Alignment.bottomRight
                           : Alignment.bottomLeft,
                       colors: [

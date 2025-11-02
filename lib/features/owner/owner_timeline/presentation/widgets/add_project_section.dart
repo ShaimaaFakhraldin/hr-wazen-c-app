@@ -23,18 +23,8 @@ class AddProjectSection extends StatelessWidget {
               title: 'إضافة مشروع',
               image: Assets.svg.addCircle.path,
               onTap: () {
-                // showModalBottomSheet<void>(
-                //   context: context,
-                //   isScrollControlled: true,
-                //   builder: (_) {
-                //     return BlocProvider(
-                //       create: (_) => getIt<SetAttendenceCubit>()
-                //         ..getCurrentLocation()
-                //         ,
-                //       child: const BottomSheetWithMapScreen(),
-                //     );
-                //   },
-                // );
+                context.router.pushPath(RoutePaths.addProjectScreen);
+
               },
             ),
           ),
@@ -46,7 +36,6 @@ class AddProjectSection extends StatelessWidget {
               title: 'تنبيه عام',
               image: Assets.images.notification1.path,
               onTap: () {
-                context.router.pushPath(RoutePaths.permission);
               },
             ),
           ),
