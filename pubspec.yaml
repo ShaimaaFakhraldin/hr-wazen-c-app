@@ -29,8 +29,7 @@ dependencies:
   dropdown_search: ^6.0.2
   event_bus: ^2.0.1
   file_picker: ^10.2.0
-  fl_chart: ^1.1.1
-  syncfusion_flutter_charts: ^31.2.3
+  fl_chart: ^1.0.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
@@ -129,19 +128,35 @@ flutter:
     - assets/fonts/Rubik/
     - assets/images/
     - assets/images/Instagram.svg
+    - assets/images/Profile.png
     - assets/images/bg_logo.png
     - assets/images/dark_background.png
     - assets/images/facebook.svg
     - assets/images/rayal.png
     - assets/lottie/
     - assets/svg/
+    - assets/svg/Calendar.svg
+    - assets/svg/Frame 2.svg
+    - assets/svg/Frame 60811.svg
+    - assets/svg/add_circle.svg
+    - assets/svg/close_small.svg
+    - assets/svg/employee_active.svg
+    - assets/svg/employee_inactive..svg
     - assets/svg/flag_of_India.svg
     - assets/svg/flag_of_bangladesh.svg
     - assets/svg/flag_of_nepal.svg
     - assets/svg/flag_of_pakistan.svg.svg
+    - assets/svg/ic_add.svg
     - assets/svg/ic_icon_calender.svg
+    - assets/svg/ic_more.svg
+    - assets/svg/ic_performance_active.svg
+    - assets/svg/ic_performance_inactive.svg
     - assets/svg/ic_rayal.svg
+    - assets/svg/ic_sar.svg
+    - assets/svg/ic_search.svg
     - assets/svg/ic_setting.svg
+    - assets/svg/ic_sort.svg
+    - assets/svg/kid_star.svg
     - assets/svg/notebook.svg
 
 

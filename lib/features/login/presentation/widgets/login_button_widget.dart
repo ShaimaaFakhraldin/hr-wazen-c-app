@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';

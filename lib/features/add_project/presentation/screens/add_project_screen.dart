@@ -169,6 +169,8 @@ class _AddProjectScreenState extends State<AddProjectScreen>
             ),
             thirdTabSection: ListView.separated(
               padding: const EdgeInsets.all(16),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: 10,
               separatorBuilder: (context, index) => const SizedBox(height: 16),
               itemBuilder: (context, index) {

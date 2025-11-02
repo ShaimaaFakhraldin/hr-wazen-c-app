@@ -1,5 +1,6 @@
 class RoutePaths {
   static String splash = '/splash';
+  static String dashboardReportsScreen = '/dashboardReportsScreen';
   static String language = '/language_route';
   static String home = '/home_route';
   static String requestDetails = '/request_details_route';
