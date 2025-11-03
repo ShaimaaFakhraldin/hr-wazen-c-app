@@ -46,7 +46,7 @@ class AntherReportsScreen extends StatelessWidget {
                   left: 20,
                   top: 20,
                 ),
-                child: FinancialContainerHeader(
+                child: SectionTitleContainerHeader(
                   title: title,
                   subtitle: subTitle,
                   widget: Row(

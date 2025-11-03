@@ -69,7 +69,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
             onTap: () {
               context.router.pushPath(RoutePaths.generalReportsRoute);
             },
-            child: FinancialContainerHeader(
+            child: SectionTitleContainerHeader(
               title: context.l10n.generalReportsTitle,
               subtitle: context.l10n.reportsSubtitle,
               widget: Text(
@@ -94,7 +94,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
                 ),
               );
             },
-            child: FinancialContainerHeader(
+            child: SectionTitleContainerHeader(
               title: context.l10n.salesReportsTitle,
               subtitle: context.l10n.reportsSubtitle,
               widget: Text(
@@ -119,7 +119,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
                 ),
               );
             },
-            child: FinancialContainerHeader(
+            child: SectionTitleContainerHeader(
               title: context.l10n.accountStatementReportsTitle,
               subtitle: context.l10n.reportsSubtitle,
               widget: Text(
@@ -144,7 +144,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
                 ),
               );
             },
-            child: FinancialContainerHeader(
+            child: SectionTitleContainerHeader(
               title: context.l10n.accountBalancesTitle,
               subtitle: context.l10n.reportsSubtitle,
               widget: Text(

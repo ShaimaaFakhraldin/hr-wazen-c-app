@@ -7,9 +7,6 @@ import 'package:hr_wazen/features/add_project/presentation/screens/add_project_s
 import 'package:hr_wazen/features/chang_password/presentation/screens/change_password_screen.dart';
 import 'package:hr_wazen/features/contact/presentation/screens/contact_screen.dart';
 import 'package:hr_wazen/features/dashboard/presentation/screens/dashboard_screen.dart';
-import 'package:hr_wazen/features/dashboard_reports/presentation/screens/dashboard_reports_screen.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
 import 'package:hr_wazen/features/events/presentation/screens/events_screen.dart';
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/login/presentation/screens/forget_password_screen.dart';
@@ -18,6 +15,8 @@ import 'package:hr_wazen/features/notification/presentation/screens/notification
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/general_alert.dart';
@@ -51,10 +50,6 @@ class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
     AutoRoute(path: RoutePaths.splash, page: SplashRoute.page, initial: true),
-    AutoRoute(
-      path: RoutePaths.dashboardReportsScreen,
-      page: DashboardReportsRoute.page,
-    ),
     AutoRoute(
       path: RoutePaths.generalReportsRoute,
       page: GeneralReportsRoute.page,

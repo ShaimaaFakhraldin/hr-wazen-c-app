@@ -43,7 +43,7 @@ class GeneralReportsScreen extends StatelessWidget {
                   top: 20,
                 ),
 
-                child: FinancialContainerHeader(
+                child: SectionTitleContainerHeader(
                   title: 'تقارير عامة',
                   subtitle: 'قائمة من كروت التقارير المتخصصة',
                   widget: IconCustomButton(
