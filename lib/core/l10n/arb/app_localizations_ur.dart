@@ -253,7 +253,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get writeYourReplyHere => 'اپنا جواب یہاں لکھیں...';
 
   @override
-  String get deleteCommentConfirmation => 'کیا آپ واقعی یہ تبصرہ حذف کرنا چاہتے ہیں؟';
+  String get deleteCommentConfirmation =>
+      'کیا آپ واقعی یہ تبصرہ حذف کرنا چاہتے ہیں؟';
 
   @override
   String get deleteCommentTitle => 'تبصرہ حذف کریں';
@@ -355,13 +356,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get titleThree => 'اپنے کام آسانی سے اپنے موبائل سے مکمل کریں';
 
   @override
-  String get descOne => 'اپنے تمام روزانہ کے کاموں کی پیروی کریں، ترجیحات کو منظم کریں، اور ہر کام کو آسان اور واضح مراحل کے ذریعے مکمل کرنے پر کامیابی محسوس کریں۔';
+  String get descOne =>
+      'اپنے تمام روزانہ کے کاموں کی پیروی کریں، ترجیحات کو منظم کریں، اور ہر کام کو آسان اور واضح مراحل کے ذریعے مکمل کرنے پر کامیابی محسوس کریں۔';
 
   @override
-  String get descTwo => 'ٹیم کے ساتھ رابطہ کریں، تازہ ترین اپ ڈیٹس دیکھیں، اور انسانی وسائل سے متعلق کسی بھی چیز کے بارے میں براہ راست پوچھیں، اور یہ سب ایپ کے اندر سے ممکن ہے۔';
+  String get descTwo =>
+      'ٹیم کے ساتھ رابطہ کریں، تازہ ترین اپ ڈیٹس دیکھیں، اور انسانی وسائل سے متعلق کسی بھی چیز کے بارے میں براہ راست پوچھیں، اور یہ سب ایپ کے اندر سے ممکن ہے۔';
 
   @override
-  String get descThree => 'وازن ایپ کے ذریعے آپ ہر درخواست اور انتظامی کارروائی کا جائزہ لے سکتے ہیں اور صرف ایک بٹن کی مدد سے منظور یا رد کرسکتے ہیں، کسی بھی وقت اور کسی بھی جگہ، سرکاری اور محفوظ طریقے سے۔';
+  String get descThree =>
+      'وازن ایپ کے ذریعے آپ ہر درخواست اور انتظامی کارروائی کا جائزہ لے سکتے ہیں اور صرف ایک بٹن کی مدد سے منظور یا رد کرسکتے ہیں، کسی بھی وقت اور کسی بھی جگہ، سرکاری اور محفوظ طریقے سے۔';
 
   @override
   String get startDay => 'کام کا آغاز';
@@ -694,7 +698,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get endSecondPeriod => 'دوسری شفٹ ختم';
 
   @override
-  String get wazenSystemDesc => 'ایک سمارٹ سسٹم جو کمپنیوں میں ایچ آر کے کاموں کو آسان اور منظم کرنے کے لیے ڈیزائن کیا گیا ہے، جس میں حاضری، چھٹیاں، تنخواہیں اور ذاتی پروفائلز شامل ہیں۔';
+  String get wazenSystemDesc =>
+      'ایک سمارٹ سسٹم جو کمپنیوں میں ایچ آر کے کاموں کو آسان اور منظم کرنے کے لیے ڈیزائن کیا گیا ہے، جس میں حاضری، چھٹیاں، تنخواہیں اور ذاتی پروفائلز شامل ہیں۔';
 
   @override
   String get contactUsCreateTicket => 'ہم سے رابطہ کریں / ٹکٹ بنائیں';
@@ -706,7 +711,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sendEmailToUs => 'ہمارے آفیشل ای میل پر پیغام بھیجیں';
 
   @override
-  String get forgetText => 'اگر آپ اپنا پاس ورڈ بھول گئے ہیں، تو نیچے نیا پاس ورڈ طلب کر سکتے ہیں۔ بس اپنا ای میل درج کریں تاکہ ایک بار کا تصدیقی کوڈ وصول ہو۔';
+  String get forgetText =>
+      'اگر آپ اپنا پاس ورڈ بھول گئے ہیں، تو نیچے نیا پاس ورڈ طلب کر سکتے ہیں۔ بس اپنا ای میل درج کریں تاکہ ایک بار کا تصدیقی کوڈ وصول ہو۔';
 
   @override
   String get faq => 'اکثر پوچھے جانے والے سوالات';
