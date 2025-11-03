@@ -352,6 +352,72 @@ abstract class AppLocalizations {
   /// **'Total overtime'**
   String get totalOverTime;
 
+  /// No description provided for @revenuesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenues'**
+  String get revenuesTitle;
+
+  /// No description provided for @expensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expensesTitle;
+
+  /// No description provided for @netProfitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit'**
+  String get netProfitTitle;
+
+  /// No description provided for @generalReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'General reports'**
+  String get generalReportsTitle;
+
+  /// No description provided for @reportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List of specialized report cards'**
+  String get reportsSubtitle;
+
+  /// No description provided for @salesReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales reports'**
+  String get salesReportsTitle;
+
+  /// No description provided for @accountStatementReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account statement reports'**
+  String get accountStatementReportsTitle;
+
+  /// No description provided for @accountBalancesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account balances'**
+  String get accountBalancesTitle;
+
+  /// No description provided for @selectDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDateTitle;
+
+  /// No description provided for @okButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get okButton;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:

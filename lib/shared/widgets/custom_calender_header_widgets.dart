@@ -99,7 +99,8 @@ class _ExpandableCalendarHeaderWidgetState
 
   Widget _buildFullWidthCalendar() {
     return DateSelectorWidget(
-      mainColor: context.primary,
+      backgroundColor: context.primary,
+      textColor: Colors.white,
       lange: context.l10n.localeName,
       events: const [],
       eventDateKey: '',

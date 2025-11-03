@@ -29,7 +29,8 @@ class _AttendanceReportDetailsScreenContent extends StatelessWidget {
             onDateSelected: (date, focusedDay) {
               eventBus.fire(RefreshDetailsReportEvent(date));
             },
-            mainColor: context.primary,
+            backgroundColor: context.primary,
+            textColor: Colors.white,
             lange: context.l10n.localeName,
             eventDateKey: 'date',
             events: AttendenceDetailsData.getEventsMap(cubit.allReports),

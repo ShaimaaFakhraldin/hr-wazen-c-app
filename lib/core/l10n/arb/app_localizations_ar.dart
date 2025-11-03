@@ -136,6 +136,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalOverTime => 'إجمالي العمل الإضافي';
 
   @override
+  String get revenuesTitle => 'الإيرادات';
+
+  @override
+  String get expensesTitle => 'المصروفات';
+
+  @override
+  String get netProfitTitle => 'صافي الربح';
+
+  @override
+  String get generalReportsTitle => 'التقارير العامة';
+
+  @override
+  String get reportsSubtitle => 'قائمة بطاقات التقارير المتخصصة';
+
+  @override
+  String get salesReportsTitle => 'تقارير المبيعات';
+
+  @override
+  String get accountStatementReportsTitle => 'تقارير كشف الحساب';
+
+  @override
+  String get accountBalancesTitle => 'أرصدة الحسابات';
+
+  @override
+  String get selectDateTitle => 'اختر التاريخ';
+
+  @override
+  String get okButton => 'موافق';
+
+  @override
+  String get cancelButton => 'إلغاء';
+
+  @override
   String get appTitle => 'المهام';
 
   @override

@@ -480,7 +480,8 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
       padding: const EdgeInsets.only(top: 10),
       child: DateSelectorWidget(
         showHeaderOnly: true,
-        mainColor: context.primary,
+        backgroundColor: context.primary,
+        textColor: Colors.white,
         lange: context.l10n.localeName,
         events: const [],
         eventDateKey: '',
