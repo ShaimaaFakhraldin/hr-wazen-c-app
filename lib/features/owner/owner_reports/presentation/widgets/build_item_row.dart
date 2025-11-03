@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/dashboard_reports/presentation/widgets/build_mini_chart_widget.dart';
-import 'package:hr_wazen/features/dashboard_reports/presentation/widgets/dotted_line_painter.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/build_mini_chart_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/dotted_line_painter.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class BuildItemRow extends StatelessWidget {

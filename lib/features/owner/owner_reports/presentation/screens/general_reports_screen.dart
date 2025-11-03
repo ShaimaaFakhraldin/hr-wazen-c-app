@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/dashboard_reports/presentation/widgets/reports_item_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/reports_item_widget.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
