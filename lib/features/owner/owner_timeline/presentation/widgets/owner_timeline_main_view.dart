@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/switch_button_widget.dart';
+import 'package:hr_wazen/shared/owner_chart/switch_button_widget.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -30,7 +30,7 @@ class OwnerTimelineMainView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            FinancialContainerHeader(
+            SectionTitleContainerHeader(
               title: 'آخر التحديثات',
               subtitle: 'تابع أهم النقاط و الأحداث',
               widget: Container(
@@ -43,13 +43,13 @@ class OwnerTimelineMainView extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TapButton(title: 'المشاريع',index:0,
+                    SwitchButton(title: 'المشاريع',index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () { context.read<OwnerTimelineCubit>()
                           .changeTab(0) ;},),
                     const SizedBox(width: 8),
-                    TapButton(title:'المالية',index:1,
+                    SwitchButton(title:'المالية',index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () { context.read<OwnerTimelineCubit>()

@@ -79,7 +79,7 @@ class TasksWidget extends StatelessWidget {
         const SizedBox(
           height: 30,
         ),
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'المهام',
           subtitle: 'تعرّف على تفاصيل مشاريع شركتك',
           widget: Row(

@@ -22,7 +22,7 @@ class ProjectsContent extends StatelessWidget {
       children: [
         const AchievementCard(),
         const SizedBox(height: AppDimens.f5XL),
-        const FinancialContainerHeader(
+        const SectionTitleContainerHeader(
           title: 'النشاط العام',
           subtitle: 'شوف التقدم العام لفريقك بكل وضوح',
         ),
@@ -64,7 +64,7 @@ class ProjectsContent extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppDimens.f5XL),
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'المشاريع',
           subtitle: 'تقدر تتابع حالة المشاريع الحالية',
           widget: InkWell(

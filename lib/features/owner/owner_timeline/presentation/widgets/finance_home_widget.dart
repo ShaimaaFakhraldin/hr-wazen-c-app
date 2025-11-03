@@ -216,7 +216,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
         ),
 
         const SizedBox(height: 24),
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'الصحة المالية',
           subtitle: 'ملخص النمو لاخر 6 أشهر',
           widget:  Expanded(

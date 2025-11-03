@@ -18,7 +18,7 @@ class ProjectsWidget extends StatelessWidget {
         const AchievementCard(),
         const SizedBox(height: AppDimens.f5XL),
 
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'المشاريع',
           subtitle: 'تقدر تتابع حالة المشاريع الحالية',
           widget: Row(

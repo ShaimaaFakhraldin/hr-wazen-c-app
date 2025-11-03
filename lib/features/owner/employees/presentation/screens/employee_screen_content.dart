@@ -60,7 +60,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
           padding: EdgeInsets.symmetric(vertical: AppDimens.xs, horizontal: AppDimens.x2s),
           child: Column(
             children: [
-              FinancialContainerHeader(
+              SectionTitleContainerHeader(
                 title: 'معدل الحضور',
                 subtitle: 'الحضور ممتاز والالتزام واضح',
                 widget:  Expanded(
@@ -195,7 +195,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
               SizedBox(
                 height: 23,
               ),
-              FinancialContainerHeader(
+              SectionTitleContainerHeader(
                 title: 'قائمة الموظفين',
                 subtitle: 'استمر بتقدير المتميزين, الأثر دايمًا كبير ',
                 widget: Container(

@@ -69,7 +69,7 @@ class CreditsWidget extends StatelessWidget {
         SizedBox(
           height: 30,
         ),
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'آخر المستندات',
           subtitle: 'تعرّف على آخر المراجعات ',
           widget: Row(

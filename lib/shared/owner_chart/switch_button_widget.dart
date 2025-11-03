@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 
-class TapButton extends StatelessWidget {
-  const TapButton({required this.context,
+class SwitchButton extends StatelessWidget {
+  const SwitchButton({required this.context,
     required this.title,
     required this.index,
     required this.selectedIndex,
