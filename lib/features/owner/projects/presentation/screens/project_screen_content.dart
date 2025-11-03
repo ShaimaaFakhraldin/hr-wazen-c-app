@@ -10,7 +10,7 @@ class ProjectScreenContent extends StatelessWidget {
             (ProjectsCubit cubit) => cubit.state.selectedIndex);
     return SingleChildScrollView(
         padding: const EdgeInsetsGeometry.symmetric(
-          horizontal: AppDimens.x2s,
+          horizontal: AppDimens.x3s,
           vertical: AppDimens.x3s,
         ),
         child: Column(

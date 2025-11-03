@@ -15,7 +15,7 @@ class CreditsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Row(
+         Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Column(
@@ -56,7 +56,7 @@ class CreditsWidget extends StatelessWidget {
                 ],
                 centerText: '65%',
                 innerRadius: '65%',
-                textStyle:  context.labelSmall!.copyWith(
+                textStyle: context.labelSmall!.copyWith(
                   color: context.adaptiveText,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

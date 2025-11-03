@@ -25,7 +25,7 @@ class TasksWidget extends StatelessWidget {
     final timeLineModel = context.watch<TimelineCubit>().timeLineModel;
     return Column(
       children: [
-        const Row(
+         Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Column(
@@ -67,6 +67,11 @@ class TasksWidget extends StatelessWidget {
                 centerText: '65%',
                 innerRadius: '65%',
                 cornerStyle: CornerStyle.bothFlat,
+                textStyle: context.labelSmall!.copyWith(
+                  color: context.adaptiveText,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],

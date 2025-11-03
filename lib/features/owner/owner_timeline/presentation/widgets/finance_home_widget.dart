@@ -56,8 +56,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               child: buildSummaryCard(
                 title: 'إجمالي الإيرادات',
                 value: '4,475,739',
-                color: ThemeColors.primary,
-                context: context
+                color: ThemeColors.primary, context: context,
               ),
             ),
             const SizedBox(
@@ -67,8 +66,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               child: buildSummaryCard(
                 title: 'إجمالي المصروفات',
                 value: '8,000,000',
-                color: ThemeColors.primary,
-                context: context
+                color: ThemeColors.primary, context: context,
               ),
             ),
           ],
