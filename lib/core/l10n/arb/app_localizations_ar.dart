@@ -136,6 +136,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalOverTime => 'إجمالي العمل الإضافي';
 
   @override
+  String get revenuesTitle => 'الإيرادات';
+
+  @override
+  String get expensesTitle => 'المصروفات';
+
+  @override
+  String get netProfitTitle => 'صافي الربح';
+
+  @override
+  String get generalReportsTitle => 'التقارير العامة';
+
+  @override
+  String get reportsSubtitle => 'قائمة بطاقات التقارير المتخصصة';
+
+  @override
+  String get salesReportsTitle => 'تقارير المبيعات';
+
+  @override
+  String get accountStatementReportsTitle => 'تقارير كشف الحساب';
+
+  @override
+  String get accountBalancesTitle => 'أرصدة الحسابات';
+
+  @override
+  String get selectDateTitle => 'اختر التاريخ';
+
+  @override
+  String get okButton => 'موافق';
+
+  @override
+  String get cancelButton => 'إلغاء';
+
+  @override
   String get appTitle => 'المهام';
 
   @override
@@ -220,8 +253,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get writeYourReplyHere => 'اكتب ردك هنا...';
 
   @override
-  String get deleteCommentConfirmation =>
-      'هل أنت متأكد أنك تريد حذف هذا التعليق؟';
+  String get deleteCommentConfirmation => 'هل أنت متأكد أنك تريد حذف هذا التعليق؟';
 
   @override
   String get deleteCommentTitle => 'حذف التعليق';
@@ -323,16 +355,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get titleThree => 'أنجز مهامك بكل سهولة  من جوالك';
 
   @override
-  String get descOne =>
-      'تابع كل مهامك اليومية، نظّم أولوياتك، واشعر بالإنجاز حين تكمّل كل مهمة بخطوات سهلة وواضحة تساعدك في التركيز على شغلك.';
+  String get descOne => 'تابع كل مهامك اليومية، نظّم أولوياتك، واشعر بالإنجاز حين تكمّل كل مهمة بخطوات سهلة وواضحة تساعدك في التركيز على شغلك.';
 
   @override
-  String get descTwo =>
-      'تواصل مع الفريق، تابع آخر التحديثات، واستفسر عن أي شيء يخص الموارد البشرية بشكل مباشر، وكل هذا من داخل التطبيق نفسه.';
+  String get descTwo => 'تواصل مع الفريق، تابع آخر التحديثات، واستفسر عن أي شيء يخص الموارد البشرية بشكل مباشر، وكل هذا من داخل التطبيق نفسه.';
 
   @override
-  String get descThree =>
-      'من خلال تطبيق وازن تقدر تراجع وتوافق على كل الطلبات والمعاملات الإدارية بضغطة زر، في أي وقت وأي مكان، وبشكل رسمي وآمن.';
+  String get descThree => 'من خلال تطبيق وازن تقدر تراجع وتوافق على كل الطلبات والمعاملات الإدارية بضغطة زر، في أي وقت وأي مكان، وبشكل رسمي وآمن.';
 
   @override
   String get startDay => 'بدء الدوام';
@@ -545,12 +574,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationMsg1 => 'الطول الأدنى: مثلاً 8 أحرف أو أكثر.';
 
   @override
-  String get validationMsg2 =>
-      'على الأقل حرف واحد باللغة الإنجليزية كبير (A–Z).';
+  String get validationMsg2 => 'على الأقل حرف واحد باللغة الإنجليزية كبير (A–Z).';
 
   @override
-  String get validationMsg3 =>
-      'على الأقل حرف واحد باللغة الإنجليزية صغير (a–z).';
+  String get validationMsg3 => 'على الأقل حرف واحد باللغة الإنجليزية صغير (a–z).';
 
   @override
   String get validationMsg4 => 'وجود رقم: على الأقل رقم واحد (0–9).';
@@ -667,8 +694,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get endSecondPeriod => 'نهاية دوام فترة ثانية';
 
   @override
-  String get wazenSystemDesc =>
-      'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
+  String get wazenSystemDesc => 'نظام ذكي يهدف إلى تسهيل وتنظيم عمليات شؤون الموظفين في الشركات، لإدارة الحضور والانصراف، الإجازات، الرواتب، الملفات الشخصية.';
 
   @override
   String get contactUsCreateTicket => 'تواصل معنا / رفع تذكرة';
@@ -680,8 +706,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sendEmailToUs => 'راسلنا علي البريد الالكتروني الرسمي';
 
   @override
-  String get forgetText =>
-      'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
+  String get forgetText => 'إذا نسيت كلمة مرورك ،يمكنك طلب كلمة مرور جديدة أدناه. ما عليك سوى إدخال بريدك الإلكتروني لتلقي كود التحقق لمرة واحدة .';
 
   @override
   String get faq => 'الأسئلة الشائعة';

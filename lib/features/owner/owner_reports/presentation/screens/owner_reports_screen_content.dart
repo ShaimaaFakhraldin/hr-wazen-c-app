@@ -84,14 +84,14 @@ class _OwnreReportScreenContent extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(
+              const SizedBox(
                 height: 30,
               ),
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 child: selectedIndex == 0
                     ? const CreditsWidget()
-                    : Container(),
+                    : const ReportsContentScreen(),
               ),
 
             ],

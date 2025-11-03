@@ -136,6 +136,39 @@ class AppLocalizationsBn extends AppLocalizations {
   String get totalOverTime => 'মোট অতিরিক্ত সময়';
 
   @override
+  String get revenuesTitle => 'Revenues';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get netProfitTitle => 'Net profit';
+
+  @override
+  String get generalReportsTitle => 'General reports';
+
+  @override
+  String get reportsSubtitle => 'List of specialized report cards';
+
+  @override
+  String get salesReportsTitle => 'Sales reports';
+
+  @override
+  String get accountStatementReportsTitle => 'Account statement reports';
+
+  @override
+  String get accountBalancesTitle => 'Account balances';
+
+  @override
+  String get selectDateTitle => 'Select date';
+
+  @override
+  String get okButton => 'Ok';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
   String get appTitle => 'কাজসমূহ';
 
   @override
@@ -220,8 +253,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get writeYourReplyHere => 'আপনার উত্তর এখানে লিখুন...';
 
   @override
-  String get deleteCommentConfirmation =>
-      'আপনি কি নিশ্চিত যে এই মন্তব্য মুছে দিতে চান?';
+  String get deleteCommentConfirmation => 'আপনি কি নিশ্চিত যে এই মন্তব্য মুছে দিতে চান?';
 
   @override
   String get deleteCommentTitle => 'মন্তব্য মুছে দিন';
@@ -314,8 +346,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get start => 'লগইন করুন';
 
   @override
-  String get titleOne =>
-      'আপনার দৈনিক সব কাজ সুন্দরভাবে বিন্যস্ত এবং পুরোপুরি নিয়ন্ত্রণে';
+  String get titleOne => 'আপনার দৈনিক সব কাজ সুন্দরভাবে বিন্যস্ত এবং পুরোপুরি নিয়ন্ত্রণে';
 
   @override
   String get titleTwo => 'সহকর্মী এবং দলের সাথে দ্রুত এবং কার্যকর যোগাযোগ';
@@ -324,16 +355,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get titleThree => 'আপনার কাজ সহজেই সম্পন্ন করুন আপনার মোবাইল থেকে';
 
   @override
-  String get descOne =>
-      'আপনার দৈনিক সব কাজ অনুসরণ করুন, অগ্রাধিকার নির্ধারণ করুন, এবং সহজ ধাপে প্রতিটি কাজ সম্পন্ন করে অর্জনের অনুভূতি উপভোগ করুন।';
+  String get descOne => 'আপনার দৈনিক সব কাজ অনুসরণ করুন, অগ্রাধিকার নির্ধারণ করুন, এবং সহজ ধাপে প্রতিটি কাজ সম্পন্ন করে অর্জনের অনুভূতি উপভোগ করুন।';
 
   @override
-  String get descTwo =>
-      'দলের সাথে যোগাযোগ করুন, সর্বশেষ আপডেট দেখুন, এবং মানব সম্পদ সম্পর্কিত যেকোনো প্রশ্ন সরাসরি জিজ্ঞাসা করুন, সবই অ্যাপের ভিতরে।';
+  String get descTwo => 'দলের সাথে যোগাযোগ করুন, সর্বশেষ আপডেট দেখুন, এবং মানব সম্পদ সম্পর্কিত যেকোনো প্রশ্ন সরাসরি জিজ্ঞাসা করুন, সবই অ্যাপের ভিতরে।';
 
   @override
-  String get descThree =>
-      'ওয়াজেন অ্যাপের মাধ্যমে আপনি যেকোনো সময় এবং স্থান থেকে সমস্ত অনুরোধ এবং প্রশাসনিক লেনদেন পর্যালোচনা এবং অনুমোদন করতে পারবেন, সম্পূর্ণ নিরাপদ এবং আনুষ্ঠানিকভাবে।';
+  String get descThree => 'ওয়াজেন অ্যাপের মাধ্যমে আপনি যেকোনো সময় এবং স্থান থেকে সমস্ত অনুরোধ এবং প্রশাসনিক লেনদেন পর্যালোচনা এবং অনুমোদন করতে পারবেন, সম্পূর্ণ নিরাপদ এবং আনুষ্ঠানিকভাবে।';
 
   @override
   String get startDay => 'কাজ শুরু';
@@ -666,8 +694,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get endSecondPeriod => 'দ্বিতীয় সময়ের কাজ শেষ';
 
   @override
-  String get wazenSystemDesc =>
-      'একটি স্মার্ট সিস্টেম যা কোম্পানিতে মানব সম্পদ পরিচালনা সহজ এবং সুশৃঙ্খল করতে সাহায্য করে, যেমন উপস্থিতি, ছুটি, বেতন, এবং প্রোফাইল পরিচালনা।';
+  String get wazenSystemDesc => 'একটি স্মার্ট সিস্টেম যা কোম্পানিতে মানব সম্পদ পরিচালনা সহজ এবং সুশৃঙ্খল করতে সাহায্য করে, যেমন উপস্থিতি, ছুটি, বেতন, এবং প্রোফাইল পরিচালনা।';
 
   @override
   String get contactUsCreateTicket => 'যোগাযোগ করুন / টিকিট তৈরি করুন';
@@ -679,8 +706,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get sendEmailToUs => 'আমাদের অফিসিয়াল ইমেলে মেইল পাঠান';
 
   @override
-  String get forgetText =>
-      'আপনি যদি আপনার পাসওয়ার্ড ভুলে যান, তাহলে নতুন পাসওয়ার্ডের জন্য নিচে অনুরোধ করতে পারেন। শুধুমাত্র আপনার ইমেল লিখুন এবং একবারের যাচাইকরণ কোড পান।';
+  String get forgetText => 'আপনি যদি আপনার পাসওয়ার্ড ভুলে যান, তাহলে নতুন পাসওয়ার্ডের জন্য নিচে অনুরোধ করতে পারেন। শুধুমাত্র আপনার ইমেল লিখুন এবং একবারের যাচাইকরণ কোড পান।';
 
   @override
   String get faq => 'সাধারণ প্রশ্নাবলী';

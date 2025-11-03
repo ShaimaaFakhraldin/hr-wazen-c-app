@@ -24,7 +24,8 @@ class _TasksContent extends StatelessWidget {
                     onDateSelected: (date, focusedDay) {
                       tasksCubit.onDateSelected(date);
                     },
-                    mainColor: context.primary,
+                    backgroundColor: context.primary,
+                    textColor: Colors.white,
                     lange: context.l10n.localeName,
                     events: TaskModel.getEventsMap(tasksCubit.allTasks),
                     eventDateKey: 'startDate',

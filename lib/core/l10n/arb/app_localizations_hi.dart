@@ -136,6 +136,39 @@ class AppLocalizationsHi extends AppLocalizations {
   String get totalOverTime => 'कुल अतिरिक्त समय';
 
   @override
+  String get revenuesTitle => 'Revenues';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get netProfitTitle => 'Net profit';
+
+  @override
+  String get generalReportsTitle => 'General reports';
+
+  @override
+  String get reportsSubtitle => 'List of specialized report cards';
+
+  @override
+  String get salesReportsTitle => 'Sales reports';
+
+  @override
+  String get accountStatementReportsTitle => 'Account statement reports';
+
+  @override
+  String get accountBalancesTitle => 'Account balances';
+
+  @override
+  String get selectDateTitle => 'Select date';
+
+  @override
+  String get okButton => 'Ok';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
   String get appTitle => 'कार्य';
 
   @override
@@ -220,8 +253,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get writeYourReplyHere => 'अपना उत्तर यहाँ लिखें...';
 
   @override
-  String get deleteCommentConfirmation =>
-      'क्या आप वाकई इस टिप्पणी को हटाना चाहते हैं?';
+  String get deleteCommentConfirmation => 'क्या आप वाकई इस टिप्पणी को हटाना चाहते हैं?';
 
   @override
   String get deleteCommentTitle => 'टिप्पणी हटाएँ';
@@ -314,27 +346,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get start => 'लॉगिन करें';
 
   @override
-  String get titleOne =>
-      'आपके सभी दैनिक कार्य व्यवस्थित और आपके पूर्ण नियंत्रण में हैं';
+  String get titleOne => 'आपके सभी दैनिक कार्य व्यवस्थित और आपके पूर्ण नियंत्रण में हैं';
 
   @override
-  String get titleTwo =>
-      'अपने सहकर्मियों और टीम के साथ त्वरित और प्रभावी संचार';
+  String get titleTwo => 'अपने सहकर्मियों और टीम के साथ त्वरित और प्रभावी संचार';
 
   @override
   String get titleThree => 'अपने मोबाइल से आसानी से अपने कार्य पूरे करें';
 
   @override
-  String get descOne =>
-      'अपने सभी दैनिक कार्यों का पालन करें, अपनी प्राथमिकताएँ व्यवस्थित करें, और हर कार्य पूरा करने पर उपलब्धि का अनुभव करें। सरल और स्पष्ट चरणों के माध्यम से आप अपने काम पर ध्यान केंद्रित कर सकते हैं।';
+  String get descOne => 'अपने सभी दैनिक कार्यों का पालन करें, अपनी प्राथमिकताएँ व्यवस्थित करें, और हर कार्य पूरा करने पर उपलब्धि का अनुभव करें। सरल और स्पष्ट चरणों के माध्यम से आप अपने काम पर ध्यान केंद्रित कर सकते हैं।';
 
   @override
-  String get descTwo =>
-      'टीम के साथ संवाद करें, नवीनतम अपडेट देखें और मानव संसाधन से संबंधित किसी भी विषय पर सीधे पूछें — यह सब ऐप के अंदर ही।';
+  String get descTwo => 'टीम के साथ संवाद करें, नवीनतम अपडेट देखें और मानव संसाधन से संबंधित किसी भी विषय पर सीधे पूछें — यह सब ऐप के अंदर ही।';
 
   @override
-  String get descThree =>
-      'वाज़न ऐप के माध्यम से आप किसी भी समय और स्थान से सभी अनुरोधों और प्रशासनिक लेनदेन की समीक्षा और स्वीकृति कर सकते हैं — केवल एक बटन के क्लिक से, औपचारिक और सुरक्षित तरीके से।';
+  String get descThree => 'वाज़न ऐप के माध्यम से आप किसी भी समय और स्थान से सभी अनुरोधों और प्रशासनिक लेनदेन की समीक्षा और स्वीकृति कर सकते हैं — केवल एक बटन के क्लिक से, औपचारिक और सुरक्षित तरीके से।';
 
   @override
   String get startDay => 'कार्यदिवस प्रारंभ करें';
@@ -667,8 +694,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get endSecondPeriod => 'दूसरी अवधि समाप्त';
 
   @override
-  String get wazenSystemDesc =>
-      'एक स्मार्ट सिस्टम जो कर्मचारियों के प्रबंधन को आसान और व्यवस्थित बनाता है, उपस्थिति और छुट्टियों, वेतन और प्रोफ़ाइल फ़ाइलों का प्रबंधन करता है।';
+  String get wazenSystemDesc => 'एक स्मार्ट सिस्टम जो कर्मचारियों के प्रबंधन को आसान और व्यवस्थित बनाता है, उपस्थिति और छुट्टियों, वेतन और प्रोफ़ाइल फ़ाइलों का प्रबंधन करता है।';
 
   @override
   String get contactUsCreateTicket => 'संपर्क करें / टिकट बनाएं';
@@ -680,8 +706,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sendEmailToUs => 'हमें आधिकारिक ईमेल पर लिखें';
 
   @override
-  String get forgetText =>
-      'यदि आप अपना पासवर्ड भूल गए हैं, तो नीचे नया पासवर्ड अनुरोध कर सकते हैं। केवल अपना ईमेल दर्ज करें और एक बार के लिए सत्यापन कोड प्राप्त करें।';
+  String get forgetText => 'यदि आप अपना पासवर्ड भूल गए हैं, तो नीचे नया पासवर्ड अनुरोध कर सकते हैं। केवल अपना ईमेल दर्ज करें और एक बार के लिए सत्यापन कोड प्राप्त करें।';
 
   @override
   String get faq => 'अक्सर पूछे जाने वाले प्रश्न';

@@ -123,7 +123,7 @@ class _ContactScreenContent extends StatelessWidget {
                       padding: const EdgeInsets.all(
                         AppDimens.iS,
                       ),
-                      child: Assets.images.facebookSvg.svg(),
+                      child: Assets.images.facebook.svg(),
                     ),
                   ),
                 ),

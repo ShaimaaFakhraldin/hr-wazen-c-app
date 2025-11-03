@@ -136,6 +136,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalOverTime => 'Total overtime';
 
   @override
+  String get revenuesTitle => 'Revenues';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get netProfitTitle => 'Net profit';
+
+  @override
+  String get generalReportsTitle => 'General reports';
+
+  @override
+  String get reportsSubtitle => 'List of specialized report cards';
+
+  @override
+  String get salesReportsTitle => 'Sales reports';
+
+  @override
+  String get accountStatementReportsTitle => 'Account statement reports';
+
+  @override
+  String get accountBalancesTitle => 'Account balances';
+
+  @override
+  String get selectDateTitle => 'Select date';
+
+  @override
+  String get okButton => 'Ok';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
   String get appTitle => 'Tasks';
 
   @override
@@ -220,8 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeYourReplyHere => 'Write your reply here...';
 
   @override
-  String get deleteCommentConfirmation =>
-      'Are you sure you want to delete this comment?';
+  String get deleteCommentConfirmation => 'Are you sure you want to delete this comment?';
 
   @override
   String get deleteCommentTitle => 'Delete Comment';
@@ -254,8 +286,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addNewTask => 'Add New Task';
 
   @override
-  String get addTaskDescription =>
-      'Add task functionality will be implemented here.';
+  String get addTaskDescription => 'Add task functionality will be implemented here.';
 
   @override
   String get cancel => 'Cancel';
@@ -315,27 +346,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get start => 'Get Stated';
 
   @override
-  String get titleOne =>
-      'All your daily tasks organized and completely under your control';
+  String get titleOne => 'All your daily tasks organized and completely under your control';
 
   @override
-  String get titleTwo =>
-      'Instant and effective communication with your colleagues and team';
+  String get titleTwo => 'Instant and effective communication with your colleagues and team';
 
   @override
   String get titleThree => 'Complete your tasks easily from your mobile';
 
   @override
-  String get descOne =>
-      'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.';
+  String get descOne => 'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.';
 
   @override
-  String get descTwo =>
-      'Communicate with the team, stay updated with the latest news, and ask about anything related to HR directly — all from within the app itself.';
+  String get descTwo => 'Communicate with the team, stay updated with the latest news, and ask about anything related to HR directly — all from within the app itself.';
 
   @override
-  String get descThree =>
-      'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.';
+  String get descThree => 'Through the Wazen app, you can review and approve all requests and administrative transactions with just one click, anytime and anywhere, officially and securely.';
 
   @override
   String get startDay => 'Start WorkDay';
@@ -557,8 +583,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationMsg4 => 'Number presence: At least one number (0–9).';
 
   @override
-  String get validationMsg5 =>
-      'The presence of a special symbol: such as !@#%^&*()_+.';
+  String get validationMsg5 => 'The presence of a special symbol: such as !@#%^&*()_+.';
 
   @override
   String get validationMsg6 => 'Password match';
@@ -669,8 +694,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endSecondPeriod => 'End of second period';
 
   @override
-  String get wazenSystemDesc =>
-      'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
+  String get wazenSystemDesc => 'An intelligent system aimed at facilitating and organizing personnel operations in companies, to manage attendance and leave, vacations, salaries, and personal files.';
 
   @override
   String get contactUsCreateTicket => 'Contact Us / Create Ticket';
@@ -682,8 +706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendEmailToUs => 'Contact us on our Official Email';
 
   @override
-  String get forgetText =>
-      'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
+  String get forgetText => 'If you have forgotten your password, you can request a new one below. Simply enter your email address to receive a one-time verification code.';
 
   @override
   String get faq => 'FAQ';

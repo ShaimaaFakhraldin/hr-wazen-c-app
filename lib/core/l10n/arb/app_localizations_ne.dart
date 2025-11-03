@@ -136,6 +136,39 @@ class AppLocalizationsNe extends AppLocalizations {
   String get totalOverTime => 'कुल अधिक समय';
 
   @override
+  String get revenuesTitle => 'Revenues';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get netProfitTitle => 'Net profit';
+
+  @override
+  String get generalReportsTitle => 'General reports';
+
+  @override
+  String get reportsSubtitle => 'List of specialized report cards';
+
+  @override
+  String get salesReportsTitle => 'Sales reports';
+
+  @override
+  String get accountStatementReportsTitle => 'Account statement reports';
+
+  @override
+  String get accountBalancesTitle => 'Account balances';
+
+  @override
+  String get selectDateTitle => 'Select date';
+
+  @override
+  String get okButton => 'Ok';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
   String get appTitle => 'कार्यहरू';
 
   @override
@@ -220,8 +253,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get writeYourReplyHere => 'यहाँ आफ्नो उत्तर लेख्नुहोस्...';
 
   @override
-  String get deleteCommentConfirmation =>
-      'के तपाईं साँच्चिकै यो टिप्पणी मेटाउन चाहनुहुन्छ?';
+  String get deleteCommentConfirmation => 'के तपाईं साँच्चिकै यो टिप्पणी मेटाउन चाहनुहुन्छ?';
 
   @override
   String get deleteCommentTitle => 'टिप्पणी मेटाउनुहोस्';
@@ -314,27 +346,22 @@ class AppLocalizationsNe extends AppLocalizations {
   String get start => 'लगइन गर्नुहोस्';
 
   @override
-  String get titleOne =>
-      'तपाईंका सबै दैनिक कार्य व्यवस्थित र तपाईंको पूर्ण नियन्त्रणमा छन्';
+  String get titleOne => 'तपाईंका सबै दैनिक कार्य व्यवस्थित र तपाईंको पूर्ण नियन्त्रणमा छन्';
 
   @override
-  String get titleTwo =>
-      'आफ्ना सहकर्मी र टोलीसँग छिटो र प्रभावकारी रूपमा सम्पर्क गर्नुहोस्';
+  String get titleTwo => 'आफ्ना सहकर्मी र टोलीसँग छिटो र प्रभावकारी रूपमा सम्पर्क गर्नुहोस्';
 
   @override
   String get titleThree => 'आफ्नो मोबाइलबाट सजिलै आफ्नो कार्य पूरा गर्नुहोस्';
 
   @override
-  String get descOne =>
-      'तपाईंका सबै दैनिक कार्यहरू अनुगमन गर्नुहोस्, प्राथमिकताहरू व्यवस्थित गर्नुहोस्, र प्रत्येक कार्य पूरा गर्दा उपलब्धिको अनुभव गर्नुहोस्। सरल र स्पष्ट चरणहरूले तपाईंलाई आफ्नो काममा ध्यान केन्द्रित गर्न मद्दत गर्दछ।';
+  String get descOne => 'तपाईंका सबै दैनिक कार्यहरू अनुगमन गर्नुहोस्, प्राथमिकताहरू व्यवस्थित गर्नुहोस्, र प्रत्येक कार्य पूरा गर्दा उपलब्धिको अनुभव गर्नुहोस्। सरल र स्पष्ट चरणहरूले तपाईंलाई आफ्नो काममा ध्यान केन्द्रित गर्न मद्दत गर्दछ।';
 
   @override
-  String get descTwo =>
-      'टोलीसँग संवाद गर्नुहोस्, पछिल्लो अपडेटहरू हेर्नुहोस्, र मानव संसाधन सम्बन्धी कुनै पनि कुरा सोध्नुहोस् — यो सबै एप भित्रै।';
+  String get descTwo => 'टोलीसँग संवाद गर्नुहोस्, पछिल्लो अपडेटहरू हेर्नुहोस्, र मानव संसाधन सम्बन्धी कुनै पनि कुरा सोध्नुहोस् — यो सबै एप भित्रै।';
 
   @override
-  String get descThree =>
-      'वाज़ेन एप मार्फत तपाईंले कुनै पनि समयमा र स्थानबाट सबै अनुरोध र प्रशासनिक कारोबारहरूको समीक्षा र स्वीकृति गर्न सक्नुहुन्छ — केवल एक क्लिकमा, औपचारिक र सुरक्षित रूपमा।';
+  String get descThree => 'वाज़ेन एप मार्फत तपाईंले कुनै पनि समयमा र स्थानबाट सबै अनुरोध र प्रशासनिक कारोबारहरूको समीक्षा र स्वीकृति गर्न सक्नुहुन्छ — केवल एक क्लिकमा, औपचारिक र सुरक्षित रूपमा।';
 
   @override
   String get startDay => 'कार्य दिन सुरु गर्नुहोस्';
@@ -547,12 +574,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get validationMsg1 => 'न्यूनतम लम्बाइ: जस्तै ८ वा बढी अक्षर।';
 
   @override
-  String get validationMsg2 =>
-      'कम्तीमा एउटा ठूला अंग्रेजी अक्षर (A–Z) हुनुहोस्।';
+  String get validationMsg2 => 'कम्तीमा एउटा ठूला अंग्रेजी अक्षर (A–Z) हुनुहोस्।';
 
   @override
-  String get validationMsg3 =>
-      'कम्तीमा एउटा साना अंग्रेजी अक्षर (a–z) हुनुहोस्।';
+  String get validationMsg3 => 'कम्तीमा एउटा साना अंग्रेजी अक्षर (a–z) हुनुहोस्।';
 
   @override
   String get validationMsg4 => 'कम्तीमा एउटा संख्या (0–9) हुनुहोस्।';
@@ -669,12 +694,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get endSecondPeriod => 'दोस्रो पालाको समय समाप्त';
 
   @override
-  String get wazenSystemDesc =>
-      'एक स्मार्ट प्रणाली जसले कम्पनीमा कर्मचारी व्यवस्थापन प्रक्रियाहरू सजिलो र व्यवस्थित बनाउन मद्दत गर्दछ — उपस्थिती, बिदा, तलब, र प्रोफाइल व्यवस्थापन।';
+  String get wazenSystemDesc => 'एक स्मार्ट प्रणाली जसले कम्पनीमा कर्मचारी व्यवस्थापन प्रक्रियाहरू सजिलो र व्यवस्थित बनाउन मद्दत गर्दछ — उपस्थिती, बिदा, तलब, र प्रोफाइल व्यवस्थापन।';
 
   @override
-  String get contactUsCreateTicket =>
-      'सम्पर्क गर्नुहोस् / टिकट सिर्जना गर्नुहोस्';
+  String get contactUsCreateTicket => 'सम्पर्क गर्नुहोस् / टिकट सिर्जना गर्नुहोस्';
 
   @override
   String get followSocialMedia => 'हाम्रा सामाजिक सञ्जालमा अनुसरण गर्नुहोस्';
@@ -683,8 +706,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get sendEmailToUs => 'हाम्रो आधिकारिक इमेलमा पठाउनुहोस्';
 
   @override
-  String get forgetText =>
-      'यदि तपाईंले पासवर्ड बिर्सनुभयो भने, नयाँ पासवर्डको लागि तल अनुरोध गर्नुहोस्। तपाईंले केवल आफ्नो इमेल प्रविष्ट गर्नुपर्छ र एकपटक प्रयोग हुने प्रमाणीकरण कोड प्राप्त गर्नुहुनेछ।';
+  String get forgetText => 'यदि तपाईंले पासवर्ड बिर्सनुभयो भने, नयाँ पासवर्डको लागि तल अनुरोध गर्नुहोस्। तपाईंले केवल आफ्नो इमेल प्रविष्ट गर्नुपर्छ र एकपटक प्रयोग हुने प्रमाणीकरण कोड प्राप्त गर्नुहुनेछ।';
 
   @override
   String get faq => 'सामान्य प्रश्नहरू';
@@ -738,8 +760,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get contact => 'सम्पर्क गर्नुहोस् / टिकट सिर्जना गर्नुहोस्';
 
   @override
-  String get contactTitle =>
-      'समस्या प्रत्यक्ष रूपमा समर्थन टोलीमा रिपोर्ट गर्नुहोस्';
+  String get contactTitle => 'समस्या प्रत्यक्ष रूपमा समर्थन टोलीमा रिपोर्ट गर्नुहोस्';
 
   @override
   String get logOut => 'लगआउट गर्नुहोस्';

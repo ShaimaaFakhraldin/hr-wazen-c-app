@@ -182,10 +182,11 @@ class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
 
   Widget _buildFullWidthCalendar() {
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.all(15),
       child: DateSelectorWidget(
         showHeaderOnly: true,
-        mainColor: context.primary,
+        backgroundColor: context.primary,
+        textColor: Colors.white,
         lange: context.l10n.localeName,
         events: const [],
         eventDateKey: '',

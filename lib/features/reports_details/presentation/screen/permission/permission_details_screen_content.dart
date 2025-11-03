@@ -29,7 +29,8 @@ class _PermissionDetailsScreenContent extends StatelessWidget {
             onDateSelected: (date, focusedDay) {
               eventBus.fire(RefreshDetailsReportEvent(date));
             },
-            mainColor: context.primary,
+            backgroundColor: context.primary,
+            textColor: Colors.white,
             lange: context.l10n.localeName,
             events: PermissionDetailsData.getEventsMap(cubit.allReports),
             eventDateKey: 'transaction_date',
