@@ -25,7 +25,7 @@ class TasksWidget extends StatelessWidget {
     final timeLineModel = context.watch<TimelineCubit>().timeLineModel;
     return Column(
       children: [
-        const Row(
+         Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Column(
@@ -67,6 +67,11 @@ class TasksWidget extends StatelessWidget {
                 centerText: '65%',
                 innerRadius: '65%',
                 cornerStyle: CornerStyle.bothFlat,
+                textStyle: context.labelSmall!.copyWith(
+                  color: context.adaptiveText,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
@@ -83,15 +88,19 @@ class TasksWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xffCBCBDC)),
+                  color: context.adaptiveBackground,
+                  border: Border.all(color: context.shimmerBase),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
                   child:
                   Assets.svg.calendar.svg(
-                    width: 24,
-                    height: 24,
+                    width: 32,
+                    height: 32,
+                    colorFilter: ColorFilter.mode(
+                      context.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
@@ -102,14 +111,18 @@ class TasksWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xffCBCBDC)),
+                  color: context.adaptiveBackground,
+                  border: Border.all(color: context.shimmerBase),
                   borderRadius:  BorderRadius.circular(10),
                 ),
                 child:   Center(
                   child: Assets.svg.icSort.svg(
                     width: 24,
                     height: 24,
+                    colorFilter: ColorFilter.mode(
+                      context.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),

@@ -202,8 +202,8 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Color(0xffCBCBDC)),
+                    color: context.adaptiveBackground,
+                    border: Border.all(color: context.shimmerBase),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Center(
@@ -211,6 +211,10 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                       Assets.svg.icSearch.path,
                       width: 24,
                       height: 24,
+                      colorFilter: ColorFilter.mode(
+                        context.onSurface,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                 ),
@@ -253,13 +257,17 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Color(0xffCBCBDC)),
+                            color: context.adaptiveBackground,
+                            border: Border.all(color: context.shimmerBase),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Center(
                           child: SvgPicture.asset(
                             Assets.svg.icMore.path,
+                            colorFilter: ColorFilter.mode(
+                              context.onSurface,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),
