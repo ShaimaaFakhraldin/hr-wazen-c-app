@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/document_container_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -14,7 +15,7 @@ class CreditsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
+        const Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Column(
@@ -72,8 +73,8 @@ class CreditsWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: Color(0xffCBCBDC)),
+                  color: context.adaptiveBackground,
+                  border: Border.all(color: context.shimmerBase),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
@@ -81,6 +82,10 @@ class CreditsWidget extends StatelessWidget {
                     Assets.svg.icSearch.path,
                     width: 24,
                     height: 24,
+                    colorFilter: ColorFilter.mode(
+                      context.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
@@ -91,8 +96,8 @@ class CreditsWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xffCBCBDC)),
+                    color: context.adaptiveBackground,
+                    border: Border.all(color: context.shimmerBase),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
@@ -100,6 +105,10 @@ class CreditsWidget extends StatelessWidget {
                     Assets.svg.icSort.path,
                     width: 24,
                     height: 24,
+                    colorFilter: ColorFilter.mode(
+                      context.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),
