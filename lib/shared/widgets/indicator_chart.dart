@@ -56,11 +56,13 @@ class IndicatorChart extends StatelessWidget {
                    // color: Colors.black,
                   ),
                 ),
+              SizedBox(width: 2,),
               if(img !=null) ...[
                 SvgPicture.asset(
                  img!,
-                  width: 10,
-                  height: 10,
+                  width: 15,
+                  height: 15,
+                  colorFilter: ColorFilter.mode(context.onSurface, BlendMode.srcIn),
                 ),
               ]
               ],

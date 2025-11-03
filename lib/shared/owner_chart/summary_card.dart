@@ -25,7 +25,7 @@ Widget buildSummaryCard({
           children: [
             Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
             SizedBox(width: 5),
-            if (svgPic ?? true) SvgPicture.asset(Assets.svg.icSar.path, height: 28),
+            if (svgPic ?? true) SvgPicture.asset(Assets.svg.icSar.path, height: 28,colorFilter: ColorFilter.mode(context.onSurface, BlendMode.srcIn, )),
           ],
         ),
       ],

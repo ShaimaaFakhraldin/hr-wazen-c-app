@@ -268,13 +268,13 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
 
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.isDarkMode ?context.colorScheme.surface : context.cardColor ,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 4),
+                  color: Color(0x269B9B9B),
+                  blurRadius: 5,
+                  spreadRadius: 1,
                 ),
               ],
             ),
@@ -293,6 +293,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                             decoration: BoxDecoration(
                               color: ThemeColors.chartPositive,
                               shape: BoxShape.circle,
+
                             ),
                           ),
                           SizedBox(
