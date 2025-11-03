@@ -7,6 +7,7 @@ import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart'
     show CircularChart;
 import 'package:hr_wazen/shared/owner_chart/summary_card.dart';
+import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:intl/intl.dart';
@@ -208,54 +209,44 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
         FinancialContainerHeader(
           title: 'الصحة المالية',
           subtitle: 'ملخص النمو لاخر 6 أشهر',
-          widget: Container(
-            height: context.screenHeight * 0.06,
-            width: context.screenHeight * 0.13,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: context.primary.withValues(alpha: 0.3),
-                width: 1.5,
-              ),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<int>(
-                isExpanded: true,
-                value: selectedYear,
-                icon: Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: context.primary,
-                  size: 24,
-                ),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-                items: years.map((year) {
-                  return DropdownMenuItem<int>(
-                    value: year,
-                    child: Center(
-                      child: Text(
-                        '$year',
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  );
-                }).toList(),
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() {
-                      selectedYear = value;
-                    });
-                  }
-                },
-              ),
+          widget:  Expanded(
+            child: GenericDropdownWidget<int>(
+              label: '',
+              showLabel: false,
+              currentValue: selectedYear,
+              borderColor:ThemeColors.primary,
+              textColorOnBackground: ThemeColors.primary,
+              items: years,
+              itemBuilder: (int value) {
+                return Text(
+                  value.toString(),
+                  style: context.labelSmall?.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    height: 1.60,
+                  ),
+                );
+              },
+              selectedItemBuilder: (int value) {
+                return Text(
+                  value.toString(),
+                  style: context.labelSmall?.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    height: 1.60,
+                  ),
+                );
+              },
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    selectedYear = value;
+                  });
+                }
+              },
             ),
           ),
-        ),
+          ),
         const SizedBox(
           height: 20,
         ),
@@ -276,7 +267,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
               child: Column(
                 children: [
                   Row(
@@ -295,7 +286,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text('إيجابي',style: TextStyle(color: Colors.grey),),
+                          Text(
+                            'إيجابي',
+                            style: TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                       SizedBox(
@@ -314,9 +308,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text('سلبي',style: TextStyle(
-                            color: Colors.grey
-                          ),),
+                          Text(
+                            'سلبي',
+                            style: TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                     ],
@@ -361,11 +356,12 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                         opposedPosition: true,
                         labelFormat: '{value}%',
                         axisLine: const AxisLine(width: 0), // إزالة خط المحور
-                        majorTickLines: const MajorTickLines(size: 0), // إزالة العلامات القصيرة بجانب الرقم
+                        majorTickLines: const MajorTickLines(
+                          size: 0,
+                        ), // إزالة العلامات القصيرة بجانب الرقم
                         majorGridLines: const MajorGridLines(width: 0),
-                        labelStyle: TextStyle(fontSize: 12,color: Colors.grey),
+                        labelStyle: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
-
 
                       // ✳️ Smoother, cleaner spline areas
                       series: <CartesianSeries>[
@@ -388,14 +384,13 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           ),
                         ),
                         SplineAreaSeries<TimeSeriesData, DateTime>(
-
                           dataSource: data2,
                           xValueMapper: (data, _) => data.date,
                           yValueMapper: (data, _) => data.value,
                           borderColor: ThemeColors.chartPositive,
                           borderWidth: 3,
                           splineType: SplineType.cardinal,
-                         // cardinalSplineTension: 0.5,
+                          // cardinalSplineTension: 0.5,
                           opacity: 0.7,
                           gradient: LinearGradient(
                             colors: [
@@ -406,7 +401,6 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                             end: Alignment.bottomCenter,
                           ),
                         ),
-
                       ],
 
                       // Circle annotation at November bottom
@@ -458,7 +452,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             Text(
               formattedMonthYear,
               style: TextStyle(
-                color: Color(0xff464747),
+                color: context.adaptiveDropDownTextColor,
                 fontSize: AppDimens.fS,
               ),
             ),

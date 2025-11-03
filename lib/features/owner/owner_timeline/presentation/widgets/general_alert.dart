@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/add_project/presentation/widgets/department_widget.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/department_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/descrption_widget.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/features/tasks/domain/enums/task_priority_enum.dart';
@@ -32,8 +32,8 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.primary,
       body: MainScrollBody(
-
         header: SecondaryAppbar(
           title: 'تنبيه عام',
           withMore: false,

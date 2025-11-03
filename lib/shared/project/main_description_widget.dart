@@ -6,12 +6,13 @@ class MainDescriptionWidget extends StatelessWidget {
     super.key,
     this.containerPadding,
     this.backgroundColor,
-    this.child,
+    this.child, this.borderColor,
   });
 
   final EdgeInsets? containerPadding;
   final Color? backgroundColor;
   final Widget? child;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class MainDescriptionWidget extends StatelessWidget {
           const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         border: Border.all(
-          color: context.theme.inputDecorationTheme.border!.borderSide.color,
+          color:borderColor?? context.theme.inputDecorationTheme.border!.borderSide.color,
         ),
         color:
             backgroundColor ??

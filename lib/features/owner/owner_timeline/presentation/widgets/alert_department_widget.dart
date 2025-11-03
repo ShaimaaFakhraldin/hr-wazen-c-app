@@ -30,6 +30,7 @@ class CustomDepartmentWidget extends StatelessWidget {
             title: title,
             iconPath: Assets.svg.notebook.path,
             isLoading: false,
+            isWhiteColor:context.isDarkMode ? true:false,
           ),
           const SizedBox(
             height: 10,
@@ -39,6 +40,8 @@ class CustomDepartmentWidget extends StatelessWidget {
             showLabel: false,
             currentValue:selectedValue,
             items: options,
+            borderColor:context.adaptiveBorderColor,
+            textColorOnBackground: context.adaptiveTextColorOnBackground,
             hint: context.l10n.choosePriority,
             labelIcon: const Icon(
               Icons.info_outline,
