@@ -185,7 +185,7 @@ class TaskItemWidget extends StatelessWidget {
                       style: context.labelMedium?.copyWith(
                         fontSize: 14,
                         fontFamily: 'Rubik-Medium',
-                        color: const Color(0xFF222222),
+                      //  color: const Color(0xFF222222),
                         fontWeight: FontWeight.w600,
                         height: 1.71,
                       ),
@@ -247,7 +247,7 @@ class TaskItemWidget extends StatelessWidget {
                     textAlign: TextAlign.start,
                     style: context.labelMedium?.copyWith(
                         fontSize: 14,
-                        color: Colors.black
+                     //   color: Colors.black
                     ),
                   ),
                 ),
