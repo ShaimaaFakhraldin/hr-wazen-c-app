@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/core/ext/theme_ext.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class IndicatorChart extends StatelessWidget {
@@ -38,9 +39,9 @@ class IndicatorChart extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: context.labelMedium?.copyWith(
                 fontSize: 14,
-                color: Colors.black87,
+              //  color: Colors.black87,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -49,10 +50,10 @@ class IndicatorChart extends StatelessWidget {
               children: [
                 Text(
                   value,
-                  style: const TextStyle(
+                  style: context.labelMedium?.copyWith(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                   // color: Colors.black,
                   ),
                 ),
               if(img !=null) ...[

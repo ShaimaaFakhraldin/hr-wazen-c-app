@@ -29,56 +29,6 @@ class OwnerTimelineMainView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Column(
-            //       crossAxisAlignment: CrossAxisAlignment.start,
-            //       children: [
-            //          const Text(
-            //           'آخر التحديثات',
-            //           textAlign: TextAlign.right,
-            //           style: TextStyle(
-            //             color: Color(0xFF15131F),
-            //             fontSize: 18,
-            //             fontFamily: 'Rubik',
-            //             fontWeight: FontWeight.w700,
-            //           ),
-            //         ),
-            //         Text(
-            //           'تابع أهم النقاط و الأحداث',
-            //           style: TextStyle(
-            //             color: Colors.black.withOpacity(0.5),
-            //             fontSize: 13,
-            //             fontFamily: 'Rubik',
-            //             fontWeight: FontWeight.w500,
-            //           ),
-            //         ),
-            //       ],
-            //     ),
-            //     // taps
-            //     Container(
-            //       height: 48,
-            //       padding: const EdgeInsets.all(4),
-            //       decoration: BoxDecoration(
-            //         color: const Color(0xFF2DD4BF),
-            //         borderRadius: BorderRadius.circular(40),
-            //       ),
-            //       child: Row(
-            //         mainAxisSize: MainAxisSize.min,
-            //         children: [
-            //           TabButton(title: 'المشاريع',index:0,
-            //             context: context,
-            //             selectedIndex: selectedIndex),
-            //           const SizedBox(width: 8),
-            //           TabButton(title:'المالية',index:1,
-            //                  context: context,
-            //                  selectedIndex: selectedIndex),
-            //         ],
-            //       ),
-            //     ),
-            //   ],
-            // ),
             FinancialContainerHeader(
               title: 'آخر التحديثات',
               subtitle: 'تابع أهم النقاط و الأحداث',
@@ -86,7 +36,7 @@ class OwnerTimelineMainView extends StatelessWidget {
                 height: 48,
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2DD4BF),
+                  color: context.primary,
                   borderRadius: BorderRadius.circular(40),
                 ),
                 child: Row(
@@ -148,14 +98,14 @@ class TapButton extends StatelessWidget {
         width: context.screenWidth*0.2,
        // padding: const EdgeInsets.symmetric(horizontal: 18,vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
+         color: isSelected ? context.adaptiveBackground: Colors.transparent,
           borderRadius: BorderRadius.circular(40),
           //border: Border.all(color: Colors.white, width: 2),
         ),
         child: Text(
           title,
-          style: TextStyle(
-            color: isSelected ? Colors.black : Colors.white,
+          style: context.labelMedium?.copyWith(
+            color: isSelected ? context.adaptiveText : Colors.white,
             fontSize: AppDimens.fM,
             fontFamily: 'Rubik-Medium',
             fontWeight: FontWeight.w700,
