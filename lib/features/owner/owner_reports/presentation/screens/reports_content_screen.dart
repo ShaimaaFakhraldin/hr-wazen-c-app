@@ -28,7 +28,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
 
   Widget body(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 10),
       child: Column(
         children: [
           MainCardWidget(
@@ -169,6 +169,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
     return DateSelectorWidget(
       showHeaderOnly: true,
       lange: context.l10n.localeName,
+      textColor: context.adaptiveText,
       events: const [],
       eventDateKey: '',
       statusColors: const {},

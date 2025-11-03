@@ -7,6 +7,7 @@ import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart'
     show CircularChart;
 import 'package:hr_wazen/shared/owner_chart/summary_card.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
@@ -109,8 +110,8 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             _buildCalendarHeader(context),
           ],
         ),
-
-        if (_showCalendar) _buildFullWidthCalendar(),
+        const SizedBox(height: 5),
+        if (_showCalendar) _buildFullWidthCalendar(context),
         const SizedBox(height: 16),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 400),
@@ -474,27 +475,47 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
       ),
     );
   }
-
-  Widget _buildFullWidthCalendar() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
+  Widget _buildFullWidthCalendar(BuildContext context) {
+    return MainCardWidget(
       child: DateSelectorWidget(
         showHeaderOnly: true,
-        backgroundColor: context.primary,
-        textColor: Colors.white,
+        textColor: context.adaptiveText,
         lange: context.l10n.localeName,
         events: const [],
         eventDateKey: '',
-        eventsColorList: [],
+        statusColors: const {},
+        statusModelKey: 'status',
         selectedDate: _selectedDay ?? DateTime.now(),
         onDateSelected: (date, focusedDay) {
           setState(() {
             _selectedDay = date;
-            _focusedDay = focusedDay;
+             _focusedDay = focusedDay;
           });
-          //widget.onDateSelected(date, focusedDay);
         },
       ),
     );
   }
+
+  // Widget _buildFullWidthCalendar(BuildContext context) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(top: 10),
+  //     child: DateSelectorWidget(
+  //       showHeaderOnly: true,
+  //       backgroundColor: context.primary,
+  //       textColor: Colors.white,
+  //       lange: context.l10n.localeName,
+  //       events: const [],
+  //       eventDateKey: '',
+  //       eventsColorList: [],
+  //       selectedDate: _selectedDay ?? DateTime.now(),
+  //       onDateSelected: (date, focusedDay) {
+  //         setState(() {
+  //           _selectedDay = date;
+  //           _focusedDay = focusedDay;
+  //         });
+  //         //widget.onDateSelected(date, focusedDay);
+  //       },
+  //     ),
+  //   );
+  // }
 }
