@@ -3,6 +3,7 @@ import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/multi_select_filter.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/tasfya_tab_bar_widget.dart';
 
 class ReportFilterWidget extends StatelessWidget {
   const ReportFilterWidget({super.key});
@@ -61,13 +62,13 @@ class ReportFilterWidget extends StatelessWidget {
                 ],
               ),
             ),
-            Expanded(
+            const Expanded(
               child: TabBarView(
-                physics: const NeverScrollableScrollPhysics(),
+                physics: NeverScrollableScrollPhysics(),
                 children: [
-                  Container(),
-                  const CustomMultiSelectDropdown(),
-                  const CustomMultiSelectDropdown(),
+                  TasfyaTabBarWidget(),
+                  CustomMultiSelectDropdown(),
+                  CustomMultiSelectDropdown(),
                 ],
               ),
             ),
