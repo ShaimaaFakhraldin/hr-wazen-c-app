@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 
@@ -16,10 +17,13 @@ class AchievementCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(10),
             decoration: ShapeDecoration(
-              gradient: const LinearGradient(
+              gradient:  LinearGradient(
                 begin: Alignment(0.50, 0.00),
                 end: Alignment(0.50, 1.00),
-                colors: [Color(0x59FFF1F1), Color(0xFFFFF0F0)],
+                colors: [context.errorContainer.withValues(alpha: 0.03),
+                  context.errorContainer.withValues(alpha: 0.14)
+                 // Color(0x59FFF1F1), Color(0xFFFFF0F0)
+                ],
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
@@ -45,26 +49,26 @@ class AchievementCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppDimens.fXS),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                         Text(
                           'مشروع أضواء البيان',
-                          style: TextStyle(
-                            color: Colors.black,
+                          style: context.labelMedium?.copyWith(
+                            //color: Colors.black,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                             letterSpacing: -0.32,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 5,
                         ),
                         Text(
                           'تم أنجاز 98% من المهام قبل الموعد المحدد.',
-                          style: TextStyle(
-                            color: Colors.black,
+                          style: context.labelMedium?.copyWith(
+                           // color: Colors.black,
                             fontSize: 12,
                             fontFamily: 'Rubik-Medium',
                             fontWeight: FontWeight.w400,
@@ -73,7 +77,8 @@ class AchievementCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(
+                  Container(
+                  color:context.primary.withValues(alpha: 0.01),
                     width: 20,
                     height: 20,
                     child: Stack(
@@ -81,7 +86,12 @@ class AchievementCard extends StatelessWidget {
                         Positioned(
                             left: 0,
                             top: -5,
-                            child:Assets.svg.closeSmall.svg())
+                            child:Assets.svg.closeSmall.svg(
+                              colorFilter: ColorFilter.mode(
+                                context.onSurface, // بيتغيّر تلقائي حسب الثيم
+                                BlendMode.srcIn,
+                              ),
+                            ))
 
                       ],
                     ),
@@ -104,18 +114,23 @@ class AchievementCard extends StatelessWidget {
                           left: 0,
                           bottom: 0,
                           // top: 1,
-                          child:Assets.svg.kidStar.svg()
+                          child:Assets.svg.kidStar.svg(
+                            colorFilter: ColorFilter.mode(
+                              context.onSurface, // بيتغيّر تلقائي حسب الثيم
+                              BlendMode.srcIn,
+                            )
+                          )
 
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: AppDimens.fXS),
-                const Expanded(
+                 Expanded(
                   child: Text(
                     'تذكّر إن هذا الإنجاز ما جا صدفة، هو نتيجة فريق متحمّس وقيادة تعرف وين تودّيهم 👏',
-                    style: TextStyle(
-                      color: Colors.black,
+                    style: context.labelMedium?.copyWith(
+                     // color: Colors.black,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       letterSpacing: -0.32,

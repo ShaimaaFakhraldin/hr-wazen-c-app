@@ -57,6 +57,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 title: 'إجمالي الإيرادات',
                 value: '4,475,739',
                 color: ThemeColors.primary,
+                context: context
               ),
             ),
             const SizedBox(
@@ -67,6 +68,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 title: 'إجمالي المصروفات',
                 value: '8,000,000',
                 color: ThemeColors.primary,
+                context: context
               ),
             ),
           ],
@@ -82,10 +84,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               },
               child: Text(
                 'الدخل',
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: selectedTabIndex == 0 ? Colors.black : Colors.grey,
+                  color: selectedTabIndex == 0 ? context.adaptiveText : Colors.grey,
                 ),
               ),
             ),
@@ -98,10 +100,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               },
               child: Text(
                 'المصروفات',
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: selectedTabIndex == 1 ? Colors.black : Colors.grey,
+                  color: selectedTabIndex == 1 ? context.adaptiveText : Colors.grey,
                 ),
               ),
             ),
@@ -120,14 +122,14 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               ? Column(
                   key: const ValueKey('incomeSection'),
                   children: [
-                    const SizedBox(
+                    SizedBox(
                       height: 250,
                       width: 250,
                       child: CircularChart(
                         data: [
-                          ChartData('مبيعات', 15190, ThemeColors.primary),
-                          ChartData('استثمار', 13020, ThemeColors.chartOrange),
-                          ChartData('أخرى', 2590, ThemeColors.chartRed),
+                          ChartData('مبيعات', 15190, context.primary),
+                          const ChartData('استثمار', 13020, ThemeColors.chartOrange),
+                          const ChartData('أخرى', 2590, ThemeColors.chartRed),
                         ],
                         centerText: '65%',
                         innerRadius: '65%',
@@ -139,7 +141,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         IndicatorChart(
-                          color: ThemeColors.primary, // Teal for مبيعات
+                          color: context.primary, // Teal for مبيعات
                           title: 'مبيعات',
                           value: '15,190',
                           img: Assets.svg.icSar.path,
@@ -163,14 +165,14 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               : Column(
                   key: const ValueKey('expensesSection'),
                   children: [
-                    const SizedBox(
+                     SizedBox(
                       height: 250,
                       width: 250,
                       child: CircularChart(
                         data: [
-                          ChartData('رواتب', 7500, ThemeColors.primary),
-                          ChartData('إيجارات', 4500, ThemeColors.chartOrange),
-                          ChartData('خدمات', 2200, ThemeColors.chartRed),
+                          ChartData('رواتب', 7500, context.primary),
+                          const ChartData('إيجارات', 4500, ThemeColors.chartOrange),
+                          const ChartData('خدمات', 2200, ThemeColors.chartRed),
                         ],
                         centerText: '35%',
                         innerRadius: '65%',
@@ -182,7 +184,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         IndicatorChart(
-                          color: ThemeColors.primary,
+                          color: context.primary,
                           title: 'رواتب',
                           value: '7,500',
                           img: Assets.svg.icSar.path,
@@ -286,10 +288,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text(
-                            'إيجابي',
-                            style: TextStyle(color: Colors.grey),
-                          ),
+                          Text('إيجابي',style: context.labelMedium?.copyWith(color: Colors.grey),),
                         ],
                       ),
                       SizedBox(
@@ -308,10 +307,9 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text(
-                            'سلبي',
-                            style: TextStyle(color: Colors.grey),
-                          ),
+                          Text('سلبي',style: context.labelMedium?.copyWith(
+                            color: Colors.grey
+                          ),),
                         ],
                       ),
                     ],
@@ -335,7 +333,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           dashArray: [9, 9],
                         ),
                         majorTickLines: const MajorTickLines(size: 0),
-                        labelStyle: const TextStyle(fontSize: 14),
+                        labelStyle:  context.labelMedium?.copyWith(fontSize: 14),
                         plotBands: <PlotBand>[
                           // Vertical dashed line for November
                           PlotBand(
@@ -356,12 +354,11 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                         opposedPosition: true,
                         labelFormat: '{value}%',
                         axisLine: const AxisLine(width: 0), // إزالة خط المحور
-                        majorTickLines: const MajorTickLines(
-                          size: 0,
-                        ), // إزالة العلامات القصيرة بجانب الرقم
+                        majorTickLines: const MajorTickLines(size: 0), // إزالة العلامات القصيرة بجانب الرقم
                         majorGridLines: const MajorGridLines(width: 0),
-                        labelStyle: TextStyle(fontSize: 12, color: Colors.grey),
+                        labelStyle: context.labelMedium?.copyWith(fontSize: 12,color: Colors.grey),
                       ),
+
 
                       // ✳️ Smoother, cleaner spline areas
                       series: <CartesianSeries>[
@@ -384,13 +381,14 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           ),
                         ),
                         SplineAreaSeries<TimeSeriesData, DateTime>(
+
                           dataSource: data2,
                           xValueMapper: (data, _) => data.date,
                           yValueMapper: (data, _) => data.value,
                           borderColor: ThemeColors.chartPositive,
                           borderWidth: 3,
                           splineType: SplineType.cardinal,
-                          // cardinalSplineTension: 0.5,
+                         // cardinalSplineTension: 0.5,
                           opacity: 0.7,
                           gradient: LinearGradient(
                             colors: [
@@ -401,6 +399,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                             end: Alignment.bottomCenter,
                           ),
                         ),
+
                       ],
 
                       // Circle annotation at November bottom
@@ -451,10 +450,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           children: [
             Text(
               formattedMonthYear,
-              style: TextStyle(
+              style: context.labelMedium?.copyWith(
                 color: context.adaptiveDropDownTextColor,
+               // color: Color(0xff464747),
                 fontSize: AppDimens.fS,
-              ),
             ),
             const SizedBox(width: 4),
             Icon(
