@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/document_container_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -55,6 +56,11 @@ class CreditsWidget extends StatelessWidget {
                 ],
                 centerText: '65%',
                 innerRadius: '65%',
+                textStyle:  context.labelSmall!.copyWith(
+                  color: context.adaptiveText,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
                 cornerStyle: CornerStyle.bothFlat,
               ),
             ),

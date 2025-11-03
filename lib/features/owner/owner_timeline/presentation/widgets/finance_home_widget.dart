@@ -133,6 +133,11 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                         ],
                         centerText: '65%',
                         innerRadius: '65%',
+                        textStyle:  context.labelSmall!.copyWith(
+                      color: context.adaptiveText,
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                      ),
                         cornerStyle: CornerStyle.bothFlat,
                       ),
                     ),
@@ -176,6 +181,11 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                         ],
                         centerText: '35%',
                         innerRadius: '65%',
+                        textStyle:  context.labelSmall!.copyWith(
+                          color: context.adaptiveText,
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                        ),
                         cornerStyle: CornerStyle.bothFlat,
                       ),
                     ),
@@ -454,7 +464,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 color: context.adaptiveDropDownTextColor,
                // color: Color(0xff464747),
                 fontSize: AppDimens.fS,
-            ),
+            ), ),
             const SizedBox(width: 4),
             Icon(
               Icons.keyboard_arrow_down,

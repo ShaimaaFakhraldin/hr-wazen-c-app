@@ -50,7 +50,7 @@ class _OwnreReportScreenContent extends StatelessWidget {
         ),
         mainView: SingleChildScrollView(
           padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: AppDimens.x2s,
+            horizontal: AppDimens.x3s,
             vertical: AppDimens.x3s,
           ),
           child: Column(

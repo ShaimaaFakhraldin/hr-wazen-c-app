@@ -23,7 +23,7 @@ class OwnerTimelineMainView extends StatelessWidget {
       containersColor: context.shimmerColor,
       child:  SingleChildScrollView(
         padding: const EdgeInsetsGeometry.symmetric(
-          horizontal: AppDimens.x2s,
+          horizontal: AppDimens.x3s,
           vertical: AppDimens.x3s,
         ),
           child: Column(
