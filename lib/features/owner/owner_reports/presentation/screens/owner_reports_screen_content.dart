@@ -41,7 +41,19 @@ class _OwnreReportScreenContent extends StatelessWidget {
               width: context.screenWidth * AppDimens.a9,
               title: 'إنشاء تقرير',
               image: Assets.svg.icAdd.path,
-              onTap: () {},
+              onTap: () {
+                context.openBottomSheet(
+                  isScrollControlled: true,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(20),
+                      topRight: Radius.circular(20),
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: const ReportFilterWidget(),
+                );
+              },
             ),
             const SizedBox(
               height: 10,

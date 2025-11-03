@@ -57,6 +57,7 @@ class AppColors {
   static const Color lightGreenBackground = Color(0xFFD6F4F1);
   static const Color kLightGreenBackgroundColor = Color(0xFFE0F2F1);
   static const Color sectionDivider = Color(0xFFE3F7F6);
+  static const Color tabBarBackground = Color(0xFFFAFAFA);
 
   // === Borders / Dividers / Shadows ===
   static const Color borderContainer = Color(0xFFF1ECEC);
