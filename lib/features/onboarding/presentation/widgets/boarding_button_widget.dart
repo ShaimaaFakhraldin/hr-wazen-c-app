@@ -44,7 +44,7 @@ class BoardingPageButton extends StatelessWidget {
           currentPage == pagesLength - 1
               ? context.l10n.start
               : context.l10n.next,
-          style: const TextStyle(color: Colors.white),
+          style: context.labelLarge?.copyWith(color: AppColors.white,fontSize: AppDimens.fXL),
         ),
       ),
     );
