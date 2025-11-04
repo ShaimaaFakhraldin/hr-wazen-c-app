@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/report_filter_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
@@ -29,7 +30,19 @@ class AntherReportsScreen extends StatelessWidget {
           title: title,
           withMore: true,
           moreWidget: InkWell(
-            onTap: () {},
+            onTap: () {
+              context.openBottomSheet(
+                isScrollControlled: true,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: const ReportFilterWidget(),
+              );
+            },
             child: Container(
               margin: const EdgeInsetsDirectional.only(end: 20),
               child: Assets.svg.icFilter.svg(),
