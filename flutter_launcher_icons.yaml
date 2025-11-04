@@ -2,5 +2,5 @@
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/img_launcher.png"
+  image_path: "assets/images/new_logo.png"
   remove_alpha_ios: true
