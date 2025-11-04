@@ -62,12 +62,12 @@ class _OwnreReportScreenContent extends StatelessWidget {
         ),
         mainView: SingleChildScrollView(
           padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: AppDimens.x2s,
+            horizontal: AppDimens.x3s,
             vertical: AppDimens.x3s,
           ),
           child: Column(
             children: [
-              FinancialContainerHeader(
+              SectionTitleContainerHeader(
                 title: 'آخر التحديثات',
                 subtitle: 'تابع اهم النقاط و الاحداث',
                 widget: Container(
@@ -80,13 +80,13 @@ class _OwnreReportScreenContent extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      TapButton(title: 'الأعتمادات',index:0,
+                      SwitchButton(title: 'الأعتمادات',index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()
                             .changeTab(0) ;},),
                       const SizedBox(width: 8),
-                      TapButton(title:'التقارير',index:1,
+                      SwitchButton(title:'التقارير',index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()
@@ -96,14 +96,14 @@ class _OwnreReportScreenContent extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(
+              const SizedBox(
                 height: 30,
               ),
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 child: selectedIndex == 0
                     ? const CreditsWidget()
-                    : Container(),
+                    : const ReportsContentScreen(),
               ),
 
             ],

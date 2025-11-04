@@ -84,6 +84,7 @@ class _AddProjectScreenState extends State<AddProjectScreen>
         children: [
           const SizedBox(height: 20),
           DepartmentWidget(
+            title: 'Department/Responsible Department ⓘ',
             priority: TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
             onPriorityChanged: (priority) {
               if (priority?.valueEn != task.priority) {}

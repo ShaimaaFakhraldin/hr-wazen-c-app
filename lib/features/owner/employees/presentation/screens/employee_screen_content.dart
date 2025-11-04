@@ -57,56 +57,94 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
           }, showCalendarByDefault: false,
         ),
         mainView: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(vertical: 23, horizontal: 20),
+          padding: EdgeInsets.symmetric(vertical: AppDimens.xs, horizontal: AppDimens.x2s),
           child: Column(
             children: [
-              FinancialContainerHeader(
+              SectionTitleContainerHeader(
                 title: 'معدل الحضور',
                 subtitle: 'الحضور ممتاز والالتزام واضح',
-                widget: Container(
-                  height: context.screenHeight*0.06,
-                   width:  context.screenHeight*0.14,
-                  //padding: const EdgeInsets.symmetric(horizontal: 20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: context.primary.withValues(alpha: 0.3), width: 1.5),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<String>(
-                      isExpanded: true,
-                      value: selectedValue,
-                      icon: Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: context.primary,
-                        size: 24,
-                      ),
-                      style:  TextStyle(
-                        fontSize: AppDimens.fS,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                      items: options.map((value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Center(
-                            child: Text(
-                              value,
-                              style: const TextStyle(fontSize: 14),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        if (value != null) {
-                          setState(() {
-                            selectedValue = value;
-                          });
-                        }
-                      },
-                    ),
+                widget:  Expanded(
+                  flex: 3,
+                  child: GenericDropdownWidget<String>(
+                    label: '',
+                    showLabel: false,
+                    currentValue: selectedValue,
+                    borderColor:ThemeColors.primary,
+                    textColorOnBackground: ThemeColors.primary,
+                    items: options,
+                    itemBuilder: ( String value) {
+                      return Text(
+                        value,
+                        style: context.labelSmall?.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          height: 1.60,
+                        ),
+                      );
+                    },
+                    selectedItemBuilder: (String value) {
+                      return Text(
+                        value,
+                        style: context.labelSmall?.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          height: 1.60,
+                        ),
+                      );
+                    },
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          selectedValue = value;
+                        });
+                      }
+                    },
                   ),
                 ),
+                // widget: Container(
+                //   height: context.screenHeight*0.06,
+                //    width:  context.screenHeight*0.14,
+                //   //padding: const EdgeInsets.symmetric(horizontal: 20),
+                //   decoration: BoxDecoration(
+                //     color: Colors.white,
+                //     borderRadius: BorderRadius.circular(12),
+                //     border: Border.all(color: context.primary.withValues(alpha: 0.3), width: 1.5),
+                //   ),
+                //   child: DropdownButtonHideUnderline(
+                //     child: DropdownButton<String>(
+                //       isExpanded: true,
+                //       value: selectedValue,
+                //       icon: Icon(
+                //         Icons.keyboard_arrow_down_rounded,
+                //         color: context.primary,
+                //         size: 24,
+                //       ),
+                //       style:  TextStyle(
+                //         fontSize: AppDimens.fS,
+                //         fontWeight: FontWeight.w600,
+                //         color: Colors.black,
+                //       ),
+                //       items: options.map((value) {
+                //         return DropdownMenuItem<String>(
+                //           value: value,
+                //           child: Center(
+                //             child: Text(
+                //               value,
+                //               style: const TextStyle(fontSize: 14),
+                //             ),
+                //           ),
+                //         );
+                //       }).toList(),
+                //       onChanged: (value) {
+                //         if (value != null) {
+                //           setState(() {
+                //             selectedValue = value;
+                //           });
+                //         }
+                //       },
+                //     ),
+                //   ),
+                // ),
 
               ),
               SizedBox(
@@ -123,6 +161,11 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                   ],
                   centerText: '65%',
                   innerRadius: '65%',
+                  textStyle:  context.labelSmall!.copyWith(
+                    color: context.adaptiveText,
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                  ),
                   cornerStyle: CornerStyle.bothFlat,
                 ),
               ),
@@ -152,15 +195,15 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
               SizedBox(
                 height: 23,
               ),
-              FinancialContainerHeader(
+              SectionTitleContainerHeader(
                 title: 'قائمة الموظفين',
                 subtitle: 'استمر بتقدير المتميزين, الأثر دايمًا كبير ',
                 widget: Container(
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: Color(0xffCBCBDC)),
+                    color: context.adaptiveBackground,
+                    border: Border.all(color: context.shimmerBase),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Center(
@@ -168,6 +211,10 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                       Assets.svg.icSearch.path,
                       width: 24,
                       height: 24,
+                      colorFilter: ColorFilter.mode(
+                        context.onSurface,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                 ),
@@ -210,13 +257,17 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Color(0xffCBCBDC)),
+                            color: context.adaptiveBackground,
+                            border: Border.all(color: context.shimmerBase),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Center(
                           child: SvgPicture.asset(
                             Assets.svg.icMore.path,
+                            colorFilter: ColorFilter.mode(
+                              context.onSurface,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
                       ),

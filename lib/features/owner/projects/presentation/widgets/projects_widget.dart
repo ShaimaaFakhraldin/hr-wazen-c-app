@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/achievment_card_widget.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
@@ -17,7 +18,7 @@ class ProjectsWidget extends StatelessWidget {
         const AchievementCard(),
         const SizedBox(height: AppDimens.f5XL),
 
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'المشاريع',
           subtitle: 'تقدر تتابع حالة المشاريع الحالية',
           widget: Row(
@@ -26,8 +27,8 @@ class ProjectsWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xffCBCBDC)),
+                    color: context.adaptiveBackground,
+                    border: Border.all(color: context.shimmerBase),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
@@ -35,6 +36,10 @@ class ProjectsWidget extends StatelessWidget {
                     Assets.svg.icSearch.svg(
                     width: 24,
                     height: 24,
+                      colorFilter: ColorFilter.mode(
+                        context.onSurface,
+                        BlendMode.srcIn,
+                      ),
                   ),
                 ),
               ),
@@ -45,14 +50,18 @@ class ProjectsWidget extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xffCBCBDC)),
+                color: context.adaptiveBackground,
+                border: Border.all(color: context.shimmerBase),
                   borderRadius:  BorderRadius.circular(10),
                 ),
                 child:  Center(
                   child: Assets.svg.icSort.svg(
                     width: 24,
                     height: 24,
+                    colorFilter: ColorFilter.mode(
+                      context.onSurface,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               ),

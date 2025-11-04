@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class DocumentCard extends StatelessWidget {
   const DocumentCard({
@@ -25,7 +26,7 @@ class DocumentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.adaptiveBackground,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: const Color(0xff9B9B9B).withValues(alpha: 0.15),
@@ -45,7 +46,7 @@ class DocumentCard extends StatelessWidget {
                   ),
                   child: Text(
                     documentNumber,
-                    style: const TextStyle(
+                    style: context.labelMedium?.copyWith(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -86,9 +87,9 @@ class DocumentCard extends StatelessWidget {
                     children: [
                       Text(
                         'نوع المستند: $documentType',
-                        style: const TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: 16,
-                          color: Colors.black87,
+                         // color: Colors.black87,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -108,8 +109,8 @@ class DocumentCard extends StatelessWidget {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: const Color(0xffCBCBDC)),
+                      color: context.adaptiveBackground,
+                      border: Border.all(color: context.shimmerBase),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Center(

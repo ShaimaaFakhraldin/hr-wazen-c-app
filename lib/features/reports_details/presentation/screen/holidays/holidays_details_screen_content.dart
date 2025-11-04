@@ -25,7 +25,8 @@ class _HolidaysDetailsScreenContent extends StatelessWidget {
           child: DateSelectorWidget(
             isSingleMonth: true,
             selectedDate: selectedDate,
-            mainColor: context.primary,
+            backgroundColor: context.primary,
+            textColor: Colors.white,
             lange: context.l10n.localeName,
             events: HolidayDetailsData.getEventsMap(cubit.allReports),
             eventsColorList: HolidayDetailsData.getStatusColorList(),

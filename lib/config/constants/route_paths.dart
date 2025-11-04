@@ -1,5 +1,8 @@
 class RoutePaths {
   static String splash = '/splash';
+  static String dashboardReportsScreen = '/dashboardReportsScreen';
+  static String generalReportsRoute = '/generalReportsRoute';
+  static String anotherReportsRoute = '/anotherReportsRoute';
   static String language = '/language_route';
   static String home = '/home_route';
   static String requestDetails = '/request_details_route';
@@ -30,6 +33,6 @@ class RoutePaths {
   static String projectScreen = '/ProjectScreen';
   static String ownerReportScreen = '/OwnerReportScreen';
   static String addProjectScreen = '/AddProjectScreen';
-
+  static String generalAlertScreen = '/GeneralAlertScreen';
 
 }

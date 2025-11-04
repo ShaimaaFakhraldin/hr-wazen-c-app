@@ -36,6 +36,7 @@ class AddProjectSection extends StatelessWidget {
               title: 'تنبيه عام',
               image: Assets.images.notification1.path,
               onTap: () {
+                context.router.pushPath(RoutePaths.generalAlertScreen);
               },
             ),
           ),

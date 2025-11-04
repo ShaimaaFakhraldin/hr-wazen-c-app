@@ -25,7 +25,8 @@ class _OverTimeDetailsScreenContent extends StatelessWidget {
           child: DateSelectorWidget(
             isSingleMonth: true,
             selectedDate: selectedDate,
-            mainColor: context.primary,
+            backgroundColor: context.primary,
+            textColor: Colors.white,
             lange: context.l10n.localeName,
             events: OverTimeDetailsData.getEventsMap(cubit.allReports),
             eventsColorList: OverTimeDetailsData.getStatusColorList(),

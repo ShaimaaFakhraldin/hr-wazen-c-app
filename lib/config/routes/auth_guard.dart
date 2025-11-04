@@ -15,7 +15,6 @@ class AuthGuard extends AutoRouteGuard {
     LoginRoute.name,
     OnBoardingRoute.name,
     ForgetPasswordRoute.name,
-    AddProjectRoute.name,
   };
 
   @override

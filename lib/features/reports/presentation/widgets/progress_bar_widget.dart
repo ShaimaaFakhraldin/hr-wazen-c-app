@@ -67,10 +67,10 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                 Text(
                   widget.label,
                   textAlign: context.isArabic ? TextAlign.end : TextAlign.start,
-                  style: const TextStyle(
+                  style: context.labelMedium?.copyWith(
                     fontSize: AppDimens.fL,
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    //color: Colors.black,
                     letterSpacing: 0.02,
                   ),
                 ),
@@ -107,15 +107,15 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
             width: 10,
           ),
           Padding(
-            padding: const EdgeInsets.only(top: AppDimens.fL),
+            padding: const EdgeInsets.only(top: AppDimens.f3XL),
             child: SizedBox(
               child:Text(
                 widget.value,
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.black.withValues(alpha: 0.70),
+                style: context.labelMedium?.copyWith(
+                 // color: Colors.black.withValues(alpha: 0.70),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.02,

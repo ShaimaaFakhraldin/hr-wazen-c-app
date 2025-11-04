@@ -15,8 +15,11 @@ import 'package:hr_wazen/features/notification/presentation/screens/notification
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/general_alert.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/screens/projects_screen.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
 import 'package:hr_wazen/features/profile/presentation/screens/profile_data_screen.dart';
@@ -47,6 +50,14 @@ class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
     AutoRoute(path: RoutePaths.splash, page: SplashRoute.page, initial: true),
+    AutoRoute(
+      path: RoutePaths.generalReportsRoute,
+      page: GeneralReportsRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.anotherReportsRoute,
+      page: AntherReportsRoute.page,
+    ),
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
     AutoRoute(
       path: RoutePaths.requestDetailsRoute,
@@ -128,6 +139,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.ownerReportScreen,
       page: OwnerReportRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.generalAlertScreen,
+      page: GeneralAlertRoute.page,
     ),
   ];
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart'
     show MainCardWidget;
 
@@ -45,24 +46,9 @@ class TeamItemWidget extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            height: 40,
-            width: 40,
-            padding: const EdgeInsets.all(10),
-            clipBehavior: Clip.antiAlias,
-            decoration: ShapeDecoration(
-              shape: RoundedRectangleBorder(
-                side: const BorderSide(
-                  color: Color(0x59CACADB),
-                ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: SizedBox(
-              height: 15,
-              width: 15,
-              child: Assets.svg.icSetting.svg(),
-            ),
+          IconCustomButton(
+            onTap: () {},
+            svgIconPath: Assets.svg.icSetting.path,
           ),
         ],
       ),

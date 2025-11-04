@@ -136,6 +136,39 @@ class AppLocalizationsUr extends AppLocalizations {
   String get totalOverTime => 'کل اضافی وقت';
 
   @override
+  String get revenuesTitle => 'Revenues';
+
+  @override
+  String get expensesTitle => 'Expenses';
+
+  @override
+  String get netProfitTitle => 'Net profit';
+
+  @override
+  String get generalReportsTitle => 'General reports';
+
+  @override
+  String get reportsSubtitle => 'List of specialized report cards';
+
+  @override
+  String get salesReportsTitle => 'Sales reports';
+
+  @override
+  String get accountStatementReportsTitle => 'Account statement reports';
+
+  @override
+  String get accountBalancesTitle => 'Account balances';
+
+  @override
+  String get selectDateTitle => 'Select date';
+
+  @override
+  String get okButton => 'Ok';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
   String get appTitle => 'کام';
 
   @override

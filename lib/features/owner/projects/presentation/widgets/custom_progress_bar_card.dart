@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:step_progress_indicator/step_progress_indicator.dart';
@@ -71,12 +72,12 @@ class _ProgressbarWidgetState extends State<CustomProgressBarCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                       Text(
                         'مشروع الملكية الفكرية',
-                        style: TextStyle(
+                        style: context.labelMedium?.copyWith(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0F1724),
+                        //  color: Color(0xFF0F1724),
                           height: 1.05,
                         ),
                       ),
@@ -98,7 +99,7 @@ class _ProgressbarWidgetState extends State<CustomProgressBarCard> {
                           const SizedBox(width: 8),
                           Text(
                             'قيد التنفيذ',
-                            style: TextStyle(
+                            style: context.labelMedium?.copyWith(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: Color(0xFFE0A92F),
@@ -170,8 +171,8 @@ class _ProgressbarWidgetState extends State<CustomProgressBarCard> {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.black.withValues(alpha: 0.70),
+                      style: context.labelMedium?.copyWith(
+                       // color: Colors.black.withValues(alpha: 0.70),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.02,

@@ -7,6 +7,8 @@ import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart'
     show CircularChart;
 import 'package:hr_wazen/shared/owner_chart/summary_card.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
+import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:intl/intl.dart';
@@ -55,7 +57,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               child: buildSummaryCard(
                 title: 'إجمالي الإيرادات',
                 value: '4,475,739',
-                color: ThemeColors.primary,
+                color: ThemeColors.primary, context: context,
               ),
             ),
             const SizedBox(
@@ -65,7 +67,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               child: buildSummaryCard(
                 title: 'إجمالي المصروفات',
                 value: '8,000,000',
-                color: ThemeColors.primary,
+                color: ThemeColors.primary, context: context,
               ),
             ),
           ],
@@ -81,10 +83,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               },
               child: Text(
                 'الدخل',
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: selectedTabIndex == 0 ? Colors.black : Colors.grey,
+                  color: selectedTabIndex == 0 ? context.adaptiveText : Colors.grey,
                 ),
               ),
             ),
@@ -97,10 +99,10 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               },
               child: Text(
                 'المصروفات',
-                style: TextStyle(
+                style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: selectedTabIndex == 1 ? Colors.black : Colors.grey,
+                  color: selectedTabIndex == 1 ? context.adaptiveText : Colors.grey,
                 ),
               ),
             ),
@@ -108,8 +110,8 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             _buildCalendarHeader(context),
           ],
         ),
-
-        if (_showCalendar) _buildFullWidthCalendar(),
+        const SizedBox(height: 5),
+        if (_showCalendar) _buildFullWidthCalendar(context),
         const SizedBox(height: 16),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 400),
@@ -119,17 +121,22 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               ? Column(
                   key: const ValueKey('incomeSection'),
                   children: [
-                    const SizedBox(
+                    SizedBox(
                       height: 250,
                       width: 250,
                       child: CircularChart(
                         data: [
-                          ChartData('مبيعات', 15190, ThemeColors.primary),
-                          ChartData('استثمار', 13020, ThemeColors.chartOrange),
-                          ChartData('أخرى', 2590, ThemeColors.chartRed),
+                          ChartData('مبيعات', 15190, context.primary),
+                          const ChartData('استثمار', 13020, ThemeColors.chartOrange),
+                          const ChartData('أخرى', 2590, ThemeColors.chartRed),
                         ],
                         centerText: '65%',
                         innerRadius: '65%',
+                        textStyle:  context.labelSmall!.copyWith(
+                      color: context.adaptiveText,
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                      ),
                         cornerStyle: CornerStyle.bothFlat,
                       ),
                     ),
@@ -138,7 +145,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         IndicatorChart(
-                          color: ThemeColors.primary, // Teal for مبيعات
+                          color: context.primary, // Teal for مبيعات
                           title: 'مبيعات',
                           value: '15,190',
                           img: Assets.svg.icSar.path,
@@ -162,17 +169,22 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               : Column(
                   key: const ValueKey('expensesSection'),
                   children: [
-                    const SizedBox(
+                     SizedBox(
                       height: 250,
                       width: 250,
                       child: CircularChart(
                         data: [
-                          ChartData('رواتب', 7500, ThemeColors.primary),
-                          ChartData('إيجارات', 4500, ThemeColors.chartOrange),
-                          ChartData('خدمات', 2200, ThemeColors.chartRed),
+                          ChartData('رواتب', 7500, context.primary),
+                          const ChartData('إيجارات', 4500, ThemeColors.chartOrange),
+                          const ChartData('خدمات', 2200, ThemeColors.chartRed),
                         ],
                         centerText: '35%',
                         innerRadius: '65%',
+                        textStyle:  context.labelSmall!.copyWith(
+                          color: context.adaptiveText,
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                        ),
                         cornerStyle: CornerStyle.bothFlat,
                       ),
                     ),
@@ -181,7 +193,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         IndicatorChart(
-                          color: ThemeColors.primary,
+                          color: context.primary,
                           title: 'رواتب',
                           value: '7,500',
                           img: Assets.svg.icSar.path,
@@ -205,57 +217,47 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
         ),
 
         const SizedBox(height: 24),
-        FinancialContainerHeader(
+        SectionTitleContainerHeader(
           title: 'الصحة المالية',
           subtitle: 'ملخص النمو لاخر 6 أشهر',
-          widget: Container(
-            height: context.screenHeight * 0.06,
-            width: context.screenHeight * 0.13,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: context.primary.withValues(alpha: 0.3),
-                width: 1.5,
-              ),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<int>(
-                isExpanded: true,
-                value: selectedYear,
-                icon: Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: context.primary,
-                  size: 24,
-                ),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                ),
-                items: years.map((year) {
-                  return DropdownMenuItem<int>(
-                    value: year,
-                    child: Center(
-                      child: Text(
-                        '$year',
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  );
-                }).toList(),
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() {
-                      selectedYear = value;
-                    });
-                  }
-                },
-              ),
+          widget:  Expanded(
+            child: GenericDropdownWidget<int>(
+              label: '',
+              showLabel: false,
+              currentValue: selectedYear,
+              borderColor:ThemeColors.primary,
+              textColorOnBackground: ThemeColors.primary,
+              items: years,
+              itemBuilder: (int value) {
+                return Text(
+                  value.toString(),
+                  style: context.labelSmall?.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    height: 1.60,
+                  ),
+                );
+              },
+              selectedItemBuilder: (int value) {
+                return Text(
+                  value.toString(),
+                  style: context.labelSmall?.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    height: 1.60,
+                  ),
+                );
+              },
+              onChanged: (value) {
+                if (value != null) {
+                  setState(() {
+                    selectedYear = value;
+                  });
+                }
+              },
             ),
           ),
-        ),
+          ),
         const SizedBox(
           height: 20,
         ),
@@ -265,18 +267,18 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
 
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.isDarkMode ?context.colorScheme.surface : context.cardColor ,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 4),
+                  color: Color(0x269B9B9B),
+                  blurRadius: 5,
+                  spreadRadius: 1,
                 ),
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
               child: Column(
                 children: [
                   Row(
@@ -290,12 +292,13 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                             decoration: BoxDecoration(
                               color: ThemeColors.chartPositive,
                               shape: BoxShape.circle,
+
                             ),
                           ),
                           SizedBox(
                             width: 7,
                           ),
-                          Text('إيجابي',style: TextStyle(color: Colors.grey),),
+                          Text('إيجابي',style: context.labelMedium?.copyWith(color: Colors.grey),),
                         ],
                       ),
                       SizedBox(
@@ -314,7 +317,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           SizedBox(
                             width: 7,
                           ),
-                          Text('سلبي',style: TextStyle(
+                          Text('سلبي',style: context.labelMedium?.copyWith(
                             color: Colors.grey
                           ),),
                         ],
@@ -340,7 +343,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                           dashArray: [9, 9],
                         ),
                         majorTickLines: const MajorTickLines(size: 0),
-                        labelStyle: const TextStyle(fontSize: 14),
+                        labelStyle:  context.labelMedium?.copyWith(fontSize: 14),
                         plotBands: <PlotBand>[
                           // Vertical dashed line for November
                           PlotBand(
@@ -363,7 +366,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                         axisLine: const AxisLine(width: 0), // إزالة خط المحور
                         majorTickLines: const MajorTickLines(size: 0), // إزالة العلامات القصيرة بجانب الرقم
                         majorGridLines: const MajorGridLines(width: 0),
-                        labelStyle: TextStyle(fontSize: 12,color: Colors.grey),
+                        labelStyle: context.labelMedium?.copyWith(fontSize: 12,color: Colors.grey),
                       ),
 
 
@@ -457,11 +460,11 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           children: [
             Text(
               formattedMonthYear,
-              style: TextStyle(
-                color: Color(0xff464747),
+              style: context.labelMedium?.copyWith(
+                color: context.adaptiveDropDownTextColor,
+               // color: Color(0xff464747),
                 fontSize: AppDimens.fS,
-              ),
-            ),
+            ), ),
             const SizedBox(width: 4),
             Icon(
               Icons.keyboard_arrow_down,
@@ -472,26 +475,47 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
       ),
     );
   }
-
-  Widget _buildFullWidthCalendar() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
+  Widget _buildFullWidthCalendar(BuildContext context) {
+    return MainCardWidget(
       child: DateSelectorWidget(
         showHeaderOnly: true,
-        mainColor: context.primary,
+        textColor: context.adaptiveText,
         lange: context.l10n.localeName,
         events: const [],
         eventDateKey: '',
-        eventsColorList: [],
+        statusColors: const {},
+        statusModelKey: 'status',
         selectedDate: _selectedDay ?? DateTime.now(),
         onDateSelected: (date, focusedDay) {
           setState(() {
             _selectedDay = date;
-            _focusedDay = focusedDay;
+             _focusedDay = focusedDay;
           });
-          //widget.onDateSelected(date, focusedDay);
         },
       ),
     );
   }
+
+  // Widget _buildFullWidthCalendar(BuildContext context) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(top: 10),
+  //     child: DateSelectorWidget(
+  //       showHeaderOnly: true,
+  //       backgroundColor: context.primary,
+  //       textColor: Colors.white,
+  //       lange: context.l10n.localeName,
+  //       events: const [],
+  //       eventDateKey: '',
+  //       eventsColorList: [],
+  //       selectedDate: _selectedDay ?? DateTime.now(),
+  //       onDateSelected: (date, focusedDay) {
+  //         setState(() {
+  //           _selectedDay = date;
+  //           _focusedDay = focusedDay;
+  //         });
+  //         //widget.onDateSelected(date, focusedDay);
+  //       },
+  //     ),
+  //   );
+  // }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/theme/theme_colors.dart';
 
 /// Extension on BuildContext for quick theme typography access
 extension ThemeTypographyExtension on BuildContext {
@@ -195,4 +196,10 @@ extension ThemeModeExtensions on BuildContext {
   Color get adaptiveBackground => isDarkMode ? Colors.black : Colors.white;
 
   Color get adaptiveText => isDarkMode ? Colors.white : Colors.black;
+
+  Color get adaptiveBorderColor => isDarkMode ? Colors.white :ThemeColors.borderColor;
+
+  Color get adaptiveTextColorOnBackground => isDarkMode ? Colors.white :ThemeColors.grey;
+
+  Color get adaptiveDropDownTextColor=> isDarkMode ? Colors.white :ThemeColors.primary;
 }

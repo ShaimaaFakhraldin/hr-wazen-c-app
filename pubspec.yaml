@@ -140,9 +140,16 @@ flutter:
     - assets/svg/flag_of_bangladesh.svg
     - assets/svg/flag_of_nepal.svg
     - assets/svg/flag_of_pakistan.svg.svg
+    - assets/svg/ic_add_circle.svg
+    - assets/svg/ic_calender.svg
+    - assets/svg/ic_down_arrow.svg
+    - assets/svg/ic_filter.svg
     - assets/svg/ic_icon_calender.svg
+    - assets/svg/ic_print_duotone.svg
     - assets/svg/ic_rayal.svg
+    - assets/svg/ic_search_alt.svg
     - assets/svg/ic_setting.svg
+    - assets/svg/ic_up_arrow.svg
     - assets/svg/notebook.svg
 
 
