@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/account_statement_report_filter.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/account_statement_report_filter.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/report_filter_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
