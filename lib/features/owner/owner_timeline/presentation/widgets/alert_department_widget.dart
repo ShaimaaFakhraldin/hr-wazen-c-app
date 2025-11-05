@@ -9,7 +9,7 @@ import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 class CustomDepartmentWidget extends StatelessWidget {
   const CustomDepartmentWidget({
     required this.selectedValue,
-    super.key, required this.title, required this.onChanged, required this.options, this.width, this.color,
+    super.key, required this.title, required this.onChanged, required this.options, this.width, this.color, this.icon, this.iconWidget,
   });
 
   final String selectedValue;
@@ -18,60 +18,57 @@ class CustomDepartmentWidget extends StatelessWidget {
   final String title;
   final double? width;
   final Color? color;
+  final String? icon;
+  final Widget? iconWidget;
 
 
   @override
   Widget build(BuildContext context) {
-    return SectionBuilderCardWidget(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TaskSectionHeader(
-            title: title,
-            iconPath: Assets.svg.notebook.path,
-            isLoading: false,
-            isWhiteColor:context.isDarkMode ? true:false,
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          GenericDropdownWidget(
-            label: '',
-            showLabel: false,
-            currentValue:selectedValue,
-            items: options,
-            borderColor:context.adaptiveBorderColor,
-            textColorOnBackground: context.adaptiveTextColorOnBackground,
-            hint: context.l10n.choosePriority,
-            labelIcon: const Icon(
-              Icons.info_outline,
-              size: 16,
-            ),
-            itemBuilder: (String value) {
-              return Text(
-                value,
-                style: context.labelSmall?.copyWith(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  height: 1.60,
-                ),
-              );
-            },
-            selectedItemBuilder: (String value) {
-              return Text(
-               value,
-                style: context.labelSmall?.copyWith(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  height: 1.60,
-                ),
-              );
-            },
-            onChanged: onChanged,
-          ),
-        //  CustomDropdown(options: options, selectedValue: selectedValue, onChanged: onChanged,width: width,borderColor: color,)
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TaskSectionHeader(
+          title: title,
+          iconPath:icon,
+          isLoading: false,
+          isWhiteColor:context.isDarkMode ? true:false,
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        GenericDropdownWidget(
+          label: '',
+          showLabel: false,
+          currentValue:selectedValue,
+          items: options,
+          borderColor:context.adaptiveBorderColor,
+          textColorOnBackground: context.adaptiveTextColorOnBackground,
+          hint: context.l10n.choosePriority,
+          icon: iconWidget,
+          itemBuilder: (String value) {
+            return Text(
+              value,
+              style: context.labelSmall?.copyWith(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                height: 1.60,
+              ),
+            );
+          },
+          selectedItemBuilder: (String value) {
+            return Text(
+             value,
+              style: context.labelSmall?.copyWith(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                height: 1.60,
+              ),
+            );
+          },
+          onChanged: onChanged,
+        ),
+      //  CustomDropdown(options: options, selectedValue: selectedValue, onChanged: onChanged,width: width,borderColor: color,)
+      ],
     );
   }
 }

@@ -79,16 +79,20 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
             textController: _discController,
           ),
           const SizedBox(height: 20),
-          CustomDepartmentWidget(
-            title: 'القسم / الإدارة ⓘ',
-            width: double.infinity,
-            selectedValue: selectedValue,
-            options: options,
-            onChanged: (value) {
-              setState(() {
-                selectedValue = value!;
-              });
-            },
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: CustomDepartmentWidget(
+              icon: Assets.svg.notebook.path,
+              title: 'القسم / الإدارة ⓘ',
+              width: double.infinity,
+              selectedValue: selectedValue,
+              options: options,
+              onChanged: (value) {
+                setState(() {
+                  selectedValue = value!;
+                });
+              },
+            ),
           ),
           // const Spacer(),
           // PrimaryButton(

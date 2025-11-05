@@ -89,6 +89,7 @@ class ThemeColors {
   static const chartRed =Color(0xffF77677);
   static const chartPositive =Color(0xff14B8A6);
   static const chartNegative =Color(0xffFE6464);
+  static const multiDropDownColor = Color(0xffECEDF0);
 
   // Gradients
   static const gradient = RadialGradient(

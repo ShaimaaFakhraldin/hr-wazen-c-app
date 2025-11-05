@@ -11,17 +11,16 @@ class TwoTextRowWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(firstText,style: context.labelMedium?.copyWith(
-            fontSize: AppDimens.fL,
-            fontFamily: 'Rubik-Medium',
-            fontWeight: FontWeight.w600
-        ),),
+        Text(firstText,
+            style: context.labelMedium?.copyWith(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),),
         const Spacer(),
         Text(secondText,style: context.labelMedium?.copyWith(
             color: AppColors.lightPrimary,
             fontSize: AppDimens.fL,
-            fontFamily: 'Rubik-Medium',
-            fontWeight: FontWeight.w600
+            fontWeight: FontWeight.w700
         ),)
       ],
     );

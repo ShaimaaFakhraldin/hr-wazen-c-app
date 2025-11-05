@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/config/constants/app_colors.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 class FilterDateField extends StatelessWidget {
 
   const FilterDateField({required this.label,
@@ -11,12 +14,32 @@ class FilterDateField extends StatelessWidget {
   Widget build(BuildContext context) {
     return InputDecorator(
       decoration: InputDecoration(
-        labelText: label,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: borderColor ?? Colors.grey,width: 5),
+          contentPadding:EdgeInsetsGeometry.symmetric(horizontal: 10),
+        //labelText: label,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: borderColor ?? AppColors.grayBackground,),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: borderColor ?? AppColors.grayBackground,),
+          ),
+        suffixIcon: Padding(
+          padding: const EdgeInsetsDirectional.only(end: 4.0),
+          child: Container(
+            width: 20,
+            height: 20,
+            decoration: BoxDecoration(
+              color: context.dividerColor,
+              borderRadius: BorderRadius.circular(7)
+            ),
+            child: Center(child: Assets.svg.icCalender.svg(width: 15,height: 15,colorFilter: ColorFilter.mode(context.adaptiveText, BlendMode.srcIn))),
+          ),
         ),
-        suffixIcon: const Icon(Icons.calendar_today, size: 20),
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 39,
+            minHeight: 39,
+          )
       ),
       child: Text(date, textAlign: TextAlign.center),
     );
