@@ -22,7 +22,6 @@ class AntherReportsItemWidget extends StatelessWidget {
                   child: Text(
                     '8583920#',
                     style: context.titleMedium?.copyWith(
-                      color: const Color(0xFF222222),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -59,7 +58,7 @@ class AntherReportsItemWidget extends StatelessWidget {
             margin: const EdgeInsetsGeometry.symmetric(
               horizontal: 15,
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
@@ -70,22 +69,24 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'نوع الفاتورة:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
+
                               fontSize: 12,
-                              fontFamily: 'Rubik',
+
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             'مشتريات',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -95,22 +96,22 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'إسم العميل:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             'أحمد حسام',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -120,22 +121,22 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'إسم المندوب:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             'محمد أشرف',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -152,22 +153,22 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'قيمة البيع:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             '350K',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -177,22 +178,22 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'قيمة الخصم:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             '150K',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -202,22 +203,22 @@ class AntherReportsItemWidget extends StatelessWidget {
                         children: [
                           Text(
                             'قيمة الصافي:',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 4,
                           ),
                           Text(
                             '200K',
-                            style: TextStyle(
-                              color: Color(0xFF354341),
+                            style: context.bodyMedium?.copyWith(
+                              color: context.bodyMedium?.color?.withValues(
+                                  alpha: .8),
                               fontSize: 12,
-                              fontFamily: 'Rubik',
                               fontWeight: FontWeight.w400,
                             ),
                           ),

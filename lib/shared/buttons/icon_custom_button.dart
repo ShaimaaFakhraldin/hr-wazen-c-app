@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/core/core.dart';
 
 class IconCustomButton extends StatelessWidget {
   const IconCustomButton({
@@ -30,6 +31,10 @@ class IconCustomButton extends StatelessWidget {
         ),
         child: SvgPicture.asset(
           svgIconPath,
+          colorFilter: ColorFilter.mode(
+            context.onSurface,
+            BlendMode.srcIn,
+          ),
         ),
       ),
     );

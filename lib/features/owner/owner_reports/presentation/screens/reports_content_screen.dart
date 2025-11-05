@@ -28,7 +28,6 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
 
   Widget body(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 10),
       child: Column(
         children: [
           MainCardWidget(

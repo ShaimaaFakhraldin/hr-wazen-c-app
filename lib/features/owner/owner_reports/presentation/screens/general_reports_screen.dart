@@ -28,7 +28,12 @@ class GeneralReportsScreen extends StatelessWidget {
             },
             child: Container(
               margin: const EdgeInsetsGeometry.directional(end: 20),
-              child: Assets.svg.icCalender.svg(),
+              child: Assets.svg.icCalender.svg(
+                colorFilter: ColorFilter.mode(
+                  context.onSurface,
+                  BlendMode.srcIn,
+                ),
+              ),
             ),
           ),
         ),
