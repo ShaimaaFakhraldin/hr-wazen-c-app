@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/multi_select_filter.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/tasfya_tab_bar_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/multi_select_filter.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/tasfya_tab_bar_widget.dart';
 
 class ReportFilterWidget extends StatelessWidget {
   const ReportFilterWidget({super.key});
@@ -47,7 +47,7 @@ class ReportFilterWidget extends StatelessWidget {
                   color: context.primary,
                   borderRadius: BorderRadius.circular(AppDimens.f3XL),
                 ),
-                padding: const EdgeInsets.symmetric(vertical: AppDimens.x2s),
+                padding: const EdgeInsets.symmetric(vertical: AppDimens.x5s),
                 isScrollable: true,
                 labelColor: AppColors.white,
                 unselectedLabelColor: context.primary,
