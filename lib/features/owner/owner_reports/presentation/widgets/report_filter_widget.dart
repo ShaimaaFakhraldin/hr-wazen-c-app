@@ -25,10 +25,10 @@ class ReportFilterWidget extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              height: context.screenHeight*0.085,
-              padding: const EdgeInsets.symmetric(horizontal: AppDimens.fXS,),
-              margin: const EdgeInsets.symmetric(horizontal: AppDimens.iM,
-                  vertical: AppDimens.x5_5s),
+              //height: context.screenHeight*0.085,
+              padding: const EdgeInsets.symmetric(horizontal: AppDimens.eXL,),
+            //  margin: const EdgeInsets.symmetric(horizontal: AppDimens.iM,
+                 // vertical: AppDimens.x5_5s),
               decoration: BoxDecoration(
                   color: AppColors.tabBarBackground,
                   borderRadius: BorderRadius.circular(AppDimens.f3XL)

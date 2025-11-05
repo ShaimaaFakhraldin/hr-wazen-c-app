@@ -3,6 +3,7 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter_date_field.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/single_container_date.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/two_text_row_widget.dart';
+import 'package:hr_wazen/shared/widgets/custom_dropdown_widget.dart';
 import 'package:intl/intl.dart';
 class TasfyaTabBarWidget extends StatefulWidget {
   const TasfyaTabBarWidget({super.key});
@@ -14,7 +15,7 @@ class TasfyaTabBarWidget extends StatefulWidget {
 class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
   DateTime? startDate;
   DateTime? endDate;
-
+  String? _selectedItem;
   final dateFormat = DateFormat('dd-MM-yyyy');
 
   Future<void> _pickDate({required bool isStart}) async {
@@ -82,6 +83,56 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
               SingleContainerDate(label: "هذا الشهر",onPressed: (){},),
             ],
           ),
+          const SizedBox(height: AppDimens.pXL,),
+          const TwoTextRowWidget(
+            firstText: 'ترتيب بواسطة',
+            secondText: '',
+          ),
+          const SizedBox(height: AppDimens.pXL,),
+          DropdownButtonFormField<String>(
+            initialValue: _selectedItem,
+            alignment: AlignmentDirectional.topStart,
+            enableFeedback: false,
+            dropdownColor: AppColors.white,
+            decoration: InputDecoration(
+              fillColor: AppColors.white.withValues(alpha: 0.2),
+              // focusColor: AppColors.lightPrimary,
+              //focusedBorder: decoration.enabledBorder,
+              disabledBorder: InputBorder.none,
+              filled: true,
+            ),
+            isExpanded: true,
+            items: [],
+            hint: const Text(
+              'من الجديد إلي القديم (الجديد أولاً)',
+
+            ), onChanged: (value) {  },
+          ),
+           SizedBox(height: AppDimens.pXL,),
+          const TwoTextRowWidget(
+            firstText: 'حالة الدفع',
+            secondText: 'إعادة ضبط',
+          ),
+          const SizedBox(height: AppDimens.pXL,),
+          DropdownButtonFormField<String>(
+            initialValue: _selectedItem,
+            alignment: AlignmentDirectional.topStart,
+            enableFeedback: false,
+            dropdownColor: AppColors.white,
+            decoration: InputDecoration(
+              fillColor: AppColors.white.withValues(alpha: 0.2),
+              // focusColor: AppColors.lightPrimary,
+              //focusedBorder: decoration.enabledBorder,
+              disabledBorder: InputBorder.none,
+              filled: true,
+            ),
+            isExpanded: true,
+            items: [],
+            hint: const Text(
+              'مدفوعة',
+
+            ), onChanged: (value) {  },
+          )
         ],
       ),
     );
