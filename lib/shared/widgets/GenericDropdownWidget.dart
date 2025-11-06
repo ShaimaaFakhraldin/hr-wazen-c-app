@@ -31,7 +31,7 @@ class GenericDropdownWidget<T> extends StatelessWidget {
     this.itemHeight,
     this.menuMaxHeight,
     this.alignment = AlignmentDirectional.centerStart,
-    super.key, this.borderColor,
+    super.key, this.borderColor, this.dropdownHeight,
   });
 
   /// The label text displayed above the dropdown
@@ -93,6 +93,9 @@ class GenericDropdownWidget<T> extends StatelessWidget {
   /// Height of each dropdown item
   final double? itemHeight;
 
+  /// Height of each dropdown height
+  final double? dropdownHeight;
+
   /// Maximum height of the dropdown menu
   final double? menuMaxHeight;
 
@@ -137,83 +140,86 @@ class GenericDropdownWidget<T> extends StatelessWidget {
         MainDescriptionWidget(
           backgroundColor: backgroundColor,
           borderColor: borderColor,
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<T>(
-              value: currentValue,
-              hint: hint != null
-                  ? Text(
-                      hint!,
-                      style:
-                          style?.copyWith(
-                            color: colorScheme.onSurfaceVariant.withOpacity(
-                              0.6,
+          child: SizedBox(
+            height: dropdownHeight,
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<T>(
+                value: currentValue,
+                hint: hint != null
+                    ? Text(
+                        hint!,
+                        style:
+                            style?.copyWith(
+                              color: colorScheme.onSurfaceVariant.withOpacity(
+                                0.6,
+                              ),
+                            ) ??
+                            TextStyle(
+                              color: colorScheme.onSurfaceVariant.withOpacity(
+                                0.6,
+                              ),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
                             ),
-                          ) ??
-                          TextStyle(
-                            color: colorScheme.onSurfaceVariant.withOpacity(
-                              0.6,
-                            ),
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                          ),
-                    )
-                  : null,
-              isDense: true,
-              isExpanded: true,
-              icon:
-                  icon ??
-                  Icon(
-                    Icons.keyboard_arrow_down,
-                    color: textColorOnBackground ?? const Color(0xFF666666),
-                    size: 20,
-                  ),
-              style:
-                  style ??
-                  TextStyle(
-                    color: textColorOnBackground ?? const Color(0xFF666666),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                    height: 1.43,
-                  ),
-              dropdownColor: dropdownColor ?? colorScheme.surface,
-              borderRadius: borderRadius ?? BorderRadius.circular(8),
-              elevation: elevation,
-              itemHeight: itemHeight,
-              menuMaxHeight: menuMaxHeight,
-              alignment: alignment,
-              items: items.map((T item) {
-                return DropdownMenuItem<T>(
-                  value: item,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
+                      )
+                    : null,
+                isDense: true,
+                isExpanded: true,
+                icon:
+                    icon ??
+                    Icon(
+                      Icons.keyboard_arrow_down,
+                      color: textColorOnBackground ?? const Color(0xFF666666),
+                      size: 20,
                     ),
-                    child: itemBuilder != null
-                        ? itemBuilder!(item)
-                        : Text(
-                            item.toString(),
-                            style:
-                                style ??
-                                const TextStyle(
-                                  color: Color(0xFF666666),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w400,
-                                  height: 1.43,
-                                ),
-                          ),
-                  ),
-                );
-              }).toList(),
-              onChanged: isEnabled ? onChanged : null,
-              selectedItemBuilder: selectedItemBuilder != null
-                  ? (BuildContext context) => items.map((T item) {
-                      return Align(
-                        alignment: alignment,
-                        child: selectedItemBuilder!(item),
-                      );
-                    }).toList()
-                  : null,
+                style:
+                    style ??
+                    TextStyle(
+                      color: textColorOnBackground ?? const Color(0xFF666666),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                      height: 1.43,
+                    ),
+                dropdownColor: dropdownColor ?? colorScheme.surface,
+                borderRadius: borderRadius ?? BorderRadius.circular(8),
+                elevation: elevation,
+                itemHeight: itemHeight,
+                menuMaxHeight: menuMaxHeight,
+                alignment: alignment,
+                items: items.map((T item) {
+                  return DropdownMenuItem<T>(
+                    value: item,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      child: itemBuilder != null
+                          ? itemBuilder!(item)
+                          : Text(
+                              item.toString(),
+                              style:
+                                  style ??
+                                  const TextStyle(
+                                    color: Color(0xFF666666),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    height: 1.43,
+                                  ),
+                            ),
+                    ),
+                  );
+                }).toList(),
+                onChanged: isEnabled ? onChanged : null,
+                selectedItemBuilder: selectedItemBuilder != null
+                    ? (BuildContext context) => items.map((T item) {
+                        return Align(
+                          alignment: alignment,
+                          child: selectedItemBuilder!(item),
+                        );
+                      }).toList()
+                    : null,
+              ),
             ),
           ),
         ),

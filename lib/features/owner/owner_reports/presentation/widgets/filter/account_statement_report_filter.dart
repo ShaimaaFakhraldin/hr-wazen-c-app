@@ -69,9 +69,28 @@ class _AccountStatementReportFilterState
               title: 'الفروع',
             ),
             CustomDepartmentWidget(
-              color: AppColors.grayBackground,
+              backgroundColor: context.adaptiveBgColor,
+
               selectedValue: selectedValue,
-              title: 'الحساب',
+              title: 'الحساب', height: 30,
+                iconWidget: Container(
+                  height: 35,
+                  width: 35,
+                  decoration: BoxDecoration(
+                    color: context.isDarkMode? Colors.white: context.dividerColor,
+                    border:Border.all(
+                        color: context.isDarkMode ?  Colors.white: Colors.transparent
+                    )  ,
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: Center(
+                    child: Icon(
+                      Icons.keyboard_arrow_down,
+                      size: 20,
+                    ),
+                  ),
+                ),
+
               onChanged: (value) {
                 setState(() {
                   selectedValue = value!;
@@ -188,9 +207,15 @@ class _AccountStatementReportFilterState
               secondText: 'إعادة ضبط',
             ),
             CustomDepartmentWidget(
+              height: 30,
               iconWidget: Container(
+                height: 35,
+                width: 35,
                 decoration: BoxDecoration(
-                  color: context.dividerColor,
+                  color: context.isDarkMode? Colors.white: context.dividerColor,
+                  border:Border.all(
+                      color: context.isDarkMode ?  Colors.white: Colors.transparent
+                  )  ,
                   borderRadius: BorderRadius.circular(7),
                 ),
                 child: Center(
@@ -200,7 +225,7 @@ class _AccountStatementReportFilterState
                   ),
                 ),
               ),
-              color: AppColors.grayBackground,
+              backgroundColor: context.adaptiveBgColor,
               selectedValue: selectedValue,
               title: '',
               onChanged: (value) {
