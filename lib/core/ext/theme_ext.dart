@@ -197,9 +197,11 @@ extension ThemeModeExtensions on BuildContext {
 
   Color get adaptiveText => isDarkMode ? Colors.white : Colors.black;
 
-  Color get adaptiveBorderColor => isDarkMode ? Colors.white :ThemeColors.borderColor;
+  Color get adaptiveBorderColor => isDarkMode ? Colors.white :Colors.grey.shade300;
 
   Color get adaptiveTextColorOnBackground => isDarkMode ? Colors.white :ThemeColors.grey;
 
   Color get adaptiveDropDownTextColor=> isDarkMode ? Colors.white :ThemeColors.primary;
+  Color get adaptiveBgColor => isDarkMode ? Colors.black12 :ThemeColors.multiDropDownColor.withValues(alpha: 0.3);
+
 }

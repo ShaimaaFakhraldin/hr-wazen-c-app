@@ -9,7 +9,7 @@ import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 class CustomDepartmentWidget extends StatelessWidget {
   const CustomDepartmentWidget({
     required this.selectedValue,
-    super.key, required this.title, required this.onChanged, required this.options, this.width, this.color, this.icon, this.iconWidget,
+    super.key, required this.title, required this.onChanged, required this.options, this.width, this.backgroundColor, this.icon, this.iconWidget, this.height, this.padding,
   });
 
   final String selectedValue;
@@ -17,9 +17,11 @@ class CustomDepartmentWidget extends StatelessWidget {
   final List<String> options;
   final String title;
   final double? width;
-  final Color? color;
+  final double? height;
+  final Color? backgroundColor;
   final String? icon;
   final Widget? iconWidget;
+  final EdgeInsets? padding;
 
 
   @override
@@ -37,7 +39,10 @@ class CustomDepartmentWidget extends StatelessWidget {
           height: 11,
         ),
         GenericDropdownWidget(
+          dropdownHeight: height,
+          containerPadding:padding,
           label: '',
+          backgroundColor: backgroundColor,
           showLabel: false,
           currentValue:selectedValue,
           items: options,

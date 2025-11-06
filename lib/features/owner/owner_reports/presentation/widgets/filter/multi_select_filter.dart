@@ -56,9 +56,9 @@ class _CustomMultiSelectDropdownState extends State<CustomMultiSelectDropdown> {
             ),),
             chipDisplay: MultiSelectChipDisplay.none(),
             decoration: BoxDecoration(
-              color:Colors.grey.shade50,
+              color:context.adaptiveBgColor,
               borderRadius: BorderRadius.circular(AppDimens.rL),
-              border: Border.all(color:ThemeColors.multiDropDownColor, width: 1.2),
+              border: Border.all(color:context.adaptiveBorderColor, width: 1.2),
             ),
             onConfirm: (values) {
               setState(() {
@@ -67,8 +67,7 @@ class _CustomMultiSelectDropdownState extends State<CustomMultiSelectDropdown> {
             },
           ),
           const SizedBox(height: AppDimens.x2s),
-          const Divider(color: ThemeColors.multiDropDownColor,),
-          const SizedBox(height: AppDimens.x2s),
+
           Wrap(
             spacing: AppDimens.x5s,
             runSpacing: AppDimens.x5s,
@@ -120,6 +119,9 @@ class _CustomMultiSelectDropdownState extends State<CustomMultiSelectDropdown> {
               );
             }).toList(),
           ),
+
+          const SizedBox(height: AppDimens.x6s),
+          const Divider(color: ThemeColors.multiDropDownColor,),
         ],
       );
   }
