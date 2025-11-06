@@ -26,8 +26,6 @@ class _CustomMultiSelectDropdownState extends State<CustomMultiSelectDropdown> {
   @override
   Widget build(BuildContext context) {
     final borderColor = AppColors.lightPrimary.withValues(alpha:AppDimens.a5);
-
-
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -36,15 +34,17 @@ class _CustomMultiSelectDropdownState extends State<CustomMultiSelectDropdown> {
           ),),
           SizedBox(height: 12,),
           MultiSelectDialogField<String>(
-            backgroundColor: AppColors.grayBackground,
+            dialogHeight: context.screenHeight*.3,
+            backgroundColor: context.surface,
             buttonIcon: const Icon(Icons.arrow_drop_down),
             items: _items.map((e) => MultiSelectItem(e, e)).toList(),
             listType: MultiSelectListType.LIST,
+           itemsTextStyle: context.labelMedium?.copyWith(),
             buttonText: const Text(
               'dropdown with multi selection',
               style: TextStyle(fontSize: AppDimens.fL),
             ),
-            title: const Text('اختر العناصر'),
+            title:  Text('اختر العناصر',style:context.labelLarge?.copyWith(),),
             selectedColor: AppColors.lightPrimary,
             confirmText: const Text('تم',style: TextStyle(
               color: AppColors.lightPrimary,

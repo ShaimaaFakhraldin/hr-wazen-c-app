@@ -72,8 +72,7 @@ class _AccountBalanceReportFilterState extends State<AccountBalanceReportFilter>
                 height: 35,
                 width: 35,
                 decoration: BoxDecoration(
-                  color: context.isDarkMode? Colors.white: context.dividerColor,
-                  border:Border.all(
+                  color: context.adaptineContainerIconColor,                  border:Border.all(
                     color: context.isDarkMode ?  Colors.white: Colors.transparent
                   )  ,
                   borderRadius: BorderRadius.circular(7),
@@ -210,7 +209,7 @@ class _AccountBalanceReportFilterState extends State<AccountBalanceReportFilter>
                 height: 35,
                 width: 35,
                 decoration: BoxDecoration(
-                  color: context.isDarkMode? Colors.white: context.dividerColor,
+                  color: context.adaptineContainerIconColor,
                   borderRadius: BorderRadius.circular(7),
                 ),
                 child: Center(

@@ -26,7 +26,7 @@ class ReportFilterWidget extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 18,
                   vertical: 20),
               decoration: BoxDecoration(
-                  color: Color(0xFFFAFAFA),
+                  color: context.adaptiveTabColor,
                   borderRadius: BorderRadius.circular(20)
               ),
               child: TabBar(

@@ -14,13 +14,13 @@ class SingleContainerDate extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 15),
         width: context.screenWidth*0.28,
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.adaptiveBackground,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: AppColors.grayBackground
           )
         ),
-        child:Center(child: Text(label,style: context.labelMedium?.copyWith(color: Color(0xff555E67)),)),
+        child:Center(child: Text(label,style: context.labelMedium?.copyWith(),)),
       ),
     );
   //   return SizedBox(

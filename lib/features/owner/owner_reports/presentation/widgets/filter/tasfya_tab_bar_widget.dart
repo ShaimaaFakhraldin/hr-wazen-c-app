@@ -149,11 +149,13 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
           ),
           const SizedBox(height: AppDimens.pXL,),
           CustomDepartmentWidget(
+            backgroundColor: context.adaptiveBgColor,
+            height: 30,
             iconWidget: Container(
-              width: 25,
+              width: 35,
               height: 35,
               decoration: BoxDecoration(
-                color: context.dividerColor,
+                color: context.adaptineContainerIconColor,
                 border: Border.all(color: context.shimmerBase),
                 borderRadius: BorderRadius.circular(7),
               ),
@@ -165,7 +167,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
                 ),
               ),
             ),
-            color: AppColors.grayBackground,
+           // color: AppColors.grayBackground,
             selectedValue: selectedValue,
             title: 'ترتيب بواسطة',
             onChanged: (value) {
@@ -185,11 +187,13 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
             secondText: 'إعادة ضبط',
           ),
           CustomDepartmentWidget(
+            backgroundColor: context.adaptiveBgColor,
+            height: 30,
             iconWidget:Container(
-            width: 25,
+            width: 35,
             height: 35,
             decoration: BoxDecoration(
-              color: context.dividerColor,
+              color: context.adaptineContainerIconColor,
               border: Border.all(color: context.shimmerBase),
               borderRadius: BorderRadius.circular(7),
             ),
@@ -202,7 +206,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
                 ),
               ),
             ),
-            color: AppColors.grayBackground,
+           // color: AppColors.grayBackground,
             selectedValue: selectedPaymentValue,
             title: '',
             onChanged: (value) {
@@ -222,12 +226,16 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
             secondText: 'إعادة ضبط',
           ),
           CustomDepartmentWidget(
+            backgroundColor: context.adaptiveBgColor,
+            height: 30,
             iconWidget:Container(
-              width: 25,
+              width: 35,
               height: 35,
               decoration: BoxDecoration(
-                color: context.dividerColor,
-                border: Border.all(color: context.shimmerBase),
+                color: context.adaptineContainerIconColor,              border:Border.all(
+                  color: context.isDarkMode ?  Colors.white: Colors.transparent
+              )  ,
+               // border: Border.all(color: context.shimmerBase),
                 borderRadius: BorderRadius.circular(7),
               ),
               child: Center(
@@ -239,7 +247,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
                 ),
               ),
             ),
-            color: AppColors.grayBackground,
+         //   color: AppColors.grayBackground,
             selectedValue: selectedPaymenttype,
             title: '',
             onChanged: (value) {
