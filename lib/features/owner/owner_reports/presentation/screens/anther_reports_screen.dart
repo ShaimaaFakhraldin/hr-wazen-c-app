@@ -2,9 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/account_balance_report_filter.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/account_statement_report_filter.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/report_filter_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
@@ -14,8 +14,8 @@ import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 
 @RoutePage()
-class AntherReportsScreen extends StatelessWidget {
-  const AntherReportsScreen({
+class AnotherReportsScreen extends StatelessWidget {
+  const AnotherReportsScreen({
     required this.title,
     required this.subTitle,
     super.key,
@@ -34,19 +34,25 @@ class AntherReportsScreen extends StatelessWidget {
           withMore: true,
           moreWidget: InkWell(
             onTap: () {
-              context.openBottomSheet(
-                isScrollControlled: true,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: const
-                 AccountBalanceReportFilter ()
-                // AccountStatementReportFilter(),
-              );
+              Widget? bottomSheetContent;
+            switch (title) {
+              case final t when t == context.l10n.salesReportsTitle:
+                  bottomSheetContent = const ReportFilterWidget();
+                  break;
+
+              case final t when t == context.l10n.accountStatementReportsTitle:
+                  bottomSheetContent = const AccountStatementReportFilter();
+                  break;
+
+              case final t when t == context.l10n.accountBalancesTitle:
+                  bottomSheetContent = const AccountBalanceReportFilter();
+                  break;
+
+                default:
+                  return;
+              }
+
+              _openCleanBottomSheet(context, bottomSheetContent);
             },
             child: Container(
               margin: const EdgeInsetsDirectional.only(end: 20),
@@ -162,6 +168,17 @@ class AntherReportsScreen extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+  void _openCleanBottomSheet(BuildContext context, Widget child) {
+    context.openBottomSheet(
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      backgroundColor: Colors.white,
+      child: child,
     );
   }
 }

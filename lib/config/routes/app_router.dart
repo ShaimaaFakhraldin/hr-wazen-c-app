@@ -56,7 +56,7 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(
       path: RoutePaths.anotherReportsRoute,
-      page: AntherReportsRoute.page,
+      page: AnotherReportsRoute.page,
     ),
     AutoRoute(path: RoutePaths.onBoardingRoute, page: OnBoardingRoute.page),
     AutoRoute(

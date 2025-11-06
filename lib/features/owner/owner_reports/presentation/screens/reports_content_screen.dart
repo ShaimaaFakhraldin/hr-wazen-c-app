@@ -87,7 +87,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
           InkWell(
             onTap: () {
               context.router.push(
-                AntherReportsRoute(
+                AnotherReportsRoute(
                   title: context.l10n.salesReportsTitle,
                   subTitle: context.l10n.reportsSubtitle,
                 ),
@@ -112,7 +112,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
           InkWell(
             onTap: () {
               context.router.push(
-                AntherReportsRoute(
+                AnotherReportsRoute(
                   title: context.l10n.accountStatementReportsTitle,
                   subTitle: context.l10n.reportsSubtitle,
                 ),
@@ -137,7 +137,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
           InkWell(
             onTap: () {
               context.router.push(
-                AntherReportsRoute(
+                AnotherReportsRoute(
                   title: context.l10n.accountBalancesTitle,
                   subTitle: context.l10n.reportsSubtitle,
                 ),
