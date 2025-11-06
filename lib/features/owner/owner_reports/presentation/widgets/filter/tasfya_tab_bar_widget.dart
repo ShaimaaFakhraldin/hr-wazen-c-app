@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filter_date_field.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/single_container_date.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
 import 'package:hr_wazen/shared/widgets/custom_dropdown_widget.dart';
 import 'package:intl/intl.dart';
 class TasfyaTabBarWidget extends StatefulWidget {
@@ -13,15 +16,24 @@ class TasfyaTabBarWidget extends StatefulWidget {
 }
 
 class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
+  String selectedValue = "من الجديد إلي القديم (الجديد أولاً)";
+  final List<String> options = ["من الجديد إلي القديم (الجديد أولاً)", "من القديم إلي الجديد (القديم أولاً)"];
+  String selectedPaymentValue = "مدفوعة";
+  final List<String> paymentOptions = ["مدفوعة", "غير مدفوعة "];
+  String selectedPaymenttype = "نقدي";
+  final List<String> paymentType = ["نقدي", "فيزا "];
+
   DateTime? startDate;
   DateTime? endDate;
-  String? _selectedItem;
+  String? lastPicked;
+
   final dateFormat = DateFormat('dd-MM-yyyy');
 
   Future<void> _pickDate({required bool isStart}) async {
     final picked = await showDatePicker(
       context: context,
-      initialDate: isStart ? startDate ?? DateTime.now()
+      initialDate: isStart
+          ? startDate ?? DateTime.now()
           : endDate ?? DateTime.now(),
       firstDate: DateTime(2020),
       lastDate: DateTime(2030),
@@ -30,18 +42,19 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
       setState(() {
         if (isStart) {
           startDate = picked;
+          lastPicked = 'start';
         } else {
           endDate = picked;
+          lastPicked = 'end';
         }
       });
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
+    return SingleChildScrollView(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 18),
       child: Column(
         children: [
           const TwoTextRowWidget(
@@ -49,26 +62,64 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
             secondText: 'إعادة ضبط',
           ),
           const SizedBox(height: AppDimens.pXL,),
+          /// calender section
           Row(
             children: [
               Expanded(
-                child: GestureDetector(
-                  onTap: () => _pickDate(isStart: true),
-                  child: FilterDateField(
-                    label: "من",
-                    date: startDate != null ? dateFormat.format(startDate!) : "اختر التاريخ",
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'من',
+                      style: context.labelMedium?.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.grey,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () => _pickDate(isStart: true),
+                      child: FilterDateField(
+                        label: "",
+                        date: startDate != null
+                            ? dateFormat.format(startDate!)
+                            : "اختر التاريخ",
+                        borderColor: lastPicked == 'start'
+                            ? Colors.red
+                            : Colors.grey,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
-                child: GestureDetector(
-                  onTap: () => _pickDate(isStart: false),
-                  child: FilterDateField(
-                    label: "إلى",
-                    date: endDate != null ? dateFormat.format(endDate!) : "اختر التاريخ",
-                    borderColor:startDate != null && endDate == null ? Colors.redAccent:Colors.grey,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'إلى',
+                      style: context.labelMedium?.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.grey,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: () => _pickDate(isStart: false),
+                      child: FilterDateField(
+                        label: "",
+                        date: endDate != null
+                            ? dateFormat.format(endDate!)
+                            : "اختر التاريخ",
+                        borderColor: lastPicked == 'end'
+                            ? Colors.red
+                            : Colors.grey,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -78,61 +129,127 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
             spacing: 10,
             runSpacing: 10,
             children: [
-              SingleContainerDate(label: "اليوم",onPressed: (){},),
-              SingleContainerDate(label: "هذا الأسبوع",onPressed: (){},),
-              SingleContainerDate(label: "هذا الشهر",onPressed: (){},),
+              SingleContainerDate(
+                label: "اليوم",
+                onPressed: () {},
+              ),
+              SingleContainerDate(
+                label: "هذا الأسبوع",
+                onPressed: () {},
+              ),
+              SingleContainerDate(
+                label: "هذا الشهر",
+                onPressed: () {},
+              ),
             ],
           ),
-          const SizedBox(height: AppDimens.pXL,),
-          const TwoTextRowWidget(
-            firstText: 'ترتيب بواسطة',
-            secondText: '',
+          const SizedBox(height: AppDimens.pXL),
+          Divider(
+            color: ThemeColors.multiDropDownColor,
           ),
           const SizedBox(height: AppDimens.pXL,),
-          DropdownButtonFormField<String>(
-            initialValue: _selectedItem,
-            alignment: AlignmentDirectional.topStart,
-            enableFeedback: false,
-            dropdownColor: AppColors.white,
-            decoration: InputDecoration(
-              fillColor: AppColors.white.withValues(alpha: 0.2),
-              // focusColor: AppColors.lightPrimary,
-              //focusedBorder: decoration.enabledBorder,
-              disabledBorder: InputBorder.none,
-              filled: true,
+          CustomDepartmentWidget(
+            iconWidget: Container(
+              width: 25,
+              height: 35,
+              decoration: BoxDecoration(
+                color: context.dividerColor,
+                border: Border.all(color: context.shimmerBase),
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child:  Center(
+                child: Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 20,
+                   color:context.onSurface,
+                ),
+              ),
             ),
-            isExpanded: true,
-            items: [],
-            hint: const Text(
-              'من الجديد إلي القديم (الجديد أولاً)',
-
-            ), onChanged: (value) {  },
+            color: AppColors.grayBackground,
+            selectedValue: selectedValue,
+            title: 'ترتيب بواسطة',
+            onChanged: (value) {
+              setState(() {
+                selectedValue = value!;
+              });
+            },
+            options: options,
+          ),
+          SizedBox(height: AppDimens.pXL,),
+          Divider(
+            color: ThemeColors.multiDropDownColor,
           ),
            SizedBox(height: AppDimens.pXL,),
           const TwoTextRowWidget(
             firstText: 'حالة الدفع',
             secondText: 'إعادة ضبط',
           ),
-          const SizedBox(height: AppDimens.pXL,),
-          DropdownButtonFormField<String>(
-            initialValue: _selectedItem,
-            alignment: AlignmentDirectional.topStart,
-            enableFeedback: false,
-            dropdownColor: AppColors.white,
-            decoration: InputDecoration(
-              fillColor: AppColors.white.withValues(alpha: 0.2),
-              // focusColor: AppColors.lightPrimary,
-              //focusedBorder: decoration.enabledBorder,
-              disabledBorder: InputBorder.none,
-              filled: true,
+          CustomDepartmentWidget(
+            iconWidget:Container(
+            width: 25,
+            height: 35,
+            decoration: BoxDecoration(
+              color: context.dividerColor,
+              border: Border.all(color: context.shimmerBase),
+              borderRadius: BorderRadius.circular(7),
             ),
-            isExpanded: true,
-            items: [],
-            hint: const Text(
-              'مدفوعة',
+              child: Center(
+                child: Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 20,
+                  color:context.onSurface,
 
-            ), onChanged: (value) {  },
-          )
+                ),
+              ),
+            ),
+            color: AppColors.grayBackground,
+            selectedValue: selectedPaymentValue,
+            title: '',
+            onChanged: (value) {
+              setState(() {
+                selectedPaymentValue = value!;
+              });
+            },
+            options: paymentOptions,
+          ),
+          SizedBox(height: AppDimens.pXL,),
+          Divider(
+            color: ThemeColors.multiDropDownColor,
+          ),
+          SizedBox(height: AppDimens.pXL,),
+          const TwoTextRowWidget(
+            firstText: 'طبيعة السداد',
+            secondText: 'إعادة ضبط',
+          ),
+          CustomDepartmentWidget(
+            iconWidget:Container(
+              width: 25,
+              height: 35,
+              decoration: BoxDecoration(
+                color: context.dividerColor,
+                border: Border.all(color: context.shimmerBase),
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: Center(
+                child: Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 20,
+                  color:context.onSurface,
+
+                ),
+              ),
+            ),
+            color: AppColors.grayBackground,
+            selectedValue: selectedPaymenttype,
+            title: '',
+            onChanged: (value) {
+              setState(() {
+                selectedPaymenttype = value!;
+              });
+            },
+            options: paymentType,
+          ),
+
         ],
       ),
     );

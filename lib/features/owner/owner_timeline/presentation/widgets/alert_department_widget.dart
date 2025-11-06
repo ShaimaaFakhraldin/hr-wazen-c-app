@@ -34,7 +34,7 @@ class CustomDepartmentWidget extends StatelessWidget {
           isWhiteColor:context.isDarkMode ? true:false,
         ),
         const SizedBox(
-          height: 10,
+          height: 11,
         ),
         GenericDropdownWidget(
           label: '',

@@ -11,14 +11,10 @@ class ReportFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: context.screenHeight*AppDimens.a9,
-      width: context.screenWidth,
+      height: context.screenHeight*.87,
+      //width: context.screenWidth,
       decoration: BoxDecoration(
         color: context.surface,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(AppDimens.sm),
-          topRight: Radius.circular(AppDimens.sm),
-        ),
       ),
       child: DefaultTabController(
         length: 3,
@@ -27,21 +23,21 @@ class ReportFilterWidget extends StatelessWidget {
             Container(
               //height: context.screenHeight*0.085,
               padding: const EdgeInsets.symmetric(horizontal: AppDimens.eXL,),
-            //  margin: const EdgeInsets.symmetric(horizontal: AppDimens.iM,
-                 // vertical: AppDimens.x5_5s),
+              margin: const EdgeInsets.symmetric(horizontal: 18,
+                  vertical: 20),
               decoration: BoxDecoration(
-                  color: AppColors.tabBarBackground,
-                  borderRadius: BorderRadius.circular(AppDimens.f3XL)
+                  color: Color(0xFFFAFAFA),
+                  borderRadius: BorderRadius.circular(20)
               ),
               child: TabBar(
                 labelPadding: const EdgeInsets.symmetric(
-                  horizontal: AppDimens.f4XL,
+                  horizontal: 39,
                 ),
-                tabAlignment: TabAlignment.start,
+                tabAlignment: TabAlignment.center,
                 labelStyle: context.labelLarge?.copyWith(
                   color: AppColors.white,
-                  fontSize: AppDimens.iDefault,
-                  fontWeight: FontWeight.bold,
+                  fontSize: AppDimens.iXS,
+                  fontWeight: FontWeight.w700,
                 ),
                 indicator: BoxDecoration(
                   color: context.primary,
