@@ -10,4 +10,6 @@ class StorageKeys {
   static const savedActions = ' saved_actions_order';
   static const themeMode = ' theme_mode';
   static const isNotificationsEnabled = ' isNotificationsEnabled';
+  static const userType = 'userType';
+
 }

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/config/constants/route_paths.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
@@ -62,13 +63,33 @@ class ProjectsScreen extends StatelessWidget {
                 const SizedBox(
                   height: 10,
                 ),
-                StartWorkWidget(
-                  needToTransform: true,
-                  width: context.screenWidth * AppDimens.a9,
-                  title: 'إضافة مهمة',
-                  image: Assets.svg.addCircle.path,
-                  onTap: () {
-                  },
+                Row(
+                  children: [
+                    Expanded(
+                      child: StartWorkWidget(
+                        needToTransform: true,
+
+                        title: 'إضافة مشروع',
+                        image: Assets.svg.addCircle.path,
+                        onTap: () {
+                          context.router.pushPath(RoutePaths.addProjectScreen);
+
+                        },
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Expanded(
+                      child: StartWorkWidget(
+                        title: 'إضافة مهمة',
+                        image: Assets.svg.addCircle.path,
+                        onTap: () {
+                          context.router.pushPath(RoutePaths.addProjectScreen);
+                        },
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(
                   height: 20,

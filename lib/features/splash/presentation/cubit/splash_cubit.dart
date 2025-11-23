@@ -39,6 +39,7 @@ class SplashCubit extends Cubit<SplashState> {
     final isViewOnboarding =
         viewOnboarding != null && viewOnboarding.isNotEmpty;
     final isLogged = await localStorage.get(StorageKeys.isLogged);
+    final type = await localStorage.get(StorageKeys.userType);
     final isLogged0 = isLogged != null;
     if (!isViewOnboarding) {
       await localStorage.save(StorageKeys.viewOnboarding, 'viewOnboarding');
@@ -46,7 +47,12 @@ class SplashCubit extends Cubit<SplashState> {
     } else if (!isLogged0) {
       return RoutePaths.loginRoute;
     } else {
-      return RoutePaths.ownerHome;
+      if(type=='3') {
+        return RoutePaths.ownerHome;
+      } else {
+        return RoutePaths.home;
+      }
+
     }
   }
 
