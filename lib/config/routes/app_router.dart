@@ -120,7 +120,7 @@ class AppRouter extends RootStackRouter {
       path: RoutePaths.contactUs,
       page: ContactRoute.page,
     ),
-    AutoRoute(path: RoutePaths.home, page: DashboardRoute.page),
+    AutoRoute(path: RoutePaths.homeEmployee, page: DashboardRoute.page),
     AutoRoute(path: RoutePaths.ownerHome, page: OwnerDashboardRoute.page),
     AutoRoute(
       path: RoutePaths.ownerTimeLine,

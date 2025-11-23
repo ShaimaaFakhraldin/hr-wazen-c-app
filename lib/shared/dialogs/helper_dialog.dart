@@ -9,14 +9,15 @@ class HelperDialog {
       context: context,
       builder: (BuildContext context) {
         return CustomAlertDialog(
-          title: context.l10n.english,
-          description: context.l10n.english,
+          isDismissible: true,
+          title: context.l10n.loginWithBiometric,
+          description: context.l10n.biometricsNotEnableFromDevice,
           onConfirm: () =>
               AppSettings.openAppSettings(type: AppSettingsType.security),
           onCancel: () {
             Navigator.pop(context);
           },
-          confirmText: context.l10n.english,
+          confirmText: context.l10n.openSetting,
         );
       },
     );

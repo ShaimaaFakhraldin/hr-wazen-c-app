@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/onboarding/data/models/onboarding_model.dart';
@@ -26,9 +27,11 @@ class BoardingContentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final page = pages[index];
     final isLastPage = currentPage == pages.length - 1;
+
     return Container(
       margin: const EdgeInsets.all(AppDimens.x3s),
-      padding: const EdgeInsets.all(AppDimens.x2s),
+      padding: const EdgeInsets.only(
+          right: AppDimens.x2s, left: AppDimens.x2s, top: AppDimens.x2s),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: AppBorders.borderRadiusRounded,
@@ -37,44 +40,31 @@ class BoardingContentWidget extends StatelessWidget {
           builder: (context, constraint) {
             return Column(
               children: [
-                Expanded(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                        minHeight: constraint.maxHeight),
-                    child: SingleChildScrollView(
-                      child: IntrinsicHeight(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              page.title,
-                              textAlign: TextAlign.center,
-                              style: context.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                  color: Colors.black
-                              ),
-                            ),
-                            const SizedBox(height: 10,),
-                            Text(
-                              page.description,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.titleSmall?.copyWith(
-                                color: AppColors.textGrayColor,
-                              ),
-                            ),
 
-                          ],
-                        ),
-                      ),
-                    ),
+
+                AutoSizeText(
+                  page.title,
+                  textAlign: TextAlign.center,
+                  style: context.titleLarge?.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black
                   ),
                 ),
-              BoardingPageIndicator(
-                currentPage: currentPage,
-                pagesLength: pages.length,
-              ),
+                const SizedBox(height: 10,),
+                AutoSizeText(
+                  page.description,
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.titleSmall?.copyWith(
+                    color: AppColors.textGrayColor,
+                  ),
+                ),
+                BoardingPageIndicator(
+                  currentPage: currentPage,
+                  pagesLength: pages.length,
+                ),
               BoardingPageButton(
                 currentPage: currentPage,
                 pagesLength: pages.length,

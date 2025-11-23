@@ -4,7 +4,7 @@ class RoutePaths {
   static String generalReportsRoute = '/generalReportsRoute';
   static String anotherReportsRoute = '/anotherReportsRoute';
   static String language = '/language_route';
-  static String home = '/home_route';
+  static String homeEmployee = '/homeEmployee_route';
   static String requestDetails = '/request_details_route';
   static String loginRoute = '/login_route';
   static String onBoardingRoute = '/onBoarding_route';

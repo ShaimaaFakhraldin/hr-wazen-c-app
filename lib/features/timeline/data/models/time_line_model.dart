@@ -1,233 +1,259 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/events/data/models/events_model.dart';
-import 'package:hr_wazen/features/tasks/data/models/created_by_model.dart';
-import 'package:hr_wazen/features/tasks/data/models/project_model.dart';
-import 'package:hr_wazen/features/tasks/data/models/stages_task_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 
 part 'time_line_model.freezed.dart';
+
 part 'time_line_model.g.dart';
 
 @freezed
-class TimeLineModel with _$TimeLineModel {
+abstract class TimeLineModel with _$TimeLineModel {
   const factory TimeLineModel({
-    TimeLineAttendanceModel? attendance,
-    TaskModel? task,
-    EventsModel? news,
+    @JsonKey(name: 'attendance') CurrentAttendanceModel? attendance,
+    @JsonKey(name: 'task') TaskModel? task,
+    @JsonKey(name: 'news') EventsModel? news,
     @JsonKey(name: 'pending_requests') RequestsModel? pendingRequests,
     @JsonKey(name: 'accepted_requests') RequestsModel? acceptedRequests,
     @JsonKey(name: 'rejected_requests') RequestsModel? rejectedRequests,
   }) = _TimeLineModel;
 
-  factory TimeLineModel.fromJson(Map<String, dynamic> json) =>
+  factory TimeLineModel.fromJson(Map<String, Object?> json) =>
       _$TimeLineModelFromJson(json);
 
   factory TimeLineModel.mock() => TimeLineModel.fromJson({
     'attendance': {
-      'date': '2025-10-08',
-      'shift_no': 1,
+      'date': '2025-11-19',
+      'shift_no': 2,
       'allow_breaks': 1,
       'allow_fingerprint_verification': 1,
-      'time_A': '08:00 AM',
+      'allow_fingerprint_overtime': 1,
+      'group_name': 'مجموعة أ',
+      'start_time_A': '06:59:00',
+      'end_time_A': '13:59:00',
+      'time_A': '',
       'breaks_first_period': [],
-      'time_B': '12:00 PM',
-      'time_C': '01:00 PM',
-      'breaks_second_period': [
-        {'start': '03:00 PM', 'end': '03:15 PM'},
-      ],
-      'time_D': '05:00 PM',
+      'start_time_B': '14:00:00',
+      'end_time_B': '17:00:00',
+      'time_B': '',
+      'start_time_C': '16:00:00',
+      'end_time_C': '19:00:00',
+      'time_C': '',
+      'breaks_second_period': [],
+      'start_time_D': '20:00:00',
+      'end_time_D': '23:30:00',
+      'time_D': '',
+      'start_overtime': null,
+      'end_overtime': null,
+      'overtime_hours_minutes': null,
+      'current_time': 'B',
+      'current_time_name': 'انصراف فتره اولى',
     },
     'task': {
-      'id': 101,
-      'companyId': 1,
-      'stageId': 5,
+      'id': 3,
+      'companyId': 1895,
+      'stageId': 1,
       'stage': {
-        'id': 5,
-        'companyId': 1,
-        'category': 'Development',
-        'name': 'In Progress',
-        'description': 'Task is currently being developed',
+        'id': 1,
+        'companyId': 1895,
+        'category': 'not_started',
+        'projectId': null,
+        'name': 'للتنفيذ',
+        'description': 'للتنفيذ',
         'isDefault': 0,
-        'position': 2,
-        'color': '#00FF00',
-        'percentage': 60,
+        'position': 1,
+        'color': '#909399',
+        'percentage': 0,
         'collapsed': false,
+        'tasksCount': null,
+        'hasCriteria': false,
       },
-      'name': 'Mock TimeLine Task',
-      'description': 'This is a mock task for testing timeline view',
-      'startDate': '2025-10-01',
-      'endDate': '2025-10-10',
-      'priority': 'High',
-      'createdBy': {
-        'id': 10,
-        'username': 'creator',
-        'email': 'creator@example.com',
-        'avatar': 'https://example.com/avatar.png',
-      },
+      'name': 'تصميم شاشة "تفاصيل الطلب" الموارد البشرية',
+      'description':
+          'إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.',
+      'startDate': '2025-09-16',
+      'endDate': null,
+      'endTime': null,
+      'estimation': null,
+      'taskId': null,
+      'priority': 'منخفض',
+      'trackTime': null,
       'position': 1,
-      'createdAt': '2025-10-01T10:00:00Z',
+      'color': null,
+      'createdAt': '2025-09-16T12:53:45.000000Z',
       'project': {
-        'id': 20,
-        'companyId': 1,
-        'name': 'Mock Project',
+        'id': 1,
+        'companyId': 1895,
+        'name': 'مشروع سقيا',
+        'description': null,
         'private': false,
+        'startDate': null,
+        'endDate': null,
         'stages': [
           {
             'id': 1,
-            'companyId': 1,
-            'category': 'Planning',
-            'name': 'To Do',
-            'color': '#E65100',
+            'companyId': 1895,
+            'category': 'not_started',
+            'projectId': null,
+            'name': 'للتنفيذ',
+            'description': 'للتنفيذ',
+            'isDefault': 0,
             'position': 1,
+            'color': '#909399',
             'percentage': 0,
             'collapsed': false,
+            'tasksCount': null,
+            'hasCriteria': false,
           },
           {
             'id': 2,
-            'companyId': 1,
-            'category': 'Development',
-            'name': 'In Progress',
-            'color': '#3D54AD',
+            'companyId': 1895,
+            'category': 'active',
+            'projectId': null,
+            'name': 'قيد التنفيذ',
+            'description': 'قيد التنفيذ',
+            'isDefault': 0,
             'position': 2,
-            'percentage': 50,
+            'color': '#409eff',
+            'percentage': 0,
             'collapsed': false,
+            'tasksCount': null,
+            'hasCriteria': false,
+          },
+          {
+            'id': 3,
+            'companyId': 1895,
+            'category': 'closed',
+            'projectId': null,
+            'name': 'تم التنفيذ',
+            'description': 'تم التنفيذ',
+            'isDefault': 0,
+            'position': 3,
+            'color': '#67c23a',
+            'percentage': 0,
+            'collapsed': false,
+            'tasksCount': null,
+            'hasCriteria': false,
           },
         ],
+        'moduleId': null,
+        'moduleType': null,
       },
+      'commentsCount': null,
     },
     'news': {
-      'id': 301,
-      'event_name': 'Company Achievement',
-      'start_date': '2025-10-05',
-      'end_date': '2025-10-05',
-      'event_type': 'Announcement',
-      'description': 'The company achieved a new milestone!',
-      'see_it': false,
-      'created_at': '2025-10-05T09:00:00Z',
+      'id': 10,
+      'event_name': 'خبر رباعى الابعاد',
+      'start_date': '2025-10-03',
+      'end_date': '',
+      'event_type': 'اخبار',
+      'description':
+          'سائق تاكسي مصري يعيد الركاب إلى نفس المكان بعد ساعة… لأن "العداد وقف"\n\nفي القاهرة سنة 2018، استقل راكبان تاكسي من وسط البلد متجهين إلى مدينة نصر. وبعد ساعة من اللف والدوران الغريب، اكتشفوا أن السائق رجع بيهم لنفس المكان اللي ركبوا منه!\nولما سألوه ليه عمل كده، قال بمنتهى الجدية:\n\n"العداد وقف عند رقم مش عاجبني، فقلت أرجّعه يدور تاني يمكن يتحرك!"\n\n',
+      'see_it': true,
+      'created_at': '2025-10-08T15:40:07.000000Z',
     },
     'pending_requests': {
       'data': [
         {
-          'id': 401,
-          'name': 'Vacation Request',
-          'company_id': 1,
-          'company_no': 12345,
+          'id': 22048,
+          'name': 'طلب اجازة',
+          'company_id': 1895,
+          'company_no': 60021,
           'type': 1,
-          'type_name': 'Leave',
-          'transaction_type': 0,
-          'transaction_date': '2025-10-07',
-          'request_progress': 50,
-          'request_progress_name': 'Pending',
-          'created_at': '2025-10-07T10:00:00Z',
+          'type_name': 'اجازة سنويه',
+          'transaction_type': 18,
+          'transaction_date': '2025-10-16',
+          'request_progress': 0,
+          'request_progress_name': 'طلب معلق',
+          'replied_date': null,
+          'replied_time': null,
+          'created_at': '2025-10-16T12:53:15.000000Z',
+        },
+        {
+          'id': 22047,
+          'name': 'طلب اجازة',
+          'company_id': 1895,
+          'company_no': 60021,
+          'type': 1,
+          'type_name': 'اجازة سنويه',
+          'transaction_type': 18,
+          'transaction_date': '2025-10-15',
+          'request_progress': 0,
+          'request_progress_name': 'طلب معلق',
+          'replied_date': null,
+          'replied_time': null,
+          'created_at': '2025-10-15T15:49:16.000000Z',
         },
       ],
     },
     'accepted_requests': {
       'data': [
         {
-          'id': 501,
-          'name': 'Remote Work Request',
-          'company_id': 1,
-          'company_no': 12345,
+          'id': 603,
+          'name': 'طلب صرف مالى',
+          'company_id': 1895,
+          'company_no': 60021,
           'type': 2,
-          'type_name': 'Remote Work',
-          'transaction_type': 1,
-          'transaction_date': '2025-09-20',
-          'request_progress': 100,
-          'request_progress_name': 'Accepted',
-          'replied_date': '2025-09-21',
-          'replied_time': '10:00 AM',
-          'created_at': '2025-09-20T09:00:00Z',
+          'type_name': 'سلفه',
+          'transaction_type': 100,
+          'transaction_date': '2025-05-02',
+          'request_progress': 1,
+          'request_progress_name': 'طلب مقبول',
+          'replied_date': '2025-09-15',
+          'replied_time': '00:00:00',
+          'created_at': '2025-09-15T12:59:17.000000Z',
         },
-      ],
-    },
-    'rejected_requests': {
-      'data': [
         {
-          'id': 601,
-          'name': 'Late Check-In Request',
-          'reason': 'Not justified',
-          'created_at': '2025-09-15T08:30:00Z',
+          'id': 21998,
+          'name': 'طلب تبصيم',
+          'company_id': 1895,
+          'company_no': 60021,
+          'type': 'A',
+          'type_name': 'حضور فتره اولى',
+          'transaction_type': 23,
+          'transaction_date': '2025-09-07',
+          'request_progress': 1,
+          'request_progress_name': 'طلب مقبول',
+          'replied_date': '2025-09-07',
+          'replied_time': '17:43:09',
+          'created_at': '2025-09-07T17:42:18.000000Z',
         },
       ],
     },
+    'rejected_requests': {'data': []},
   });
 }
 
 @freezed
-class TimeLineAttendanceModel with _$TimeLineAttendanceModel {
-  const factory TimeLineAttendanceModel({
-    String? date,
-    @JsonKey(name: 'shift_no') int? shiftNo,
-    @JsonKey(name: 'allow_breaks') int? allowBreaks,
-    @JsonKey(name: 'allow_fingerprint_verification')
-    int? allowFingerprintVerification,
-    @JsonKey(name: 'time_A') String? timeA,
-    @JsonKey(name: 'breaks_first_period')
-    @Default([])
-    List<BreaksSecondPeriod> breaksFirstPeriod,
-    @JsonKey(name: 'time_B') String? timeB,
-    @JsonKey(name: 'time_C') String? timeC,
-    @JsonKey(name: 'breaks_second_period')
-    @Default([])
-    List<BreaksSecondPeriod> breaksSecondPeriod,
-    @JsonKey(name: 'time_D') String? timeD,
-  }) = _TimeLineAttendanceModel;
-
-  factory TimeLineAttendanceModel.fromJson(Map<String, dynamic> json) =>
-      _$TimeLineAttendanceModelFromJson(json);
-}
-
-@freezed
-class BreaksSecondPeriod with _$BreaksSecondPeriod {
-  const factory BreaksSecondPeriod({
-    String? start,
-    String? end,
-  }) = _BreaksSecondPeriod;
-
-  factory BreaksSecondPeriod.fromJson(Map<String, dynamic> json) =>
-      _$BreaksSecondPeriodFromJson(json);
-}
-
-
-@freezed
-class RequestsModel with _$RequestsModel {
+abstract class RequestsModel with _$RequestsModel {
   const factory RequestsModel({
     @JsonKey(name: 'data') @Default([]) List<RequestsDataModel> data,
   }) = _RequestsModel;
 
-  factory RequestsModel.fromJson(Map<String, dynamic> json) =>
+  factory RequestsModel.fromJson(Map<String, Object?> json) =>
       _$RequestsModelFromJson(json);
 }
 
-// ----------------------------------------
-// Fix for dynamic type mismatch in JSON
-// ----------------------------------------
-int? parseInt(dynamic value) {
-  if (value == null) return null;
-  if (value is int) return value;
-  if (value is String) return int.tryParse(value);
-  return null;
-}
-
 @freezed
-class RequestsDataModel with _$RequestsDataModel {
+abstract class RequestsDataModel with _$RequestsDataModel {
   const factory RequestsDataModel({
-    int? id,
-    String? name,
-    @JsonKey(name: 'company_id') int? companyId,
-    @JsonKey(name: 'company_no') int? companyNo,
-    @JsonKey(fromJson: parseInt) int? type,
-    @JsonKey(name: 'type_name') String? typeName,
-    @JsonKey(name: 'transaction_type', fromJson: parseInt) int? transactionType,
-    @JsonKey(name: 'transaction_date') String? transactionDate,
-    @JsonKey(name: 'request_progress') int? requestProgress,
-    @JsonKey(name: 'request_progress_name') String? requestProgressName,
-    @JsonKey(name: 'replied_date') dynamic repliedDate,
-    @JsonKey(name: 'replied_time') dynamic repliedTime,
-    @JsonKey(name: 'created_at') String? createdAt,
+    @JsonKey(name: 'id') @Default(0) int id,
+    @JsonKey(name: 'name') @Default('') String name,
+    @JsonKey(name: 'company_id') @Default(0) int companyId,
+    @JsonKey(name: 'company_no') @Default(0) int companyNo,
+    @JsonKey(name: 'type') @Default(0) dynamic type,
+    @JsonKey(name: 'type_name') @Default('') String typeName,
+    @JsonKey(name: 'transaction_type') @Default(0) int transactionType,
+    @JsonKey(name: 'transaction_date') @Default('') String transactionDate,
+    @JsonKey(name: 'request_progress') @Default(0) int requestProgress,
+    @JsonKey(name: 'request_progress_name')
+    @Default('')
+    String requestProgressName,
+    @JsonKey(name: 'replied_date') @Default('') String repliedDate,
+    @JsonKey(name: 'replied_time') @Default('') String repliedTime,
+    @JsonKey(name: 'created_at') @Default('') String createdAt,
   }) = _RequestsDataModel;
 
-  factory RequestsDataModel.fromJson(Map<String, dynamic> json) =>
+  factory RequestsDataModel.fromJson(Map<String, Object?> json) =>
       _$RequestsDataModelFromJson(json);
 }

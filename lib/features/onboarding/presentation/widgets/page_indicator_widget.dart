@@ -18,7 +18,7 @@ class BoardingPageIndicator extends StatelessWidget {
       children: List.generate(pagesLength, (index) {
         return AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 20),
+          margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
           width: currentPage == index ? 16 : 8,
           height: 8,
           decoration: BoxDecoration(

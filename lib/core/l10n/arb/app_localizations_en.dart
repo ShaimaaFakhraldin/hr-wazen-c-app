@@ -21,10 +21,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSuccess => 'Login Success';
 
   @override
+  String get openSetting => 'Open setting';
+
+  @override
+  String get biometricsNotEnableFromSetting =>
+      'Biometrics not enable from setting';
+
+  @override
+  String get loginWithBiometric => 'Attendance with biometric';
+
+  @override
+  String get biometricsNotEnableFromDevice =>
+      'Biometrics not enable from this device';
+
+  @override
   String get password => 'Password';
 
   @override
   String get noneBody => 'None Body';
+
+  @override
+  String get invalid => 'invalid';
 
   @override
   String get noneTime => 'None Time';
@@ -348,6 +365,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get start => 'Get Stated';
 
   @override
+  String get pleaseEnterValidEmail => 'Please enter valid email';
+
+  @override
   String get titleOne =>
       'All your daily tasks organized and completely under your control';
 
@@ -360,7 +380,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get descOne =>
-      'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.';
+      'Track your daily tasks, set priorities, and stay focused with simple steps that help you get things done';
 
   @override
   String get descTwo =>
@@ -480,6 +500,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseRequestType => 'Choose Request Type';
+
+  @override
+  String get biometricAuthentication => 'Biometric authentication';
+
+  @override
+  String get successfullyEnableBiometric => 'successfully enable biometric';
+
+  @override
+  String get successfullyDisableBiometric => 'successfully disable biometric';
 
   @override
   String get send => 'Send';

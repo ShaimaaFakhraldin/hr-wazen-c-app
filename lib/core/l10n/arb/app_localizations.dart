@@ -130,6 +130,30 @@ abstract class AppLocalizations {
   /// **'Login Success'**
   String get loginSuccess;
 
+  /// No description provided for @openSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Open setting'**
+  String get openSetting;
+
+  /// No description provided for @biometricsNotEnableFromSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics not enable from setting'**
+  String get biometricsNotEnableFromSetting;
+
+  /// No description provided for @loginWithBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance with biometric'**
+  String get loginWithBiometric;
+
+  /// No description provided for @biometricsNotEnableFromDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics not enable from this device'**
+  String get biometricsNotEnableFromDevice;
+
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
@@ -141,6 +165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None Body'**
   String get noneBody;
+
+  /// No description provided for @invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'invalid'**
+  String get invalid;
 
   /// No description provided for @noneTime.
   ///
@@ -772,6 +802,12 @@ abstract class AppLocalizations {
   /// **'Get Stated'**
   String get start;
 
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid email'**
+  String get pleaseEnterValidEmail;
+
   /// No description provided for @titleOne.
   ///
   /// In en, this message translates to:
@@ -793,7 +829,7 @@ abstract class AppLocalizations {
   /// No description provided for @descOne.
   ///
   /// In en, this message translates to:
-  /// **'Keep track of all your daily tasks, set your priorities, and feel accomplished as you complete each task through clear and simple steps that help you focus on your work.'**
+  /// **'Track your daily tasks, set priorities, and stay focused with simple steps that help you get things done'**
   String get descOne;
 
   /// No description provided for @descTwo.
@@ -1029,6 +1065,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose Request Type'**
   String get chooseRequestType;
+
+  /// No description provided for @biometricAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric authentication'**
+  String get biometricAuthentication;
+
+  /// No description provided for @successfullyEnableBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'successfully enable biometric'**
+  String get successfullyEnableBiometric;
+
+  /// No description provided for @successfullyDisableBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'successfully disable biometric'**
+  String get successfullyDisableBiometric;
 
   /// No description provided for @send.
   ///

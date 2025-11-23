@@ -46,7 +46,7 @@ class SplashCubit extends Cubit<SplashState> {
     } else if (!isLogged0) {
       return RoutePaths.loginRoute;
     } else {
-      return RoutePaths.ownerHome;
+      return RoutePaths.homeEmployee;
     }
   }
 

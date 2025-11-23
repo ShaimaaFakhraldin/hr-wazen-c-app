@@ -20,7 +20,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_stat
 import 'package:hr_wazen/features/login/data/models/login_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
-import 'package:local_auth/local_auth.dart';
+// import 'package:local_auth/local_auth.dart';
 
 @injectable
 class AttendanceCubit extends Cubit<AttendanceState> {
@@ -42,7 +42,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   final GetClockDataUseCase getClockDataUseCase;
   final GetAttendSummaryUseCase _getAttendSummaryUseCase;
   final LocalStorage localStorage;
-  final LocalAuthentication auth = LocalAuthentication();
+
+  // final LocalAuthentication auth = LocalAuthentication();
 
   // ─────────────────────────────────────────────────────────────
   // 📍 Fields
@@ -50,7 +51,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   StreamSubscription<ClockData>? _clockSubscription;
   double? latitude;
   double? longitude;
-  CurrentAttendanceModel? attendenceModelData;
+  LatLng currentPosition = const LatLng(0, 0);
+  CurrentAttendanceModel? attendanceModelData;
   AttendSummaryModel attendanceSummaryModel = const AttendSummaryModel(
     status: 'Not loaded',
   );
@@ -86,7 +88,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   // 📍 Location
   // ─────────────────────────────────────────────────────────────
   Future<void> getCurrentLocation() async {
-    emit(const AttendanceState.loading());
+    emit(const AttendanceState.currentLocationLoading());
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied ||
@@ -108,7 +110,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           accuracy: LocationAccuracy.high,
         ),
       );
-
+      currentPosition = LatLng(position.latitude, position.longitude);
       emit(
         AttendanceState.successPosition(
           position: LatLng(position.latitude, position.longitude),
@@ -124,42 +126,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   // ─────────────────────────────────────────────────────────────
   // 👇 Set Attendance (with Biometrics)
   // ─────────────────────────────────────────────────────────────
-  Future<void> setAttendenceLogic() async {
+  Future<void> setAttendanceLogic() async {
     try {
-      final isSupported = await auth.isDeviceSupported();
-      if (!isSupported) {
-        emit(
-          AttendanceState.error(
-            AppExceptions(message: 'Device not supported for biometrics'),
-          ),
-        );
-        return;
-      }
-
-      final canCheckBiometrics = await auth.canCheckBiometrics;
-      if (!canCheckBiometrics) {
-        emit(
-          AttendanceState.error(
-            AppExceptions(message: 'Biometrics not available'),
-          ),
-        );
-        return;
-      }
-
-      final authenticated = await auth.authenticate(
-        localizedReason: 'Authenticate to confirm starting your workday',
-        options: const AuthenticationOptions(stickyAuth: true),
-      );
-
-      if (!authenticated) {
-        emit(
-          AttendanceState.error(
-            AppExceptions(message: 'Authentication failed'),
-          ),
-        );
-        return;
-      }
-
       // Build form
       final now = DateTime.now();
       final form = SetAttendenceForm(
@@ -171,7 +139,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         lang: 'ar',
       );
 
-      emit(const AttendanceState.loadingBiometric());
+      emit(const AttendanceState.loadingSetAttendanceLogic());
 
       final result = await _setAttendenceUseCase.execute(
         setAttendenceFormData: form,
@@ -180,23 +148,26 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       result.fold(
         (failure) => emit(AttendanceState.error(failure)),
         (response) => emit(
-          AttendanceState.success(
-            response.message ?? 'تم تسجيل الحضور بنجاح 🎉',
+          AttendanceState.successSetAttendanceLogic(
+            response.message ?? 'تم تسجيل بنجاح 🎉',
           ),
         ),
       );
     } on PlatformException catch (e) {
       emit(
-        AttendanceState.error(AppExceptions(message: 'Error - ${e.message}')),
+        AttendanceState.errorSetAttendanceLogic(
+          AppExceptions(message: 'Error - ${e.message}'),
+        ),
       );
     } catch (e) {
-      emit(AttendanceState.error(AppExceptions(message: e.toString())));
+      emit(
+        AttendanceState.errorSetAttendanceLogic(
+          AppExceptions(message: e.toString()),
+        ),
+      );
     }
   }
 
-  // ─────────────────────────────────────────────────────────────
-  // ☕ Break
-  // ─────────────────────────────────────────────────────────────
   Future<void> setBreaks() async {
     try {
       final now = DateTime.now();
@@ -215,15 +186,15 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       );
 
       result.fold(
-        (failure) => emit(AttendanceState.error(failure)),
+        (failure) => emit(AttendanceState.errorBreak(failure)),
         (response) => emit(
-          AttendanceState.success(
+          AttendanceState.successBreak(
             response.message ?? 'تم تسجيل الاستراحه بنجاح 🎉',
           ),
         ),
       );
     } catch (e) {
-      emit(AttendanceState.error(AppExceptions(message: e.toString())));
+      emit(AttendanceState.errorBreak(AppExceptions(message: e.toString())));
     }
   }
 
@@ -245,8 +216,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         result.fold(
           (failure) => emit(AttendanceState.error(failure)),
           (response) {
-            attendenceModelData = response.data;
-            emit(AttendanceState.successAttendence(attendenceModelData));
+            attendanceModelData = response.data;
+            emit(AttendanceState.successAttendence(attendanceModelData));
           },
         );
       } catch (e) {

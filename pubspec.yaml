@@ -89,6 +89,7 @@ dependencies:
   firebase_messaging: ^16.0.3
   #  firebase_analytics: ^12.0.3
   firebase_crashlytics: ^5.0.3
+  flutter_auto_size_text: ^4.1.0
 
 dev_dependencies:
   auto_route_generator: ^10.2.3
@@ -132,7 +133,7 @@ flutter:
     - assets/images/Instagram.svg
     - assets/images/bg_logo.png
     - assets/images/dark_background.png
-    - assets/images/facebook.svg
+    - assets/images/facebook_icon.svg
     - assets/images/rayal.png
     - assets/lottie/
     - assets/svg/
@@ -151,6 +152,7 @@ flutter:
     - assets/svg/ic_setting.svg
     - assets/svg/ic_up_arrow.svg
     - assets/svg/notebook.svg
+    - assets/svg/svg_biometric_2.svg
 
 
 
