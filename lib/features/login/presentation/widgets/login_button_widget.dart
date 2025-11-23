@@ -8,11 +8,11 @@ class LoginButtonWidget extends StatelessWidget {
   const LoginButtonWidget({
     required this.emailController,
     required this.passwordController,
-    required this.formKey,
+    required this.onSubmit,
     required this.isLoading,super.key});
   final TextEditingController emailController ;
   final TextEditingController passwordController;
-  final GlobalKey<FormState> formKey ;
+  final VoidCallback onSubmit;
   final bool isLoading;
 
   @override
@@ -21,7 +21,7 @@ class LoginButtonWidget extends StatelessWidget {
             builder: (context, state) {
             return  Center(
                child:PrimaryButton(
-               onPressed: () =>_onLoginPressed(context),
+               onPressed:onSubmit,
                text: context.l10n.loginTitle,
                isLoading: isLoading
                ),);
@@ -29,13 +29,13 @@ class LoginButtonWidget extends StatelessWidget {
   }
 
   Future<void> _onLoginPressed(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {
-      final email = emailController.text.trim();
-      final password = passwordController.text.trim();
-
-      await context.read<LoginCubit>().login(
-        LoginFormModel(username: email, password: password),context
-      );
-    }
+    // if (formKey.currentState?.validate() ?? false) {
+    //   final email = emailController.text.trim();
+    //   final password = passwordController.text.trim();
+    //
+    //   await context.read<LoginCubit>().login(
+    //     LoginFormModel(username: email, password: password),context
+    //   );
+    // }
   }
 }

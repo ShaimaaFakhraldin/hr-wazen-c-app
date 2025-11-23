@@ -8,6 +8,7 @@ class LoginFormModel with _$LoginFormModel {
   const factory LoginFormModel({
     String? username,
     String? password,
+    String? deviceIp,
   }) = _LoginFormModel;
 
   factory LoginFormModel.fromJson(Map<String, dynamic> json) =>

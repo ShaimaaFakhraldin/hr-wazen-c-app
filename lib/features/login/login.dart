@@ -1,6 +1,7 @@
 export './data/models/forget_password_form_model.dart';
 export './data/models/login_form_model.dart';
 export './data/models/login_model.dart';
+export './data/models/owner_login_model.dart';
 export './data/remote/endPoints/login_endpoints.dart';
 export './data/remote/services/login_service.dart';
 export './data/remote/source/login_source.dart';
@@ -9,6 +10,7 @@ export './data/repository/login_repository.dart';
 export './data/repository/login_repository_impl.dart';
 export './domain/use_cases/forget_password_use_case.dart';
 export './domain/use_cases/login_use_case.dart';
+export './domain/use_cases/owner_login_use_case.dart';
 export './presentation/cubits/login_cubit.dart';
 export './presentation/cubits/login_state.dart';
 export './presentation/screens/forget_password_screen.dart';

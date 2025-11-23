@@ -8,10 +8,13 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit(this._loginUseCase, this.localStorage, this._forgetPasswordUseCase)
+  LoginCubit(this._loginUseCase, this.localStorage,
+      this._forgetPasswordUseCase
+      ,this._ownerLoginUseCase)
     : super(const LoginState.initial());
   final LoginUseCase _loginUseCase;
   final ForgetPasswordUseCase _forgetPasswordUseCase;
+  final OwnerLoginUseCase _ownerLoginUseCase;
   final LocalStorage localStorage;
 
   void togglePasswordVisibility() {
@@ -67,6 +70,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> saveToken(LoginModel loginModel) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
+    await localStorage.save(StorageKeys.userType, loginModel.data?.empType);
     await localStorage.save(
       StorageKeys.currentUser,
       jsonEncode(loginModel.data?.toJson()),
@@ -114,4 +118,59 @@ class LoginCubit extends Cubit<LoginState> {
       );
     }
   }
+  Future<void> loginOwner(LoginFormModel loginForm, BuildContext context)
+  async {
+    emit(
+      LoginState.loading(
+        isPasswordHidden: state.isPasswordHidden,
+        isChecked: state.isChecked,
+      ),
+    );
+
+    try {
+      final response = await _ownerLoginUseCase.execute(loginForm: loginForm);
+
+      response.fold(
+            (failure) {
+          emit(
+            LoginState.error(
+              message: failure,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+        },
+            (success) {
+          emit(
+            LoginState.successOwner(
+              data: success,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+          saveOwnerToken(success);
+        },
+      );
+    } catch (e) {
+      emit(
+        LoginState.error(
+          message: AppExceptions(message: e.toString()),
+          isPasswordHidden: state.isPasswordHidden,
+          isChecked: state.isChecked,
+        ),
+      );
+    }
+  }
+  Future<void> saveOwnerToken(OwnerLoginModel loginModel) async {
+    await localStorage.save(StorageKeys.token, loginModel.token);
+    await localStorage.save(StorageKeys.userType, loginModel.user?.userType);
+    await localStorage.save(
+      StorageKeys.currentUser,
+      jsonEncode(loginModel.user?.toJson()),
+    );
+    if (state.isChecked) {
+      await localStorage.save(StorageKeys.isLogged, 'Logged');
+    }
+  }
+
 }

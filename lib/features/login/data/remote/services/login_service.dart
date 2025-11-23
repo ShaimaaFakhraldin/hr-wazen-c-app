@@ -17,4 +17,7 @@ abstract class LoginService{
   @POST(LoginEndPoints.forgetPasswordUrl)
   Future<ApiResponse<dynamic>> forgetPassword(@Body()
   ForgetPasswordFormModel form);
+
+  @POST(LoginEndPoints.loginOwnerUrl)
+  Future<OwnerLoginModel> loginOwner(@Body() LoginFormModel loginFormEntity);
 }

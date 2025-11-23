@@ -10,4 +10,7 @@ login(LoginFormModel loginFormEntity);
 
   Future<Either<AppExceptions, ApiResponse<dynamic>>>
   forgetPassword(ForgetPasswordFormModel formEntity);
+
+  Future<Either<AppExceptions, OwnerLoginModel>>
+  loginOwner(LoginFormModel loginFormEntity);
 }

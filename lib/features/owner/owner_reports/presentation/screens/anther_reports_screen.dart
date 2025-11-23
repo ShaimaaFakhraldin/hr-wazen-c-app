@@ -76,18 +76,9 @@ class AnotherReportsScreen extends StatelessWidget {
                   widget: Row(
                     children: [
                       IconCustomButton(
-                        onTap: () { context.openBottomSheet(
+                        onTap: () {
 
-                          isScrollControlled: true,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(AppDimens.sm),
-                              topRight: Radius.circular(AppDimens.sm),
-                            ),
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: const ReportFilterWidget(),
-                        );},
+                          },
                         svgIconPath: Assets.svg.icPrintDuotone.path,
                       ),
                       const SizedBox(width: 5),

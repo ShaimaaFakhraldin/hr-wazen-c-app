@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/login/data/models/login_model.dart';
+import 'package:hr_wazen/features/login/login.dart';
 
 part 'login_state.freezed.dart';
 
@@ -40,4 +40,9 @@ class LoginState with _$LoginState {
     required AppExceptions message, @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
   }) = _ForgetPasswordError;
+
+  const factory LoginState.successOwner({
+    required OwnerLoginModel data, @Default(true) bool isPasswordHidden,
+    @Default(false) bool isChecked,
+  }) = _SuccessOwner;
 }

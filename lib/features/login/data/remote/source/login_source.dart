@@ -9,4 +9,8 @@ abstract class LoginSource {
   Future<ApiResponse<dynamic>> forgetPassword(
       ForgetPasswordFormModel form,
       );
+
+  Future<OwnerLoginModel> loginOwner(
+      LoginFormModel loginFormEntity,
+      );
 }
