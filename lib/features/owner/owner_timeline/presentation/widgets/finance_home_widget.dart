@@ -55,7 +55,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           children: [
             Expanded(
               child: buildSummaryCard(
-                title: 'إجمالي الإيرادات',
+                title: 'إجمالي المبيعات',
                 value: '4,475,739',
                 color: ThemeColors.primary, context: context,
               ),
@@ -65,7 +65,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             ),
             Expanded(
               child: buildSummaryCard(
-                title: 'إجمالي المصروفات',
+                title: 'إجمالي المشتريات',
                 value: '8,000,000',
                 color: ThemeColors.primary, context: context,
               ),
@@ -448,30 +448,28 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
       },
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: ShapeDecoration(
-          shape: RoundedRectangleBorder(
-            side: BorderSide(
-              color: context.primary,
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        child: Row(
-          children: [
-            Text(
-              formattedMonthYear,
-              style: context.labelMedium?.copyWith(
-                color: context.adaptiveDropDownTextColor,
-               // color: Color(0xff464747),
-                fontSize: AppDimens.fS,
-            ), ),
-            const SizedBox(width: 4),
-            Icon(
-              Icons.keyboard_arrow_down,
-              color: context.primary,
-            ),
-          ],
-        ),
+        decoration: BoxDecoration(
+        color: context.adaptiveBackground,
+        border: Border.all(color: context.shimmerBase),
+        borderRadius: BorderRadius.circular(10),
+      ),
+        child: Assets.svg.icCalender.svg(colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn)),
+        // child: Row(
+        //   children: [
+        //     Text(
+        //       formattedMonthYear,
+        //       style: context.labelMedium?.copyWith(
+        //         color: context.adaptiveDropDownTextColor,
+        //        // color: Color(0xff464747),
+        //         fontSize: AppDimens.fS,
+        //     ), ),
+        //     const SizedBox(width: 4),
+        //     Icon(
+        //       Icons.keyboard_arrow_down,
+        //       color: context.primary,
+        //     ),
+        //   ],
+        // ),
       ),
     );
   }
