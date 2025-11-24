@@ -21,10 +21,27 @@ class AppLocalizationsNe extends AppLocalizations {
   String get loginSuccess => 'लगइन सफल भयो';
 
   @override
+  String get openSetting => 'Open setting';
+
+  @override
+  String get biometricsNotEnableFromSetting =>
+      'Biometrics not enable from setting';
+
+  @override
+  String get loginWithBiometric => 'Attendance with biometric';
+
+  @override
+  String get biometricsNotEnableFromDevice =>
+      'Biometrics not enable from this device';
+
+  @override
   String get password => 'पासवर्ड';
 
   @override
   String get noneBody => 'None Body';
+
+  @override
+  String get invalid => 'invalid';
 
   @override
   String get noneTime => 'None Time';
@@ -347,6 +364,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get start => 'लगइन गर्नुहोस्';
 
   @override
+  String get pleaseEnterValidEmail => 'Please enter valid email';
+
+  @override
   String get titleOne =>
       'तपाईंका सबै दैनिक कार्य व्यवस्थित र तपाईंको पूर्ण नियन्त्रणमा छन्';
 
@@ -479,6 +499,15 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get chooseRequestType => 'अनुरोध प्रकार छान्नुहोस्';
+
+  @override
+  String get biometricAuthentication => 'Biometric authentication';
+
+  @override
+  String get successfullyEnableBiometric => 'successfully enable biometric';
+
+  @override
+  String get successfullyDisableBiometric => 'successfully disable biometric';
 
   @override
   String get send => 'पठाउनुहोस्';

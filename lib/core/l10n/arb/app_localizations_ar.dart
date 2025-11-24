@@ -21,10 +21,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginSuccess => 'تم تسجيل الدخول بنجاح';
 
   @override
+  String get openSetting => 'Open setting';
+
+  @override
+  String get biometricsNotEnableFromSetting =>
+      'البصمه غير مفعله  من اعدادت التطبيق';
+
+  @override
+  String get loginWithBiometric => 'Attendance with biometric';
+
+  @override
+  String get biometricsNotEnableFromDevice =>
+      'Biometrics not enable from this device';
+
+  @override
   String get password => 'كلمة المرور';
 
   @override
   String get noneBody => 'بدون محتوى';
+
+  @override
+  String get invalid => 'غير صالح';
 
   @override
   String get noneTime => 'بدون وقت';
@@ -347,6 +364,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get start => 'تسجيل الدخول';
 
   @override
+  String get pleaseEnterValidEmail => 'يرجى إدخال بريد إلكتروني صالح.';
+
+  @override
   String get titleOne => 'كل مهامك اليومية مرتبة وتحت تحكّمك الكامل';
 
   @override
@@ -357,7 +377,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get descOne =>
-      'تابع كل مهامك اليومية، نظّم أولوياتك، واشعر بالإنجاز حين تكمّل كل مهمة بخطوات سهلة وواضحة تساعدك في التركيز على شغلك.';
+      'تتبّع مهامك اليومية، حدّد أولوياتك، وابقَ مركزًا بخطوات بسيطة تساعدك على إنجاز أعمالك.';
 
   @override
   String get descTwo =>
@@ -477,6 +497,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseRequestType => 'اختر نوع الطلب';
+
+  @override
+  String get biometricAuthentication => 'تفعيل تسجيل الدخول بالبصمه';
+
+  @override
+  String get successfullyEnableBiometric => 'تم تفعيل البصمه بنجاح';
+
+  @override
+  String get successfullyDisableBiometric => 'تم وقف البصمه بنجاح';
 
   @override
   String get send => 'إرسال';

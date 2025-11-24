@@ -15,9 +15,15 @@ class AttendanceState with _$AttendanceState {
 
   const factory AttendanceState.loading() = _Loading;
 
+  const factory AttendanceState.currentLocationLoading() =
+      _CurrentLocationLoading;
+
   const factory AttendanceState.loadingBiometric() = _LoadingBiometric;
 
   const factory AttendanceState.loadingBreak() = _LoadingBreak;
+
+  const factory AttendanceState.loadingSetAttendanceLogic() =
+      _LoadingSetAttendanceLogic;
 
   const factory AttendanceState.loadingAttendence() = _LoadingAttendence;
 
@@ -25,7 +31,8 @@ class AttendanceState with _$AttendanceState {
     SetAttendenceForm setAttendenceForm,
   ) = _SetAttendence;
 
-  const factory AttendanceState.successAttendence(CurrentAttendanceModel? data,
+  const factory AttendanceState.successAttendence(
+    CurrentAttendanceModel? data,
   ) = _SuccessAttendence;
 
   const factory AttendanceState.breaksLoaded({
@@ -34,12 +41,21 @@ class AttendanceState with _$AttendanceState {
 
   const factory AttendanceState.error(AppExceptions error) = _Error;
 
+  const factory AttendanceState.errorBreak(AppExceptions error) = _ErrorBreak;
+
+  const factory AttendanceState.errorSetAttendanceLogic(AppExceptions error) =
+      _ErrorSetAttendanceLogic;
+
   const factory AttendanceState.successPosition({required LatLng position}) =
       _SuccessPosstion;
 
   const factory AttendanceState.success(
-    String m,
-  ) = _Sucess;
+    String m,) = _Sucess;
+
+  const factory AttendanceState.successBreak(String m,) = _SucessBreak;
+
+  const factory AttendanceState.successSetAttendanceLogic(
+      String m,) = _SuccessSetAttendanceLogic;
 
   const factory AttendanceState.attendSummaryLoading() = _AttendSummaryLoading;
 
@@ -48,7 +64,8 @@ class AttendanceState with _$AttendanceState {
   const factory AttendanceState.clockUpdated(ClockData clockData) =
       _ClockUpdated;
 
-  const factory AttendanceState.attendSummaryLoaded(AttendSummaryModel model,
+  const factory AttendanceState.attendSummaryLoaded(
+    AttendSummaryModel model,
   ) = _AttendSummaryLoaded;
 
   const factory AttendanceState.attendSummaryError(

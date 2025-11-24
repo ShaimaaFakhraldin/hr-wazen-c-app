@@ -6,6 +6,8 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/language/presentation/widgets/language_widget.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_state.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/flutter_advanced_switch.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
@@ -38,6 +40,39 @@ class SettingScreen extends StatelessWidget {
               },
               unRegisterPushError: (AppExceptions error) {
                 DialogLoading.hideLoading();
+              },
+            );
+          },
+        ),
+        BlocListener<BiometricCubit, BiometricState>(
+          listener: (context, state) {
+            state.whenOrNull(
+              changeEnabledBiometrics: (bool isEnabledBiometrics) {
+                if (isEnabledBiometrics) {
+                  context.infoToast(
+                    message: context.l10n.successfullyEnableBiometric,
+                  );
+                } else {
+                  context.infoToast(
+                    message: context.l10n.successfullyDisableBiometric,
+                  );
+                }
+              },
+              errorBiometricAuth: (AppExceptions error) {
+                context.errorToast(
+                  message: error.message ?? context.l10n.someErrorOccurred,
+                );
+              },
+              errorNotEnableFromDevice: () {
+                HelperDialog.openSettingAlert(context);
+              },
+              errorInvalid: () {
+                context.errorToast(message: context.l10n.invalid);
+              },
+              errorNotEnabled: () {
+                context.errorToast(
+                  message: context.l10n.biometricsNotEnableFromSetting,
+                );
               },
             );
           },

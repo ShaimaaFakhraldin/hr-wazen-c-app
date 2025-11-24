@@ -73,8 +73,9 @@ class Validation {
       r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?)*$",
     );
 
-    if (value.trim().isNotEmpty && !emailRegExp.hasMatch(value)) {
-      return context.l10n.emailValidation;
+    if (!emailRegExp.hasMatch(value)) {
+      return context.l10n.pleaseEnterValidEmail;
+
     }
     return null;
   }

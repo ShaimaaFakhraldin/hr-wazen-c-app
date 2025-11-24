@@ -38,7 +38,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
             successOwner: (isPasswordHidden, isChecked, data) {
                context.router.replace(OwnerDashboardRoute(isFromLogin: true));
 
-              // context.successToast(message: l10n.loginSuccess);
+              context.successToast(message: l10n.loginSuccess);
             },
             error: (message, _, _) {
               context.errorToast(
@@ -88,10 +88,10 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                 Text(
                                   context.l10n.welcomMsg,
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: AppDimens.f5XL,
                                     fontWeight: FontWeight.w500,
-                                    color: AppColors.lightPrimary,
+                                    color: context.primary,
                                   ),
                                 ),
                                 const SizedBox(height: AppDimens.xs),

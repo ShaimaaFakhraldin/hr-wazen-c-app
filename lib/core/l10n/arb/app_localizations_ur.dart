@@ -21,10 +21,27 @@ class AppLocalizationsUr extends AppLocalizations {
   String get loginSuccess => 'کامیابی سے لاگ ان ہو گیا';
 
   @override
+  String get openSetting => 'Open setting';
+
+  @override
+  String get biometricsNotEnableFromSetting =>
+      'Biometrics not enable from setting';
+
+  @override
+  String get loginWithBiometric => 'Attendance with biometric';
+
+  @override
+  String get biometricsNotEnableFromDevice =>
+      'Biometrics not enable from this device';
+
+  @override
   String get password => 'پاس ورڈ';
 
   @override
   String get noneBody => 'None Body';
+
+  @override
+  String get invalid => 'invalid';
 
   @override
   String get noneTime => 'None Time';
@@ -347,6 +364,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get start => 'لاگ ان';
 
   @override
+  String get pleaseEnterValidEmail => 'Please enter valid email';
+
+  @override
   String get titleOne => 'آپ کے تمام روزانہ کے کام ترتیب شدہ اور مکمل قابو میں';
 
   @override
@@ -357,7 +377,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get descOne =>
-      'اپنے تمام روزانہ کے کاموں کی پیروی کریں، ترجیحات کو منظم کریں، اور ہر کام کو آسان اور واضح مراحل کے ذریعے مکمل کرنے پر کامیابی محسوس کریں۔';
+      'اپنے روزانہ کے کاموں کا خیال رکھیں، ترجیحات طے کریں، اور سادہ مراحل کے ساتھ توجہ برقرار رکھیں جو آپ کو کام مکمل کرنے میں مدد دیتے ہیں۔';
 
   @override
   String get descTwo =>
@@ -477,6 +497,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chooseRequestType => 'درخواست کی قسم منتخب کریں';
+
+  @override
+  String get biometricAuthentication => 'Biometric authentication';
+
+  @override
+  String get successfullyEnableBiometric => 'successfully enable biometric';
+
+  @override
+  String get successfullyDisableBiometric => 'successfully disable biometric';
 
   @override
   String get send => 'ارسال کریں';

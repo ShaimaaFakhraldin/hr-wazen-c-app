@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/shared/buttons/primary_button.dart';
 
 class BoardingPageButton extends StatelessWidget {
   const BoardingPageButton({
@@ -20,9 +21,9 @@ class BoardingPageButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.x3s,
-        vertical: AppDimens.fXS,
       ),
-      child: ElevatedButton(
+        child: PrimaryButton(
+          height: 40,
         onPressed: () {
           if (currentPage == pagesLength - 1) {
             if (onFinish != null) onFinish!();
@@ -32,21 +33,10 @@ class BoardingPageButton extends StatelessWidget {
               curve: Curves.easeInOut,
             );
           }
-        },
-        style: ElevatedButton.styleFrom(
-          minimumSize: const Size.fromHeight(48),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppBorders.borderRadiusMd,
-          ),
-          backgroundColor: context.primary,
-        ),
-        child: Text(
-          currentPage == pagesLength - 1
-              ? context.l10n.start
-              : context.l10n.next,
-          style: context.labelLarge?.copyWith(color: AppColors.white,fontSize: AppDimens.fXL),
-        ),
-      ),
+        }, text: currentPage == pagesLength - 1
+            ? context.l10n.start
+            : context.l10n.next,)
     );
   }
+
 }

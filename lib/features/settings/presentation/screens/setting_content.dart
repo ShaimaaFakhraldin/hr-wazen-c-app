@@ -9,20 +9,25 @@ class _SettingContent extends StatefulWidget {
 
 class _SettingContentState extends State<_SettingContent> {
   bool isDarkModeEnabled = false;
+  bool isBiometricEnabled = false;
   bool isNotificationsEnabled = false;
   late ValueNotifier<bool> controllerThem;
   late ValueNotifier<bool> controllerNotification;
+  late ValueNotifier<bool> controllerBiometric;
 
   @override
   void initState() {
     super.initState();
     isDarkModeEnabled =
         context.read<ThemeCubit>().currentMode == ThemeMode.dark;
+    context.read<BiometricCubit>();
+    isBiometricEnabled = context.read<BiometricCubit>().isEnabledBiometrics;
     isNotificationsEnabled = context
         .read<SettingCubit>()
         .isNotificationsEnabled;
     controllerNotification = ValueNotifier<bool>(isNotificationsEnabled);
     controllerThem = ValueNotifier<bool>(isDarkModeEnabled);
+    controllerBiometric = ValueNotifier<bool>(isNotificationsEnabled);
     controllerThem.addListener(() {
       context.read<ThemeCubit>().saveThemeMode(
         controllerThem.value ? ThemeMode.dark : ThemeMode.light,
@@ -44,6 +49,18 @@ class _SettingContentState extends State<_SettingContent> {
           isNotificationsEnabled = true;
         } else {
           isNotificationsEnabled = false;
+        }
+      });
+    });
+    controllerBiometric.addListener(() {
+      context.read<BiometricCubit>().changeEnabledBiometrics(
+        controllerBiometric.value,
+      );
+      setState(() {
+        if (controllerBiometric.value) {
+          isBiometricEnabled = true;
+        } else {
+          isBiometricEnabled = false;
         }
       });
     });
@@ -109,11 +126,20 @@ class _SettingContentState extends State<_SettingContent> {
                     controller: controllerThem,
                   ),
                   _buildToggleItem(
+                    iconPath: Assets.svg.svgBiometric2.path,
+                    title: context.l10n.biometricAuthentication,
+                    subtitle: 'Enable or Disable biometric',
+                    value: isBiometricEnabled,
+                    onChanged: (value) {},
+
+                    controller: controllerThem,
+                  ),
+                  _buildToggleItem(
                     iconPath: Assets.svg.icBell.path,
                     title: context.l10n.notification,
                     subtitle: context.l10n.notificationTitle,
                     value: isNotificationsEnabled,
-                    controller: controllerNotification,
+                    controller: controllerBiometric,
                     onChanged: (value) {},
                   ),
                 ]),

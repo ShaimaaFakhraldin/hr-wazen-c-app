@@ -116,7 +116,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
               message: '${permissionResponse.message}',
             );
             //  context.router.replace(DashboardRoute());
-            // context.router.pushPath(RoutePaths.home);
+            // context.router.pushPath(RoutePaths.homeEmployee);
             context.router.pop(true);
           },
           errorResponse: (message) {

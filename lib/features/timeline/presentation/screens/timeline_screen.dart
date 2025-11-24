@@ -5,15 +5,12 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/list/empty_tasks_view.dart';
-import 'package:hr_wazen/features/timeline/data/models/time_line_model.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_state.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/finance_home_widget.dart';
 import 'package:hr_wazen/features/timeline/timeline.dart';
-import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
-import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
-import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
-import 'package:hr_wazen/shared/widgets/error_view.dart';
+import 'package:hr_wazen/shared/shared.dart';
 
 part 'timeline_content.dart';
 

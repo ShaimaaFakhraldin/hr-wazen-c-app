@@ -13,11 +13,11 @@ import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owne
 import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
+import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +39,14 @@ class App extends StatelessWidget {
             ..loadCurrentUserModel()
             ..getCurrentLocation(),
         ),
+        BlocProvider<BiometricCubit>(
+          lazy: false,
+          create: (_) => getIt<BiometricCubit>()..checkBiometricEnabled(),
+        ),
         BlocProvider<NotificationCubit>(
           lazy: false,
           create: (_) => getIt<NotificationCubit>()
-                ..initializeNotifications()
+            ..initializeNotifications()
             ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
@@ -72,7 +76,6 @@ class App extends StatelessWidget {
             return BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, state) {
                 return MaterialApp.router(
-
                   locale: context.read<LanguageCubit>().appLanguage,
                   builder: (context, child) {
                     return DevicePreview.appBuilder(
