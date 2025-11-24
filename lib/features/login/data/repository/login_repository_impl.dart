@@ -40,7 +40,7 @@ class LoginRepositoryImpl implements LoginRepository{
   }
 
   @override
-  Future<Either<AppExceptions, OwnerLoginModel>>
+  Future<Either<AppExceptions, LoginModel>>
   loginOwner(LoginFormModel loginFormEntity) async{
     try
     {

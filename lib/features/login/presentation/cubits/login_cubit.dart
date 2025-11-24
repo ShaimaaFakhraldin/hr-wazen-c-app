@@ -70,7 +70,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> saveToken(LoginModel loginModel) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
-    await localStorage.save(StorageKeys.userType, loginModel.data?.empType);
+    await localStorage.save(StorageKeys.userRole, loginModel.data?.role);
     await localStorage.save(
       StorageKeys.currentUser,
       jsonEncode(loginModel.data?.toJson()),
@@ -148,7 +148,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-          saveOwnerToken(success);
+          saveToken(success);
         },
       );
     } catch (e) {
@@ -161,16 +161,16 @@ class LoginCubit extends Cubit<LoginState> {
       );
     }
   }
-  Future<void> saveOwnerToken(OwnerLoginModel loginModel) async {
-    await localStorage.save(StorageKeys.token, loginModel.token);
-    await localStorage.save(StorageKeys.userType, loginModel.user?.userType);
-    await localStorage.save(
-      StorageKeys.currentUser,
-      jsonEncode(loginModel.user?.toJson()),
-    );
-    if (state.isChecked) {
-      await localStorage.save(StorageKeys.isLogged, 'Logged');
-    }
-  }
+  // Future<void> saveOwnerToken(LoginModel loginModel) async {
+  //   await localStorage.save(StorageKeys.token, loginModel.token);
+  //   await localStorage.save(StorageKeys.userType, loginModel.user?.userType);
+  //   await localStorage.save(
+  //     StorageKeys.currentUser,
+  //     jsonEncode(loginModel.user?.toJson()),
+  //   );
+  //   if (state.isChecked) {
+  //     await localStorage.save(StorageKeys.isLogged, 'Logged');
+  //   }
+  // }
 
 }

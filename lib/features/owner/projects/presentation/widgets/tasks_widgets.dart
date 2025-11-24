@@ -5,7 +5,10 @@ import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/comment_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/stages_task_model.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_form_request_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
+import 'package:hr_wazen/features/tasks/presentation/widgets/list/task_item.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/avatar/avatar_model.dart';
@@ -22,7 +25,7 @@ class TasksWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timeLineModel = context.watch<TimelineCubit>().timeLineModel;
+   // final timeLineModel = context.watch<TimelineCubit>().timeLineModel;
     return Column(
       children: [
          Row(
@@ -132,6 +135,17 @@ class TasksWidget extends StatelessWidget {
         const SizedBox(
           height: 19,
         ),
+        // TaskItemWidget(
+        //   task: timeLineModel.task!,
+        //   // onChangedStage: (StagesTaskModel stage) {
+        //   //   context.read<TimelineCubit>().updateTaskData(
+        //   //     TaskFormRequestModel(
+        //   //       stageId: stage.id,
+        //   //       taskId: timeLineModel.task!.id,
+        //   //     ),
+        //   //   );
+        //   // },
+        // ),
         const TaskItemWidget(
           task: TaskModel(
             id: 3,

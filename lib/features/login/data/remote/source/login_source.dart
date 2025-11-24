@@ -10,7 +10,7 @@ abstract class LoginSource {
       ForgetPasswordFormModel form,
       );
 
-  Future<OwnerLoginModel> loginOwner(
+  Future<LoginModel> loginOwner(
       LoginFormModel loginFormEntity,
       );
 }

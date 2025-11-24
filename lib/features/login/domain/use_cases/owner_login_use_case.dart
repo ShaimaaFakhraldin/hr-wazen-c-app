@@ -11,7 +11,7 @@ class OwnerLoginUseCase {
 
   final LoginRepository _loginRepository;
 
-  Future<Either<AppExceptions,  OwnerLoginModel>> execute({
+  Future<Either<AppExceptions,  LoginModel>> execute({
     required LoginFormModel loginForm,
   }) {
     return _loginRepository.loginOwner(loginForm);

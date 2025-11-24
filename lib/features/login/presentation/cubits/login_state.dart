@@ -42,7 +42,7 @@ class LoginState with _$LoginState {
   }) = _ForgetPasswordError;
 
   const factory LoginState.successOwner({
-    required OwnerLoginModel data, @Default(true) bool isPasswordHidden,
+    required LoginModel data, @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
   }) = _SuccessOwner;
 }

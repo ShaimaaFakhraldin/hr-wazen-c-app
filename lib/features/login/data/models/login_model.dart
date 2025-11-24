@@ -44,6 +44,7 @@ class UserModel with _$UserModel {
     int? allowFingerprintVerification,
     int? allowChangeLocations,
     dynamic deviceIp,
+    String? role,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>

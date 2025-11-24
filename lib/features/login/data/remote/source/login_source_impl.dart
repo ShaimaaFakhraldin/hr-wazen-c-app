@@ -21,7 +21,7 @@ Future<ApiResponse<dynamic>> forgetPassword(
   return _loginService.forgetPassword(formEntity);
 }
 @override
-Future<OwnerLoginModel> loginOwner(
+Future<LoginModel> loginOwner(
     LoginFormModel loginFormEntity,
     ){
   return _loginService.loginOwner(loginFormEntity);

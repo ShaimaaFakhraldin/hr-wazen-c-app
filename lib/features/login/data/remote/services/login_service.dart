@@ -19,5 +19,5 @@ abstract class LoginService{
   ForgetPasswordFormModel form);
 
   @POST(LoginEndPoints.loginOwnerUrl)
-  Future<OwnerLoginModel> loginOwner(@Body() LoginFormModel loginFormEntity);
+  Future<LoginModel> loginOwner(@Body() LoginFormModel loginFormEntity);
 }
