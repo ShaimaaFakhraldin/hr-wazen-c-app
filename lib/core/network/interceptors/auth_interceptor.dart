@@ -7,7 +7,7 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = '198920|sWZXM5VQB6TN2DduKqGwJB0h8N30yNH40bx5mK2D2d879dd1';
+    final token = await getIt<LocalStorage>().get(StorageKeys.token);
     options.headers.addAll({
       'Authorization': 'Bearer $token',
     });
