@@ -6,6 +6,8 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/attendence_rate_model.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
@@ -16,7 +18,7 @@ import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-
+import 'package:skeletonizer/skeletonizer.dart';
 part 'employee_screen_content.dart';
 @RoutePage()
 class EmployeeScreen extends StatelessWidget {
@@ -25,7 +27,7 @@ class EmployeeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<EmployeeCubit>(
-      create: (context) => getIt<EmployeeCubit>(),
+      create: (context) => getIt<EmployeeCubit>()..getEmployeeAttendenceRate('day')..getEmployees(),
         child: const _EmployeeScrennContent(),
     );
   }
