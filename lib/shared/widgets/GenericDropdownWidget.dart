@@ -31,7 +31,7 @@ class GenericDropdownWidget<T> extends StatelessWidget {
     this.itemHeight,
     this.menuMaxHeight,
     this.alignment = AlignmentDirectional.centerStart,
-    super.key, this.borderColor, this.dropdownHeight,
+    super.key, this.borderColor, this.dropdownHeight, this.textColor,
   });
 
   /// The label text displayed above the dropdown
@@ -67,6 +67,7 @@ class GenericDropdownWidget<T> extends StatelessWidget {
   /// Background color of the container
   final Color? backgroundColor;
   final Color? textColorOnBackground;
+  final Color? textColor;
   final Color? borderColor;
   /// Border radius of the container
   final BorderRadius? containerBorderRadius;
@@ -175,7 +176,7 @@ class GenericDropdownWidget<T> extends StatelessWidget {
                 style:
                     style ??
                     TextStyle(
-                      color: textColorOnBackground ?? const Color(0xFF666666),
+                      color: textColor ?? const Color(0xFF666666),
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
                       height: 1.43,

@@ -7,279 +7,266 @@ class _EmployeeScrennContent extends StatefulWidget {
   State<_EmployeeScrennContent> createState() => _EmployeeScrennContentState();
 }
 
-
 class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
-  int selectedYear = DateTime.now().year;
-  String selectedValue = 'شهري';
+  String selectedValue = 'يومي';
 
   final List<String> options = [
+    'يومي',
     'شهري',
     'ربع سنوي',
     'نصف سنوي',
     'سنوي',
   ];
-  final years = List<int>.generate(10, (index) => 2020 + index);
+
+  String _mapFilter(String value) {
+    switch (value) {
+      case 'يومي':
+        return 'day';
+      case 'شهري':
+        return 'month';
+      case 'ربع سنوي':
+        return 'quarter_year';
+      case 'نصف سنوي':
+        return 'half_year';
+      case 'سنوي':
+        return 'year';
+      default:
+        return 'year';
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<EmployeeCubit>()
+      ..getEmployeeAttendenceRate(_mapFilter(selectedValue), showLoader: true)
+      ..getEmployees(showLoader: true);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<EmployeeCubit>().state;
+
+    final bool isRateLoading = state.isLoadingRate;
+    final bool isEmpLoading = state.isLoadingEmployees;
+
+    final AttendenceRateModelData? reportDetails = state.rateData;
+    final List<OwnerEmployeesEntityDataEmployees> ownerEmployees = state.employees;
+
     return Scaffold(
       appBar: const CustomAppBar(),
       body: MainScrollBody(
-        onRefresh: () async {},
+        onRefresh: () async {
+          await context
+              .read<EmployeeCubit>()
+              .getEmployeeAttendenceRate(_mapFilter(selectedValue));
+          await context.read<EmployeeCubit>().getEmployees();
+        },
+
         header: CustomActionAppBarWidget(
           statistics: const [
-            {
-              'number': '250',
-              'unit': 'موظف',
-              'label': 'إجمالي الموظفين',
-            },
-            {
-              'number': '250',
-              'unit':'موظف',
-              'label': 'النشطين اليوم',
-            },
-            {
-              'number': '92%',
-              'unit': '',
-              'label': 'نسبة الحضور',
-            },
-            {
-              'number': '8.6',
-              'unit': '\\10',
-              'label': 'متوسط الأداء',
-            },
+            {'number': '250', 'unit': 'موظف', 'label': 'إجمالي الموظفين'},
+            {'number': '250', 'unit': 'موظف', 'label': 'النشطين اليوم'},
+            {'number': '92%', 'unit': '', 'label': 'نسبة الحضور'},
+            {'number': '8.6', 'unit': '\\10', 'label': 'متوسط الأداء'},
           ],
-          onDateSelected:
-              (DateTime selectedDay, DateTime focusedDay) {
-            context.read<AttendanceCubit>().getAttendSummary(
-              false,
-              datetime: selectedDay,
-            );
-          }, showCalendarByDefault: false,
+          showCalendarByDefault: false,
+          onDateSelected: (_, __) {},
         ),
+
         mainView: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(vertical: AppDimens.xs, horizontal: AppDimens.x2s),
+          padding: const EdgeInsets.symmetric(
+            vertical: AppDimens.xs,
+            horizontal: AppDimens.x2s,
+          ),
           child: Column(
             children: [
-              SectionTitleContainerHeader(
-                title: 'معدل الحضور',
-                subtitle: 'الحضور ممتاز والالتزام واضح',
-                widget:  Expanded(
-                  flex: 3,
-                  child: GenericDropdownWidget<String>(
-                    label: '',
-                    showLabel: false,
-                    currentValue: selectedValue,
-                    borderColor:ThemeColors.primary,
-                    textColorOnBackground: ThemeColors.primary,
-                    items: options,
-                    itemBuilder: ( String value) {
-                      return Text(
-                        value,
-                        style: context.labelSmall?.copyWith(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          height: 1.60,
-                        ),
-                      );
-                    },
-                    selectedItemBuilder: (String value) {
-                      return Text(
-                        value,
-                        style: context.labelSmall?.copyWith(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          height: 1.60,
-                        ),
-                      );
-                    },
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          selectedValue = value;
-                        });
-                      }
-                    },
-                  ),
-                ),
-                // widget: Container(
-                //   height: context.screenHeight*0.06,
-                //    width:  context.screenHeight*0.14,
-                //   //padding: const EdgeInsets.symmetric(horizontal: 20),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white,
-                //     borderRadius: BorderRadius.circular(12),
-                //     border: Border.all(color: context.primary.withValues(alpha: 0.3), width: 1.5),
-                //   ),
-                //   child: DropdownButtonHideUnderline(
-                //     child: DropdownButton<String>(
-                //       isExpanded: true,
-                //       value: selectedValue,
-                //       icon: Icon(
-                //         Icons.keyboard_arrow_down_rounded,
-                //         color: context.primary,
-                //         size: 24,
-                //       ),
-                //       style:  TextStyle(
-                //         fontSize: AppDimens.fS,
-                //         fontWeight: FontWeight.w600,
-                //         color: Colors.black,
-                //       ),
-                //       items: options.map((value) {
-                //         return DropdownMenuItem<String>(
-                //           value: value,
-                //           child: Center(
-                //             child: Text(
-                //               value,
-                //               style: const TextStyle(fontSize: 14),
-                //             ),
-                //           ),
-                //         );
-                //       }).toList(),
-                //       onChanged: (value) {
-                //         if (value != null) {
-                //           setState(() {
-                //             selectedValue = value;
-                //           });
-                //         }
-                //       },
-                //     ),
-                //   ),
-                // ),
+              ///  Skeleton only for rate section
+              Skeletonizer(
+                enabled: isRateLoading,
+                child: Column(
+                  children: [
+                    SectionTitleContainerHeader(
+                      title: 'معدل الحضور',
+                      subtitle: 'الحضور ممتاز والالتزام واضح',
+                      widget: Expanded(
+                        flex: 3,
+                        child: GenericDropdownWidget<String>(
+                          showLabel: false,
+                          currentValue: selectedValue,
+                          textColorOnBackground: ThemeColors.primary,
+                          items: options,
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() => selectedValue = value);
 
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              SizedBox(
-                height: 250,
-                width: 250,
-                child: CircularChart(
-                  data: [
-                    ChartData('مبيعات', 15190, Color(0xFF3CBAB3)),
-                    ChartData('استثمار', 13020, Color(0xFFFFA726)),
-                    ChartData('أخرى', 2590, Color(0xFFE57373)),
+                              context
+                                  .read<EmployeeCubit>()
+                                  .getEmployeeAttendenceRate(_mapFilter(value));
+
+                              context.read<EmployeeCubit>().getEmployees();
+                            }
+                          },
+                          itemBuilder: (value) => Text(value),
+                          selectedItemBuilder: (value) => Text(value), label: '',
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    SizedBox(
+                      height: 250,
+                      width: 250,
+                      child: CircularChart(
+                        data: [
+                          ChartData('حضور',
+                              (reportDetails?.activeEmployeesCount ?? 0).toDouble(),
+                              const Color(0xFF3CBAB3)),
+                          ChartData('إجازات',
+                              (reportDetails?.vacationCount ?? 0).toDouble(),
+                              const Color(0xFFFFA726)),
+                          ChartData('غياب',
+                              (reportDetails?.absentCount ?? 0).toDouble(),
+                              const Color(0xFFE57373)),
+                        ],
+                        centerText: "65%",
+                        innerRadius: '65%',
+                        textStyle: context.labelSmall!.copyWith(
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        cornerStyle: CornerStyle.bothFlat,
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        IndicatorChart(
+                            color: const Color(0xFF3CBAB3),
+                            title: 'حضور',
+                            value: "${reportDetails?.activeEmployeesCount ?? 0}"),
+                        IndicatorChart(
+                            color: const Color(0xFFFFA726),
+                            title: 'إجازات',
+                            value: "${reportDetails?.vacationCount ?? 0}"),
+                        IndicatorChart(
+                            color: const Color(0xFFE57373),
+                            title: 'غياب',
+                            value: "${reportDetails?.absentCount ?? 0}"),
+                      ],
+                    ),
+
+                    const SizedBox(height: 25),
+
+                    SectionTitleContainerHeader(
+                      title: 'قائمة الموظفين',
+                      subtitle: 'استمر بتقدير المتميزين, الأثر دايمًا كبير ',
+                      widget: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: context.adaptiveBackground,
+                          border: Border.all(color: context.shimmerBase),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            Assets.svg.icSearch.path,
+                            width: 24,
+                            height: 24,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
                   ],
-                  centerText: '65%',
-                  innerRadius: '65%',
-                  textStyle:  context.labelSmall!.copyWith(
-                    color: context.adaptiveText,
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  cornerStyle: CornerStyle.bothFlat,
                 ),
               ),
-              SizedBox(
-                height: 20,
-              ),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  IndicatorChart(
-                    color: Color(0xFF3CBAB3),
-                    title: 'حضور',
-                    value: '156',
-                  ),
-                  IndicatorChart(
-                    color: Color(0xFFFFA726),
-                    title: 'إجازات',
-                    value: '2',
-                  ),
-                  IndicatorChart(
-                    color: Color(0xFFE57373),
-                    title: 'غياب',
-                    value: '50',
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 23,
-              ),
-              SectionTitleContainerHeader(
-                title: 'قائمة الموظفين',
-                subtitle: 'استمر بتقدير المتميزين, الأثر دايمًا كبير ',
-                widget: Container(
-                  width: 40,
-                  height: 40,
+
+              ///  Employees list with placeholder
+              isEmpLoading
+                  ? ListView.separated(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: 5,
+                itemBuilder: (_, __) => Container(
                   decoration: BoxDecoration(
-                    color: context.adaptiveBackground,
-                    border: Border.all(color: context.shimmerBase),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: const Color(0xffCBCBDC).withAlpha(50),
+                    ),
                   ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      Assets.svg.icSearch.path,
-                      width: 24,
-                      height: 24,
-                      colorFilter: ColorFilter.mode(
-                        context.onSurface,
-                        BlendMode.srcIn,
+                  child: ListTile(
+                    leading: Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color:context.shimmerColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    title: Container(
+                      height: 14,
+                      width: 120,
+                      decoration: BoxDecoration(
+                        color:context.shimmerColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      margin: EdgeInsets.symmetric(vertical: 5),
+
+                    ),
+                    subtitle: Container(
+                      height: 12,
+                      width: 80,
+                      decoration: BoxDecoration(
+                        color:context.shimmerColor,
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: 18,
-              ),
-              ListView.separated(
+                separatorBuilder: (_, __) => SizedBox(height: 8),
+              )
+                  : ListView.separated(
                 shrinkWrap: true,
-                physics: ClampingScrollPhysics(),
-                itemCount: employees.length,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: ownerEmployees.length,
                 itemBuilder: (context, index) {
-                  final emp = employees[index];
+                  final emp = ownerEmployees[index];
                   return Container(
-                    // margin: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: Color(0xffCBCBDC).withValues(alpha: 0.2),
+                        color: const Color(0xffCBCBDC).withAlpha(50),
                       ),
                     ),
                     child: ListTile(
                       leading: ClipRRect(
                         borderRadius: BorderRadius.circular(10),
-                        child: Container(
+                        child: Assets.images.avatar.image(
                           width: 50,
-                            height: 50,
-                            color: Color(0xff9B9B9B).withValues(alpha: 0.15),
-                            child: Image.asset(emp.imageUrl)
+                          height: 50,
+                          fit: BoxFit.cover,
                         ),
                       ),
                       title: Text(
-                        emp.name,
-                        style: TextStyle(fontWeight: FontWeight.w600,fontSize: 16),
+                        emp.employeeName ?? '',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 16),
                       ),
-                      subtitle: Text(emp.position,style: TextStyle(
-                        fontSize: 12
-                      ),),
-                      trailing: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                            color: context.adaptiveBackground,
-                            border: Border.all(color: context.shimmerBase),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                          child: SvgPicture.asset(
-                            Assets.svg.icMore.path,
-                            colorFilter: ColorFilter.mode(
-                              context.onSurface,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
+                      subtitle: Text(
+                        emp.job?.nameEn ?? '',
+                        style: const TextStyle(fontSize: 12),
                       ),
-                      onTap: () {
-                        // You can navigate to employee details page here
-                      },
+                      trailing: SvgPicture.asset(Assets.svg.icMore.path),
                     ),
                   );
                 },
-                separatorBuilder: (BuildContext context, int index) => SizedBox(
-                  height: 6,
-                ),
+                separatorBuilder: (_, __) => SizedBox(height: 8),
               ),
             ],
           ),

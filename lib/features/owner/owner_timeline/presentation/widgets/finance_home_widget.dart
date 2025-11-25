@@ -217,220 +217,220 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
         ),
 
         const SizedBox(height: 24),
-        SectionTitleContainerHeader(
-          title: 'الصحة المالية',
-          subtitle: 'ملخص النمو لاخر 6 أشهر',
-          widget:  Expanded(
-            child: GenericDropdownWidget<int>(
-              label: '',
-              showLabel: false,
-              currentValue: selectedYear,
-              borderColor:ThemeColors.primary,
-              textColorOnBackground: ThemeColors.primary,
-              items: years,
-              itemBuilder: (int value) {
-                return Text(
-                  value.toString(),
-                  style: context.labelSmall?.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    height: 1.60,
-                  ),
-                );
-              },
-              selectedItemBuilder: (int value) {
-                return Text(
-                  value.toString(),
-                  style: context.labelSmall?.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    height: 1.60,
-                  ),
-                );
-              },
-              onChanged: (value) {
-                if (value != null) {
-                  setState(() {
-                    selectedYear = value;
-                  });
-                }
-              },
-            ),
-          ),
-          ),
-        const SizedBox(
-          height: 20,
-        ),
+        // SectionTitleContainerHeader(
+        //   title: 'الصحة المالية',
+        //   subtitle: 'ملخص النمو لاخر 6 أشهر',
+        //   widget:  Expanded(
+        //     child: GenericDropdownWidget<int>(
+        //       label: '',
+        //       showLabel: false,
+        //       currentValue: selectedYear,
+        //       borderColor:ThemeColors.primary,
+        //       textColorOnBackground: ThemeColors.primary,
+        //       items: years,
+        //       itemBuilder: (int value) {
+        //         return Text(
+        //           value.toString(),
+        //           style: context.labelSmall?.copyWith(
+        //             fontSize: 13,
+        //             fontWeight: FontWeight.w500,
+        //             height: 1.60,
+        //           ),
+        //         );
+        //       },
+        //       selectedItemBuilder: (int value) {
+        //         return Text(
+        //           value.toString(),
+        //           style: context.labelSmall?.copyWith(
+        //             fontSize: 13,
+        //             fontWeight: FontWeight.w500,
+        //             height: 1.60,
+        //           ),
+        //         );
+        //       },
+        //       onChanged: (value) {
+        //         if (value != null) {
+        //           setState(() {
+        //             selectedYear = value;
+        //           });
+        //         }
+        //       },
+        //     ),
+        //   ),
+        //   ),
+        // const SizedBox(
+        //   height: 20,
+        // ),
 
-        AspectRatio(
-          aspectRatio: 1.2,
-
-          child: Container(
-            decoration: BoxDecoration(
-              color: context.isDarkMode ?context.colorScheme.surface : context.cardColor ,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x269B9B9B),
-                  blurRadius: 5,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 15,
-                            height: 15,
-                            decoration: BoxDecoration(
-                              color: ThemeColors.chartPositive,
-                              shape: BoxShape.circle,
-
-                            ),
-                          ),
-                          SizedBox(
-                            width: 7,
-                          ),
-                          Text('إيجابي',style: context.labelMedium?.copyWith(color: Colors.grey),),
-                        ],
-                      ),
-                      SizedBox(
-                        width: 18,
-                      ),
-                      Row(
-                        children: [
-                          Container(
-                            width: 15,
-                            height: 15,
-                            decoration: BoxDecoration(
-                              color: ThemeColors.chartNegative,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          SizedBox(
-                            width: 7,
-                          ),
-                          Text('سلبي',style: context.labelMedium?.copyWith(
-                            color: Colors.grey
-                          ),),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: SfCartesianChart(
-                      enableSideBySideSeriesPlacement: false,
-                      plotAreaBorderWidth: 0,
-                      primaryXAxis: DateTimeAxis(
-                        intervalType: DateTimeIntervalType.months,
-                        edgeLabelPlacement: EdgeLabelPlacement.none,
-                        maximumLabels: 12,
-                        dateFormat: DateFormat.MMM('ar'),
-                        axisLine: const AxisLine(
-                          width: 0,
-                          color: Colors.transparent,
-                        ),
-                        majorGridLines: const MajorGridLines(
-                          width: 0.5,
-                          color: Colors.grey,
-                          dashArray: [9, 9],
-                        ),
-                        majorTickLines: const MajorTickLines(size: 0),
-                        labelStyle:  context.labelMedium?.copyWith(fontSize: 14),
-                        plotBands: <PlotBand>[
-                          // Vertical dashed line for November
-                          PlotBand(
-                            isVisible: true,
-                            start: DateTime(2025, 11, 1),
-                            end: DateTime(2025, 11, 1),
-                            borderColor: Colors.teal,
-                            borderWidth: 2,
-                            dashArray: const <double>[0, 0],
-                          ),
-                        ],
-                      ),
-                      primaryYAxis: NumericAxis(
-                        isVisible: true,
-                        minimum: 0,
-                        maximum: 70,
-                        interval: 10,
-                        opposedPosition: true,
-                        labelFormat: '{value}%',
-                        axisLine: const AxisLine(width: 0), // إزالة خط المحور
-                        majorTickLines: const MajorTickLines(size: 0), // إزالة العلامات القصيرة بجانب الرقم
-                        majorGridLines: const MajorGridLines(width: 0),
-                        labelStyle: context.labelMedium?.copyWith(fontSize: 12,color: Colors.grey),
-                      ),
-
-
-                      // ✳️ Smoother, cleaner spline areas
-                      series: <CartesianSeries>[
-                        SplineAreaSeries<TimeSeriesData, DateTime>(
-                          dataSource: data1,
-                          xValueMapper: (data, _) => data.date,
-                          yValueMapper: (data, _) => data.value,
-                          borderColor: ThemeColors.chartNegative,
-                          borderWidth: 3,
-                          splineType: SplineType.cardinal,
-                          cardinalSplineTension: 0.5,
-                          opacity: 0.5,
-                          gradient: LinearGradient(
-                            colors: [
-                              ThemeColors.chartNegative,
-                              const Color(0xffD9D9D9),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                        ),
-                        SplineAreaSeries<TimeSeriesData, DateTime>(
-
-                          dataSource: data2,
-                          xValueMapper: (data, _) => data.date,
-                          yValueMapper: (data, _) => data.value,
-                          borderColor: ThemeColors.chartPositive,
-                          borderWidth: 3,
-                          splineType: SplineType.cardinal,
-                         // cardinalSplineTension: 0.5,
-                          opacity: 0.7,
-                          gradient: LinearGradient(
-                            colors: [
-                              ThemeColors.chartPositive,
-                              const Color(0xffD9D9D9),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                        ),
-
-                      ],
-
-                      // Circle annotation at November bottom
-                      annotations: <CartesianChartAnnotation>[
-                        CartesianChartAnnotation(
-                          widget: const CircleAvatar(
-                            radius: 5,
-                            backgroundColor: Color(0xFF009688),
-                          ),
-                          coordinateUnit: CoordinateUnit.point,
-                          x: DateTime(2025, 11, 1),
-                          y: 0,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+        // AspectRatio(
+        //   aspectRatio: 1.2,
+        //
+        //   child: Container(
+        //     decoration: BoxDecoration(
+        //       color: context.isDarkMode ?context.colorScheme.surface : context.cardColor ,
+        //       borderRadius: BorderRadius.circular(20),
+        //       boxShadow: const [
+        //         BoxShadow(
+        //           color: Color(0x269B9B9B),
+        //           blurRadius: 5,
+        //           spreadRadius: 1,
+        //         ),
+        //       ],
+        //     ),
+        //     child: Padding(
+        //       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+        //       child: Column(
+        //         children: [
+        //           Row(
+        //             mainAxisAlignment: MainAxisAlignment.end,
+        //             children: [
+        //               Row(
+        //                 children: [
+        //                   Container(
+        //                     width: 15,
+        //                     height: 15,
+        //                     decoration: BoxDecoration(
+        //                       color: ThemeColors.chartPositive,
+        //                       shape: BoxShape.circle,
+        //
+        //                     ),
+        //                   ),
+        //                   SizedBox(
+        //                     width: 7,
+        //                   ),
+        //                   Text('إيجابي',style: context.labelMedium?.copyWith(color: Colors.grey),),
+        //                 ],
+        //               ),
+        //               SizedBox(
+        //                 width: 18,
+        //               ),
+        //               Row(
+        //                 children: [
+        //                   Container(
+        //                     width: 15,
+        //                     height: 15,
+        //                     decoration: BoxDecoration(
+        //                       color: ThemeColors.chartNegative,
+        //                       shape: BoxShape.circle,
+        //                     ),
+        //                   ),
+        //                   SizedBox(
+        //                     width: 7,
+        //                   ),
+        //                   Text('سلبي',style: context.labelMedium?.copyWith(
+        //                     color: Colors.grey
+        //                   ),),
+        //                 ],
+        //               ),
+        //             ],
+        //           ),
+        //           Expanded(
+        //             child: SfCartesianChart(
+        //               enableSideBySideSeriesPlacement: false,
+        //               plotAreaBorderWidth: 0,
+        //               primaryXAxis: DateTimeAxis(
+        //                 intervalType: DateTimeIntervalType.months,
+        //                 edgeLabelPlacement: EdgeLabelPlacement.none,
+        //                 maximumLabels: 12,
+        //                 dateFormat: DateFormat.MMM('ar'),
+        //                 axisLine: const AxisLine(
+        //                   width: 0,
+        //                   color: Colors.transparent,
+        //                 ),
+        //                 majorGridLines: const MajorGridLines(
+        //                   width: 0.5,
+        //                   color: Colors.grey,
+        //                   dashArray: [9, 9],
+        //                 ),
+        //                 majorTickLines: const MajorTickLines(size: 0),
+        //                 labelStyle:  context.labelMedium?.copyWith(fontSize: 14),
+        //                 plotBands: <PlotBand>[
+        //                   // Vertical dashed line for November
+        //                   PlotBand(
+        //                     isVisible: true,
+        //                     start: DateTime(2025, 11, 1),
+        //                     end: DateTime(2025, 11, 1),
+        //                     borderColor: Colors.teal,
+        //                     borderWidth: 2,
+        //                     dashArray: const <double>[0, 0],
+        //                   ),
+        //                 ],
+        //               ),
+        //               primaryYAxis: NumericAxis(
+        //                 isVisible: true,
+        //                 minimum: 0,
+        //                 maximum: 70,
+        //                 interval: 10,
+        //                 opposedPosition: true,
+        //                 labelFormat: '{value}%',
+        //                 axisLine: const AxisLine(width: 0), // إزالة خط المحور
+        //                 majorTickLines: const MajorTickLines(size: 0), // إزالة العلامات القصيرة بجانب الرقم
+        //                 majorGridLines: const MajorGridLines(width: 0),
+        //                 labelStyle: context.labelMedium?.copyWith(fontSize: 12,color: Colors.grey),
+        //               ),
+        //
+        //
+        //               // ✳️ Smoother, cleaner spline areas
+        //               series: <CartesianSeries>[
+        //                 SplineAreaSeries<TimeSeriesData, DateTime>(
+        //                   dataSource: data1,
+        //                   xValueMapper: (data, _) => data.date,
+        //                   yValueMapper: (data, _) => data.value,
+        //                   borderColor: ThemeColors.chartNegative,
+        //                   borderWidth: 3,
+        //                   splineType: SplineType.cardinal,
+        //                   cardinalSplineTension: 0.5,
+        //                   opacity: 0.5,
+        //                   gradient: LinearGradient(
+        //                     colors: [
+        //                       ThemeColors.chartNegative,
+        //                       const Color(0xffD9D9D9),
+        //                     ],
+        //                     begin: Alignment.topCenter,
+        //                     end: Alignment.bottomCenter,
+        //                   ),
+        //                 ),
+        //                 SplineAreaSeries<TimeSeriesData, DateTime>(
+        //
+        //                   dataSource: data2,
+        //                   xValueMapper: (data, _) => data.date,
+        //                   yValueMapper: (data, _) => data.value,
+        //                   borderColor: ThemeColors.chartPositive,
+        //                   borderWidth: 3,
+        //                   splineType: SplineType.cardinal,
+        //                  // cardinalSplineTension: 0.5,
+        //                   opacity: 0.7,
+        //                   gradient: LinearGradient(
+        //                     colors: [
+        //                       ThemeColors.chartPositive,
+        //                       const Color(0xffD9D9D9),
+        //                     ],
+        //                     begin: Alignment.topCenter,
+        //                     end: Alignment.bottomCenter,
+        //                   ),
+        //                 ),
+        //
+        //               ],
+        //
+        //               // Circle annotation at November bottom
+        //               annotations: <CartesianChartAnnotation>[
+        //                 CartesianChartAnnotation(
+        //                   widget: const CircleAvatar(
+        //                     radius: 5,
+        //                     backgroundColor: Color(0xFF009688),
+        //                   ),
+        //                   coordinateUnit: CoordinateUnit.point,
+        //                   x: DateTime(2025, 11, 1),
+        //                   y: 0,
+        //                 ),
+        //               ],
+        //             ),
+        //           ),
+        //         ],
+        //       ),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }
