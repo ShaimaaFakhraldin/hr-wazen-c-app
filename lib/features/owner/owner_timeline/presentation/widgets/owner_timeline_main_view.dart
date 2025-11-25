@@ -8,7 +8,8 @@ import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class OwnerTimelineMainView extends StatelessWidget {
-  const OwnerTimelineMainView({super.key,
+  const OwnerTimelineMainView({
+    super.key,
     this.isLoading = false,
   });
 
@@ -17,18 +18,19 @@ class OwnerTimelineMainView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedIndex = context.select(
-          (OwnerTimelineCubit cubit) => cubit.state.selectedIndex);
+      (OwnerTimelineCubit cubit) => cubit.state.selectedIndex,
+    );
     return Skeletonizer(
       ignoreContainers: true,
       enabled: isLoading,
       containersColor: context.shimmerColor,
-      child:  SingleChildScrollView(
+      child: SingleChildScrollView(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: AppDimens.x3s,
           vertical: AppDimens.x3s,
         ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitleContainerHeader(
               title: 'آخر التحديثات',
@@ -43,17 +45,27 @@ class OwnerTimelineMainView extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SwitchButton(title: 'المشاريع',index:0,
-                        context: context,
-                        selectedIndex: selectedIndex,
-                      onTap: () { context.read<OwnerTimelineCubit>()
-                          .changeTab(0) ;},),
+                    SwitchButton(
+                      title: 'المشاريع',
+                      index: 0,
+                      context: context,
+                      selectedIndex: selectedIndex,
+                      onTap: () {
+                        context.read<OwnerTimelineCubit>().changeTab(0);
+                      },
+                    ),
                     const SizedBox(width: 8),
-                    SwitchButton(title:'المالية',index:1,
-                        context: context,
-                        selectedIndex: selectedIndex,
-                      onTap: () { context.read<OwnerTimelineCubit>()
-                          .changeTab(1) ; },),
+                    SwitchButton(
+                      title: 'المالية',
+                      index: 1,
+                      context: context,
+                      selectedIndex: selectedIndex,
+                      onTap: () {
+                        context.read<OwnerTimelineCubit>()
+                          ..changeTab(1)
+                          ..getOwnerFinancialSummary();
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -67,21 +79,8 @@ class OwnerTimelineMainView extends StatelessWidget {
                   : FinanceHomeWidget(),
             ),
           ],
-        )
+        ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

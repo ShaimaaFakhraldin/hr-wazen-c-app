@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/financial_summary_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner_timeline_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart'
@@ -47,6 +50,11 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
   ];
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<OwnerTimelineCubit>().state;
+
+    final bool isSummaryLoading = state.isLoading;
+
+    final FinancialSummaryEntityData? summaryEntityData = state.summaryData;
     final years = List<int>.generate(10, (index) => 2020 + index);
     return Column(
       children: [
@@ -56,7 +64,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             Expanded(
               child: buildSummaryCard(
                 title: 'إجمالي المبيعات',
-                value: '4,475,739',
+                value:  '${summaryEntityData?.sales?.currentWeek ?? 0}',
                 color: ThemeColors.primary, context: context,
               ),
             ),
@@ -66,7 +74,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             Expanded(
               child: buildSummaryCard(
                 title: 'إجمالي المشتريات',
-                value: '8,000,000',
+                value: '${summaryEntityData?.purchases?.currentWeek ?? 0}',
                 color: ThemeColors.primary, context: context,
               ),
             ),
