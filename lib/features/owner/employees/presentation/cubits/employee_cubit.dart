@@ -1,5 +1,6 @@
 
 import 'package:bloc/bloc.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/doamin/use_cases/get_employee_attendence_rate_use_case.dart';
 import 'package:hr_wazen/features/owner/employees/doamin/use_cases/get_owner_employees_use_case.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/cubits/employee_state.dart';
@@ -12,6 +13,7 @@ class EmployeeCubit extends Cubit<EmployeeState> {
 
   final GetEmployeeAttendenceRateUseCase getEmployeeAttendenceRateUseCase;
   final GetOwnerEmployeesUseCase getOwnerEmployeesUseCase;
+  OwnerEmployeesEntityData? ownerEmployeesEntityData;
 
   Future<void> getEmployeeAttendenceRate(String dateType, {bool showLoader = true}) async {
     if (showLoader) emit(state.copyWith(isLoadingRate: true, error: null));
@@ -32,7 +34,10 @@ class EmployeeCubit extends Cubit<EmployeeState> {
       final response = await getOwnerEmployeesUseCase.execute();
       response.fold(
             (failure) => emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
-            (success) => emit(state.copyWith(isLoadingEmployees: false, employees: success.data?.employees ?? [])),
+            (success) {
+              ownerEmployeesEntityData=success.data;
+              emit(state.copyWith(isLoadingEmployees: false, employees: success.data?.employees ?? []));
+            }
       );
     } catch (e) {
       emit(state.copyWith(isLoadingEmployees: false, error: e.toString()));

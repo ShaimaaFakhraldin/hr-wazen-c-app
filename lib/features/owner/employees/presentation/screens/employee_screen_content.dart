@@ -46,7 +46,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<EmployeeCubit>().state;
-
+    final cubit = context.read<EmployeeCubit>().ownerEmployeesEntityData;
     final bool isRateLoading = state.isLoadingRate;
     final bool isEmpLoading = state.isLoadingEmployees;
 
@@ -64,10 +64,10 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
         },
 
         header: CustomActionAppBarWidget(
-          statistics: const [
-            {'number': '250', 'unit': 'موظف', 'label': 'إجمالي الموظفين'},
-            {'number': '250', 'unit': 'موظف', 'label': 'النشطين اليوم'},
-            {'number': '92%', 'unit': '', 'label': 'نسبة الحضور'},
+          statistics:  [
+            {'number': '${cubit?.employeesCount ?? 0}', 'unitgmycv': 'موظف', 'label': 'إجمالي الموظفين'},
+            {'number': '${cubit?.activeEmployeesCount ?? 0}', 'unit': 'موظف', 'label': 'النشطين اليوم'},
+            {'number': '${cubit?.attendancePercentage ?? 0}', 'unit': '', 'label': 'نسبة الحضور'},
             {'number': '8.6', 'unit': '\\10', 'label': 'متوسط الأداء'},
           ],
           showCalendarByDefault: false,
