@@ -29,9 +29,10 @@ class BoardingContentWidget extends StatelessWidget {
     final isLastPage = currentPage == pages.length - 1;
 
     return Container(
-      margin: const EdgeInsets.all(AppDimens.x3s),
+
+      margin: const EdgeInsets.all(AppDimens.x4s),
       padding: const EdgeInsets.only(
-          right: AppDimens.x2s, left: AppDimens.x2s, top: AppDimens.x2s,bottom: AppDimens.x2s ),
+          right: AppDimens.x2s, left:AppDimens.x2s,top: AppDimens.x2s,bottom: AppDimens.x2s ),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: AppBorders.borderRadiusRounded,
@@ -40,8 +41,6 @@ class BoardingContentWidget extends StatelessWidget {
           builder: (context, constraint) {
             return Column(
               children: [
-
-
                 AutoSizeText(
                   page.title,
                   textAlign: TextAlign.center,

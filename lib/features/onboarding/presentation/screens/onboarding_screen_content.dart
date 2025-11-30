@@ -34,11 +34,9 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
               initial: () => const Center(child: CircularProgressIndicator()),
               loaded: (pages, currentPage) {
                 return Column(
-                 // mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Flexible PageView that adapts to available space
                     Flexible(
-                      flex: 3,
+                      flex: 4,
                       child: PageView.builder(
                         controller: _pageController,
                         itemCount: pages.length,
@@ -52,10 +50,6 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 16),
-
-                    // Flexible content (text + button)
                     Flexible(
                       flex: 2,
                       child: GestureDetector(
