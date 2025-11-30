@@ -31,7 +31,7 @@ class BoardingContentWidget extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.all(AppDimens.x3s),
       padding: const EdgeInsets.only(
-          right: AppDimens.x2s, left: AppDimens.x2s, top: AppDimens.x2s),
+          right: AppDimens.x2s, left: AppDimens.x2s, top: AppDimens.x2s,bottom: AppDimens.x2s ),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: AppBorders.borderRadiusRounded,
@@ -61,10 +61,12 @@ class BoardingContentWidget extends StatelessWidget {
                     color: AppColors.textGrayColor,
                   ),
                 ),
+               // const SizedBox(height: 10,),
                 BoardingPageIndicator(
                   currentPage: currentPage,
                   pagesLength: pages.length,
                 ),
+            Spacer(),
               BoardingPageButton(
                 currentPage: currentPage,
                 pagesLength: pages.length,
