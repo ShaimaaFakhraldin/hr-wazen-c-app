@@ -10,9 +10,9 @@ class AuthInterceptor extends Interceptor {
   ) async {
     final token = await getIt<LocalStorage>().get(StorageKeys.token);
     options.headers.addAll({
-      'Authorization':
-          'Bearer 199035|9CB5Kn1QRMTaj8tYoUHiNAwbqqxFZkYBBBVzqFgH60b16c0b',
-      // 'Authorization': 'Bearer $token',
+     // 'Authorization':
+         // 'Bearer 199035|9CB5Kn1QRMTaj8tYoUHiNAwbqqxFZkYBBBVzqFgH60b16c0b',
+       'Authorization': 'Bearer $token',
     });
     handler.next(options);
   }
