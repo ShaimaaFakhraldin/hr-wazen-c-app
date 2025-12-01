@@ -15,6 +15,7 @@ import 'package:hr_wazen/features/notification/presentation/screens/notification
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';

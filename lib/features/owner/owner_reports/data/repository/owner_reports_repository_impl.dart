@@ -1,0 +1,76 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
+import 'package:injectable/injectable.dart';
+
+@LazySingleton(as: OwnerReportsRepository)
+class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
+  OwnerReportsRepositoryImpl(this._source);
+
+  final OwnerReportsSource _source;
+
+  @override
+  Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
+  getAccountBalancesList(RequestAccountBalanceModel request) async {
+    try {
+      final response = await _source.getAccountBalancesList(request);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, FilterAccountBalanceModel>>
+  getAccountBalancesFilter({required String levelNo}) async {
+    try {
+      final response = await _source.getAccountBalancesFilter(levelNo: levelNo);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
+  getAccountStatementList(RequestAccountStatementModel request) async {
+    try {
+      final response = await _source.getAccountStatementList(request);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, FilterAccountStatementModel>>
+  getAccountStatementFilter() async {
+    try {
+      final response = await _source.getAccountStatementFilter();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, PaginatedResponse<List<SalesModel>>>>
+  getSalesList(RequestSalesModel request) async {
+    try {
+      final response = await _source.getSalesList(request);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter() async {
+    try {
+      final response = await _source.getSalesFilter();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+}

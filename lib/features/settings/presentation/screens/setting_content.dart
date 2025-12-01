@@ -276,6 +276,7 @@ class _SettingContentState extends State<_SettingContent> {
             const SizedBox(width: 10),
             DirectionalSvg(
               assetName: Assets.svg.icArrowGo.path,
+
               size: 16,
             ),
           ],

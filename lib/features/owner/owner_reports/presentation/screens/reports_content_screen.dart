@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/build_item_row.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/reports_item_widget.dart';
@@ -90,6 +91,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
                 AnotherReportsRoute(
                   title: context.l10n.salesReportsTitle,
                   subTitle: context.l10n.reportsSubtitle,
+                  enumReportsScreens: EnumReportsScreens.sales,
                 ),
               );
             },
@@ -115,6 +117,7 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
                 AnotherReportsRoute(
                   title: context.l10n.accountStatementReportsTitle,
                   subTitle: context.l10n.reportsSubtitle,
+                  enumReportsScreens: EnumReportsScreens.statement,
                 ),
               );
             },
@@ -138,6 +141,8 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
             onTap: () {
               context.router.push(
                 AnotherReportsRoute(
+                  enumReportsScreens: EnumReportsScreens.balances,
+
                   title: context.l10n.accountBalancesTitle,
                   subTitle: context.l10n.reportsSubtitle,
                 ),
