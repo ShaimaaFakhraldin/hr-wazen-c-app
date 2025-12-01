@@ -1,11 +1,98 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
-
-part  'owner_reports_state.freezed.dart';
+part of 'owner_reports_cubit.dart';
 
 @freezed
 class OwnerReportsState with _$OwnerReportsState {
-  const factory OwnerReportsState({
-    @Default(0) int selectedIndex,
-    @Default(false) bool isLoading,
-  }) = _OwnerReportsState;
+  // ---------------------------------------------------------------------------
+  // 🔰 Initial
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.initial() = _Initial;
+
+  // ---------------------------------------------------------------------------
+  // 🔵 Change Tab
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.tabChanged(int index) = _TabChanged;
+
+  // ---------------------------------------------------------------------------
+  // 📌 ACCOUNT BALANCES STATES
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.accountBalancesLoading() =
+      _AccountBalancesLoading;
+
+  const factory OwnerReportsState.accountBalancesLoaded(
+    PaginatedResponse<List<AccountBalanceModel>> data,
+  ) = _AccountBalancesLoaded;
+
+  const factory OwnerReportsState.accountBalancesEmpty() =
+      _AccountBalancesEmpty;
+
+  const factory OwnerReportsState.accountBalancesError(
+    AppExceptions error,
+  ) = _AccountBalancesError;
+
+  // --- Account Balances Filters ---
+  const factory OwnerReportsState.accountBalancesFilterLoading() =
+      _AccountBalancesFilterLoading;
+
+  const factory OwnerReportsState.accountBalancesFilterLoaded(
+    FilterAccountBalanceModel filter,
+  ) = _AccountBalancesFilterLoaded;
+
+  const factory OwnerReportsState.accountBalancesFilterError(
+    AppExceptions error,
+  ) = _AccountBalancesFilterError;
+
+  // ---------------------------------------------------------------------------
+  // 📌 ACCOUNT STATEMENT STATES
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.accountStatementLoading() =
+      _AccountStatementLoading;
+
+  const factory OwnerReportsState.accountStatementLoaded(
+    PaginatedResponse<List<AccountBalanceModel>> data,
+  ) = _AccountStatementLoaded;
+
+  const factory OwnerReportsState.accountStatementEmpty() =
+      _AccountStatementEmpty;
+
+  const factory OwnerReportsState.accountStatementError(
+    AppExceptions error,
+  ) = _AccountStatementError;
+
+  // --- Account Statement Filters ---
+  const factory OwnerReportsState.accountStatementFilterLoading() =
+      _AccountStatementFilterLoading;
+
+  const factory OwnerReportsState.accountStatementFilterLoaded(
+    FilterAccountStatementModel filter,
+  ) = _AccountStatementFilterLoaded;
+
+  const factory OwnerReportsState.accountStatementFilterError(
+    AppExceptions error,
+  ) = _AccountStatementFilterError;
+
+  // ---------------------------------------------------------------------------
+  // 📌 SALES STATES
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.salesLoading() = _SalesLoading;
+
+  const factory OwnerReportsState.salesLoaded(
+    PaginatedResponse<List<SalesModel>> data,
+  ) = _SalesLoaded;
+
+  const factory OwnerReportsState.salesEmpty() = _SalesEmpty;
+
+  const factory OwnerReportsState.salesError(
+    AppExceptions error,
+  ) = _SalesError;
+
+  // --- Sales Filters ---
+  const factory OwnerReportsState.salesFilterLoading() = _SalesFilterLoading;
+
+  const factory OwnerReportsState.salesFilterLoaded(
+    FilterSalesModel filter,
+  ) = _SalesFilterLoaded;
+
+  const factory OwnerReportsState.salesFilterError(
+    AppExceptions error,
+  ) = _SalesFilterError;
 }

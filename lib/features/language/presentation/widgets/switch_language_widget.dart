@@ -24,8 +24,10 @@ class SwitchLanguageWidget extends StatelessWidget {
               ? const BouncingScrollPhysics()
               : const NeverScrollableScrollPhysics(),
           itemCount: languageCubit.appLocales.length,
-          separatorBuilder: (_, int index) =>
-              Divider(height: 1, color: Colors.grey.withOpacity(0.3)),
+          separatorBuilder: (_, int index) => Divider(
+            height: 1,
+            color: context.titleMedium?.color?.withValues(alpha: 0.13),
+          ),
           itemBuilder: (BuildContext context, int index) {
             return InkWell(
               onTap: () {
@@ -53,7 +55,14 @@ class SwitchLanguageWidget extends StatelessWidget {
                       visible:
                           languageCubit.selectedLanguage.languageCode ==
                           languageCubit.appLocales[index].code,
-                      child: Assets.svg.icCorrect.svg(width: 20, height: 20),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: context.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        width: 20,
+                        height: 20,
+                      ),
                     ),
                   ],
                 ),
