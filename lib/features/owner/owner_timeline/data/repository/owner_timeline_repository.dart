@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/data/model/financial_summary_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 
 abstract class OwnerTimelineRepository {
 

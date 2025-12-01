@@ -1,7 +1,6 @@
 
 import 'package:dio/dio.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/data/model/financial_summary_entity.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/data/remote/endpoints/owner_timeline_endpoints.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 

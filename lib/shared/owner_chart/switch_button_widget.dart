@@ -12,7 +12,7 @@ class SwitchButton extends StatelessWidget {
   final String title;
   final int index;
   final BuildContext context;
-  final int selectedIndex;
+  final int? selectedIndex;
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {

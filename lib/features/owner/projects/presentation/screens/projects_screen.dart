@@ -25,7 +25,7 @@ class ProjectsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ProjectsCubit>(
-      create: (context) => getIt<ProjectsCubit>(),
+      create: (context) => getIt<ProjectsCubit>()..getTasksCount()..getOwnerTasks(),
         child: Scaffold(
           body: MainScrollBody(
             onRefresh: () async {
@@ -34,33 +34,38 @@ class ProjectsScreen extends StatelessWidget {
             header: Column(
               children: [
                 const CustomAppBar(),
-
+              BlocConsumer<ProjectsCubit, ProjectsState>(
+                  builder: (context, state) {
+                    final model = context
+                        .read<ProjectsCubit>()
+                        .tasksCountModel.data;
+                    return
                 CustomActionAppBarWidget(
-                  statistics: const [
+                  statistics: [
                     {
-                      'number': '25',
+                      'count': '${model?.closed}',
                       'unit': 'مشروع',
-                      'label': 'المشاريع الحالية',
+                      'label': 'المشاريع المكتملة',
                     },
-                    {
-                      'number': '20',
-                      'unit':'موظف',
-                      'label': 'عدد الموظفين',
+                     {
+                      'count': '${model?.active}',
+                      'unit':'مشروع',
+                      'label': 'المشاريع الجارية',
                     },
-                    {
-                      'number': '14k',
-                      'unit': ' ريال ',
-                      'label': 'إجمالي الإيرادات',
+                     {
+                      'count': '${model?.notStarted}',
+                      'unit': ' مشروع ',
+                      'label': 'المشاريع المتأخرة',
                     },
                   ],
                   onDateSelected:
                       (DateTime selectedDay, DateTime focusedDay) {
-                    context.read<AttendanceCubit>().getAttendSummary(
+                    context.read<ProjectsCubit>().getTasksSummary(
                       false,
                       datetime: selectedDay,
                     );
                   },
-                ),
+                );}, listener: (BuildContext context, ProjectsState state) {  },),
                 const SizedBox(
                   height: 10,
                 ),

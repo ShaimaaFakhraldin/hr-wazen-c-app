@@ -1,3 +1,13 @@
+export './data/model/tasks_count_model.dart';
+export './data/remote/endPoints/projects_endPoints.dart';
+export './data/remote/services/projects_service.dart';
+export './data/remote/source/projects_source.dart';
+export './data/remote/source/projects_source_impl.dart';
+export './data/repository/projects_repository.dart';
+export './data/repository/projects_repository_impl.dart';
+export './domain/use_cases/get_tasks_summary_use_case.dart';
+export './domain/use_cases/owner_tasks_use_case.dart';
+export './domain/use_cases/tasks_count_use_case.dart';
 export './presentation/cubit/projects_cubit.dart';
 export './presentation/screens/projects_screen.dart';
 export './presentation/widgets/custom_progress_bar_card.dart';

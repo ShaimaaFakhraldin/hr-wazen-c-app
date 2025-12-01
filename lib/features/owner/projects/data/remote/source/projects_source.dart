@@ -1,0 +1,12 @@
+
+import 'package:hr_wazen/core/data/models/api_response.dart';
+import 'package:hr_wazen/features/owner/projects/projects.dart';
+import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
+
+abstract class ProjectsSource {
+  Future<TasksCountModel> getTasksCount();
+  Future<ApiResponse<List<TaskModel>>> getOwnerTasks(
+      );
+  Future<TasksCountModel> getTasksSummary(
+      String month);
+}

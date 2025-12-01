@@ -8,59 +8,56 @@ class ProjectScreenContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final selectedIndex = context.select(
             (ProjectsCubit cubit) => cubit.state.selectedIndex);
-    return BlocProvider<TimelineCubit>(
-      create: (_) => getIt<TimelineCubit>(),
-      child: SingleChildScrollView(
-          padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: AppDimens.x3s,
-            vertical: AppDimens.x3s,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SectionTitleContainerHeader(
-                title: 'آخر التحديثات',
-                subtitle: 'تابع أهم النقاط و الأحداث',
-                widget: Container(
-                  height: 48,
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF2DD4BF),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SwitchButton(title: 'المهام',index:0,
-                          context: context,
-                          selectedIndex: selectedIndex,
-                        onTap: () { context.read<ProjectsCubit>()
-                            .changeTab(0); },
-                        ),
-                      const SizedBox(width: 8),
-                      SwitchButton(title:'المشاريع',index:1,
-                          context: context,
-                          selectedIndex: selectedIndex,
-                        onTap: () {
-                          context.read<ProjectsCubit>()
-                              .changeTab(1);
-                        },
-                         ),
-                    ],
-                  ),
+    return SingleChildScrollView(
+        padding: const EdgeInsetsGeometry.symmetric(
+          horizontal: AppDimens.x3s,
+          vertical: AppDimens.x3s,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionTitleContainerHeader(
+              title: 'آخر التحديثات',
+              subtitle: 'تابع أهم النقاط و الأحداث',
+              widget: Container(
+                height: 48,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2DD4BF),
+                  borderRadius: BorderRadius.circular(40),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SwitchButton(title: 'المهام',index:0,
+                        context: context,
+                        selectedIndex: selectedIndex,
+                      onTap: () { context.read<ProjectsCubit>()
+                          .changeTab(0); },
+                      ),
+                    const SizedBox(width: 8),
+                    SwitchButton(title:'المشاريع',index:1,
+                        context: context,
+                        selectedIndex: selectedIndex,
+                      onTap: () {
+                        context.read<ProjectsCubit>()
+                            .changeTab(1);
+                      },
+                       ),
+                  ],
                 ),
               ),
+            ),
 
-              const SizedBox(height: AppDimens.f5XL),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: selectedIndex == 0
-                    ? const TasksWidget()
-                    : const ProjectsWidget(),
-              ),
-            ],
-          )
-      ),
+            const SizedBox(height: AppDimens.f5XL),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: selectedIndex == 0
+                  ? const TasksWidget()
+                  : const ProjectsWidget(),
+            ),
+          ],
+        )
     );
   }
 }
