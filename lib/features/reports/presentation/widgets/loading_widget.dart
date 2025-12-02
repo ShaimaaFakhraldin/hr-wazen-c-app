@@ -23,6 +23,8 @@ class LoadingReportWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final color =
+    context.isDarkMode ? const Color(0xff0D0D0D) : AppColors.textFieldColor;
     return Skeletonizer(
       enabled: loading,
       child:type==l10n.files?
@@ -49,7 +51,15 @@ class LoadingReportWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () {},
-                  child: MainCardWidget(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppDimens.fM,
+                      vertical: AppDimens.fXS,
+                    ),
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: BorderRadius.circular(AppDimens.fXL),
+                    ),
                     child: Column(
                       children: [
                         Row(
@@ -143,7 +153,7 @@ class LoadingReportWidget extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.filesBoxShadowColor,
+                    color: color,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child:type==l10n.attendance

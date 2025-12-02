@@ -53,6 +53,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
       colors: widget.progressGradient.colors,
       stops: getAdjustedStops(percent, widget.progressGradient.colors.length),
     );
+    final bgColor=[widget.backgroundColor,widget.backgroundColor];
     return
       widget.img==''
           ?Row(
@@ -184,10 +185,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                     end: context.isArabic
                         ? Alignment.bottomRight
                         : Alignment.bottomLeft,
-                    colors: [
-                      Colors.pink[50] ?? Colors.pink,
-                      Colors.pink[50] ?? Colors.pink,
-                    ],
+                    colors:bgColor,
                   ),
                 ),
               ),
