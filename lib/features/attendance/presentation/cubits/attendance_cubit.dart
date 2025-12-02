@@ -208,9 +208,11 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         emit(const AttendanceState.loadingAttendence());
         final now = DateTime.now();
         final formattedDate = DateFormat('yyyy-MM-dd').format(now);
+        final time =  '${now.hour}:${now.minute}:${now.second}';
 
         final result = await _getCurrentAttendenceUseCase.execute(
           date: formattedDate,
+          time: time
         );
 
         result.fold(

@@ -46,10 +46,11 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   @override
   Future<Either<AppExceptions, ApiResponse<CurrentAttendanceModel>>>
   getCurrentAttendance(
-    String date,
+      String date,
+    String time,
   ) async {
     try {
-      final response = await _attendanceSource.getCurrentAttendance(date);
+      final response = await _attendanceSource.getCurrentAttendance(date,time);
       return Right(response);
     } catch (e) {
       final exception = AppExceptions.getDioException(e);

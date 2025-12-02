@@ -37,7 +37,7 @@ class AttendanceSourceImpl implements AttendanceSource {
 
   @override
   Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
-      String date) {
-    return _attendanceService.getCurrentAttendance(date);
+      String date,String time) {
+    return _attendanceService.getCurrentAttendance(date,time);
   }
 }

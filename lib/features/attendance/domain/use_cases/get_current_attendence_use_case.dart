@@ -13,7 +13,8 @@ class GetCurrentAttendenceUseCase {
 
   Future<Either<AppExceptions, ApiResponse<CurrentAttendanceModel>>> execute({
     required String date,
+    required String time,
   }) {
-    return _attendanceRepository.getCurrentAttendance(date);
+    return _attendanceRepository.getCurrentAttendance(date,time);
   }
 }
