@@ -41,13 +41,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     _tabController = TabController(length: 3, vsync: this);
     attendanceCubit = context.read<AttendanceCubit>();
     currentLanguage = context.read<LanguageCubit>().appLanguage;
-    // attendanceCubit
-    //   ..getCurrentLocation()
-    //   ..getCurrentAttendance();
+    attendanceCubit
+      ..getCurrentLocation()
+      ..getCurrentAttendance();
     context.read<BiometricCubit>().checkBiometricEnabled();
-    // Future.microtask(() {
-    //   attendanceCubit.startClockStream(currentLanguage.languageCode);
-    // });
+    Future.microtask(() {
+      attendanceCubit.startClockStream(currentLanguage.languageCode);
+    });
   }
 
   @override

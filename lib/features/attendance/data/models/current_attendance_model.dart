@@ -56,7 +56,7 @@ abstract class BreaksPeriodModel with _$BreaksPeriodModel {
   factory BreaksPeriodModel.fromJson(Map<String, Object?> json) =>
       _$BreaksPeriodModelFromJson(json);
 }
-
+// A -B -C
 /// ----------------------------------------------------------------
 /// EXTENSIONS (BEST PRACTICE)
 //  - isCurrent()
