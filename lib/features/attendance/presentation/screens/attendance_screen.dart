@@ -265,21 +265,25 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   List<ShiftData> _buildTabShifts(TabType type) {
     final model =
         attendanceCubit.attendanceModelData ?? const CurrentAttendanceModel();
-    String? start, end;
+    String? startA, endA,startB,endB;
     late List<BreaksPeriodModel> breaksList;
 
     switch (type) {
       case TabType.first:
-        start = model.startTimeA;
-        end = model.endTimeA;
+        startA = model.startTimeA;
+        endA = model.endTimeA;
+        startB = model.startTimeB;
+        endB = model.endTimeB;
         breaksList = model.breaksFirstPeriod;
       case TabType.second:
-        start = model.startTimeB;
-        end = model.endTimeB;
+        startA = model.startTimeC;
+        endA = model.endTimeC;
+        startB = model.startTimeD;
+        endB = model.endTimeD;
         breaksList = model.breaksSecondPeriod;
       case TabType.overtime:
-        start = model.startOvertime;
-        end = model.endOvertime;
+        startA = model.startOvertime;
+        endA = model.endOvertime;
         breaksList = [];
     }
 
@@ -309,14 +313,14 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     final list = <ShiftData>[
       ShiftData(
         title: 'بدء الدوام',
-        time: start ?? '--:--',
-        isCurrent: model.isCurrent(start) && checkEndAfterNow(end),
+        time: model.timeA ?? '--:--',
+        isCurrent: model.isCurrent(startA) && checkEndAfterNow(endA),
         function: attendanceCubit.setAttendanceLogic,
       ),
       ShiftData(
         title: 'نهاية الدوام',
-        time: end ?? '--:--',
-        isCurrent: model.isCurrent(end) && checkEndAfterNow(end),
+        time: model.timeB ?? '--:--',
+        isCurrent: model.isCurrent(startB) && checkEndAfterNow(endB),
         function: attendanceCubit.setAttendanceLogic,
       ),
     ];
@@ -335,7 +339,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   title: '#$i بدء الإستراحة',
                   time: b.start ?? '--:--',
                   isCurrent:
-                      (model.isCurrent(start)) &&
+                      (model.isCurrent(startA)) &&
                       (b.end == null || b.end!.isEmpty) &&
                       b.start != null,
                   function: attendanceCubit.setBreaks,
@@ -344,8 +348,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   title: '#$i نهاية الإستراحة',
                   time: b.end ?? '--:--',
                   isCurrent:
-                      model.isCurrent(end) &&
-                      checkEndAfterNow(end) &&
+                      model.isCurrent(endA) &&
+                      checkEndAfterNow(endA) &&
                       (b.start != null || b.start!.isNotEmpty) &&
                       b.end != null,
                   function: attendanceCubit.setBreaks,
