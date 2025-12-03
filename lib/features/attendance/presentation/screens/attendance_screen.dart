@@ -310,7 +310,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       ShiftData(
         title: 'بدء الدوام',
         time: start ?? '--:--',
-        isCurrent: model.isCurrent(start) && checkEndAfterNow(start),
+        isCurrent: model.isCurrent(start) && checkEndAfterNow(end),
         function: attendanceCubit.setAttendanceLogic,
       ),
       ShiftData(

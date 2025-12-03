@@ -146,7 +146,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       );
 
       result.fold(
-        (failure) => emit(AttendanceState.error(failure)),
+        (failure) => emit(AttendanceState.errorSetAttendanceLogic(failure)),
         (response) => emit(
           AttendanceState.successSetAttendanceLogic(
             response.message ?? 'تم تسجيل بنجاح 🎉',

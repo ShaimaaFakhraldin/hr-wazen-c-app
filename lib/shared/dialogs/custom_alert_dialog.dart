@@ -77,7 +77,7 @@ class CustomAlertDialog extends StatelessWidget {
             const SizedBox(height: AppDimens.x5s),
             PrimaryOutlinedButton(
               onPressed: onCancel,
-              text: context.l10n.english,
+              text: context.l10n.cancel,
             ),
           ],
         ],
