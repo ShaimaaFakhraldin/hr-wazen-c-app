@@ -25,8 +25,8 @@ class DashboardItem extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: isSelected
                 ? [
-                    context.secondary.withValues(alpha: 0.05),
-                    context.secondary,
+                    context.adaptiveReportContainerColor.withValues(alpha: 0.05),
+                    context.adaptiveReportContainerColor,
                   ]
                 : [
                     context.primary.withValues(alpha: .05),

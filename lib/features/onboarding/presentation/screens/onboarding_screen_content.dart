@@ -12,8 +12,11 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
-      backgroundColor: context.surface, // Replace with AppColors.lightPrimary
+      backgroundColor: context.surface,
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -21,7 +24,7 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
           image: DecorationImage(
             image: context.isDarkMode
                 ? AssetImage(Assets.images.darkBackground.path)
-                : AssetImage(Assets.images.onboarding.path), // your image path
+                : AssetImage(Assets.images.onboarding.path),
             fit: BoxFit.cover,
           ),
         ),
@@ -32,31 +35,22 @@ class _OnBoardingContentState extends State<_OnBoardingSceneContent> {
               loaded: (pages, currentPage) {
                 return Column(
                   children: [
-                    Expanded(
-                      flex: 3,
+                    Flexible(
+                      flex: 4,
                       child: PageView.builder(
                         controller: _pageController,
                         itemCount: pages.length,
                         onPageChanged: (index) {
-                          context.read<OnboardingCubit>().setCurrentPage(
-                            index,
-                          );
+                          context.read<OnboardingCubit>().setCurrentPage(index);
                         },
-                        itemBuilder: (context, index) => Container(
-                          margin: EdgeInsetsGeometry.all(
-                            index != 1 ? 6 : 100,
-                          ),
-                          child: Lottie.asset(
-                            pages[index].image,
-                            repeat: true,
-                            animate: true,
-                            width: index != 1 ? 150 : 100,
-                            height: index != 1 ? 150 : 100,
+                        itemBuilder: (context, index) => Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Assets.images.boardingIcon.image(
                           ),
                         ),
                       ),
                     ),
-                    Expanded(
+                    Flexible(
                       flex: 2,
                       child: GestureDetector(
                         onHorizontalDragEnd: (details) {

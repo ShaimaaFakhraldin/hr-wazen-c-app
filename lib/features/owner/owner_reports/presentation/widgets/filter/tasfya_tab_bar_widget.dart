@@ -155,7 +155,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
               width: 35,
               height: 35,
               decoration: BoxDecoration(
-                color: context.adaptineContainerIconColor,
+                color: context.adaptiveContainerIconColor,
                 border: Border.all(color: context.shimmerBase),
                 borderRadius: BorderRadius.circular(7),
               ),
@@ -193,7 +193,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
             width: 35,
             height: 35,
             decoration: BoxDecoration(
-              color: context.adaptineContainerIconColor,
+              color: context.adaptiveContainerIconColor,
               border: Border.all(color: context.shimmerBase),
               borderRadius: BorderRadius.circular(7),
             ),
@@ -232,7 +232,7 @@ class _TasfyaTabBarWidgetState extends State<TasfyaTabBarWidget> {
               width: 35,
               height: 35,
               decoration: BoxDecoration(
-                color: context.adaptineContainerIconColor,              border:Border.all(
+                color: context.adaptiveContainerIconColor,              border:Border.all(
                   color: context.isDarkMode ?  Colors.white: Colors.transparent
               )  ,
                // border: Border.all(color: context.shimmerBase),

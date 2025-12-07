@@ -21,6 +21,9 @@ class PermissionsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final color =
+    context.isDarkMode ? const Color(0xff0D0D0D) : AppColors.textFieldColor;
+
     return BlocProvider(
       create: (_) => getIt<PermissionReportDetailsCubit>(),
       child: ListView.builder(
@@ -57,7 +60,7 @@ class PermissionsWidget extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.filesBoxShadowColor,
+                    color: color,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child: Column(

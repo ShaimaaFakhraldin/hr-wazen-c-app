@@ -16,7 +16,8 @@ abstract class AttendanceRepository {
 
   Future<Either<AppExceptions, ApiResponse<CurrentAttendanceModel>>>
   getCurrentAttendance(
-    String date,
+      String date,
+      String time,
   );
 
   Future<Either<AppExceptions, ApiResponse<AttendSummaryModel>>>

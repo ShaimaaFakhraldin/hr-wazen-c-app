@@ -75,6 +75,9 @@ class _FinanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color =
+    context.isDarkMode ? const Color(0xff0D0D0D) : AppColors.textFieldColor;
+
     return Column(
       children: [
         Container(
@@ -83,7 +86,7 @@ class _FinanceCard extends StatelessWidget {
             vertical: AppDimens.fXS,
           ),
           decoration: BoxDecoration(
-            color: AppColors.filesBoxShadowColor,
+            color: color,
             borderRadius: BorderRadius.circular(AppDimens.fXL),
           ),
           child: Row(

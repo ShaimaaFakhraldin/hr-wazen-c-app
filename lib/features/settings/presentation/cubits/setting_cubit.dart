@@ -38,7 +38,7 @@ class SettingCubit extends Cubit<SettingState> {
     final isEnabled = await localStorage.get(
       StorageKeys.isNotificationsEnabled,
     );
-    isNotificationsEnabled = isEnabled == 'true';
+    isNotificationsEnabled = isEnabled == null || isEnabled == 'true';
     emit(SettingState.saveIsNotificationsEnabled(isNotificationsEnabled));
   }
 

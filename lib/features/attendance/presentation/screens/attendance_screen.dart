@@ -13,7 +13,6 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_stat
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_state.dart';
-import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
 import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/dialogs/helper_dialog.dart';
@@ -41,13 +40,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     _tabController = TabController(length: 3, vsync: this);
     attendanceCubit = context.read<AttendanceCubit>();
     currentLanguage = context.read<LanguageCubit>().appLanguage;
-    // attendanceCubit
-    //   ..getCurrentLocation()
-    //   ..getCurrentAttendance();
+    attendanceCubit
+      ..getCurrentLocation()
+      ..getCurrentAttendance();
     context.read<BiometricCubit>().checkBiometricEnabled();
-    // Future.microtask(() {
-    //   attendanceCubit.startClockStream(currentLanguage.languageCode);
-    // });
+    Future.microtask(() {
+      attendanceCubit.startClockStream(currentLanguage.languageCode);
+    });
   }
 
   @override
@@ -193,11 +192,11 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           },
           successSetAttendanceLogic: (msg) {
             DialogLoading.hideLoading();
-            context.showSnackBarSuccess(msg);
+            context.successToast(message: msg);
           },
           successBreak: (msg) {
             DialogLoading.hideLoading();
-            context.showSnackBarSuccess(msg);
+            context.successToast(message: msg);
           },
           errorSetAttendanceLogic: (err) {
             DialogLoading.hideLoading();
@@ -265,21 +264,32 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   List<ShiftData> _buildTabShifts(TabType type) {
     final model =
         attendanceCubit.attendanceModelData ?? const CurrentAttendanceModel();
-    String? start, end;
+    String? startA;
+    String? endA;
+    String? startB;
+    String? endB;
+    String? startD;
+    String? endD;
+    String? startC;
+    String? endC;
     late List<BreaksPeriodModel> breaksList;
-
+    final breaks=model.allowBreaks;
     switch (type) {
       case TabType.first:
-        start = model.startTimeA;
-        end = model.endTimeA;
+        startA = model.startTimeA;
+        endA = model.endTimeA;
+        startB = model.startTimeB;
+        endB = model.endTimeB;
         breaksList = model.breaksFirstPeriod;
       case TabType.second:
-        start = model.startTimeB;
-        end = model.endTimeB;
+        startC = model.startTimeC;
+        endC = model.endTimeC;
+        startD = model.startTimeD;
+        endD = model.endTimeD;
         breaksList = model.breaksSecondPeriod;
       case TabType.overtime:
-        start = model.startOvertime;
-        end = model.endOvertime;
+        startA = model.startOvertime;
+        endA = model.endOvertime;
         breaksList = [];
     }
 
@@ -305,21 +315,59 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       return (now.hour < endTime.hour) ||
           (now.hour == endTime.hour && now.minute <= endTime.minute);
     }
+    final list = <ShiftData>[];
 
-    final list = <ShiftData>[
-      ShiftData(
-        title: 'بدء الدوام',
-        time: start ?? '--:--',
-        isCurrent: model.isCurrent(start) && checkEndAfterNow(start),
-        function: attendanceCubit.setAttendanceLogic,
-      ),
-      ShiftData(
-        title: 'نهاية الدوام',
-        time: end ?? '--:--',
-        isCurrent: model.isCurrent(end) && checkEndAfterNow(end),
-        function: attendanceCubit.setAttendanceLogic,
-      ),
-    ];
+    if(type==TabType.first)
+    {
+     list.addAll([
+           ShiftData(
+
+             title: 'بدء الدوام',
+             time: model.timeA ?? '--:--',
+             isCurrent: model.isCurrent(startA) && checkEndAfterNow(endA),
+             function: attendanceCubit.setAttendanceLogic,
+           ),
+           ShiftData(
+             title: 'نهاية الدوام',
+             time: model.timeB ?? '--:--',
+             isCurrent: model.isCurrent(startB) && checkEndAfterNow(endB),
+             function: attendanceCubit.setAttendanceLogic,
+           ),
+         ]
+     );
+    }
+    else if (type == TabType.second) {
+      list.addAll([
+        ShiftData(
+          title: 'بدء الدوام',
+          time: model.timeC ?? '--:--',
+          isCurrent: model.isCurrent(startC) && checkEndAfterNow(endC),
+          function: attendanceCubit.setAttendanceLogic,
+        ),
+        ShiftData(
+          title: 'نهاية الدوام',
+          time: model.timeD ?? '--:--',
+          isCurrent: model.isCurrent(startD) && checkEndAfterNow(endD),
+          function: attendanceCubit.setAttendanceLogic,
+        ),
+      ]);
+    } else if (type == TabType.overtime) {
+      list.addAll([
+        ShiftData(
+          title: 'بدء الدوام الإضافي',
+          time: startA ?? '--:--',
+          isCurrent: model.isCurrent(startA) && checkEndAfterNow(endA),
+          function: attendanceCubit.setAttendanceLogic,
+        ),
+        ShiftData(
+          title: 'نهاية الدوام الإضافي',
+          time: endA ?? '--:--',
+          isCurrent: model.isCurrent(endA) && checkEndAfterNow(endA),
+          function: attendanceCubit.setAttendanceLogic,
+        ),
+      ]);
+    }
+
 
     // Add dynamic breaks
     if (breaksList.isNotEmpty) {
@@ -335,19 +383,19 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   title: '#$i بدء الإستراحة',
                   time: b.start ?? '--:--',
                   isCurrent:
-                      (model.isCurrent(start)) &&
+                      (model.isCurrent(startA)) &&
                       (b.end == null || b.end!.isEmpty) &&
-                      b.start != null,
+                      b.start == null,
                   function: attendanceCubit.setBreaks,
                 ),
                 ShiftData(
                   title: '#$i نهاية الإستراحة',
                   time: b.end ?? '--:--',
                   isCurrent:
-                      model.isCurrent(end) &&
-                      checkEndAfterNow(end) &&
+                      // model.isCurrent(endA) &&
+                      // checkEndAfterNow(endB) &&
                       (b.start != null || b.start!.isNotEmpty) &&
-                      b.end != null,
+                      b.end == '' ,
                   function: attendanceCubit.setBreaks,
                 ),
               ];
@@ -356,19 +404,20 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       );
     }
 
+
     // Always add dummy breaks at end for first & second tabs
     if (type != TabType.overtime) {
       list.addAll([
         ShiftData(
           title: 'بدء الإستراحة',
           time: '--:--',
-          isCurrent: false,
+          isCurrent: breaks==1,
           function: attendanceCubit.setBreaks,
         ),
         ShiftData(
           title: 'نهاية الإستراحة',
           time: '--:--',
-          isCurrent: false,
+          isCurrent: breaks==1,
           function: attendanceCubit.setBreaks,
         ),
       ]);

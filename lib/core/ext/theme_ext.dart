@@ -205,6 +205,8 @@ extension ThemeModeExtensions on BuildContext {
   Color get adaptiveDropDownTextColor=> isDarkMode ? Colors.white :ThemeColors.primary;
   Color get adaptiveBgColor => isDarkMode ? Colors.black12 :ThemeColors.multiDropDownColor.withValues(alpha: 0.3);
   Color get adaptiveTabColor => isDarkMode ? Colors.black :AppColors.tabBarBackground;
-  Color get adaptineContainerIconColor => isDarkMode ? Colors.black :AppColors.boxBorderGray2;
+  Color get adaptiveContainerIconColor => isDarkMode ? Colors.black :AppColors.boxBorderGray2;
+  Color get adaptiveReportContainerColor => isDarkMode ? const Color(0xFF42D8C4)
+      :const Color(0xFF00B5A6);
 
 }

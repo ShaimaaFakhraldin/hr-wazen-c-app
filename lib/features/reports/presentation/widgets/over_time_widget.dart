@@ -21,6 +21,9 @@ class OverTimeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final color =
+    context.isDarkMode ? const Color(0xff0D0D0D) : AppColors.textFieldColor;
+
     return BlocProvider(
       create: (_) => getIt<OverTimeReportDetailsCubit>(),
       child: ListView.builder(
@@ -59,7 +62,7 @@ class OverTimeWidget extends StatelessWidget {
                   ),
 
                   decoration: BoxDecoration(
-                    color: AppColors.filesBoxShadowColor,
+                    color: color,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(

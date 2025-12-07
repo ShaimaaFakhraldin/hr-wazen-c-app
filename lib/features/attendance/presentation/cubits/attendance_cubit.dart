@@ -132,7 +132,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       final now = DateTime.now();
       final form = SetAttendenceForm(
         date: DateFormat('yyyy-MM-dd').format(now),
-        time: DateFormat('hh:mm:ss').format(now),
+        time: DateFormat('HH:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -146,13 +146,14 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       );
 
       result.fold(
-        (failure) => emit(AttendanceState.error(failure)),
+        (failure) => emit(AttendanceState.errorSetAttendanceLogic(failure)),
         (response) => emit(
           AttendanceState.successSetAttendanceLogic(
             response.message ?? 'تم تسجيل بنجاح 🎉',
           ),
         ),
       );
+      await getCurrentAttendance();
     } on PlatformException catch (e) {
       emit(
         AttendanceState.errorSetAttendanceLogic(
@@ -173,7 +174,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       final now = DateTime.now();
       final form = SetAttendenceForm(
         date: DateFormat('yyyy-MM-dd').format(now),
-        time: DateFormat('hh:mm:ss').format(now),
+        time: DateFormat('HH:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -193,6 +194,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           ),
         ),
       );
+      await getCurrentAttendance();
     } catch (e) {
       emit(AttendanceState.errorBreak(AppExceptions(message: e.toString())));
     }
@@ -208,9 +210,11 @@ class AttendanceCubit extends Cubit<AttendanceState> {
         emit(const AttendanceState.loadingAttendence());
         final now = DateTime.now();
         final formattedDate = DateFormat('yyyy-MM-dd').format(now);
+        final time =  '${now.hour}:${now.minute}:${now.second}';
 
         final result = await _getCurrentAttendenceUseCase.execute(
           date: formattedDate,
+          time: time
         );
 
         result.fold(

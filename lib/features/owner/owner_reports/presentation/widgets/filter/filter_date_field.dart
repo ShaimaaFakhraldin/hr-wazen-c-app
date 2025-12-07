@@ -30,7 +30,7 @@ class FilterDateField extends StatelessWidget {
             width: 20,
             height: 20,
             decoration: BoxDecoration(
-              color: context.adaptineContainerIconColor,
+              color: context.adaptiveContainerIconColor,
               borderRadius: BorderRadius.circular(7)
             ),
             child: Center(child: Assets.svg.icCalender.svg(width: 15,height: 15,colorFilter: ColorFilter.mode(context.adaptiveText, BlendMode.srcIn))),

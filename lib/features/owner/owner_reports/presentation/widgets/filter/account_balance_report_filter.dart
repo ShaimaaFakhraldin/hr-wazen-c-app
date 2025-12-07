@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:hr_wazen/config/constants/app_colors.dart';
-import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/request_account_balance_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
+import 'package:intl/intl.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filter_date_field.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/multi_select_filter.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/single_container_date.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
-import 'package:intl/intl.dart';
+
 class AccountBalanceReportFilter extends StatefulWidget {
-  const AccountBalanceReportFilter({super.key});
+  final void Function(RequestAccountBalanceModel)? onApply;
+
+  const AccountBalanceReportFilter({super.key, this.onApply});
 
   @override
-  State<AccountBalanceReportFilter> createState() => _AccountBalanceReportFilterState();
+  State<AccountBalanceReportFilter> createState() =>
+      _AccountBalanceReportFilterState();
 }
 
-class _AccountBalanceReportFilterState extends State<AccountBalanceReportFilter> {
+class _AccountBalanceReportFilterState
+    extends State<AccountBalanceReportFilter> {
   String selectedValue = "Option 1";
   final List<String> options = ["Option 1", "Option 2", "Option 3"];
   DateTime? startDate;
@@ -46,6 +50,26 @@ class _AccountBalanceReportFilterState extends State<AccountBalanceReportFilter>
     }
   }
 
+  void _applyFilter() {
+    if (widget.onApply != null) {
+      final request = RequestAccountBalanceModel(
+        page: 1,
+        perPage: 15,
+        accNature: [2],
+        generalLedger: true,
+        branchNos: [],
+        fromDate: startDate != null
+            ? DateFormat('yyyy-MM-dd').format(startDate!)
+            : '',
+        toDate: endDate != null
+            ? DateFormat('yyyy-MM-dd').format(endDate!)
+            : '',
+      );
+      widget.onApply!(request);
+      Navigator.of(context).pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -54,183 +78,69 @@ class _AccountBalanceReportFilterState extends State<AccountBalanceReportFilter>
       decoration: BoxDecoration(
         color: context.surface,
         borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(AppDimens.sm),
-          topRight: Radius.circular(AppDimens.sm),
+          topLeft: Radius.circular(12),
+          topRight: Radius.circular(12),
         ),
       ),
-      child: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CustomDepartmentWidget(
-              backgroundColor: context.adaptiveBgColor,
-              selectedValue: selectedValue,
-              title: 'الحساب',
-              height: 30,
-              iconWidget: Container(
-                height: 35,
-                width: 35,
-                decoration: BoxDecoration(
-                  color: context.adaptineContainerIconColor,                  border:Border.all(
-                    color: context.isDarkMode ?  Colors.white: Colors.transparent
-                  )  ,
-                  borderRadius: BorderRadius.circular(7),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.keyboard_arrow_down,
-                    size: 20,
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomDepartmentWidget(
+                    selectedValue: selectedValue,
+                    options: options,
+                    title: 'الحساب',
+                    onChanged: (v) => setState(() => selectedValue = v!),
+                    height: 30,
+                    backgroundColor: context.adaptiveBgColor,
+                    iconWidget: const Icon(Icons.keyboard_arrow_down),
                   ),
-                ),
-              ),
-              onChanged: (value) {
-                setState(() {
-                  selectedValue = value!;
-                });
-              },
-              options: options,
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            Divider(
-              color: ThemeColors.multiDropDownColor,
-            ),
-            CustomMultiSelectDropdown(
-              title: 'الفروع',
-            ),
-
-            SizedBox(
-              height: 15,
-            ),
-            const TwoTextRowWidget(
-              firstText: 'الفترة',
-              secondText: 'إعادة ضبط',
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            /// calender section
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  const SizedBox(height: 20),
+                  CustomMultiSelectDropdown(title: 'الفروع'),
+                  const SizedBox(height: 20),
+                  Row(
                     children: [
-                      Text(
-                        'من',
-                        style: context.labelMedium?.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey,
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => _pickDate(isStart: true),
+                          child: FilterDateField(
+                            date: startDate != null
+                                ? dateFormat.format(startDate!)
+                                : "اختر التاريخ",
+                            label: "اختر التاريخ",
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      GestureDetector(
-                        onTap: () => _pickDate(isStart: true),
-                        child: FilterDateField(
-                          label: "",
-                          date: startDate != null
-                              ? dateFormat.format(startDate!)
-                              : "اختر التاريخ",
-                          borderColor: lastPicked == 'start'
-                              ? Colors.red
-                              : Colors.grey,
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => _pickDate(isStart: false),
+                          child: FilterDateField(
+                            label: "اختر التاريخ",
+                            date: endDate != null
+                                ? dateFormat.format(endDate!)
+                                : "اختر التاريخ",
+                          ),
                         ),
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'إلى',
-                        style: context.labelMedium?.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.grey,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      GestureDetector(
-                        onTap: () => _pickDate(isStart: false),
-                        child: FilterDateField(
-                          label: "",
-                          date: endDate != null
-                              ? dateFormat.format(endDate!)
-                              : "اختر التاريخ",
-                          borderColor: lastPicked == 'end'
-                              ? Colors.red
-                              : Colors.grey,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppDimens.pXL),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                SingleContainerDate(
-                  label: "اليوم",
-                  onPressed: () {},
-                ),
-                SingleContainerDate(
-                  label: "هذا الأسبوع",
-                  onPressed: () {},
-                ),
-                SingleContainerDate(
-                  label: "هذا الشهر",
-                  onPressed: () {},
-                ),
-              ],
-            ),
-            const SizedBox(height: AppDimens.pXL),
-            Divider(
-              color: ThemeColors.multiDropDownColor,
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            const TwoTextRowWidget(
-              firstText: 'طبيعة الحساب',
-              secondText: 'إعادة ضبط',
-            ),
-            CustomDepartmentWidget(
-              height: 30,
-              iconWidget: Container(
-                height: 35,
-                width: 35,
-                decoration: BoxDecoration(
-                  color: context.adaptineContainerIconColor,
-                  borderRadius: BorderRadius.circular(7),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.keyboard_arrow_down,
-                    size: 20,
-                  ),
-                ),
+                ],
               ),
-              backgroundColor: context.adaptiveBgColor,
-              selectedValue: selectedValue,
-              title: '',
-              onChanged: (value) {
-                setState(() {
-                  selectedValue = value!;
-                });
-              },
-              options: options,
             ),
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: ElevatedButton(
+              onPressed: _applyFilter,
+              child: const Text("تطبيق"),
+            ),
+          ),
+        ],
       ),
     );
   }

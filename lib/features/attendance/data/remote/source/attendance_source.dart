@@ -18,6 +18,7 @@ abstract class AttendanceSource {
   );
 
   Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
-    String date,
+      String date,
+      String time,
   );
 }

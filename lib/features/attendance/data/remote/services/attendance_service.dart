@@ -34,5 +34,6 @@ abstract class AttendanceService {
   @GET(AttendanceEndpoints.currentAttendance)
   Future<ApiResponse<CurrentAttendanceModel>> getCurrentAttendance(
     @Query('date') String date,
+    @Query('time') String time,
   );
 }

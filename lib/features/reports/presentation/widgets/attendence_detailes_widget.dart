@@ -10,6 +10,7 @@ import 'package:hr_wazen/features/reports/presentation/widgets/date_details_row_
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/loading_list_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,6 +21,8 @@ class AttendanceDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final color =
+        context.isDarkMode ? const Color(0xff0D0D0D) : AppColors.textFieldColor;
     return BlocProvider(
         create: (_) => getIt<AttendenceReportDetailsCubit>(),
       child: ListView.builder(
@@ -56,7 +59,7 @@ class AttendanceDetailsScreen extends StatelessWidget {
                     vertical: AppDimens.fXS,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.filesBoxShadowColor,
+                    color: color,
                     borderRadius: BorderRadius.circular(AppDimens.fXL),
                   ),
                   child: Column(

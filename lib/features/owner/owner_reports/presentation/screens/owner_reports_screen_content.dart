@@ -6,7 +6,7 @@ class _OwnreReportScreenContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedIndex = context.select(
-            (OwnerReportsCubit cubit) => cubit.state.selectedIndex);
+            (OwnerReportsCubit cubit) => cubit.selectedIndex);
     return Scaffold(
       body: MainScrollBody(
         header: Column(
