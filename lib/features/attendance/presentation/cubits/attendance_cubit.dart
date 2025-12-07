@@ -132,7 +132,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       final now = DateTime.now();
       final form = SetAttendenceForm(
         date: DateFormat('yyyy-MM-dd').format(now),
-        time: DateFormat('hh:mm:ss').format(now),
+        time: DateFormat('HH:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -153,6 +153,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           ),
         ),
       );
+      await getCurrentAttendance();
     } on PlatformException catch (e) {
       emit(
         AttendanceState.errorSetAttendanceLogic(
@@ -173,7 +174,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
       final now = DateTime.now();
       final form = SetAttendenceForm(
         date: DateFormat('yyyy-MM-dd').format(now),
-        time: DateFormat('hh:mm:ss').format(now),
+        time: DateFormat('HH:mm:ss').format(now),
         deviceIp: await FlutterUdid.consistentUdid,
         longitude: longitude?.toString() ?? '',
         latitude: latitude?.toString() ?? '',
@@ -193,6 +194,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
           ),
         ),
       );
+      await getCurrentAttendance();
     } catch (e) {
       emit(AttendanceState.errorBreak(AppExceptions(message: e.toString())));
     }
