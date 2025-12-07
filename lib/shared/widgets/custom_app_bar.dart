@@ -44,7 +44,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 orElse: () => false,
               ),
               builder: (context, state) {
-                final userModel = context.read<AttendanceCubit>().userModel;
+                final userModel = state.maybeWhen(
+                  loadUserModel: (user) => user,
+                  orElse: () => context.read<AttendanceCubit>().userModel,
+                );
                 return Expanded(
                   child: Row(
                     children: [
