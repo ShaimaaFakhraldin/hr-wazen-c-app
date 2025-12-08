@@ -86,7 +86,7 @@ class AttendanceDropdownWidgetState<T> extends State<AttendanceDropdownWidget<T>
           DropdownButtonFormField<T>(
             value: _selectedItem,
             enableFeedback: false,
-            dropdownColor: AppColors.white,
+            dropdownColor: Theme.of(context).cardColor,
             decoration: InputDecoration(
                 fillColor: AppColors.white.withValues(alpha: 0.2),
                 // focusColor: AppColors.primary,

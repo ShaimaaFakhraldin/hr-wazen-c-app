@@ -12,8 +12,13 @@ class ProjectsState with _$ProjectsState {
     @Default(false) bool isLoadingTaskcount,
     @Default(false) bool isLoadingTasksList,
     @Default(false) bool tasksSummaryLoading,
-    AppExceptions? tasksSummaryError
-}) = _Initial;
+    AppExceptions? tasksSummaryError,
+    List<TaskModel>? tasksDayLoaded,
+    DateTime? dateSelected,
+    @Default(false) bool tasksLoading,
+   @Default(false) bool showCalendar,
+
+  }) = _Initial;
 
   // const factory ProjectsState.tasksSummaryLoading(
   // ) = _TasksSummaryLoading;

@@ -10,6 +10,8 @@ abstract class ProjectsRepository {
 
   Future<Either<AppExceptions, TasksCountModel>> getTasksCount();
   Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>> getOwnerTasks();
+  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>>
+  getOwnerTasksByDate(String date);
   Future<Either<AppExceptions, TasksCountModel>> getTasksSummary(String month);
 
 }

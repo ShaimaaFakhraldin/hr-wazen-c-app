@@ -22,7 +22,12 @@ abstract class ProjectsService {
   @GET(ProjectsEndpoints.getOwnerTasks)
   Future<ApiResponse<List<TaskModel>>> getOwnerTasks( );
 
-  @GET(ProjectsEndpoints.getTasksCount)
+  @GET(ProjectsEndpoints.getOwnerTasks)
+  Future<ApiResponse<List<TaskModel>>> getOwnerTasksByDate(
+      @Query('date') String date,
+      );
+
+  @GET(ProjectsEndpoints.getTasksSummary)
   Future<TasksCountModel> getTasksSummary(
       @Query('month') String month,
       );

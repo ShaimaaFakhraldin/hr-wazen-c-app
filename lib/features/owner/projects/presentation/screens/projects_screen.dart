@@ -25,7 +25,10 @@ class ProjectsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ProjectsCubit>(
-      create: (context) => getIt<ProjectsCubit>()..getTasksCount()..getOwnerTasks(),
+      create: (context) => getIt<ProjectsCubit>()
+        ..getTasksCount()
+        ..getOwnerTasks()
+        ..getTasksSummary(true),
         child: Scaffold(
           body: MainScrollBody(
             onRefresh: () async {
@@ -36,24 +39,22 @@ class ProjectsScreen extends StatelessWidget {
                 const CustomAppBar(),
               BlocConsumer<ProjectsCubit, ProjectsState>(
                   builder: (context, state) {
-                    final model = context
-                        .read<ProjectsCubit>()
-                        .tasksCountModel.data;
+                    final model = context.read<ProjectsCubit>().tasksCountModel.data;
                     return
                 CustomActionAppBarWidget(
                   statistics: [
                     {
-                      'count': '${model?.closed}',
+                      'number': '${model?.closed??''}',
                       'unit': 'مشروع',
                       'label': 'المشاريع المكتملة',
                     },
                      {
-                      'count': '${model?.active}',
+                      'number': '${model?.active?? ''}',
                       'unit':'مشروع',
                       'label': 'المشاريع الجارية',
                     },
                      {
-                      'count': '${model?.notStarted}',
+                      'number': '${model?.notStarted ??''}',
                       'unit': ' مشروع ',
                       'label': 'المشاريع المتأخرة',
                     },

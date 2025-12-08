@@ -15,6 +15,7 @@ import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
 import 'package:hr_wazen/shared/project/directional_svg.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
+import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -24,71 +25,17 @@ class TasksWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final projectCubit = context.read<ProjectsCubit>();
+
     return BlocConsumer<ProjectsCubit, ProjectsState>(
         builder: (context, state) {
           final tasksCount = state.tasksCount;
-          final allTasks = state.ownerTasks;
+          final _allTasks = state.ownerTasks;
           return Column(
         children: [
             Skeletonizer(
             enabled: state.isLoadingTaskcount,
-            child:Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  IndicatorChart(
-                    color: Color(0xFF3CBAB3),
-                    title: 'مكتملة',
-                    value: '${tasksCount!.closed}',
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  IndicatorChart(
-                    color: Color(0xFFFFA726),
-                    title: 'قيد التنفيذ',
-                    value: '${tasksCount.active}',
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  IndicatorChart(
-                    color: Color(0xFFE57373),
-                    title: 'متأخرة',
-                    value: '${tasksCount.notStarted}',
-                  ),
-                ],
-              ),
-              //  SizedBox(width: 10,),
-              SizedBox(
-                height: 175,
-                width: 175,
-                child: CircularChart(
-                  data: [
-                    ChartData('مكتملة',
-                        double.parse(tasksCount.closed.toString()),
-                        Color(0xFF3CBAB3)),
-                    ChartData('قيد التنفيذ',
-                        double.parse(tasksCount.active.toString()),
-                        Color(0xFFFFA726)),
-                    ChartData('متأخرة',
-                        double.parse(tasksCount.notStarted.toString())
-                        , Color(0xFFE57373)),
-                  ],
-                  centerText: '',
-                  innerRadius: '65%',
-                  cornerStyle: CornerStyle.bothFlat,
-                  textStyle: context.labelSmall!.copyWith(
-                    color: context.adaptiveText,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          )),
+            child:_taskCountSection(tasksCount:tasksCount)),
           const SizedBox(
             height: 30,
           ),
@@ -97,22 +44,25 @@ class TasksWidget extends StatelessWidget {
             subtitle: 'تعرّف على تفاصيل مشاريع شركتك',
             widget: Row(
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: context.adaptiveBackground,
-                    border: Border.all(color: context.shimmerBase),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child:
-                    Assets.svg.calendar.svg(
-                      width: 32,
-                      height: 32,
-                      colorFilter: ColorFilter.mode(
-                        context.onSurface,
-                        BlendMode.srcIn,
+                InkWell(
+                  onTap: projectCubit.toggleCalendar
+                  ,child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: context.adaptiveBackground,
+                      border: Border.all(color: context.shimmerBase),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Center(
+                      child:
+                      Assets.svg.calendar.svg(
+                        width: 32,
+                        height: 32,
+                        colorFilter: ColorFilter.mode(
+                          context.onSurface,
+                          BlendMode.srcIn,
+                        ),
                       ),
                     ),
                   ),
@@ -145,9 +95,11 @@ class TasksWidget extends StatelessWidget {
           const SizedBox(
             height: 19,
           ),
+          if (state.showCalendar)
+            _showCalender(context, projectCubit),
           TaskItemsWidget(
             tasks: state.isLoadingTasksList
-                ? List.generate(2, (_) => TaskModel(
+                ? List.generate(2, (_) => const TaskModel(
               id: 0,
               name: '',
               description: '',
@@ -156,40 +108,39 @@ class TasksWidget extends StatelessWidget {
               comments: [],
               attachments: [],
               project: ProjectModel(name: ''),
-            )) // عدد السكيليتونز
-                : allTasks,
+            ))
+                : _allTasks,
             loading: state.isLoadingTasksList,
           ),
-      //     const TaskItemWidget(
-      //       task: TaskModel(
-      //         id: 3,
-      //         companyId: 1895,
-      //         stageId: 1,
-      //         ///stage: [],
-      //         name: "تصميم شاشة \"تفاصيل الطلب\" الموارد البشرية",
-      //         description: "إعداد تصميم UI لشاشة تعرض تفاصيل طلبات الإجازة أو السلف، تشمل: نوع الطلب، حالة الموافقة، المرفقات، وتاريخ الإنشاء.",
-      //         startDate: "2025-09-16",
-      //         endDate: "2025-09-16",
-      //         priority: "منخفض",
-      //         comments: [
-      //           CommentModel(
-      //            id: 6,
-      // ),
-      //
-      //
-      //         ],
-      //       ),
-      //     )
+
         ],
       ) ;},
-    listener: (BuildContext context, ProjectsState state) {  },);
+    listener: ( context,  state) {  },);
   }
-  // String safeCount(List<TasksCountModelData?>? list, int index) {
-  //   if (list == null || list.length <= index) return "0";
-  //   final item = list[index];
-  //   return item?.count?.toString() ?? "0";
-  // }
+ Widget _showCalender(BuildContext context, ProjectsCubit projectCubit
+  ){
+    return DateSelectorWidget(
+      selectedDate: projectCubit.selectedDate,
+      onDateSelected: (date, focusedDay) {
+        projectCubit.onDateSelected(date);
+      },
+      backgroundColor: context.primary,
+      textColor: Colors.white,
+      lange: context.l10n.localeName,
+      events: TaskModel.getEventsMap(projectCubit.allTasks),
+      eventDateKey: 'startDate',
+      eventsColorList: TaskModel.getStatusColorList(
+          projectCubit.allTasks),
+    );
+ }
 }
+
+
+
+
+
+
+
 class TaskItemsWidget extends StatelessWidget {
   const TaskItemsWidget({
     required this.tasks,
@@ -428,5 +379,73 @@ class TaskItemsWidget extends StatelessWidget {
               ),
             ));
           });
+  }
+}
+class _taskCountSection extends StatelessWidget {
+   _taskCountSection({ required this.tasksCount, super.key});
+  TasksCountModelData? tasksCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final closed = tasksCount?.closed ?? 0;
+    final active = tasksCount?.active ?? 0;
+    final lateTasks = tasksCount?.notStarted ?? 0;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IndicatorChart(
+              color: Color(0xFF3CBAB3),
+              title: 'مكتملة',
+              value: '$closed',
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            IndicatorChart(
+              color: Color(0xFFFFA726),
+              title: 'قيد التنفيذ',
+              value: '$active',
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            IndicatorChart(
+              color: Color(0xFFE57373),
+              title: 'متأخرة',
+              value: '$lateTasks',
+            ),
+          ],
+        ),
+        //  SizedBox(width: 10,),
+        SizedBox(
+          height: 175,
+          width: 175,
+          child: CircularChart(
+            data: [
+              ChartData('مكتملة',
+                  double.parse(closed.toString()),
+                  Color(0xFF3CBAB3)),
+              ChartData('قيد التنفيذ',
+                  double.parse(active.toString()),
+                  Color(0xFFFFA726)),
+              ChartData('متأخرة',
+                  double.parse(lateTasks.toString())
+                  , Color(0xFFE57373)),
+            ],
+            centerText: '',
+            innerRadius: '65%',
+            cornerStyle: CornerStyle.bothFlat,
+            textStyle: context.labelSmall!.copyWith(
+              color: context.adaptiveText,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

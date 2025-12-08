@@ -10,6 +10,7 @@ import 'package:hr_wazen/features/owner/owner_dashboard/owner_dashboard.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/general_alert.dart';
+import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/screens/projects_screen.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 
@@ -30,7 +31,7 @@ class _HomeScreenState extends State<OwnerDashboardScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (widget.isFromLogin) {
-      context.read<AttendanceCubit>().getAttendSummary(false);
+      context.read<ProjectsCubit>().getTasksSummary(false);
       context.read<AttendanceCubit>().loadCurrentUserModel();
       context.read<AttendanceCubit>().getCurrentLocation();
       // context.read<NotificationCubit>().loadNotificationList();

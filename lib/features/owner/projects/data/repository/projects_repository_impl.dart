@@ -38,6 +38,19 @@ class ProjectsRepositoryImpl implements ProjectsRepository {
   }
 
   @override
+  Future<Either<AppExceptions, ApiResponse<List<TaskModel>>>>
+  getOwnerTasksByDate(String date)async {
+    try {
+      final response = await _projectsSource.getOwnerTasksByDate(
+      date);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions(message: e.toString());
+      return Left(exception);
+    }
+  }
+
+  @override
   Future<Either<AppExceptions,TasksCountModel>>
   getTasksSummary(String date) async {
     try {

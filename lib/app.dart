@@ -68,6 +68,13 @@ class App extends StatelessWidget {
         BlocProvider<TimelineCubit>(
           create: (context) => getIt.get<TimelineCubit>(),
         ),
+        BlocProvider<ProjectsCubit>(
+          lazy: false,
+          create: (_) => getIt<ProjectsCubit>()
+            ..getTasksSummary(true)
+            ..getOwnerTasks()
+            ..getTasksCount()
+        ),
       ],
       child: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),

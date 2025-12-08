@@ -88,7 +88,7 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
             initialValue: _selectedItem,
             alignment: AlignmentDirectional.topStart,
             enableFeedback: false,
-            dropdownColor: AppColors.white,
+            dropdownColor: Theme.of(context).cardColor,
             decoration: InputDecoration(
               fillColor: AppColors.white.withValues(alpha: 0.2),
               // focusColor: AppColors.lightPrimary,
