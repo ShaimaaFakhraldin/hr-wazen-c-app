@@ -116,10 +116,10 @@ class _VacationLoanScreenContentState
                         : null,
                     items: permission,
                     hint: context.l10n.requestType,
-                    backgroundColor: AppColors.white.withValues(
-                      alpha: AppDimens.a2,
-                    ),
-                    textColorOnBackground: Colors.white,
+                    // backgroundColor: AppColors.white.withValues(
+                    //   alpha: AppDimens.a2,
+                    // ),
+                    // textColorOnBackground: Colors.white,
                     labelIcon: const Icon(
                       Icons.info_outline,
                       size: AppDimens.x3s,
@@ -138,7 +138,7 @@ class _VacationLoanScreenContentState
                       return Text(
                         status ?? context.l10n.none,
                         style: context.labelSmall?.copyWith(
-                          color: AppColors.white,
+                          // color: AppColors.white,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                           height: 1.60,
