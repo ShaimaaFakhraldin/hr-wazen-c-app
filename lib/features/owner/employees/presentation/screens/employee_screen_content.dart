@@ -51,23 +51,36 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
     final bool isEmpLoading = state.isLoadingEmployees;
 
     final AttendenceRateModelData? reportDetails = state.rateData;
-    final List<OwnerEmployeesEntityDataEmployees> ownerEmployees = state.employees;
+    final List<OwnerEmployeesEntityDataEmployees> ownerEmployees =
+        state.employees;
 
     return Scaffold(
       appBar: const CustomAppBar(),
       body: MainScrollBody(
         onRefresh: () async {
-          await context
-              .read<EmployeeCubit>()
-              .getEmployeeAttendenceRate(_mapFilter(selectedValue));
+          await context.read<EmployeeCubit>().getEmployeeAttendenceRate(
+            _mapFilter(selectedValue),
+          );
           await context.read<EmployeeCubit>().getEmployees();
         },
 
         header: CustomActionAppBarWidget(
-          statistics:  [
-            {'number': '${cubit?.employeesCount ?? 0}', 'unitgmycv': 'موظف', 'label': 'إجمالي الموظفين'},
-            {'number': '${cubit?.activeEmployeesCount ?? 0}', 'unit': 'موظف', 'label': 'النشطين اليوم'},
-            {'number': '${cubit?.attendancePercentage ?? 0}', 'unit': '', 'label': 'نسبة الحضور'},
+          statistics: [
+            {
+              'number': '${cubit?.employeesCount ?? 0}',
+              'unitgmycv': 'موظف',
+              'label': 'إجمالي الموظفين',
+            },
+            {
+              'number': '${cubit?.activeEmployeesCount ?? 0}',
+              'unit': 'موظف',
+              'label': 'النشطين اليوم',
+            },
+            {
+              'number': '${cubit?.attendancePercentage ?? 0}',
+              'unit': '',
+              'label': 'نسبة الحضور',
+            },
             {'number': '8.6', 'unit': '\\10', 'label': 'متوسط الأداء'},
           ],
           showCalendarByDefault: false,
@@ -108,7 +121,8 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                             }
                           },
                           itemBuilder: (value) => Text(value),
-                          selectedItemBuilder: (value) => Text(value), label: '',
+                          selectedItemBuilder: (value) => Text(value),
+                          label: '',
                         ),
                       ),
                     ),
@@ -118,45 +132,93 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                     SizedBox(
                       height: 250,
                       width: 250,
-                      child: CircularChart(
-                        data: [
-                          ChartData('حضور',
-                              (reportDetails?.activeEmployeesCount ?? 0).toDouble(),
-                              const Color(0xFF3CBAB3)),
-                          ChartData('إجازات',
-                              (reportDetails?.vacationCount ?? 0).toDouble(),
-                              const Color(0xFFFFA726)),
-                          ChartData('غياب',
-                              (reportDetails?.absentCount ?? 0).toDouble(),
-                              const Color(0xFFE57373)),
-                        ],
-                        centerText: "65%",
-                        innerRadius: '65%',
-                        textStyle: context.labelSmall!.copyWith(
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        cornerStyle: CornerStyle.bothFlat,
+                      child: Builder(
+                        builder: (context) {
+                          if (isRateLoading) {
+                            return circularChartPlaceholder(
+                              context,
+                            );
+                          }
+
+                          final attendance =
+                              (reportDetails?.attendancePercentage ?? 0)
+                                  .toDouble();
+                          final vacation =
+                              (reportDetails?.vacationPercentage ?? 0)
+                                  .toDouble();
+                          final absent = (reportDetails?.absentPercentage ?? 0)
+                              .toDouble();
+
+                          final hasData =
+                              attendance > 0 || vacation > 0 || absent > 0;
+
+                          if (!hasData) {
+                            return const Center(
+                              child: Text(
+                                "لا توجد بيانات حتى الآن",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            );
+                          }
+
+                          final maxValue = [
+                            attendance,
+                            vacation,
+                            absent,
+                          ].reduce((a, b) => a > b ? a : b);
+
+                          return CircularChart(
+                            data: [
+                              ChartData(
+                                'حضور',
+                                fixSmall(attendance),
+                                const Color(0xFF3CBAB3),
+                              ),
+                              ChartData(
+                                'إجازات',
+                                fixSmall(vacation),
+                                const Color(0xFFFFA726),
+                              ),
+                              ChartData(
+                                'غياب',
+                                fixSmall(absent),
+                                const Color(0xFFE57373),
+                              ),
+                            ],
+                            centerText: "${maxValue.toStringAsFixed(0)}%",
+                            innerRadius: '65%',
+                            textStyle: context.labelSmall!.copyWith(
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            cornerStyle: CornerStyle.bothFlat,
+                          );
+                        },
                       ),
                     ),
-
                     const SizedBox(height: 20),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         IndicatorChart(
-                            color: const Color(0xFF3CBAB3),
-                            title: 'حضور',
-                            value: "${reportDetails?.activeEmployeesCount ?? 0}"),
+                          color: const Color(0xFF3CBAB3),
+                          title: 'حضور',
+                          value: "${reportDetails?.activeEmployeesCount ?? 0}",
+                        ),
                         IndicatorChart(
-                            color: const Color(0xFFFFA726),
-                            title: 'إجازات',
-                            value: "${reportDetails?.vacationCount ?? 0}"),
+                          color: const Color(0xFFFFA726),
+                          title: 'إجازات',
+                          value: "${reportDetails?.vacationCount ?? 0}",
+                        ),
                         IndicatorChart(
-                            color: const Color(0xFFE57373),
-                            title: 'غياب',
-                            value: "${reportDetails?.absentCount ?? 0}"),
+                          color: const Color(0xFFE57373),
+                          title: 'غياب',
+                          value: "${reportDetails?.absentCount ?? 0}",
+                        ),
                       ],
                     ),
 
@@ -190,88 +252,91 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
               ///  Employees list with placeholder
               isEmpLoading
                   ? ListView.separated(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: 5,
-                itemBuilder: (_, __) => Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: const Color(0xffCBCBDC).withAlpha(50),
-                    ),
-                  ),
-                  child: ListTile(
-                    leading: Container(
-                      width: 50,
-                      height: 50,
-                      decoration: BoxDecoration(
-                        color:context.shimmerColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    title: Container(
-                      height: 14,
-                      width: 120,
-                      decoration: BoxDecoration(
-                        color:context.shimmerColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      margin: EdgeInsets.symmetric(vertical: 5),
-
-                    ),
-                    subtitle: Container(
-                      height: 12,
-                      width: 80,
-                      decoration: BoxDecoration(
-                        color:context.shimmerColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  ),
-                ),
-                separatorBuilder: (_, __) => SizedBox(height: 8),
-              )
-                  : ListView.separated(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: ownerEmployees.length,
-                itemBuilder: (context, index) {
-                  final emp = ownerEmployees[index];
-                  return Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: const Color(0xffCBCBDC).withAlpha(50),
-                      ),
-                    ),
-                    child: ListTile(
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Assets.images.avatar.image(
-                          width: 50,
-                          height: 50,
-                          fit: BoxFit.cover,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: 5,
+                      itemBuilder: (_, __) => Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: const Color(0xffCBCBDC).withAlpha(50),
+                          ),
+                        ),
+                        child: ListTile(
+                          leading: Container(
+                            width: 50,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: context.shimmerColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          title: Container(
+                            height: 14,
+                            width: 120,
+                            decoration: BoxDecoration(
+                              color: context.shimmerColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            margin: EdgeInsets.symmetric(vertical: 5),
+                          ),
+                          subtitle: Container(
+                            height: 12,
+                            width: 80,
+                            decoration: BoxDecoration(
+                              color: context.shimmerColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
                         ),
                       ),
-                      title: Text(
-                        emp.employeeName ?? '',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 16),
-                      ),
-                      subtitle: Text(
-                        emp.job?.nameEn ?? '',
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                      trailing: SvgPicture.asset(Assets.svg.icMore.path),
+                      separatorBuilder: (_, __) => SizedBox(height: 8),
+                    )
+                  : ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: ownerEmployees.length,
+                      itemBuilder: (context, index) {
+                        final emp = ownerEmployees[index];
+                        return Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: const Color(0xffCBCBDC).withAlpha(50),
+                            ),
+                          ),
+                          child: ListTile(
+                            leading: ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Assets.images.avatar.image(
+                                width: 50,
+                                height: 50,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            title: Text(
+                              emp.employeeName ?? '',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
+                            ),
+                            subtitle: Text(
+                              emp.job?.nameEn ?? '',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                            trailing: SvgPicture.asset(Assets.svg.icMore.path),
+                          ),
+                        );
+                      },
+                      separatorBuilder: (_, __) => SizedBox(height: 8),
                     ),
-                  );
-                },
-                separatorBuilder: (_, __) => SizedBox(height: 8),
-              ),
             ],
           ),
         ),
       ),
     );
   }
+
+
 }

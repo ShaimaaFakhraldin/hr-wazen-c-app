@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_credits_statitstics_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,6 +19,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     this._getAccountStatementFilterUseCase,
     this._getSalesListUseCase,
     this._getSalesFilterUseCase,
+    this._getCreditsStatitsticsUseCase,
   ) : super(const OwnerReportsState.initial());
 
   final GetAccountBalancesListUseCase _getAccountBalancesListUseCase;
@@ -25,6 +28,9 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   final GetAccountStatementFilterUseCase _getAccountStatementFilterUseCase;
   final GetSalesListUseCase _getSalesListUseCase;
   final GetSalesFilterUseCase _getSalesFilterUseCase;
+  final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
+
+
 
   int selectedIndex = 0;
 
@@ -145,5 +151,25 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
         emit(OwnerReportsState.salesFilterLoaded(filter));
       },
     );
+  }
+
+  // credis
+  Future<void> getCreditsRate({bool showLoader = true}) async {
+    emit(const OwnerReportsState.creditStatisticLoading());
+    try {
+      final response = await _getCreditsStatitsticsUseCase.execute();
+      response.fold(
+        (failure) => emit(OwnerReportsState.creditStatisticError(failure)),
+        (data) {
+          emit(OwnerReportsState.creditStatisticLoaded(data));
+        },
+      );
+    } catch (e) {
+      emit(
+        OwnerReportsState.creditStatisticError(
+          AppExceptions.getDioException(e),
+        ),
+      );
+    }
   }
 }

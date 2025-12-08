@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -73,4 +74,14 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
       return Left(AppExceptions.getDioException(e));
     }
   }
+
+  @override
+  Future<Either<AppExceptions, CreditsRateModel>> getCreditStatistics() async {
+    try {
+      final response = await _source.getCreditStatistics();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+}
 }

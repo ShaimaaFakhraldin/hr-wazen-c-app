@@ -21,7 +21,7 @@ class OwnerReportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<OwnerReportsCubit>(
-      create: (context) => getIt<OwnerReportsCubit>(),
+      create: (context) => getIt<OwnerReportsCubit>()..getCreditsRate(showLoader: true),
       child: const _OwnreReportScreenContent(),
     );
   }

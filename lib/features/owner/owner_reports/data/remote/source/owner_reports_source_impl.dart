@@ -1,4 +1,5 @@
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -44,5 +45,10 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   @override
   Future<FilterSalesModel> getSalesFilter() {
     return _service.getSalesFilter();
+  }
+
+  @override
+  Future<CreditsRateModel> getCreditStatistics() {
+    return _service.getCreditsStatitstics();
   }
 }

@@ -95,4 +95,16 @@ class OwnerReportsState with _$OwnerReportsState {
   const factory OwnerReportsState.salesFilterError(
     AppExceptions error,
   ) = _SalesFilterError;
+
+
+
+  // credits
+  const factory OwnerReportsState.creditStatisticLoading() = _CreditStatisticLoading;
+  const factory OwnerReportsState.creditStatisticLoaded(
+      CreditsRateModel creditModel,
+      ) = _CreditStatisticLoaded;
+
+  const factory OwnerReportsState.creditStatisticError(
+      AppExceptions error,
+      ) = _CreditStatisticError;
 }

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -37,4 +38,8 @@ abstract class OwnerReportsService {
 
   @POST(OwnerReportsEndpoints.salesFilter)
   Future<FilterSalesModel> getSalesFilter();
+
+  @GET(OwnerReportsEndpoints.creditsStatitstics)
+  Future<CreditsRateModel> getCreditsStatitstics();
+
 }
