@@ -9,7 +9,7 @@ class SignOutUseCase {
 
   final SettingsRepository _settingsRepository;
 
-  Future<Either<AppExceptions, void>> execute() {
-    return _settingsRepository.signOut();
+  Future<Either<AppExceptions, void>> execute(String role) {
+    return _settingsRepository.signOut(role);
   }
 }

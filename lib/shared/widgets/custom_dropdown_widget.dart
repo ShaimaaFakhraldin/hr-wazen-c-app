@@ -90,7 +90,7 @@ class DropdownWidgetState<T> extends State<DropdownWidget<T>> {
             enableFeedback: false,
             dropdownColor: Theme.of(context).cardColor,
             decoration: InputDecoration(
-              fillColor: AppColors.white.withValues(alpha: 0.2),
+             // fillColor: AppColors.white.withValues(alpha: 0.2),
               // focusColor: AppColors.lightPrimary,
               focusedBorder: decoration.enabledBorder,
               disabledBorder: InputBorder.none,

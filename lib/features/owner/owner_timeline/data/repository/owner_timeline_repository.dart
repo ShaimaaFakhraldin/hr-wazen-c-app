@@ -7,4 +7,7 @@ abstract class OwnerTimelineRepository {
 
   Future<Either<AppExceptions, FinancialSummaryEntity>> getOwnerFinancialSummary(
       );
+
+  Future<Either<AppExceptions, DashboardSummary>> getOwnerDashBoardSummary(
+      String date);
 }

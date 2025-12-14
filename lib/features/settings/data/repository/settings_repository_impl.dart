@@ -11,9 +11,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
   final SettingsSource _settingsSource;
 
   @override
-  Future<Either<AppExceptions, void>> signOut() async {
+  Future<Either<AppExceptions, void>> signOut(String role) async {
     try {
-      final response = await _settingsSource.signOut();
+      final response = await _settingsSource.signOut(role);
       return Right(response);
     } catch (e) {
       final exception = AppExceptions(message: e.toString());

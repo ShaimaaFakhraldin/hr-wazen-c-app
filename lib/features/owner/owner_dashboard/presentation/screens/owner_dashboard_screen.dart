@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/notification/presentation/cubits/notification_
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/owner_dashboard.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/general_alert.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
@@ -36,6 +37,8 @@ class _HomeScreenState extends State<OwnerDashboardScreen>
       context.read<AttendanceCubit>().getCurrentLocation();
       // context.read<NotificationCubit>().loadNotificationList();
       context.read<NotificationCubit>().initializeNotifications();
+      context.read<OwnerTimelineCubit>().getOwnerDashboardSummary(false);
+
     }
   }
 

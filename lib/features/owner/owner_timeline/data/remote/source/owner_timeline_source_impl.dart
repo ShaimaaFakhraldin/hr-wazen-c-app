@@ -12,4 +12,8 @@ class OwnerTimelineSourceImpl implements OwnerTimelineSource {
   Future<FinancialSummaryEntity> getOwnerFinancialSummary() {
    return _ownerTimelineService.getOwnerFinancialSummary();
   }
+  @override
+  Future<DashboardSummary> getOwnerDashBoardSummary(String date) {
+    return _ownerTimelineService.getOwnerDashBoardSummary(date);
+  }
 }

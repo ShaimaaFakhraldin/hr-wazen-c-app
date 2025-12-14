@@ -25,7 +25,8 @@ class SettingCubit extends Cubit<SettingState> {
 
   Future<void> logout() async {
     emit(const SettingState.loading());
-    final response = await signOutUseCase.execute();
+    final role = await localStorage.get(StorageKeys.userRole);
+    final response = await signOutUseCase.execute(role!);
     response.fold((failure) => emit(SettingState.logoutError(failure)), (
       _,
     ) async {

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/data/model/financial_summary_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 
 part 'owner_timeline_state.freezed.dart';
 
@@ -11,5 +11,7 @@ class OwnerTimelineState with _$OwnerTimelineState {
     @Default(false) bool isLoading,
     String? error,
     FinancialSummaryEntityData? summaryData,
+    DashboardSummary? dashboardSummaryData,
+    @Default(false) bool isDashboardSummaryLoading,
   }) = _OwnerTimelineState;
 }

@@ -1,3 +1,4 @@
+export './data/model/dashboard_summary.dart';
 export './data/model/financial_summary_entity.dart';
 export './data/remote/endpoints/owner_timeline_endpoints.dart';
 export './data/remote/services/owner_timeline_service.dart';
@@ -5,6 +6,7 @@ export './data/remote/source/owner_timeline_source.dart';
 export './data/remote/source/owner_timeline_source_impl.dart';
 export './data/repository/owner_timeline_repository.dart';
 export './data/repository/owner_timeline_repository_impl.dart';
+export './domain/use_cases/get_dashboard_summary_use_case.dart';
 export './domain/use_cases/get_financial_summary_use_case.dart';
 export './presentation/cubits/owner_timeline_cubit.dart';
 export './presentation/cubits/owner_timeline_state.dart';

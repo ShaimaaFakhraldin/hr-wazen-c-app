@@ -9,8 +9,8 @@ class SettingsSourceImpl implements SettingsSource {
   final SettingsService _settingsService;
 
   @override
-  Future<void> signOut() {
-    return _settingsService.signOut();
+  Future<void> signOut(String role) {
+    return _settingsService.signOut(role);
   }
 
   @override

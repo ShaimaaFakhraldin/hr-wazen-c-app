@@ -88,7 +88,7 @@ class AttendanceDropdownWidgetState<T> extends State<AttendanceDropdownWidget<T>
             enableFeedback: false,
             dropdownColor: Theme.of(context).cardColor,
             decoration: InputDecoration(
-                fillColor: AppColors.white.withValues(alpha: 0.2),
+               // fillColor: AppColors.white.withValues(alpha: 0.2),
                 // focusColor: AppColors.primary,
                 focusedBorder: decoration.enabledBorder,
                 disabledBorder: InputBorder.none,

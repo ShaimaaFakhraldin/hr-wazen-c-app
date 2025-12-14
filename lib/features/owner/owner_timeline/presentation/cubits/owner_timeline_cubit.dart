@@ -1,12 +1,17 @@
 import 'package:bloc/bloc.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/data/repository/owner_timeline_repository.dart';
-import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_financial_summary_use_case.dart';
+import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
+import 'package:intl/intl.dart';
 @injectable
 class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
-  OwnerTimelineCubit(this._ownerTimelineRepository) : super(const OwnerTimelineState());
+  OwnerTimelineCubit(this._ownerTimelineRepository,
+      this._dashboardSummaryUseCase) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
+  final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
+  DashboardSummary dashboardSummary = const DashboardSummary(
+    status: 'Not loaded',
+  );
   void changeTab(int index) {
     emit(state.copyWith(selectedIndex: index));
   }
@@ -27,4 +32,35 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
+
+  Future<void> getOwnerDashboardSummary(bool showLoader,{DateTime? datetime}) async {
+    if (showLoader) {
+      emit(state.copyWith(
+        isDashboardSummaryLoading: true,
+        error: null));
+    }
+    try {
+      final now = DateTime.now();
+      final formattedDate = DateFormat('yyyy-MM').format(datetime ?? now);
+      final response = await _dashboardSummaryUseCase.execute(formattedDate);
+      response.fold(
+            (failure) {
+              dashboardSummary=const DashboardSummary(status: 'error');
+              emit(state.copyWith(
+                error: failure.message));},
+            (success) {
+              if (success.data != null) {
+                dashboardSummary = success.copyWith(status: 'Loaded');
+                emit(state.copyWith(
+                  dashboardSummaryData: dashboardSummary,
+                ));
+              } else {
+                emit(state.copyWith(error: ''));
+              }
+            } );
+    } catch (e) {
+      emit(state.copyWith( error: e.toString()));
+    }
+  }
+
 }

@@ -13,7 +13,7 @@ abstract class SettingsService {
   factory SettingsService(Dio dio) = _SettingsService;
 
   @GET(SettingsEndpoints.signOut)
-  Future<void> signOut();
+  Future<void> signOut(@Query('role') String role);
 
   @POST(SettingsEndpoints.unRegisterPushNotifications)
   Future<void> unRegisterPushNotifications(

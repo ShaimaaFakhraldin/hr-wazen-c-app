@@ -14,6 +14,9 @@ abstract class OwnerTimelineService {
 
   @GET(OwnerTimelineEndpoint.getFinancialSummary)
   Future<FinancialSummaryEntity> getOwnerFinancialSummary( );
-
+  @GET(OwnerTimelineEndpoint.getDashBoardSummary)
+  Future<DashboardSummary> getOwnerDashBoardSummary(
+      @Query('date') String date,
+      );
 
 }

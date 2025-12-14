@@ -1,7 +1,8 @@
 
-import 'package:hr_wazen/features/owner/owner_timeline/data/model/financial_summary_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 
 abstract class OwnerTimelineSource {
   Future<FinancialSummaryEntity> getOwnerFinancialSummary();
+  Future<DashboardSummary> getOwnerDashBoardSummary(String date);
 
 }

@@ -11,6 +11,7 @@ import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/custom_action_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 import 'package:hr_wazen/shared/widgets/error_view.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 part 'owner_timeline_content.dart';
 @RoutePage()
 class OwnerTimelineScreen extends StatelessWidget {
@@ -19,7 +20,8 @@ class OwnerTimelineScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<OwnerTimelineCubit>(
-      create: (_) => getIt<OwnerTimelineCubit>(),
+      create: (_) => getIt<OwnerTimelineCubit>()
+        ..getOwnerDashboardSummary(true),
       child: Scaffold(
         body: MainScrollBody(
           onRefresh: () async {
@@ -29,33 +31,39 @@ class OwnerTimelineScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const CustomAppBar(),
+            BlocConsumer<OwnerTimelineCubit, OwnerTimelineState>(
+                builder: (context, state) {
+                  final model = state.dashboardSummaryData?.data;
 
-                   CustomActionAppBarWidget(
-                    statistics: const [
+                 return
+                  CustomActionAppBarWidget(
+                    statistics:  [
                       {
-                        'number': '25',
+                        'number': '${model?.projects ??''}',
                         'unit': 'مشروع',
                         'label': 'المشاريع الحالية',
                       },
                       {
-                        'number': '20',
+                        'number':'${model?.employees ??''}',
                         'unit':'موظف',
                         'label': 'عدد الموظفين',
                       },
                       {
-                        'number': '14K',
+                        'number': '${model?.sales ??''}',
                         'unit': ' ريال ',
-                        'label': 'إجمالي الإيرادات',
+                        'label': 'المبيعات',
                       },
                     ],
                     onDateSelected:
                         (DateTime selectedDay, DateTime focusedDay) {
-                      context.read<AttendanceCubit>().getAttendSummary(
-                        false,
-                        datetime: selectedDay,
-                      );
+                          context.read<OwnerTimelineCubit>().
+                          getOwnerDashboardSummary(
+                            datetime: selectedDay,
+                            false
+                          );
                     },
-                  ),
+                  );}, listener: (BuildContext context,
+                       OwnerTimelineState state) {  },),
               const AddProjectSection(),
               const SizedBox(
                 height: 10,

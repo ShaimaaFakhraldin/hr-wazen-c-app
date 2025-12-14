@@ -278,9 +278,9 @@ class _VacationLoanScreenContentState
                           controller: _loanController,
                           hint: context.l10n.enterAmount,
                           // filled: true,
-                          fillColor: AppColors.white.withValues(
-                            alpha: AppDimens.a2,
-                          ),
+                          // fillColor: AppColors.white.withValues(
+                          //   alpha: AppDimens.a2,
+                          // ),
                         ),
 
                         const SizedBox(height: AppDimens.x2s),
@@ -465,7 +465,7 @@ class _VacationLoanScreenContentState
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+       // color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -473,11 +473,14 @@ class _VacationLoanScreenContentState
       ),
       child: Row(
         children: [
-          SvgPicture.asset(Assets.svg.icTimer.path),
+          SvgPicture.asset(Assets.svg.icTimer.path,
+              colorFilter: ColorFilter.mode(
+                        context.adaptiveText,
+                        BlendMode.srcIn)),
           const Spacer(),
           Text(
             formattedMonthYear,
-            style: const TextStyle(
+            style: context.labelMedium!.copyWith(
               color: AppColors.permissionFont,
               fontSize: AppDimens.x3s,
             ),
@@ -496,7 +499,7 @@ class _VacationLoanScreenContentState
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+       // color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -504,7 +507,10 @@ class _VacationLoanScreenContentState
       ),
       child: Row(
         children: [
-          SvgPicture.asset(Assets.svg.icTimer.path),
+          SvgPicture.asset(Assets.svg.icTimer.path,
+              colorFilter: ColorFilter.mode(
+                  context.adaptiveText,
+                  BlendMode.srcIn)),
           const Spacer(),
           Text(
             formattedMonthYear,
