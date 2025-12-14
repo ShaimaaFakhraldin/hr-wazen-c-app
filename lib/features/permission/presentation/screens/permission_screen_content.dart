@@ -373,7 +373,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       width: width ?? context.screenWidth * 0.4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+       // color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -400,7 +400,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       width: context.screenWidth * 0.4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+      //  color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -430,7 +430,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+      //  color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -461,7 +461,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+       // color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
@@ -495,7 +495,7 @@ class _PermissionScreenContentState extends State<_PermissionScreenContent> {
       width: context.screenWidth * AppDimens.a4,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: AppDimens.a2),
+       // color: AppColors.white.withValues(alpha: AppDimens.a2),
         border: Border.all(
           color: AppColors.grayTextTitle.withValues(alpha: AppDimens.a2),
         ),
