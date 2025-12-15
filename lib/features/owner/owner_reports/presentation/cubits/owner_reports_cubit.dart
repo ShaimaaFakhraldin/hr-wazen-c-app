@@ -2,7 +2,10 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
 import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_credits_statitstics_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_document_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -19,7 +22,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     this._getAccountStatementFilterUseCase,
     this._getSalesListUseCase,
     this._getSalesFilterUseCase,
-    this._getCreditsStatitsticsUseCase,
+    this._getCreditsStatitsticsUseCase, this._getDocumentUseCase,
   ) : super(const OwnerReportsState.initial());
 
   final GetAccountBalancesListUseCase _getAccountBalancesListUseCase;
@@ -29,10 +32,12 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   final GetSalesListUseCase _getSalesListUseCase;
   final GetSalesFilterUseCase _getSalesFilterUseCase;
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
+  final GetDocumentUseCase _getDocumentUseCase;
 
 
 
   int selectedIndex = 0;
+  CreditsRateModel? cachedCreditStatistic;
 
   // ---------------------------------------------------------------------------
   // 🔹 Change tab
@@ -161,6 +166,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
       response.fold(
         (failure) => emit(OwnerReportsState.creditStatisticError(failure)),
         (data) {
+          cachedCreditStatistic=data;
           emit(OwnerReportsState.creditStatisticLoaded(data));
         },
       );
@@ -171,5 +177,28 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
         ),
       );
     }
+  }
+
+
+
+  /// get document
+  Future<void> getDocumentList (OwnerPaginationRequest request) async {
+    emit(const OwnerReportsState.getDocumentLoading());
+    final response = await _getDocumentUseCase.execute(request);
+
+    await response.fold(
+          (failure) {
+        emit(OwnerReportsState.accountBalancesError(failure));
+      },
+          (data) {
+        final items = data.data ?? [];
+        if (items.isEmpty) {
+          emit(const OwnerReportsState.accountBalancesEmpty());
+        } else {
+          print('Document::${data.data.toString()}');
+          emit(OwnerReportsState.getDocumentLoaded(data));
+        }
+      },
+    );
   }
 }

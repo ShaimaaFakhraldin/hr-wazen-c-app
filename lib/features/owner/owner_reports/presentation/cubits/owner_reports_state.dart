@@ -98,7 +98,9 @@ class OwnerReportsState with _$OwnerReportsState {
 
 
 
-  // credits
+  // ---------------------------------------------------------------------------
+  // 📌 Credit Screen State
+  // ---------------------------------------------------------------------------
   const factory OwnerReportsState.creditStatisticLoading() = _CreditStatisticLoading;
   const factory OwnerReportsState.creditStatisticLoaded(
       CreditsRateModel creditModel,
@@ -107,4 +109,12 @@ class OwnerReportsState with _$OwnerReportsState {
   const factory OwnerReportsState.creditStatisticError(
       AppExceptions error,
       ) = _CreditStatisticError;
+
+
+  const factory OwnerReportsState.getDocumentLoading() =
+  _GetDocumentLoading;
+
+  const factory OwnerReportsState.getDocumentLoaded(
+      DocumentModel data,
+      ) = _GetDocumentLoaded;
 }

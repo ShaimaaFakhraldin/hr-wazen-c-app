@@ -143,9 +143,8 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                           final attendance =
                               (reportDetails?.attendancePercentage ?? 0)
                                   .toDouble();
-                          final vacation =
-                              (reportDetails?.vacationPercentage ?? 0)
-                                  .toDouble();
+                          final vacation = (reportDetails?.vacationPercentage ?? 0)
+                              .toDouble();
                           final absent = (reportDetails?.absentPercentage ?? 0)
                               .toDouble();
 
@@ -179,7 +178,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                               ),
                               ChartData(
                                 'إجازات',
-                                fixSmall(vacation),
+                              fixSmall(vacation),
                                 const Color(0xFFFFA726),
                               ),
                               ChartData(

@@ -10,6 +10,8 @@ import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owner_bottom_nav_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_cubit.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/tasks/presentation/cubits/tasks_cubit.dart';
@@ -67,6 +69,12 @@ class App extends StatelessWidget {
         ),
         BlocProvider<TimelineCubit>(
           create: (context) => getIt.get<TimelineCubit>(),
+        ),
+        BlocProvider<OwnerCreditCubit>(
+          create: (context) => getIt.get<OwnerCreditCubit>(),
+        ),
+        BlocProvider<OwnerReportsCubit>(
+          create: (context) => getIt.get<OwnerReportsCubit>(),
         ),
       ],
       child: GestureDetector(

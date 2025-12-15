@@ -132,6 +132,7 @@ class CircularChart extends StatelessWidget {
   }
 }
 double fixSmall(double value) {
-  if (value <= 1) return 1; // الحد الأدنى لظهور الجزء
-  return value;
+ // if (value == 0) return 0;
+  return value < 1 ? 1 : value;
 }
+

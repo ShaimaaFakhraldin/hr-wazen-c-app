@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/core/core.dart';
 
 class DocumentCard extends StatelessWidget {
-  const DocumentCard({
+  const  DocumentCard({
     required this.documentNumber,
     required this.documentType,
     required this.createdBy,
@@ -94,7 +94,7 @@ class DocumentCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'إنشاء بواسطة: $createdBy',
+                        'createdBy $createdBy',
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.grey,

@@ -1,0 +1,52 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'document_model.freezed.dart';
+
+part 'document_model.g.dart';
+
+@freezed
+class DocumentModel with _$DocumentModel {
+  const factory DocumentModel({
+    int? status,
+    String? message,
+    @Default([]) List<DocumentModelData?> data,
+    DocumentModelPagination? pagination,
+  }) = _DocumentModel;
+
+  factory DocumentModel.fromJson(Map<String, dynamic> json) =>
+      _$DocumentModelFromJson(json);
+}
+
+@freezed
+class DocumentModelData with _$DocumentModelData {
+  const factory DocumentModelData({
+    int? id,
+    @JsonKey(name: 'document_type') String? documentType,
+    @JsonKey(name: 'document_no') int? documentNo,
+    @JsonKey(name: 'created_by') String? createdBy,
+    @JsonKey(name: 'created_at') String? createdAt,
+    @JsonKey(name: 'is_approved') int? isApproved,
+    List<dynamic>? allApprovals,
+  }) = _DocumentModelData;
+
+  factory DocumentModelData.fromJson(Map<String, dynamic> json) =>
+      _$DocumentModelDataFromJson(json);
+}
+
+@freezed
+class DocumentModelPagination with _$DocumentModelPagination {
+  const factory DocumentModelPagination({
+    @JsonKey(name: 'current_page') int? currentPage,
+    @JsonKey(name: 'per_page') int? perPage,
+    int? total,
+    @JsonKey(name: 'last_page') int? lastPage,
+    int? from,
+    int? to,
+    @JsonKey(name: 'has_more_pages') bool? hasMorePages,
+    @JsonKey(name: 'prev_page_url') dynamic prevPageUrl,
+    @JsonKey(name: 'next_page_url') dynamic nextPageUrl,
+  }) = _DocumentModelPagination;
+
+  factory DocumentModelPagination.fromJson(Map<String, dynamic> json) =>
+      _$DocumentModelPaginationFromJson(json);
+}

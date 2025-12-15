@@ -1,5 +1,7 @@
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -50,5 +52,10 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   @override
   Future<CreditsRateModel> getCreditStatistics() {
     return _service.getCreditsStatitstics();
+  }
+
+  @override
+  Future<DocumentModel> getOwnerDocument(OwnerPaginationRequest ownerPaginationModel) {
+  return _service.getOwnerDocuments(ownerPaginationModel);
   }
 }
