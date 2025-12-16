@@ -46,5 +46,18 @@ class OwnerTimelineRepositoryImpl implements OwnerTimelineRepository {
       return left(exception);
     }
   }
+  @override
+  Future<Either<AppExceptions,ProjectsProgressModel>>
+  getProjectsProgress()
+  async {
+    try{
+      final response=await _ownerTimelineSource.getProjectsProgress();
+      return right(response);
+    }
+    catch(e){
+      final exception=AppExceptions(message: e.toString());
+      return left(exception);
+    }
+  }
 
 }

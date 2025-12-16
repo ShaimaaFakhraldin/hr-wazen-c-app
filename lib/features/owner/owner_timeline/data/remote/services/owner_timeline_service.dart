@@ -1,5 +1,6 @@
 
 import 'package:dio/dio.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/projects_progress_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -20,5 +21,7 @@ abstract class OwnerTimelineService {
       );
   @GET(OwnerTimelineEndpoint.getActiveClosedProjects)
   Future<ActiveClosedProjectsModel> getActiveClosedProjects( );
+  @GET(OwnerTimelineEndpoint.getProjectsProgress)
+  Future<ProjectsProgressModel> getProjectsProgress( );
 
 }

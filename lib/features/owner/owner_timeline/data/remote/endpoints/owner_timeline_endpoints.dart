@@ -3,6 +3,7 @@ class OwnerTimelineEndpoint {
   static const String getFinancialSummary = 'owner-financial/financial-summary-weekly';
   static const String getDashBoardSummary = 'owner-tasks/dashboard-summary';
   static const String getActiveClosedProjects = 'owner-tasks/get-active-closed-projects';
+  static const String getProjectsProgress = 'owner-tasks/get-projects-with-completion';
 
 
 }

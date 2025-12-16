@@ -5,5 +5,6 @@ abstract class OwnerTimelineSource {
   Future<FinancialSummaryEntity> getOwnerFinancialSummary();
   Future<DashboardSummary> getOwnerDashBoardSummary(String date);
   Future<ActiveClosedProjectsModel>getActiveClosedProjects();
+  Future<ProjectsProgressModel>getProjectsProgress();
 
 }

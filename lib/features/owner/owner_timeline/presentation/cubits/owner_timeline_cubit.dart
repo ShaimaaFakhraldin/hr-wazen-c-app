@@ -6,10 +6,12 @@ import 'package:intl/intl.dart';
 class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   OwnerTimelineCubit(this._ownerTimelineRepository,
       this._dashboardSummaryUseCase,
-      this._activeClosedProjectsUseCase) : super(const OwnerTimelineState());
+      this._activeClosedProjectsUseCase,
+      this._projectsProgressUseCase) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
   final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
   final GetActiveClosedProjectsUseCase _activeClosedProjectsUseCase;
+  final GetProjectsProgressUseCase _projectsProgressUseCase;
   DashboardSummary dashboardSummary = const DashboardSummary(
     status: 'Not loaded',
   );
@@ -84,4 +86,22 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       emit(state.copyWith(isActiveClosedLoading: false, error: e.toString()));
     }
   }
+  Future<void> getProjectProgress({bool showLoader = true}) async {
+    if (showLoader) {
+      emit(state.copyWith(isProjectProgressLoading: true,
+          error: null));
+    }
+    try {
+      final response = await _projectsProgressUseCase.execute();
+      response.fold(
+            (failure) => emit(state.copyWith(isProjectProgressLoading: false,
+            error: failure.message)),
+            (success) => emit(state.copyWith(isProjectProgressLoading: false,
+            projectProgressData: success.data)),
+      );
+    } catch (e) {
+      emit(state.copyWith(isProjectProgressLoading: false, error: e.toString()));
+    }
+  }
+
 }

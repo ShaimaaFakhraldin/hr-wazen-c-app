@@ -20,4 +20,8 @@ class OwnerTimelineSourceImpl implements OwnerTimelineSource {
   Future<ActiveClosedProjectsModel>getActiveClosedProjects(){
     return _ownerTimelineService.getActiveClosedProjects();
   }
+  @override
+  Future<ProjectsProgressModel>getProjectsProgress(){
+    return _ownerTimelineService.getProjectsProgress();
+  }
 }

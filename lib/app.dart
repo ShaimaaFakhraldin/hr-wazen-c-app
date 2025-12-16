@@ -80,6 +80,7 @@ class App extends StatelessWidget {
             lazy: false,
             create: (_) => getIt<OwnerTimelineCubit>()
               ..getOwnerDashboardSummary(true)
+              ..getActiveClosedProjects()
 
         ),
       ],

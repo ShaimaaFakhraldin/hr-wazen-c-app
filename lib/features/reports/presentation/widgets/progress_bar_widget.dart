@@ -43,6 +43,9 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final int safeTotalSteps = widget.totalSteps > 0 ? widget.totalSteps : 1;
+    final int safeCurrentStep =
+    widget.totalSteps > 0 ? widget.currentStep.clamp(0, widget.totalSteps) : 0;
     final percent = widget.totalSteps == 0
         ? 0.0
         : widget.currentStep / widget.totalSteps;
@@ -79,9 +82,8 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                 Directionality(
                   textDirection: context.isArabic ? TextDirection.ltr : TextDirection.ltr,
                   child: StepProgressIndicator(
-                    totalSteps: widget.totalSteps,
-                    currentStep: widget.currentStep.round()
-                        .clamp(0, widget.totalSteps),
+                    totalSteps: safeTotalSteps,
+                    currentStep: safeCurrentStep,
                     padding: 0,
                     size: 7,
                     progressDirection: context.isArabic
@@ -111,7 +113,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
             padding: const EdgeInsets.only(top: AppDimens.f3XL),
             child: SizedBox(
               child:Text(
-                widget.value,
+                '${widget.value}%',
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
                 textAlign: TextAlign.center,
@@ -170,8 +172,8 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
                     ? TextDirection.ltr
                     : TextDirection.ltr,
                 child: StepProgressIndicator(
-                  totalSteps: widget.totalSteps,
-                  currentStep: widget.currentStep.clamp(0, widget.totalSteps),
+                  totalSteps: safeTotalSteps,
+                  currentStep: safeCurrentStep,
                   padding: 0,
                   progressDirection: context.isArabic
                       ? TextDirection.rtl
@@ -199,7 +201,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
           padding: const EdgeInsets.only(top: AppDimens.fL),
           child: SizedBox(
             child: Text(
-              widget.value,
+              '${widget.value}%',
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               textAlign: TextAlign.center,

@@ -15,5 +15,7 @@ class OwnerTimelineState with _$OwnerTimelineState {
     @Default(false) bool isDashboardSummaryLoading,
     ActiveClosedProjectsModelData? activeCloseData,
     @Default(false) bool isActiveClosedLoading,
+    List<ProjectsProgressModelData>? projectProgressData,
+    @Default(false) bool isProjectProgressLoading,
   }) = _OwnerTimelineState;
 }
