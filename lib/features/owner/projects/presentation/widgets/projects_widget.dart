@@ -78,7 +78,7 @@ class ProjectsWidget extends StatelessWidget {
           progressGradient: LinearGradient(
             colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
           ),
-          backgroundColor: Color(0xFFE8F5E9),)
+          backgroundColor: Color(0xFFE8F5E9), name: '', status: '',)
 
       ],
     );

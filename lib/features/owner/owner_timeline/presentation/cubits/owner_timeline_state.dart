@@ -13,5 +13,7 @@ class OwnerTimelineState with _$OwnerTimelineState {
     FinancialSummaryEntityData? summaryData,
     DashboardSummary? dashboardSummaryData,
     @Default(false) bool isDashboardSummaryLoading,
+    ActiveClosedProjectsModelData? activeCloseData,
+    @Default(false) bool isActiveClosedLoading,
   }) = _OwnerTimelineState;
 }

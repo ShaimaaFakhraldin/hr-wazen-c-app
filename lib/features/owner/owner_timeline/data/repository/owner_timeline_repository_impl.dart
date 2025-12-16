@@ -34,5 +34,17 @@ class OwnerTimelineRepositoryImpl implements OwnerTimelineRepository {
       return Left(exception);
     }
   }
+  @override
+  Future<Either<AppExceptions,ActiveClosedProjectsModel>>getActiveClosedProjects()
+  async {
+    try{
+      final response=await _ownerTimelineSource.getActiveClosedProjects();
+      return right(response);
+    }
+    catch(e){
+      final exception=AppExceptions(message: e.toString());
+      return left(exception);
+    }
+  }
 
 }

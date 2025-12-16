@@ -21,7 +21,8 @@ class OwnerTimelineScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<OwnerTimelineCubit>(
       create: (_) => getIt<OwnerTimelineCubit>()
-        ..getOwnerDashboardSummary(true),
+        ..getOwnerDashboardSummary(true)
+        ..getActiveClosedProjects(),
       child: Scaffold(
         body: MainScrollBody(
           onRefresh: () async {

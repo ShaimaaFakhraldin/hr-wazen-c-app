@@ -16,4 +16,8 @@ class OwnerTimelineSourceImpl implements OwnerTimelineSource {
   Future<DashboardSummary> getOwnerDashBoardSummary(String date) {
     return _ownerTimelineService.getOwnerDashBoardSummary(date);
   }
+  @override
+  Future<ActiveClosedProjectsModel>getActiveClosedProjects(){
+    return _ownerTimelineService.getActiveClosedProjects();
+  }
 }

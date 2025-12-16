@@ -18,5 +18,7 @@ abstract class OwnerTimelineService {
   Future<DashboardSummary> getOwnerDashBoardSummary(
       @Query('date') String date,
       );
+  @GET(OwnerTimelineEndpoint.getActiveClosedProjects)
+  Future<ActiveClosedProjectsModel> getActiveClosedProjects( );
 
 }
