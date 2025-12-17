@@ -1,11 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
-import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
-import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
-import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_credits_statitstics_use_case.dart';
-import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_document_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 

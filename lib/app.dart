@@ -10,6 +10,8 @@ import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit
 import 'package:hr_wazen/features/language/language.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owner_bottom_nav_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_reports_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';

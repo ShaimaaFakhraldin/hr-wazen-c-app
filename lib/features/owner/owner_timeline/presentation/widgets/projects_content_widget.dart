@@ -18,6 +18,8 @@ class ProjectsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color =
+            (context.isDarkMode ? const Color(0xff0D0D0D) : context.cardColor);
     return  BlocConsumer<OwnerTimelineCubit, OwnerTimelineState>(
         builder: (context, state) {
           final activeCloseData = state.activeCloseData;
@@ -32,7 +34,25 @@ class ProjectsContent extends StatelessWidget {
                 subtitle: 'شوف التقدم العام لفريقك بكل وضوح',
               ),
               const SizedBox(height: AppDimens.f5XL),
-              MainCardWidget(
+              Container(
+                height: context.screenHeight*.2,
+                margin: const EdgeInsets.all(5),
+                padding:
+                    const EdgeInsets.symmetric(
+                      horizontal: AppDimens.fXS,
+                      vertical: AppDimens.fXS,
+                    ),
+                decoration: ShapeDecoration(
+                  color: color,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shadows: const [
+                    BoxShadow(
+                      color: Color(0x269B9B9B),
+                      blurRadius: 5,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
                 child: ProjectProgressContent(
                   list: state.isProjectProgressLoading
                   ?List.generate(3, (_) => const ProjectsProgressModelData
@@ -163,10 +183,13 @@ class ProjectProgressContent extends StatelessWidget {
     if (list.isEmpty) {
       return const EmptyWidget();
     }
-    return ListView.builder(
-        itemCount:1,
-        physics: const NeverScrollableScrollPhysics(),
+    return ListView.separated(
+        padding: EdgeInsets.zero,
+        itemCount:list.length,
+        physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
+        separatorBuilder: (context, index) =>
+        const SizedBox(height: 20),
         itemBuilder: (context, index) {
           final project = list[index];
           return Skeletonizer(
