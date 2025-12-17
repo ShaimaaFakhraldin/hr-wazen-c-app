@@ -83,6 +83,12 @@ class App extends StatelessWidget {
               ..getActiveClosedProjects()
 
         ),
+        BlocProvider<OwnerCreditCubit>(
+          create: (context) => getIt.get<OwnerCreditCubit>(),
+        ),
+        BlocProvider<OwnerReportsCubit>(
+          create: (context) => getIt.get<OwnerReportsCubit>(),
+        ),
       ],
       child: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),

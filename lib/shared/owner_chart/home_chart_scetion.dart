@@ -121,6 +121,9 @@ class CircularChart extends StatelessWidget {
           cornerStyle: cornerStyle,
           // startAngle: int.parse(startAngle.toString()),
           // endAngle: int.parse(endAngle.toString()),
+          explodeAll: true,
+        groupTo: 0,
+
           pointRadiusMapper: (ChartData d, _) =>
           d.value == maxValue ? '100%' : '95%',
         ),
@@ -128,3 +131,8 @@ class CircularChart extends StatelessWidget {
     );
   }
 }
+double fixSmall(double value) {
+ // if (value == 0) return 0;
+  return value < 1 ? 1 : value;
+}
+

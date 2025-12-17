@@ -45,6 +45,16 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   Future<FilterSalesModel> getSalesFilter() {
     return _service.getSalesFilter();
   }
+
+  @override
+  Future<CreditsRateModel> getCreditStatistics() {
+    return _service.getCreditsStatitstics();
+  }
+
+  @override
+  Future<DocumentModel> getOwnerDocument(OwnerPaginationRequest ownerPaginationModel) {
+  return _service.getOwnerDocuments(ownerPaginationModel);
+  }
   @override
   Future<ReportsFirstRecordModel> getFirstRecordReports(){
     return _service.getFirstRecordReports();

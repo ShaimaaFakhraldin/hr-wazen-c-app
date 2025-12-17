@@ -21,5 +21,11 @@ abstract class OwnerReportsSource {
   );
 
   Future<FilterSalesModel> getSalesFilter();
+  Future<CreditsRateModel> getCreditStatistics();
+
+  Future<DocumentModel> getOwnerDocument(
+      OwnerPaginationRequest ownerPaginationModel,
+      );
   Future<ReportsFirstRecordModel> getFirstRecordReports();
+
 }

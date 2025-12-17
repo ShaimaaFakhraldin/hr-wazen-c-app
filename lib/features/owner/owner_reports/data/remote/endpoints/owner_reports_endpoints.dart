@@ -32,6 +32,15 @@ class OwnerReportsEndpoints {
 
   static const String salesFilter = '$_salesBase/get-accounts';
 
+
+
+// -------------------------
+// credits
+// -------------------------
+  static const _creditsBase = 'owner-approval-cycle';
+  static const String creditsStatitstics = '$_creditsBase/get-statistics';
+  static const String getDocuments = '$_creditsBase/get-documents';
+
   // reports home
   static const String ownerReports='owner-reports';
 

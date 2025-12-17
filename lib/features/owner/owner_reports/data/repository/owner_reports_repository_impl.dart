@@ -1,5 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -68,6 +71,26 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter() async {
     try {
       final response = await _source.getSalesFilter();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, CreditsRateModel>> getCreditStatistics() async {
+    try {
+      final response = await _source.getCreditStatistics();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+}
+
+  @override
+  Future<Either<AppExceptions, DocumentModel>> getOwnerDocument(OwnerPaginationRequest ownerDocumentModel) async {
+    try {
+      final response = await _source.getOwnerDocument(ownerDocumentModel);
       return Right(response);
     } catch (e) {
       return Left(AppExceptions.getDioException(e));

@@ -1,6 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_credits_statitstics_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/get_document_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -17,8 +22,10 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     this._getAccountStatementFilterUseCase,
     this._getSalesListUseCase,
     this._getSalesFilterUseCase,
-    this._firstRecordUseCase,
-  ) : super(const OwnerReportsState.initial());
+    this._getCreditsStatitsticsUseCase, this._getDocumentUseCase,
+      this._firstRecordUseCase,
+
+      ) : super(const OwnerReportsState.initial());
 
   final GetAccountBalancesListUseCase _getAccountBalancesListUseCase;
   final GetAccountBalancesFilterUseCase _getAccountBalancesFilterUseCase;
@@ -26,9 +33,14 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   final GetAccountStatementFilterUseCase _getAccountStatementFilterUseCase;
   final GetSalesListUseCase _getSalesListUseCase;
   final GetSalesFilterUseCase _getSalesFilterUseCase;
+  final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
+  final GetDocumentUseCase _getDocumentUseCase;
   final GetFirstRecordUseCase _firstRecordUseCase;
 
+
+
   int selectedIndex = 0;
+  CreditsRateModel? cachedCreditStatistic;
 
   // ---------------------------------------------------------------------------
   // 🔹 Change tab
@@ -149,20 +161,64 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     );
   }
 
-  //first record
+  // credis
+  Future<void> getCreditsRate({bool showLoader = true}) async {
+    emit(const OwnerReportsState.creditStatisticLoading());
+    try {
+      final response = await _getCreditsStatitsticsUseCase.execute();
+      response.fold(
+        (failure) => emit(OwnerReportsState.creditStatisticError(failure)),
+        (data) {
+          cachedCreditStatistic=data;
+          emit(OwnerReportsState.creditStatisticLoaded(data));
+        },
+      );
+    } catch (e) {
+      emit(
+        OwnerReportsState.creditStatisticError(
+          AppExceptions.getDioException(e),
+        ),
+      );
+    }
+  }
 
-  // Future<void> loadFirstRecord() async {
-  //   emit(const OwnerReportsState.salesLoading());
-  //   final response = await _firstRecordUseCase.execute();
-  //
-  //   await response.fold(
-  //         (failure) {
-  //       emit(OwnerReportsState.salesError(failure));
-  //     },
-  //         (data) {
-  //       final items = data;
-  //       emit(OwnerReportsState.salesLoaded(data));
-  //           },
-  //   );
-  // }
+
+
+  /// get document
+  Future<void> getDocumentList (OwnerPaginationRequest request) async {
+    emit(const OwnerReportsState.getDocumentLoading());
+    final response = await _getDocumentUseCase.execute(request);
+
+    await response.fold(
+          (failure) {
+        emit(OwnerReportsState.accountBalancesError(failure));
+      },
+          (data) {
+        final items = data.data ?? [];
+        if (items.isEmpty) {
+          emit(const OwnerReportsState.accountBalancesEmpty());
+        } else {
+          print('Document::${data.data.toString()}');
+          emit(OwnerReportsState.getDocumentLoaded(data));
+        }
+      },
+    );
+  }
+
+//first record
+
+// Future<void> loadFirstRecord() async {
+//   emit(const OwnerReportsState.salesLoading());
+//   final response = await _firstRecordUseCase.execute();
+//
+//   await response.fold(
+//         (failure) {
+//       emit(OwnerReportsState.salesError(failure));
+//     },
+//         (data) {
+//       final items = data;
+//       emit(OwnerReportsState.salesLoaded(data));
+//           },
+//   );
+// }
 }

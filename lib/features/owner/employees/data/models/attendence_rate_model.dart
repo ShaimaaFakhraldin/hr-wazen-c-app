@@ -19,8 +19,11 @@ class AttendenceRateModel with _$AttendenceRateModel {
 class AttendenceRateModelData with _$AttendenceRateModelData {
   const factory AttendenceRateModelData({
     @JsonKey(name: 'active_employees_count') int? activeEmployeesCount,
+    @JsonKey(name: 'attendance_percentage') int? attendancePercentage,
     @JsonKey(name: 'absent_count') int? absentCount,
+    @JsonKey(name: 'absent_percentage') int? absentPercentage,
     @JsonKey(name: 'vacation_count') int? vacationCount,
+    @JsonKey(name: 'vacation_percentage') int? vacationPercentage,
   }) = _AttendenceRateModelData;
 
   factory AttendenceRateModelData.fromJson(Map<String, dynamic> json) =>
