@@ -2,10 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/anther_reports_item_widget.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/build_item_row.dart';
-import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/reports_item_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
@@ -64,26 +61,26 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          InkWell(
-            onTap: () {
-              context.router.pushPath(RoutePaths.generalReportsRoute);
-            },
-            child: SectionTitleContainerHeader(
-              title: context.l10n.generalReportsTitle,
-              subtitle: context.l10n.reportsSubtitle,
-              widget: Text(
-                context.l10n.viewAll,
-                style: context.titleSmall?.copyWith(
-                  color: context.primary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          const ReportsItemWidget(),
+          // const SizedBox(height: 20),
+          // InkWell(
+          //   onTap: () {
+          //     context.router.pushPath(RoutePaths.generalReportsRoute);
+          //   },
+          //   child: SectionTitleContainerHeader(
+          //     title: context.l10n.generalReportsTitle,
+          //     subtitle: context.l10n.reportsSubtitle,
+          //     widget: Text(
+          //       context.l10n.viewAll,
+          //       style: context.titleSmall?.copyWith(
+          //         color: context.primary,
+          //         fontSize: 13,
+          //         fontWeight: FontWeight.w500,
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          // const SizedBox(height: 20),
+          // const ReportsItemWidget(),
           const SizedBox(height: 20),
           InkWell(
             onTap: () {
@@ -109,7 +106,8 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          const AntherReportsItemWidget(),
+          const SalesReportsItemWidget(salesModelItem:
+          SalesModel(),),
           const SizedBox(height: 20),
           InkWell(
             onTap: () {
@@ -135,7 +133,8 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          const AntherReportsItemWidget(),
+          const AccountStatementReportsItemWidget(modelItem:
+          AccountStatementModel(),),
           const SizedBox(height: 20),
           InkWell(
             onTap: () {
@@ -162,7 +161,8 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          const AntherReportsItemWidget(),
+          const AccountBalanceReportsItemWidget(model:
+          AccountBalanceModel(),),
           const SizedBox(height: 20),
         ],
       ),

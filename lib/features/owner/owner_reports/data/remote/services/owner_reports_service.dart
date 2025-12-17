@@ -12,7 +12,7 @@ abstract class OwnerReportsService {
   @factoryMethod
   factory OwnerReportsService(Dio dio) = _OwnerReportsService;
 
-  @GET(OwnerReportsEndpoints.accountBalancesList)
+  @POST(OwnerReportsEndpoints.accountBalancesList)
   Future<PaginatedResponse<List<AccountBalanceModel>>> getAccountBalancesList(
     @Body() RequestAccountBalanceModel requestAccountBalanceModel,
   );
@@ -22,19 +22,22 @@ abstract class OwnerReportsService {
     @Query('levelNo') String levelNo,
   );
 
-  @GET(OwnerReportsEndpoints.accountStatementList)
-  Future<PaginatedResponse<List<AccountBalanceModel>>> getAccountStatementList(
+  @POST(OwnerReportsEndpoints.accountStatementList)
+  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
     @Body() RequestAccountStatementModel requestAccountStatementModel,
   );
 
   @POST(OwnerReportsEndpoints.accountStatementFilter)
   Future<FilterAccountStatementModel> getAccountStatementFilter();
 
-  @GET(OwnerReportsEndpoints.salesList)
+  @POST(OwnerReportsEndpoints.salesList)
   Future<PaginatedResponse<List<SalesModel>>> getSalesList(
     @Body() RequestSalesModel requestSalesModel,
   );
 
   @POST(OwnerReportsEndpoints.salesFilter)
   Future<FilterSalesModel> getSalesFilter();
+
+  @GET(OwnerReportsEndpoints.firstRecord)
+  Future<ReportsFirstRecordModel> getFirstRecordReports();
 }

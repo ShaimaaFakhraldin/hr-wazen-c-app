@@ -32,7 +32,7 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
+  Future<Either<AppExceptions, PaginatedResponse<List<AccountStatementModel>>>>
   getAccountStatementList(RequestAccountStatementModel request) async {
     try {
       final response = await _source.getAccountStatementList(request);
@@ -68,6 +68,16 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter() async {
     try {
       final response = await _source.getSalesFilter();
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ReportsFirstRecordModel>> getFirstRecordReports() async {
+    try {
+      final response = await _source.getFirstRecordReports();
       return Right(response);
     } catch (e) {
       return Left(AppExceptions.getDioException(e));

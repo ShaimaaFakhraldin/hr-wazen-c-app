@@ -23,7 +23,7 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   }
 
   @override
-  Future<PaginatedResponse<List<AccountBalanceModel>>> getAccountStatementList(
+  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
     RequestAccountStatementModel request,
   ) {
     return _service.getAccountStatementList(request);
@@ -44,5 +44,9 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   @override
   Future<FilterSalesModel> getSalesFilter() {
     return _service.getSalesFilter();
+  }
+  @override
+  Future<ReportsFirstRecordModel> getFirstRecordReports(){
+    return _service.getFirstRecordReports();
   }
 }

@@ -11,7 +11,7 @@ abstract class OwnerReportsRepository {
     required String levelNo,
   });
 
-  Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
+  Future<Either<AppExceptions, PaginatedResponse<List<AccountStatementModel>>>>
   getAccountStatementList(RequestAccountStatementModel request);
 
   Future<Either<AppExceptions, FilterAccountStatementModel>>
@@ -21,4 +21,5 @@ abstract class OwnerReportsRepository {
   getSalesList(RequestSalesModel request);
 
   Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter();
+  Future<Either<AppExceptions, ReportsFirstRecordModel>> getFirstRecordReports();
 }

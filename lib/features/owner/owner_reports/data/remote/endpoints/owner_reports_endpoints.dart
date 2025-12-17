@@ -31,4 +31,12 @@ class OwnerReportsEndpoints {
   static const String salesList = '$_salesBase/sales';
 
   static const String salesFilter = '$_salesBase/get-accounts';
+
+  // reports home
+  static const String ownerReports='owner-reports';
+
+  static const String firstRecord = '$ownerReports/get-first-records';
+
+  static const String financialTable = '$ownerReports/financial-table';
+
 }

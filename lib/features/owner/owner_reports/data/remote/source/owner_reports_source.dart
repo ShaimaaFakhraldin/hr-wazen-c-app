@@ -10,7 +10,7 @@ abstract class OwnerReportsSource {
     required String levelNo,
   });
 
-  Future<PaginatedResponse<List<AccountBalanceModel>>> getAccountStatementList(
+  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
     RequestAccountStatementModel request,
   );
 
@@ -21,4 +21,5 @@ abstract class OwnerReportsSource {
   );
 
   Future<FilterSalesModel> getSalesFilter();
+  Future<ReportsFirstRecordModel> getFirstRecordReports();
 }

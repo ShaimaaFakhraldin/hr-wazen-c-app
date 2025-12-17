@@ -48,7 +48,7 @@ class OwnerReportsState with _$OwnerReportsState {
       _AccountStatementLoading;
 
   const factory OwnerReportsState.accountStatementLoaded(
-    PaginatedResponse<List<AccountBalanceModel>> data,
+    PaginatedResponse<List<AccountStatementModel>> data,
   ) = _AccountStatementLoaded;
 
   const factory OwnerReportsState.accountStatementEmpty() =
@@ -95,4 +95,5 @@ class OwnerReportsState with _$OwnerReportsState {
   const factory OwnerReportsState.salesFilterError(
     AppExceptions error,
   ) = _SalesFilterError;
+
 }
