@@ -9,7 +9,7 @@ class DocumentModel with _$DocumentModel {
   const factory DocumentModel({
     int? status,
     String? message,
-    @Default([]) List<DocumentModelData?> data,
+  @Default([])  List<DocumentModelData?> data,
     DocumentModelPagination? pagination,
   }) = _DocumentModel;
 
@@ -26,6 +26,7 @@ class DocumentModelData with _$DocumentModelData {
     @JsonKey(name: 'created_by') String? createdBy,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'is_approved') int? isApproved,
+    @JsonKey(name: 'is_approved_name') String? isApprovedName,
     List<dynamic>? allApprovals,
   }) = _DocumentModelData;
 
@@ -44,7 +45,7 @@ class DocumentModelPagination with _$DocumentModelPagination {
     int? to,
     @JsonKey(name: 'has_more_pages') bool? hasMorePages,
     @JsonKey(name: 'prev_page_url') dynamic prevPageUrl,
-    @JsonKey(name: 'next_page_url') dynamic nextPageUrl,
+    @JsonKey(name: 'next_page_url') int? nextPageUrl,
   }) = _DocumentModelPagination;
 
   factory DocumentModelPagination.fromJson(Map<String, dynamic> json) =>

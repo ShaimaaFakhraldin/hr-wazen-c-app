@@ -296,5 +296,7 @@
   "@@OwnerDashBord": "*****************************************************",
   "employees": "Employees",
   "projects": "Projects",
-  "performance": "Performance"
+  "performance": "Performance",
+  "docType": "Doc Type:",
+  "createdBy" : "Created by:"
 }

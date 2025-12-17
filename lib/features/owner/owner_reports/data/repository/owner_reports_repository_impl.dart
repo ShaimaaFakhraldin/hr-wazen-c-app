@@ -90,6 +90,7 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   @override
   Future<Either<AppExceptions, DocumentModel>> getOwnerDocument(OwnerPaginationRequest ownerDocumentModel) async {
     try {
+      print('PaginationReq:${ownerDocumentModel}');
       final response = await _source.getOwnerDocument(ownerDocumentModel);
       return Right(response);
     } catch (e) {

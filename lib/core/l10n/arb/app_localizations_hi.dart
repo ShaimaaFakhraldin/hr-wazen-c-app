@@ -825,4 +825,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get performance => 'Performance';
+
+  @override
+  String get docType => 'Doc Type:';
+
+  @override
+  String get createdBy => 'Created by:';
 }
