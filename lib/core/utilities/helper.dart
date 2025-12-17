@@ -151,3 +151,14 @@ String formatDate(AwesomeDateTime awesomeDateTime) {
   final date = awesomeDateTime.date;
   return '${date.day} ${getMonthName(date.month)},${date.year}';
 }
+
+String formatNumber(dynamic value) {
+  if (value == null) return '-';
+
+  final number = double.tryParse(value.toString());
+  if (number == null) return '-';
+
+  return number
+      .toStringAsFixed(2)
+      .replaceAll(RegExp(r'\.00$'), '');
+}

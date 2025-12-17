@@ -9,7 +9,7 @@ class GetAccountStatementListUseCase {
 
   final OwnerReportsRepository _repository;
 
-  Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
+  Future<Either<AppExceptions, PaginatedResponse<List<AccountStatementModel>>>>
   execute(
     RequestAccountStatementModel request,
   ) {

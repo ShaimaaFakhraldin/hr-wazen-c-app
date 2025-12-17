@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
@@ -100,6 +99,8 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
                 .toIso8601String()
                 .split('T')
                 .first,
+            costCenterNo: null,
+            accountNo: 303
           ),
         );
       case EnumReportsScreens.sales:
@@ -214,12 +215,13 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
                     const Center(child: CircularProgressIndicator()),
                     accountStatementEmpty: () =>
                     const Center(child: Text('No Account Statement found')),
-                    accountStatementLoaded: (data) => _buildList(data.data),
+                    accountStatementLoaded: (data) =>
+                        _buildaccountStatementList(data.data!),
                     salesLoading: () =>
                     const Center(child: CircularProgressIndicator()),
                     salesEmpty: () =>
                     const Center(child: Text('No Sales found')),
-                    salesLoaded: (data) => _buildList(data.data),
+                    salesLoaded: (data) => _buildSalesList(data.data!),
                     orElse: () => const SizedBox.shrink(),
                   );
                 },
@@ -232,7 +234,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     );
   }
 
-  Widget _buildList(List<dynamic>? data) {
+  Widget _buildList(List<AccountBalanceModel>? data) {
     if (data == null || data.isEmpty) {
       return const Center(child: Text('No Data'));
     }
@@ -241,7 +243,33 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
       padding: const EdgeInsets.all(16),
       itemCount: data.length,
       separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemBuilder: (_, index) => const AntherReportsItemWidget(),
+      itemBuilder: (_, index) => AccountBalanceReportsItemWidget(model:data[index]),
+    );
+  }
+  Widget _buildSalesList( List<SalesModel> dataSales) {
+    if (dataSales.isEmpty) {
+      return const Center(child: Text('No Data'));
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: dataSales.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      itemBuilder: (_, index) => SalesReportsItemWidget(
+          salesModelItem:dataSales[index]),
+    );
+  }
+  Widget _buildaccountStatementList( List<AccountStatementModel> dataSales) {
+    if (dataSales.isEmpty) {
+      return const Center(child: Text('No Data'));
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: dataSales.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 16),
+      itemBuilder: (_, index) => AccountStatementReportsItemWidget(
+          modelItem:dataSales[index]),
     );
   }
 

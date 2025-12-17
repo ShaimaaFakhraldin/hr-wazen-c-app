@@ -13,6 +13,8 @@ abstract class AccountStatementModel with _$AccountStatementModel {
     @JsonKey(name: 'debit') @Default(0) int debit,
     @JsonKey(name: 'credit') @Default(0) int credit,
     @JsonKey(name: 'balance') @Default(0) int balance,
+    @JsonKey(name: 'entryType')  dynamic entryType,
+    @JsonKey(name: 'entryNo') dynamic entryNo,
   }) = _AccountStatementModel;
 
   factory AccountStatementModel.fromJson(Map<String, Object?> json) =>
