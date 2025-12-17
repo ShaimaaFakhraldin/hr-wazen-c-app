@@ -86,7 +86,7 @@ class DocumentCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'نوع المستند: $documentType',
+                        '${context.l10n.docType} $documentType',
                         style: context.labelMedium?.copyWith(
                           fontSize: 16,
                          // color: Colors.black87,
@@ -94,7 +94,7 @@ class DocumentCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'createdBy $createdBy',
+                        '${context.l10n.createdBy}$createdBy',
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.grey,

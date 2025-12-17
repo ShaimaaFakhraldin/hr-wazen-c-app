@@ -825,4 +825,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get performance => 'الآداء';
+
+  @override
+  String get docType => 'نوع المستند :';
+
+  @override
+  String get createdBy => 'إنشاء بواسطة:';
 }

@@ -1713,6 +1713,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Performance'**
   String get performance;
+
+  /// No description provided for @docType.
+  ///
+  /// In en, this message translates to:
+  /// **'Doc Type:'**
+  String get docType;
+
+  /// No description provided for @createdBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by:'**
+  String get createdBy;
 }
 
 class _AppLocalizationsDelegate

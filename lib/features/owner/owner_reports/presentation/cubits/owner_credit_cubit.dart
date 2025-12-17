@@ -13,48 +13,81 @@ part 'owner_credit_cubit.freezed.dart';
 @injectable
 class OwnerCreditCubit extends Cubit<OwnerCreditState> {
   OwnerCreditCubit(this._getCreditsStatitsticsUseCase, this._getDocumentUseCase)
-    : super(const OwnerCreditState());
+      : super(const OwnerCreditState());
+
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;
 
-
   Future<void> getCreditsRate({bool showLoader = true}) async {
-    if (showLoader) {
-      emit(state.copyWith(creditStatisticLoading: true, error: null));
-    }
-    try {
-      final response = await _getCreditsStatitsticsUseCase.execute();
-      response.fold(
-        (failure) => emit(
-          state.copyWith(creditStatisticLoading: false, error: failure.message),
-        ),
-        (success) => emit(
-          state.copyWith(creditStatisticLoading: false, creditModel: success),
-        ),
-      );
-    } catch (e) {
-      emit(state.copyWith(creditStatisticLoading: false, error: e.toString()));
-    }
+    if (showLoader) emit(state.copyWith(creditStatisticLoading: true, error: null));
+
+    final response = await _getCreditsStatitsticsUseCase.execute();
+
+    response.fold(
+          (failure) => emit(state.copyWith(creditStatisticLoading: false, error: failure.message)),
+          (success) => emit(state.copyWith(creditStatisticLoading: false, creditModel: success)),
+    );
+  }
+
+  Future<void> getDocumentList({bool isRefresh = false, int perPage = 2}) async {
+    if (state.isLoadingDocument) return;
+
+    final pageToRequest = isRefresh ? 1 : state.page;
+
+    emit(state.copyWith(
+      isLoadingDocument: true,
+      isRefreshing: isRefresh,
+      error: null,
+    ));
+
+    final request = OwnerPaginationRequest(
+      page: pageToRequest,
+      perPage: perPage,
+    );
+
+    final result = await _getDocumentUseCase.execute(request);
+
+    result.fold(
+          (failure) {
+        emit(state.copyWith(
+          isLoadingDocument: false,
+          error: failure.message,
+        ));
+      },
+          (response) {
+        // Filter out null items to prevent UI crash
+        final newList = isRefresh
+            ? response.data.whereType<DocumentModelData>().toList()
+            : [
+          ...?state.documentModel?.data.whereType<DocumentModelData>(),
+          ...response.data.whereType<DocumentModelData>(),
+        ];
+
+        // Ensure pagination object is preserved
+        final updatedDocumentModel = response.copyWith(data: newList);
+
+        emit(state.copyWith(
+          documentModel: updatedDocumentModel,
+          isLoadingDocument: false,
+          hasMoreDocuments: response.pagination?.hasMorePages ?? false,
+          page: pageToRequest + 1,
+        ));
+      },
+    );
   }
 
 
-  Future<void> getDocumentList(OwnerPaginationRequest request) async {
-    emit(state.copyWith(isLoadingDocument: true, error: null));
 
-   try{
-     final response = await _getDocumentUseCase.execute(request);
 
-     response.fold(
-           (failure) => emit(
-         state.copyWith(isLoadingDocument: false, error: failure.message),
-       ),
-           (success) => emit(
-         state.copyWith(isLoadingDocument: false, documentModel: success),
-       ),
-     );
-    }
-   catch (e) {
-     emit(state.copyWith(isLoadingDocument: false, error: e.toString()));
-   }
+  /// Resets the document list completely (used on pull-to-refresh)
+  void resetDocuments() {
+    emit(state.copyWith(
+      documentModel: null,
+      hasMoreDocuments: true,
+      isLoadingDocument: false,
+      page: 1, // reset page to 1
+    ));
   }
 }
+
+
