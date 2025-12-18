@@ -14,19 +14,27 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;
 
+  /// Fetch credit statistics
   Future<void> getCreditsRate({bool showLoader = true}) async {
     if (showLoader) emit(state.copyWith(creditStatisticLoading: true, error: null));
 
     final response = await _getCreditsStatitsticsUseCase.execute();
 
     response.fold(
-          (failure) => emit(state.copyWith(creditStatisticLoading: false, error: failure.message)),
-          (success) => emit(state.copyWith(creditStatisticLoading: false, creditModel: success)),
+          (failure) => emit(state.copyWith(
+        creditStatisticLoading: false,
+        error: failure.message,
+      )),
+          (success) => emit(state.copyWith(
+        creditStatisticLoading: false,
+        creditModel: success,
+      )),
     );
   }
 
-  Future<void> getDocumentList({bool isRefresh = false, int perPage = 2}) async {
-    if (state.isLoadingDocument) return;
+  /// Fetch document list (pagination)
+  Future<void> getDocumentList({bool isRefresh = false, int perPage = 15}) async {
+    if (state.isLoadingDocument) return; // Prevent duplicate calls
 
     final pageToRequest = isRefresh ? 1 : state.page;
 
@@ -51,7 +59,7 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
         ));
       },
           (response) {
-        // Filter out null items to prevent UI crash
+        // Merge old and new data
         final newList = isRefresh
             ? response.data.whereType<DocumentModelData>().toList()
             : [
@@ -59,7 +67,6 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
           ...response.data.whereType<DocumentModelData>(),
         ];
 
-        // Ensure pagination object is preserved
         final updatedDocumentModel = response.copyWith(data: newList);
 
         emit(state.copyWith(
@@ -72,18 +79,13 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
     );
   }
 
-
-
-
-  /// Resets the document list completely (used on pull-to-refresh)
+  /// Reset the document list (for pull-to-refresh)
   void resetDocuments() {
     emit(state.copyWith(
       documentModel: null,
       hasMoreDocuments: true,
       isLoadingDocument: false,
-      page: 1, // reset page to 1
+      page: 1,
     ));
   }
 }
-
-
