@@ -1,5 +1,8 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 
@@ -52,6 +55,30 @@ class OwnerTimelineRepositoryImpl implements OwnerTimelineRepository {
   async {
     try{
       final response=await _ownerTimelineSource.getProjectsProgress();
+      return right(response);
+    }
+    catch(e){
+      final exception=AppExceptions(message: e.toString());
+      return left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, GetGeneralAlertModel>> getGeneralAlert() async {
+    try{
+      final response=await _ownerTimelineSource.getGeneralAlert();
+      return right(response);
+    }
+    catch(e){
+      final exception=AppExceptions(message: e.toString());
+      return left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, GeneralApiResponseEntity>> addGeneralAlert(AddGeneralAlertModel addGeneralModel) async {
+    try{
+      final response=await _ownerTimelineSource.addGeneralAlert(addGeneralModel);
       return right(response);
     }
     catch(e){

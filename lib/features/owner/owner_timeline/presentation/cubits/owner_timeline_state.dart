@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 
 part 'owner_timeline_state.freezed.dart';
@@ -16,6 +17,9 @@ class OwnerTimelineState with _$OwnerTimelineState {
     ActiveClosedProjectsModelData? activeCloseData,
     @Default(false) bool isActiveClosedLoading,
     List<ProjectsProgressModelData>? projectProgressData,
+     GetGeneralAlertModelData?  generalAlertModel,
     @Default(false) bool isProjectProgressLoading,
+    String? success,
+   @Default(false) bool isSendingAlert,
   }) = _OwnerTimelineState;
 }

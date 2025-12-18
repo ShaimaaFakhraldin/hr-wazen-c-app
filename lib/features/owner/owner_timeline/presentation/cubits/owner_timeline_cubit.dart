@@ -1,4 +1,7 @@
 import 'package:bloc/bloc.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/add_general_alert_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_general_alert_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
@@ -7,11 +10,13 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   OwnerTimelineCubit(this._ownerTimelineRepository,
       this._dashboardSummaryUseCase,
       this._activeClosedProjectsUseCase,
-      this._projectsProgressUseCase) : super(const OwnerTimelineState());
+      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
   final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
   final GetActiveClosedProjectsUseCase _activeClosedProjectsUseCase;
   final GetProjectsProgressUseCase _projectsProgressUseCase;
+  final GetGeneralAlertUseCase _generalAlertUseCase;
+   final AddGeneralAlertUseCase _addGeneralAlertUseCase;
   DashboardSummary dashboardSummary = const DashboardSummary(
     status: 'Not loaded',
   );
@@ -101,6 +106,76 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       );
     } catch (e) {
       emit(state.copyWith(isProjectProgressLoading: false, error: e.toString()));
+    }
+  }
+
+  Future<void> getGeneralAlertData({bool showLoader = true }) async {
+    if (showLoader) {
+      emit(state.copyWith(isLoading: true,
+          error: null));
+    }
+    try {
+      print('enter Geeral Alert');
+      final response = await _generalAlertUseCase.execute();
+      response.fold(
+            (failure) => emit(state.copyWith(isLoading: false,
+            error: failure.message)),
+            (success)  {
+              print('generalAlertModel${success.data}');
+              emit(state.copyWith(isLoading: false,
+                  generalAlertModel: success.data));
+            }
+      );
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+  Future<void> sendGeneralAlert({
+    required String eventNameAr,
+    String? eventNameEn,
+    String? startDate,
+    String? endDate,
+    required int eventType,
+    required String description,
+    required List<int?> employees,
+    int status = 1,
+  }) async {
+    emit(state.copyWith(isSendingAlert: true, error: null, success: null));
+
+    try {
+      final addModel = AddGeneralAlertModel(
+        eventNameAr: eventNameAr,
+        eventNameEn: eventNameEn,
+        startDate: startDate,
+        endDate: endDate,
+        eventType: eventType,
+        description: description,
+        employees: employees,
+        status: status,
+      );
+
+      final response = await _addGeneralAlertUseCase.execute(addModel);
+
+      response.fold(
+            (failure) {
+          emit(state.copyWith(
+            isSendingAlert: false,
+            error: failure.message,
+          ));
+        },
+            (success) {
+          emit(state.copyWith(
+            isSendingAlert: false,
+            success: success.message,
+          ));
+        },
+      );
+    } catch (e) {
+      emit(state.copyWith(
+        isSendingAlert: false,
+        error: e.toString(),
+      ));
     }
   }
 

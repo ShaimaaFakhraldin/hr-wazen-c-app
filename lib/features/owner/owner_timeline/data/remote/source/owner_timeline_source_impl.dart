@@ -1,4 +1,7 @@
 
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 
@@ -23,5 +26,15 @@ class OwnerTimelineSourceImpl implements OwnerTimelineSource {
   @override
   Future<ProjectsProgressModel>getProjectsProgress(){
     return _ownerTimelineService.getProjectsProgress();
+  }
+
+  @override
+  Future<GetGeneralAlertModel> getGeneralAlert() {
+  return _ownerTimelineService.getGeneralAlert();
+  }
+
+  @override
+  Future<GeneralApiResponseEntity> addGeneralAlert(AddGeneralAlertModel addGeneralModel) {
+    return _ownerTimelineService.addGeneralAlert(addGeneralModel);
   }
 }

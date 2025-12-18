@@ -1,5 +1,8 @@
 
 import 'package:dio/dio.dart';
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/projects_progress_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
@@ -24,4 +27,11 @@ abstract class OwnerTimelineService {
   @GET(OwnerTimelineEndpoint.getProjectsProgress)
   Future<ProjectsProgressModel> getProjectsProgress( );
 
+  @GET(OwnerTimelineEndpoint.getGeneralAlert)
+  Future<GetGeneralAlertModel> getGeneralAlert( );
+
+  @POST(OwnerTimelineEndpoint.addGeneralAlert)
+  Future<GeneralApiResponseEntity> addGeneralAlert(
+      @Body() AddGeneralAlertModel addGeneralModel
+      );
 }
