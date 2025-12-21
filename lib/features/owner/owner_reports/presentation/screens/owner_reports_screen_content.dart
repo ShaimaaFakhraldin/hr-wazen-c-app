@@ -12,31 +12,36 @@ class _OwnreReportScreenContent extends StatelessWidget {
         header: Column(
           children: [
             const CustomAppBar(),
+          BlocConsumer<OwnerCreditCubit, OwnerCreditState>(
+              builder: (context, state) {
+                final model = state.financialData;
+                return
             CustomActionAppBarWidget(
               statistics: [
                 {
-                  'number': '10',
+                  'number': '${model?.data?.sales?.currentMonth ??''}',
                   'unit': context.l10n.sr,
                   'label': 'إجمالي الإيرادات',
                 },
                 {
-                  'number': '2',
+                  'number': '${model?.data?.purchases?.currentMonth ??''}',
                   'unit': context.l10n.sr,
                   'label': 'إجمالي المصروفات',
                 },
                 {
-                  'number': '6',
+                  'number': '${model?.data?.profit?.currentMonth ??''}',
                   'unit': context.l10n.sr,
                   'label': 'صافي الأرباح',
                 },
               ],
               onDateSelected: (DateTime selectedDay, DateTime focusedDay) {
-                // context.read<AttendanceCubit>().getAttendSummary(
-                //   false,
-                //   datetime: selectedDay,
-                // );
+                context.read<OwnerCreditCubit>().getFinancialTable(
+                  false,
+                  datetime: selectedDay,
+                );
               },
-            ),
+            );},
+            listener: (BuildContext context, OwnerCreditState state) {  },),
             StartWorkWidget(
               width: context.screenWidth * AppDimens.a9,
               title: 'إنشاء تقرير',

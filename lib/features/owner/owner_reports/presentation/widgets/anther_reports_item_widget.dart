@@ -217,7 +217,7 @@ class AccountStatementReportsItemWidget extends StatelessWidget {
             ),
           ),
           child: Text(
-            modelItem.description ?? '-',
+           modelItem.date ?? '-',
             style: context.labelMedium?.copyWith(
               color: Colors.white,
               fontSize: 12,

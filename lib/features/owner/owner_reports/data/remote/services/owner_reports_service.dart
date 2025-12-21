@@ -50,4 +50,9 @@ abstract class OwnerReportsService {
       );
   @GET(OwnerReportsEndpoints.firstRecord)
   Future<ReportsFirstRecordModel> getFirstRecordReports();
+
+  @GET(OwnerReportsEndpoints.financialTable)
+  Future<FinancialTableModel> getFinancialTable(
+      @Query('date') String date,
+      );
 }

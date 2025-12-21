@@ -18,7 +18,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     this._getSalesListUseCase,
     this._getSalesFilterUseCase,
     this._getCreditsStatitsticsUseCase, this._getDocumentUseCase,
-      this._firstRecordUseCase,
+
 
       ) : super(const OwnerReportsState.initial());
 
@@ -30,7 +30,6 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   final GetSalesFilterUseCase _getSalesFilterUseCase;
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;
-  final GetFirstRecordUseCase _firstRecordUseCase;
 
 
 
@@ -200,20 +199,5 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     );
   }
 
-//first record
 
-// Future<void> loadFirstRecord() async {
-//   emit(const OwnerReportsState.salesLoading());
-//   final response = await _firstRecordUseCase.execute();
-//
-//   await response.fold(
-//         (failure) {
-//       emit(OwnerReportsState.salesError(failure));
-//     },
-//         (data) {
-//       final items = data;
-//       emit(OwnerReportsState.salesLoaded(data));
-//           },
-//   );
-// }
 }

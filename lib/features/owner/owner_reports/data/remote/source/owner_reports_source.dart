@@ -28,4 +28,6 @@ abstract class OwnerReportsSource {
       );
   Future<ReportsFirstRecordModel> getFirstRecordReports();
 
+  Future<FinancialTableModel>getFinancialTable(String date);
+
 }

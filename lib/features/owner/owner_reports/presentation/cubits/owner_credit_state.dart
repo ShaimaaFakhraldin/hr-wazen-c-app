@@ -8,5 +8,13 @@ class OwnerCreditState with _$OwnerCreditState {
     DocumentModel? documentModel,
     CreditsRateModel? creditModel,
     String? error,
+    String? reportsError,
+    ReportsFirstRecordModel? firstRecordData,
+    @Default(false) bool isFirstRecordLoading,
+    String? financialError,
+    FinancialTableModel? financialData,
+    @Default(false) bool isFinancialLoading,
+    FinancialTableModel? financialChartData,
+    @Default(false) bool isFinancialChartLoading
   }) = _OwnerCreditState;
 }
