@@ -33,7 +33,7 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
   }
 
   /// Fetch document list (pagination)
-  Future<void> getDocumentList({bool isRefresh = false, int perPage = 15}) async {
+  Future<void> getDocumentList({bool isRefresh = false, int perPage = 2}) async {
     if (state.isLoadingDocument) return; // Prevent duplicate calls
 
     final pageToRequest = isRefresh ? 1 : state.page;

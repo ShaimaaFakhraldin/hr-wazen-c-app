@@ -25,7 +25,7 @@ class CreditsWidget extends StatefulWidget {
 
 class _CreditsWidgetState extends State<CreditsWidget> {
   final ScrollController _scrollController = ScrollController();
-  final int perPage = 15;
+  final int perPage = 2;
 
   @override
   void initState() {
@@ -110,7 +110,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
         // --------- Document List ---------
         // Use SizedBox for fixed height to avoid layout errors
         SizedBox(
-          height: MediaQuery.of(context).size.height * 0.6,
+          height: MediaQuery.of(context).size.height * 0.4,
           child: documentModel == null
               ? _ListLoading(context)
               : _buildDocumentList(
@@ -237,7 +237,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
   }) {
     return ListView.separated(
       controller: scrollController,
-      shrinkWrap: true,
+      //shrinkWrap: true,
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: data.data.length + (isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
