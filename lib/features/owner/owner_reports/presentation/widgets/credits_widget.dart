@@ -70,6 +70,18 @@ class _CreditsWidgetState extends State<CreditsWidget> {
     }
   }
 
+  Color getStatusColor(int? status) {
+    switch (status) {
+      case 0:
+        return const Color(0xffFFBF1A); // review
+      case 1:
+        return  Colors.green; // accepted
+      case 2:
+        return  Colors.red;// rejected
+      default:
+        return const Color(0xFFBDBDBD); // Grey (fallback)
+    }
+  }
 
   @override
   void dispose() {
@@ -238,7 +250,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
             documentType: item.documentType.toString(),
             createdBy: item.createdBy.toString(),
             status: item.isApprovedName.toString(),
-            statusColor: const Color(0xffFFBF1A),
+            statusColor:getStatusColor(item.isApproved),
             onMorePressed: () {},
           );
         } else {
