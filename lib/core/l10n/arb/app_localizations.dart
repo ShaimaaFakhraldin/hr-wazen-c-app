@@ -1725,6 +1725,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Created by:'**
   String get createdBy;
+
+  /// No description provided for @generalAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'General Alert'**
+  String get generalAlert;
+
+  /// No description provided for @alertType.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Type'**
+  String get alertType;
+
+  /// No description provided for @selectAlertType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Alert Type'**
+  String get selectAlertType;
+
+  /// No description provided for @alertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Title'**
+  String get alertTitle;
+
+  /// No description provided for @shortDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Short Description'**
+  String get shortDescription;
+
+  /// No description provided for @executionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution Duration'**
+  String get executionDuration;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get selectDate;
+
+  /// No description provided for @sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending...'**
+  String get sending;
+
+  /// No description provided for @pleaseSelectAlertType.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select alert type'**
+  String get pleaseSelectAlertType;
+
+  /// No description provided for @pleaseAddAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add alert title'**
+  String get pleaseAddAlertTitle;
+
+  /// No description provided for @pleaseAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add description'**
+  String get pleaseAddDescription;
+
+  /// No description provided for @pleaseSelectEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select employees'**
+  String get pleaseSelectEmployees;
+
+  /// No description provided for @alertSentSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert sent successfully'**
+  String get alertSentSuccessfully;
+
+  /// No description provided for @noDataAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available yet'**
+  String get noDataAvailable;
+
+  /// No description provided for @selectEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Employee'**
+  String get selectEmployee;
+
+  /// No description provided for @selectItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Items'**
+  String get selectItems;
+
+  /// No description provided for @doneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneButton;
 }
 
 class _AppLocalizationsDelegate

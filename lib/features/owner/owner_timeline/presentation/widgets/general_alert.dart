@@ -94,7 +94,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
         body: MainScrollBody(
           isScrollable: true,
           header: SecondaryAppbar(
-            title: 'تنبيه عام',
+            title: context.l10n.generalAlert,
             withMore: false,
           ),
           mainView: _buildMainContent(context),
@@ -114,22 +114,22 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                     final selectedEmployeeIds =
                     _selectedItems.map((e) => e!.id).toList();
                     if (selectedEventId == null ) {
-                      context.errorToast(message: 'يرجى اختيار نوع التنبيه');
+                      context.errorToast(message:context.l10n.pleaseSelectAlertType);
 
                       return;
                     }     if (_titleController.text.isEmpty ) {
-                      context.errorToast(message: 'يرجى اضافة عنوان التنبيه');
+                      context.errorToast(message: context.l10n.pleaseAddAlertTitle);
 
                       return;
                     }
                     if (_discController.text == ' '|| _discController.text.isEmpty) {
-                      context.errorToast(message:'يرجى اضافة الوصف');
+                      context.errorToast(message:context.l10n.pleaseAddDescription);
                       return;
                     }
 
                     if ( _selectedItems.isEmpty) {
 
-                      context.errorToast(message:'يرجى اختيار الموظفين');
+                      context.errorToast(message:context.l10n.pleaseSelectEmployees);
                       return;
                     }
 
@@ -150,7 +150,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                       status: 1
                     );
                   },
-                  text: state.isSendingAlert ? 'جاري الإرسال...' : context.l10n.send,
+                  text: state.isSendingAlert ? context.l10n.sending : context.l10n.send,
                   color: context.primary,
                 ),
               ),
@@ -191,9 +191,9 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: CustomDepartmentWidget(
                     icon: Assets.svg.notebook.path,
-                    title: 'نوع التنبيه',
+                    title: context.l10n.alertType,
                     width: double.infinity,
-                    selectedValue: selectedValue ?? 'اختر نوع التنبيه',
+                    selectedValue: selectedValue ?? context.l10n.selectAlertType,
                     options: options,
                     onChanged: (value) {
                       final selectedEvent =
@@ -211,7 +211,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
 
                 /// عنوان التنبيه
                 TaskTitleSectionWidget(
-                  title: 'عنوان التنبيه',
+                  title:context.l10n.alertTitle,
                   controller: _titleController,
                   onEditingComplete: isLoading ? null : () {},
                 ),
@@ -220,7 +220,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
 
                 /// الوصف
                 DescrptionWidget(
-                  title: 'وصف قصير',
+                  title: context.l10n.shortDescription,
                   textController: _discController,
                 ),
 
@@ -230,41 +230,57 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TaskSectionHeader(
-                    title: 'مدة إلإنجاز',
+                    title:context.l10n.executionDuration,
                     iconPath: Assets.svg.icClock.path,
                     isLoading: isLoading,
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
 
                 /// التاريخ
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
+                  child: Column(
                     children: [
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () => _pickDate(isStart: true),
-                          child: FilterDateField(
-                            date: startDate != null
-                                ? dateFormat.format(startDate!)
-                                : "اختر التاريخ",
-                            label: "اختر التاريخ",
-                          ),
-                        ),
+                      Row(
+                        children: [
+                          Expanded(child: Text('${context.l10n.startsAt}ⓘ',style: TextStyle(
+                            color: Color(0xff666666)
+                          ),)),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text('${context.l10n.endsAt}ⓘ',style: TextStyle(
+                              color: Color(0xff666666)
+                          )))
+                        ],
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () => _pickDate(isStart: false),
-                          child: FilterDateField(
-                            date: endDate != null
-                                ? dateFormat.format(endDate!)
-                                : "اختر التاريخ",
-                            label: "اختر التاريخ",
+                      const SizedBox(height: 5),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () => _pickDate(isStart: true),
+                              child: FilterDateField(
+                                date: startDate != null
+                                    ? dateFormat.format(startDate!)
+                                    : context.l10n.selectDate,
+                                label: context.l10n.selectDate,
+                              ),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () => _pickDate(isStart: false),
+                              child: FilterDateField(
+                                date: endDate != null
+                                    ? dateFormat.format(endDate!)
+                                    : context.l10n.selectDate,
+                                label: context.l10n.selectDate,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -276,7 +292,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: MultiSelectDropdown(
-                    title: 'الموظفين',
+                    title: context.l10n.employees,
                     employees: generalData?.employees ?? [],
                     onSelectionChanged: (selected) {
                       _selectedItems = selected;

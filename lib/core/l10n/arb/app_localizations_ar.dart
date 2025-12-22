@@ -831,4 +831,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createdBy => 'إنشاء بواسطة:';
+
+  @override
+  String get generalAlert => 'تنبيه عام';
+
+  @override
+  String get alertType => 'نوع التنبيه';
+
+  @override
+  String get selectAlertType => 'اختر نوع التنبيه';
+
+  @override
+  String get alertTitle => 'عنوان التنبيه';
+
+  @override
+  String get shortDescription => 'وصف قصير';
+
+  @override
+  String get executionDuration => 'مدة الإنجاز';
+
+  @override
+  String get selectDate => 'اختر التاريخ';
+
+  @override
+  String get sending => 'جاري الإرسال...';
+
+  @override
+  String get pleaseSelectAlertType => 'يرجى اختيار نوع التنبيه';
+
+  @override
+  String get pleaseAddAlertTitle => 'يرجى إضافة عنوان التنبيه';
+
+  @override
+  String get pleaseAddDescription => 'يرجى إضافة الوصف';
+
+  @override
+  String get pleaseSelectEmployees => 'يرجى اختيار الموظفين';
+
+  @override
+  String get alertSentSuccessfully => 'تم إرسال التنبيه بنجاح';
+
+  @override
+  String get noDataAvailable => 'لا توجد بيانات حتى الآن';
+
+  @override
+  String get selectEmployee => 'حدد موظف';
+
+  @override
+  String get selectItems => 'اختر العناصر';
+
+  @override
+  String get doneButton => 'تم';
 }

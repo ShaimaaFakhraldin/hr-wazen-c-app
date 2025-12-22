@@ -298,5 +298,24 @@
   "projects": "Projects",
   "performance": "Performance",
   "docType": "Doc Type:",
-  "createdBy" : "Created by:"
+  "createdBy" : "Created by:",
+  "@@generalAlert": "*****************************************************",
+  "generalAlert": "General Alert",
+  "alertType": "Alert Type",
+  "selectAlertType": "Select Alert Type",
+  "alertTitle": "Alert Title",
+  "shortDescription": "Short Description",
+  "executionDuration": "Execution Duration",
+  "selectDate": "Select Date",
+  "sending": "Sending...",
+  "pleaseSelectAlertType": "Please select alert type",
+  "pleaseAddAlertTitle": "Please add alert title",
+  "pleaseAddDescription": "Please add description",
+  "pleaseSelectEmployees": "Please select employees",
+
+  "alertSentSuccessfully": "Alert sent successfully",
+  "noDataAvailable": "No data available yet",
+  "selectEmployee": "Select Employee",
+  "selectItems": "Select Items",
+  "doneButton": "Done"
 }

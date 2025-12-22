@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
 import 'package:multi_select_flutter/multi_select_flutter.dart';
+import 'package:hr_wazen/gen/assets.gen.dart';
 
 class MultiSelectDropdown extends StatefulWidget {
   const MultiSelectDropdown({
@@ -32,12 +34,18 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         /// title
-        Text(
-          widget.title ?? '',
-          style: context.labelMedium?.copyWith(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-          ),
+        Row(
+          children: [
+            SvgPicture.asset(Assets.svg.notebook.path,width: 20,),
+            SizedBox(width: 8,),
+            Text(
+              widget.title ?? '',
+              style: context.labelMedium?.copyWith(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
 
@@ -60,25 +68,25 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
 
           listType: MultiSelectListType.LIST,
           itemsTextStyle: context.labelMedium,
-          buttonText: const Text(
-            'حدد موظف',
-            style: TextStyle(fontSize: AppDimens.fL),
+          buttonText:  Text(
+          context.l10n.selectEmployee,
+            style: const TextStyle(fontSize: AppDimens.fL, color: Color(0xff666666)),
           ),
           title: Text(
-            'اختر العناصر',
+            context.l10n.selectItems,
             style: context.labelLarge,
           ),
           selectedColor: AppColors.lightPrimary,
-          confirmText: const Text(
-            'تم',
-            style: TextStyle(
+          confirmText:  Text(
+            context.l10n.doneButton,
+            style: const TextStyle(
               color: AppColors.lightPrimary,
               fontSize: AppDimens.f3XL,
             ),
           ),
-          cancelText: const Text(
-            'إلغاء',
-            style: TextStyle(
+          cancelText:  Text(
+    context.l10n.cancel,
+            style: const TextStyle(
               color: AppColors.lightPrimary,
               fontSize: AppDimens.f3XL,
             ),

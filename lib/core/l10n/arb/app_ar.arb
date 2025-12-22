@@ -294,5 +294,22 @@
   "projects": "المشاريع",
   "performance": "الآداء",
   "docType": "نوع المستند :",
-  "createdBy" : "إنشاء بواسطة:"
+  "createdBy" : "إنشاء بواسطة:",
+  "generalAlert": "تنبيه عام",
+  "alertType": "نوع التنبيه",
+  "selectAlertType": "اختر نوع التنبيه",
+  "alertTitle": "عنوان التنبيه",
+  "shortDescription": "وصف قصير",
+  "executionDuration": "مدة الإنجاز",
+  "selectDate": "اختر التاريخ",
+  "sending": "جاري الإرسال...",
+  "pleaseSelectAlertType": "يرجى اختيار نوع التنبيه",
+  "pleaseAddAlertTitle": "يرجى إضافة عنوان التنبيه",
+  "pleaseAddDescription": "يرجى إضافة الوصف",
+  "pleaseSelectEmployees": "يرجى اختيار الموظفين",
+  "alertSentSuccessfully": "تم إرسال التنبيه بنجاح",
+  "noDataAvailable": "لا توجد بيانات حتى الآن",
+  "selectEmployee": "حدد موظف",
+  "selectItems": "اختر العناصر",
+  "doneButton": "تم"
 }

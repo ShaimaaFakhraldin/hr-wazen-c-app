@@ -15,8 +15,6 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
       this._firstRecordUseCase,
       this._financialTableUseCase)
     : super(const OwnerCreditState());
-  OwnerCreditCubit(this._getCreditsStatitsticsUseCase, this._getDocumentUseCase)
-      : super(const OwnerCreditState());
 
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;

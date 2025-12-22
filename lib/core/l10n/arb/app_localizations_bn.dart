@@ -830,4 +830,55 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get createdBy => 'Created by:';
+
+  @override
+  String get generalAlert => 'General Alert';
+
+  @override
+  String get alertType => 'Alert Type';
+
+  @override
+  String get selectAlertType => 'Select Alert Type';
+
+  @override
+  String get alertTitle => 'Alert Title';
+
+  @override
+  String get shortDescription => 'Short Description';
+
+  @override
+  String get executionDuration => 'Execution Duration';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get sending => 'Sending...';
+
+  @override
+  String get pleaseSelectAlertType => 'Please select alert type';
+
+  @override
+  String get pleaseAddAlertTitle => 'Please add alert title';
+
+  @override
+  String get pleaseAddDescription => 'Please add description';
+
+  @override
+  String get pleaseSelectEmployees => 'Please select employees';
+
+  @override
+  String get alertSentSuccessfully => 'Alert sent successfully';
+
+  @override
+  String get noDataAvailable => 'No data available yet';
+
+  @override
+  String get selectEmployee => 'Select Employee';
+
+  @override
+  String get selectItems => 'Select Items';
+
+  @override
+  String get doneButton => 'Done';
 }
