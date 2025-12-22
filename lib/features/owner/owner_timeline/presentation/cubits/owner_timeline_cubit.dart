@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_project_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/add_general_alert_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/create_project_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_general_alert_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
@@ -10,13 +12,14 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   OwnerTimelineCubit(this._ownerTimelineRepository,
       this._dashboardSummaryUseCase,
       this._activeClosedProjectsUseCase,
-      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase) : super(const OwnerTimelineState());
+      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase, this._createProjectUseCase) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
   final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
   final GetActiveClosedProjectsUseCase _activeClosedProjectsUseCase;
   final GetProjectsProgressUseCase _projectsProgressUseCase;
   final GetGeneralAlertUseCase _generalAlertUseCase;
    final AddGeneralAlertUseCase _addGeneralAlertUseCase;
+   final CreateProjectUseCase _createProjectUseCase;
   DashboardSummary dashboardSummary = const DashboardSummary(
     status: 'Not loaded',
   );
@@ -178,5 +181,46 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       ));
     }
   }
+  Future<void> createProject({
+    required String name,
+    String? description,
+    String? startDate,
+    String? endDate,
+    bool? private = false,
+  }) async {
+    emit(state.copyWith(isSendingProject: true, error: null, success: null));
 
+    try {
+      final addModel = AddProjectModel(
+        name: name,
+        startDate: startDate,
+        endDate: endDate,
+        description: description,
+        private: private
+
+      );
+
+      final response = await _createProjectUseCase.execute(addModel);
+
+      response.fold(
+            (failure) {
+          emit(state.copyWith(
+            isSendingProject: false,
+            error: failure.message,
+          ));
+        },
+            (success) {
+          emit(state.copyWith(
+            isSendingProject: false,
+            success: success.message,
+          ));
+        },
+      );
+    } catch (e) {
+      emit(state.copyWith(
+        isSendingProject: false,
+        error: e.toString(),
+      ));
+    }
+  }
 }
