@@ -1,11 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ReportsContentScreen extends StatefulWidget {
   const ReportsContentScreen({super.key});
@@ -18,155 +20,78 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
   DateTime? _selectedDay;
   int selectedIndex = 0;
   bool loading = false;
+  late final OwnerCreditCubit _cubit;
 
   @override
   Widget build(BuildContext context) {
     return body(context);
   }
-
   Widget body(BuildContext context) {
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          MainCardWidget(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildFullWidthCalendar(context),
-                const SizedBox(height: 10),
-                BuildItemRow(
-                  title: context.l10n.revenuesTitle,
-                  value: '1.2M',
-                  percent: 65,
-                  color: Colors.green,
-                  isIncrease: true,
-                ),
-                const SizedBox(height: 16),
-                BuildItemRow(
-                  title: context.l10n.expensesTitle,
-                  value: '0.8M',
-                  percent: 12,
-                  color: Colors.red,
-                  isIncrease: false,
-                ),
-                const SizedBox(height: 16),
-                BuildItemRow(
-                  title: context.l10n.netProfitTitle,
-                  value: '1.2M',
-                  percent: 65,
-                  color: Colors.green,
-                  isIncrease: true,
-                ),
-              ],
+          child: Column(
+    children: [
+      MainCardWidget(
+        padding: const EdgeInsets.all(16),
+        child:
+        BlocConsumer<OwnerCreditCubit, OwnerCreditState>(
+            builder: (context, state) {
+              final model = state.financialChartData?.data;
+              return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildFullWidthCalendar(context),
+            const SizedBox(height: 10),
+            BuildItemRow(
+              title: context.l10n.revenuesTitle,
+              value: '${model?.sales?.currentMonth ??''}',
+              percent: model?.sales?.differencePercent ??0,
+              color: Colors.green,
+              isIncrease: true,
             ),
-          ),
-          // const SizedBox(height: 20),
-          // InkWell(
-          //   onTap: () {
-          //     context.router.pushPath(RoutePaths.generalReportsRoute);
-          //   },
-          //   child: SectionTitleContainerHeader(
-          //     title: context.l10n.generalReportsTitle,
-          //     subtitle: context.l10n.reportsSubtitle,
-          //     widget: Text(
-          //       context.l10n.viewAll,
-          //       style: context.titleSmall?.copyWith(
-          //         color: context.primary,
-          //         fontSize: 13,
-          //         fontWeight: FontWeight.w500,
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          // const SizedBox(height: 20),
-          // const ReportsItemWidget(),
-          const SizedBox(height: 20),
-          InkWell(
-            onTap: () {
-              context.router.push(
-                AnotherReportsRoute(
-                  title: context.l10n.salesReportsTitle,
-                  subTitle: context.l10n.reportsSubtitle,
-                  enumReportsScreens: EnumReportsScreens.sales,
-                ),
-              );
-            },
-            child: SectionTitleContainerHeader(
-              title: context.l10n.salesReportsTitle,
-              subtitle: context.l10n.reportsSubtitle,
-              widget: Text(
-                context.l10n.viewAll,
-                style: context.titleSmall?.copyWith(
-                  color: context.primary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+            const SizedBox(height: 16),
+            BuildItemRow(
+              title: context.l10n.expensesTitle,
+              value: '${model?.purchases?.currentMonth ??''}',
+              percent:  model?.purchases?.differencePercent ??0,
+              color: Colors.red,
+              isIncrease: false,
             ),
-          ),
-          const SizedBox(height: 20),
-          const SalesReportsItemWidget(salesModelItem:
-          SalesModel(),),
-          const SizedBox(height: 20),
-          InkWell(
-            onTap: () {
-              context.router.push(
-                AnotherReportsRoute(
-                  title: context.l10n.accountStatementReportsTitle,
-                  subTitle: context.l10n.reportsSubtitle,
-                  enumReportsScreens: EnumReportsScreens.statement,
-                ),
-              );
-            },
-            child: SectionTitleContainerHeader(
-              title: context.l10n.accountStatementReportsTitle,
-              subtitle: context.l10n.reportsSubtitle,
-              widget: Text(
-                context.l10n.viewAll,
-                style: context.titleSmall?.copyWith(
-                  color: context.primary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+            const SizedBox(height: 16),
+            BuildItemRow(
+              title: context.l10n.netProfitTitle,
+              value: '${model?.profit?.currentMonth ??''}',
+              percent:  model?.profit?.differencePercent ??0,
+              color: Colors.green,
+              isIncrease: true,
             ),
-          ),
-          const SizedBox(height: 20),
-          const AccountStatementReportsItemWidget(modelItem:
-          AccountStatementModel(),),
-          const SizedBox(height: 20),
-          InkWell(
-            onTap: () {
-              context.router.push(
-                AnotherReportsRoute(
-                  enumReportsScreens: EnumReportsScreens.balances,
-
-                  title: context.l10n.accountBalancesTitle,
-                  subTitle: context.l10n.reportsSubtitle,
-                ),
-              );
-            },
-            child: SectionTitleContainerHeader(
-              title: context.l10n.accountBalancesTitle,
-              subtitle: context.l10n.reportsSubtitle,
-              widget: Text(
-                context.l10n.viewAll,
-                style: context.titleSmall?.copyWith(
-                  color: context.primary,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          const AccountBalanceReportsItemWidget(model:
-          AccountBalanceModel(),),
-          const SizedBox(height: 20),
-        ],
+          ],
+        );}, listener: (BuildContext context, OwnerCreditState state) {  },),
       ),
-    );
+      // const SizedBox(height: 20),
+      // InkWell(
+      //   onTap: () {
+      //     context.router.pushPath(RoutePaths.generalReportsRoute);
+      //   },
+      //   child: SectionTitleContainerHeader(
+      //     title: context.l10n.generalReportsTitle,
+      //     subtitle: context.l10n.reportsSubtitle,
+      //     widget: Text(
+      //       context.l10n.viewAll,
+      //       style: context.titleSmall?.copyWith(
+      //         color: context.primary,
+      //         fontSize: 13,
+      //         fontWeight: FontWeight.w500,
+      //       ),
+      //     ),
+      //   ),
+      // ),
+      // const SizedBox(height: 20),
+      // const ReportsItemWidget(),
+      const SizedBox(height: 20),
+      const ReportsSection()
+    ],
+          ),
+        );
   }
 
   Widget _buildFullWidthCalendar(BuildContext context) {
@@ -182,8 +107,113 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
       onDateSelected: (date, focusedDay) {
         setState(() {
           _selectedDay = date;
+          context.read<OwnerCreditCubit>().getFinancialChart(
+            false,
+            datetime: _selectedDay,
+          );
         });
       },
     );
   }
 }
+class ReportsSection extends StatelessWidget {
+  const ReportsSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return  BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
+        builder: (context, state) {
+          final model = state.firstRecordData?.data;
+     return Skeletonizer(
+      enabled: state.isFirstRecordLoading,
+        child: Column(
+      children: [
+        InkWell(
+          onTap: () {
+            context.router.push(
+              AnotherReportsRoute(
+                title: context.l10n.salesReportsTitle,
+                subTitle: context.l10n.reportsSubtitle,
+                enumReportsScreens: EnumReportsScreens.sales,
+              ),
+            );
+          },
+          child: SectionTitleContainerHeader(
+            title: context.l10n.salesReportsTitle,
+            subtitle: context.l10n.reportsSubtitle,
+            widget: Text(
+              context.l10n.viewAll,
+              style: context.titleSmall?.copyWith(
+                color: context.primary,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+         SalesReportsItemWidget(
+           salesModelItem:model?.firstSale ??
+           const SalesModel(),),
+        const SizedBox(height: 20),
+        InkWell(
+          onTap: () {
+            context.router.push(
+              AnotherReportsRoute(
+                title: context.l10n.accountStatementReportsTitle,
+                subTitle: context.l10n.reportsSubtitle,
+                enumReportsScreens: EnumReportsScreens.statement,
+              ),
+            );
+          },
+          child: SectionTitleContainerHeader(
+            title: context.l10n.accountStatementReportsTitle,
+            subtitle: context.l10n.reportsSubtitle,
+            widget: Text(
+              context.l10n.viewAll,
+              style: context.titleSmall?.copyWith(
+                color: context.primary,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+         AccountStatementReportsItemWidget(
+           modelItem:model?.firstAccountStatement ??
+              const AccountStatementModel(),),
+        const SizedBox(height: 20),
+        InkWell(
+          onTap: () {
+            context.router.push(
+              AnotherReportsRoute(
+                enumReportsScreens: EnumReportsScreens.balances,
+
+                title: context.l10n.accountBalancesTitle,
+                subTitle: context.l10n.reportsSubtitle,
+              ),
+            );
+          },
+          child: SectionTitleContainerHeader(
+            title: context.l10n.accountBalancesTitle,
+            subtitle: context.l10n.reportsSubtitle,
+            widget: Text(
+              context.l10n.viewAll,
+              style: context.titleSmall?.copyWith(
+                color: context.primary,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+         AccountBalanceReportsItemWidget(
+           model:model?.firstAccountBalance ??
+        const AccountBalanceModel(),),
+        const SizedBox(height: 20),
+      ],
+    ));
+  });
+}}

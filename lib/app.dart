@@ -86,7 +86,8 @@ class App extends StatelessWidget {
 
         ),
         BlocProvider<OwnerCreditCubit>(
-          create: (context) => getIt.get<OwnerCreditCubit>(),
+          create: (context) => getIt.get<OwnerCreditCubit>()
+          ..getFinancialTable(true),
         ),
         BlocProvider<OwnerReportsCubit>(
           create: (context) => getIt.get<OwnerReportsCubit>(),

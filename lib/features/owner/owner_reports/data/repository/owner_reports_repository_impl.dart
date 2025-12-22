@@ -107,4 +107,14 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
       return Left(AppExceptions.getDioException(e));
     }
   }
+  @override
+  Future<Either<AppExceptions, FinancialTableModel>>
+          getFinancialTable(String date) async {
+    try {
+      final response = await _source.getFinancialTable(date);
+      return Right(response);
+    } catch (e) {
+      return Left(AppExceptions.getDioException(e));
+    }
+  }
 }

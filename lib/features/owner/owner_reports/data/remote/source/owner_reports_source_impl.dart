@@ -59,4 +59,8 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   Future<ReportsFirstRecordModel> getFirstRecordReports(){
     return _service.getFirstRecordReports();
   }
+  @override
+  Future<FinancialTableModel> getFinancialTable(String date){
+    return _service.getFinancialTable(date);
+  }
 }

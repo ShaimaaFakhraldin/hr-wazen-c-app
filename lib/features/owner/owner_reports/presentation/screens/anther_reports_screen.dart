@@ -61,7 +61,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     super.initState();
     final cubit = context.read<OwnerReportsCubit>();
     fromDate = DateTime(2025, 1, 1);
-    toDate = DateTime(2025, 11, 19);
+    toDate = DateTime(2025, 12, 17);
 
     _loadData(cubit);
   }
@@ -107,10 +107,10 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
         cubit.loadSales(
             RequestSalesModel.fromJson({
               "page": 1,
-              "per_page": 15,
-              "accountNo": 303, // رقم الحساب // required
+              "per_page": 5,
+              "accountNo": 303, // رقم الحساب // required  هنختاره من get accounts
               "fromDate": "2025-01-01", // required
-              "toDate": "2025-11-19", // required
+              "toDate": "2025-12-17", // required
               "branchNos": [ // الفروع
                 // 554601
               ],
