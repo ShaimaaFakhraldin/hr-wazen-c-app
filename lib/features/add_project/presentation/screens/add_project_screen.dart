@@ -34,7 +34,7 @@ class _AddProjectScreenState extends State<AddProjectScreen>
   TaskModel task = TaskModel.mock();
   DateTime? startDate;
   DateTime? endDate;
-
+  bool isChecked = false;
   final dateFormat = DateFormat('dd-MM-yyyy');
 
   Future<void> _pickDate({required bool isStart}) async {
@@ -71,7 +71,7 @@ class _AddProjectScreenState extends State<AddProjectScreen>
 
   @override
   void dispose() {
-    _tabController.dispose();
+    //_tabController.dispose();
     _discController.dispose();
     _titleController.dispose();
     super.dispose();
@@ -139,7 +139,7 @@ class _AddProjectScreenState extends State<AddProjectScreen>
                       endDate: endDate != null
                           ? dateFormat.format(endDate!)
                           : null,
-                      private: false
+                      private: isChecked
                   );
                 },
                 text: state.isSendingProject ? context.l10n.sending : context.l10n.send,
@@ -281,7 +281,21 @@ class _AddProjectScreenState extends State<AddProjectScreen>
               ],
             ),
           ),
-          // const SizedBox(height: 20),
+          const SizedBox(height: 20),
+      Row(
+        children: [
+          SizedBox(width: 10,),
+          Checkbox(
+            value: isChecked,
+            onChanged: (value) {
+              setState(() {
+                isChecked = value!;
+              });
+            },
+          ),
+          const Text('Private'),
+        ],
+      ),
           // TaskTitleSectionWidget(
           //   title: context.l10n.initialBudget,
           //   withIcon: true,
