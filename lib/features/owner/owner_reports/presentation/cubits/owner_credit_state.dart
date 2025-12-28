@@ -18,6 +18,8 @@ class OwnerCreditState with _$OwnerCreditState {
     FinancialTableModel? financialData,
     @Default(false) bool isFinancialLoading,
     FinancialTableModel? financialChartData,
-    @Default(false) bool isFinancialChartLoading
+    @Default(false) bool isFinancialChartLoading,
+  @Default([]) List<DocumentModelData> allDocuments,
+  @Default([]) List<DocumentModelData> searchDocuments,
   }) = _OwnerCreditState;
 }

@@ -42,7 +42,7 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
 
   /// Fetch document list (pagination)
   Future<void> getDocumentList({bool isRefresh = false, int perPage = 2}) async {
-    if (state.isLoadingDocument) return; // Prevent duplicate calls
+    if (state.isLoadingDocument) return;
 
     final pageToRequest = isRefresh ? 1 : state.page;
 
@@ -67,18 +67,16 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
         ));
       },
           (response) {
-        // Merge old and new data
-        final newList = isRefresh
-            ? response.data.whereType<DocumentModelData>().toList()
-            : [
-          ...?state.documentModel?.data.whereType<DocumentModelData>(),
-          ...response.data.whereType<DocumentModelData>(),
-        ];
+        final newDocs = response.data.whereType<DocumentModelData>().toList();
 
-        final updatedDocumentModel = response.copyWith(data: newList);
+        final updatedAllDocs = isRefresh
+            ? newDocs
+            : [...state.allDocuments, ...newDocs];
 
         emit(state.copyWith(
-          documentModel: updatedDocumentModel,
+          documentModel: response.copyWith(data: updatedAllDocs),
+          allDocuments: updatedAllDocs,
+          searchDocuments: updatedAllDocs, // 👈 default view
           isLoadingDocument: false,
           hasMoreDocuments: response.pagination?.hasMorePages ?? false,
           page: pageToRequest + 1,
@@ -86,6 +84,7 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
       },
     );
   }
+
 
   /// Reset the document list (for pull-to-refresh)
   void resetDocuments() {
@@ -167,4 +166,29 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
           financialError: e.toString()));
     }
   }
+
+
+  //search document
+  void searchDocuments(String query) {
+    if (query.trim().isEmpty) {
+      emit(state.copyWith(searchDocuments: state.allDocuments));
+      return;
+    }
+
+    final q = query.toLowerCase();
+      print('queryWordddd:$q');
+      print(state.allDocuments);
+    final filtered = state.allDocuments.where((doc) {
+      final type = doc.documentType?.toLowerCase() ?? '';
+      final number = doc.documentNo?.toString() ?? '';
+      final createdBy = doc.createdBy?.toLowerCase() ?? '';
+
+      return type.contains(q) ||
+          number.contains(q) ||
+          createdBy.contains(q);
+    }).toList();
+ print('filterd:::$filtered');
+    emit(state.copyWith(searchDocuments: filtered));
+  }
+
 }

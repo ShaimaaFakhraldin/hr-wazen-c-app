@@ -11,6 +11,7 @@ import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_
 import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_reports_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/document_container_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/input_fields/input_field.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
@@ -93,10 +94,14 @@ class _CreditsWidgetState extends State<CreditsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<OwnerCreditCubit>().state;
+
+    return BlocConsumer<OwnerCreditCubit, OwnerCreditState>(
+  listener: (context, state) {
+    // TODO: implement listener
+  },
+  builder: (context, state) {
     final documentModel = state.documentModel;
     final creditStatistics = state.creditModel;
-
     return Column(
       children: [
         // --------- Credits Stats Section ---------
@@ -122,6 +127,8 @@ class _CreditsWidgetState extends State<CreditsWidget> {
         ),
       ],
     );
+  },
+);
   }
 
   Widget _buildCreditStats(BuildContext context, OwnerCreditState state,
@@ -203,28 +210,178 @@ class _CreditsWidgetState extends State<CreditsWidget> {
       subtitle: 'تعرّف على آخر المراجعات ',
       widget: Row(
         children: [
-          for (final icon in [Assets.svg.icSearch.path, Assets.svg.icSort.path])
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: context.adaptiveBackground,
-                  border: Border.all(color: context.shimmerBase),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Center(
-                  child: SvgPicture.asset(
-                    icon,
-                    width: 24,
-                    height: 24,
-                    colorFilter:
-                    ColorFilter.mode(context.onSurface, BlendMode.srcIn),
-                  ),
+          InkWell(
+            onTap: () {
+              final cubit = context.read<OwnerCreditCubit>();
+
+              // Reset search list when opening sheet
+              cubit.searchDocuments('');
+
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (context) {
+                  return FractionallySizedBox(
+                    heightFactor: 0.83,
+                    child: BlocProvider.value(
+                      value: cubit,
+                      child: BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
+                        builder: (context, state) {
+                          return Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                /// Title
+                                const Center(
+                                  child: Text(
+                                    'بحث ',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 12),
+
+                                /// Search field
+                                 InputField(
+                                   hint: 'ابحث برقم المستند أو النوع أو المنشئ',
+                                   onChanged: (value) {
+                                     context
+                                         .read<OwnerCreditCubit>()
+                                         .searchDocuments(value);
+                                   },
+                                          suffixIconConstraints:
+                                          const BoxConstraints(
+                                            minWidth: 40,
+                                            minHeight: 40,
+                                          ),
+                                          suffix: InkWell(
+                                            onTap: () {
+                                            },
+                                            child: Container(
+                                              margin: EdgeInsets.only(
+                                                left: 5,
+                                              ),
+                                              width: 40,
+                                              height: 40,
+                                              decoration: BoxDecoration(
+                                                color: context
+                                                    .adaptiveContainerIconColor,
+                                                //border: Border.all(color: context.shimmerBase),
+                                                borderRadius:
+                                                BorderRadius.circular(
+                                                  10,
+                                                ),
+                                              ),
+                                              child: Center(
+                                                child: SvgPicture.asset(
+                                                  Assets
+                                                      .svg
+                                                      .icSearch
+                                                      .path,
+                                                  width: 24,
+                                                  height: 24,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          floatingLabelBehavior:
+                                          FloatingLabelBehavior
+                                              .always,
+                                         // controller: controller,
+                                        ),
+
+                                const SizedBox(height: 12),
+                                const Divider(
+                                  color: ThemeColors
+                                      .multiDropDownColor,
+                                ),
+
+                                /// Results
+                                Expanded(
+                                  child: state.searchDocuments.isEmpty
+                                      ? const Center(
+                                    child: Text(
+                                      'لا توجد نتائج',
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                  )
+                                      : ListView.separated(
+                                    itemCount: state.searchDocuments.length,
+                                    separatorBuilder: (_, __) =>
+                                    const SizedBox(height: 6),
+                                    itemBuilder: (context, index) {
+                                      final item =
+                                      state.searchDocuments[index];
+
+                                      return DocumentCard(
+                                        documentNumber:
+                                        '# ${item.documentNo}',
+                                        documentType:
+                                        item.documentType ?? '',
+                                        createdBy:
+                                        item.createdBy ?? '',
+                                        status:
+                                        item.isApprovedName ?? '',
+                                        statusColor:
+                                        getStatusColor(item.isApproved),
+                                        onMorePressed: () {},
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+              );
+            },
+
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: context.adaptiveBackground,
+                border: Border.all(color: context.shimmerBase),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Center(
+                child: SvgPicture.asset(
+                  Assets.svg.icSearch.path,
+                  width: 24,
+                  height: 24,
+                  colorFilter:
+                  ColorFilter.mode(context.onSurface, BlendMode.srcIn),
                 ),
               ),
             ),
+          ),
+          const SizedBox(width: 5,),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: context.adaptiveBackground,
+              border: Border.all(color: context.shimmerBase),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: SvgPicture.asset(
+                Assets.svg.icSort.path,
+                width: 24,
+                height: 24,
+                colorFilter:
+                ColorFilter.mode(context.onSurface, BlendMode.srcIn),
+              ),
+            ),
+          ),
         ],
       ),
     );
