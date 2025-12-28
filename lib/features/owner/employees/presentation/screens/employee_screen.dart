@@ -10,7 +10,12 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubi
 import 'package:hr_wazen/features/owner/employees/data/models/attendence_rate_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/employees.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/bottom_sheet_content_widget.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/chart_details_widget.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/chart_widget.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/widget/employee_container_widget.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/employee_list_widget.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/loading_list_employee.dart';
 import 'package:hr_wazen/features/tasks/presentation/widgets/info/task_title_section_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
