@@ -39,14 +39,13 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
   void initState() {
     super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
       final cubit = context.read<EmployeeCubit>();
       cubit.getEmployeeAttendenceRate(
         _mapFilter(selectedValue),
         showLoader: true,
       );
       cubit.getEmployees(showLoader: true);
-    });
+
   }
 
   @override

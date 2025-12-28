@@ -35,7 +35,7 @@ class EmployeeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _EmployeeScrennContent();
+    return  _EmployeeScrennContent();
   }
 }
 
