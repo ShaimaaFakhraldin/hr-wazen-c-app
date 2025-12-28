@@ -11,6 +11,7 @@ class EmployeeState with _$EmployeeState {
     @Default(false) bool isLoadingEmployees,
     AttendenceRateModelData? rateData,
     @Default([]) List<OwnerEmployeesEntityDataEmployees> employees,
+    @Default([]) List<OwnerEmployeesEntityDataEmployees> searchEmployees,
     String? error,
   }) = _EmployeeState;
   // const factory EmployeeState.initial() = _Initial;

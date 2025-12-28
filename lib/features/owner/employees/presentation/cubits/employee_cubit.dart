@@ -14,6 +14,9 @@ class EmployeeCubit extends Cubit<EmployeeState> {
   final GetEmployeeAttendenceRateUseCase getEmployeeAttendenceRateUseCase;
   final GetOwnerEmployeesUseCase getOwnerEmployeesUseCase;
   OwnerEmployeesEntityData? ownerEmployeesEntityData;
+  List<OwnerEmployeesEntityDataEmployees> _allEmployees = [];
+  bool hasSearched = false;
+
 
   Future<void> getEmployeeAttendenceRate(String dateType, {bool showLoader = true}) async {
     if (showLoader) emit(state.copyWith(isLoadingRate: true, error: null));
@@ -30,17 +33,48 @@ class EmployeeCubit extends Cubit<EmployeeState> {
 
   Future<void> getEmployees({bool showLoader = true}) async {
     if (showLoader) emit(state.copyWith(isLoadingEmployees: true, error: null));
+
     try {
       final response = await getOwnerEmployeesUseCase.execute();
       response.fold(
-            (failure) => emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
+            (failure) =>
+            emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
             (success) {
-              ownerEmployeesEntityData=success.data;
-              emit(state.copyWith(isLoadingEmployees: false, employees: success.data?.employees ?? []));
-            }
+              print('✅ SUCCESS employees count: ${success.data?.employees?.length}');
+          ownerEmployeesEntityData = success.data;
+          _allEmployees = success.data?.employees ?? [];
+          emit(
+            state.copyWith(
+              isLoadingEmployees: false,
+              employees: _allEmployees,
+              searchEmployees:_allEmployees
+            ),
+          );
+        },
       );
     } catch (e) {
       emit(state.copyWith(isLoadingEmployees: false, error: e.toString()));
     }
   }
+  void searchEmployees(String query) {
+    hasSearched = true;
+    print('DATTTA');
+    print(_allEmployees);
+    final filtered = _allEmployees.where((emp) {
+      final name = emp.employeeName?.toLowerCase() ?? '';
+      final job = emp.job?.nameEn?.toLowerCase() ?? '';
+      final jobAr = emp.job?.nameAr?.toLowerCase() ?? '';
+      final id = emp.id?.toString() ?? '';
+      final q = query.toLowerCase();
+
+      return name.contains(q) || job.contains(q) || id.contains(q) ||  jobAr.contains(q);
+    }).toList();
+    print('filtered');
+print(filtered);
+    emit(state.copyWith(searchEmployees: filtered));
+  }
+
+
+
+
 }
