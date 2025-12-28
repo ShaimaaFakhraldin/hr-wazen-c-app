@@ -21,5 +21,6 @@ class OwnerCreditState with _$OwnerCreditState {
     @Default(false) bool isFinancialChartLoading,
   @Default([]) List<DocumentModelData> allDocuments,
   @Default([]) List<DocumentModelData> searchDocuments,
+    int? currentFilter,
   }) = _OwnerCreditState;
 }

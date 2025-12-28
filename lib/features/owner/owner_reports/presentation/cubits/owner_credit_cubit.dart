@@ -40,56 +40,12 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
     );
   }
 
-  /// Fetch document list (pagination)
-  Future<void> getDocumentList({bool isRefresh = false, int perPage = 2}) async {
-    if (state.isLoadingDocument) return;
-
-    final pageToRequest = isRefresh ? 1 : state.page;
-
-    emit(state.copyWith(
-      isLoadingDocument: true,
-      isRefreshing: isRefresh,
-      error: null,
-    ));
-
-    final request = OwnerPaginationRequest(
-      page: pageToRequest,
-      perPage: perPage,
-    );
-
-    final result = await _getDocumentUseCase.execute(request);
-
-    result.fold(
-          (failure) {
-        emit(state.copyWith(
-          isLoadingDocument: false,
-          error: failure.message,
-        ));
-      },
-          (response) {
-        final newDocs = response.data.whereType<DocumentModelData>().toList();
-
-        final updatedAllDocs = isRefresh
-            ? newDocs
-            : [...state.allDocuments, ...newDocs];
-
-        emit(state.copyWith(
-          documentModel: response.copyWith(data: updatedAllDocs),
-          allDocuments: updatedAllDocs,
-          searchDocuments: updatedAllDocs, // 👈 default view
-          isLoadingDocument: false,
-          hasMoreDocuments: response.pagination?.hasMorePages ?? false,
-          page: pageToRequest + 1,
-        ));
-      },
-    );
-  }
-
-
   /// Reset the document list (for pull-to-refresh)
   void resetDocuments() {
     emit(state.copyWith(
       documentModel: null,
+      allDocuments: [],      // Important: Clear the list
+      searchDocuments: [],   // Important: Clear search
       hasMoreDocuments: true,
       isLoadingDocument: false,
       page: 1,
@@ -190,5 +146,59 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
  print('filterd:::$filtered');
     emit(state.copyWith(searchDocuments: filtered));
   }
+
+  // sort
+  Future<void> getDocumentList({
+    bool isRefresh = false,
+    int perPage = 15,
+    int? isApproved, // optional
+  }) async {
+    if (state.isLoadingDocument) return;
+
+    final pageToRequest = isRefresh ? 1 : state.page;
+
+    final filter = isApproved ?? state.currentFilter;
+
+    emit(state.copyWith(
+      isLoadingDocument: true,
+      isRefreshing: isRefresh,
+      error: null,
+      currentFilter: filter, // save the current filter
+    ));
+
+    final request = OwnerPaginationRequest(
+      page: pageToRequest,
+      perPage: perPage,
+      isApproved: filter,
+    );
+
+    final result = await _getDocumentUseCase.execute(request);
+
+    result.fold(
+          (failure) {
+        emit(state.copyWith(
+          isLoadingDocument: false,
+          error: failure.message,
+        ));
+      },
+          (response) {
+        final newDocs = response.data.whereType<DocumentModelData>().toList();
+
+        final updatedAllDocs = isRefresh
+            ? newDocs
+            : [...state.allDocuments, ...newDocs];
+
+        emit(state.copyWith(
+          documentModel: response.copyWith(data: updatedAllDocs),
+          allDocuments: updatedAllDocs,
+          searchDocuments: updatedAllDocs,
+          isLoadingDocument: false,
+          hasMoreDocuments: response.pagination?.hasMorePages ?? false,
+          page: pageToRequest + 1,
+        ));
+      },
+    );
+  }
+
 
 }
