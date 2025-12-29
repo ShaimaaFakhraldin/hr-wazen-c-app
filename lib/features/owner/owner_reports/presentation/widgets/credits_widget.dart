@@ -108,28 +108,29 @@ class _CreditsWidgetState extends State<CreditsWidget> {
       subtitle: 'تعرّف على آخر المراجعات ',
       widget: Row(
         children: [
-          // Search Button (kept as per your snippet)
           _buildSearchButton(context),
           const SizedBox(width: 5),
-          // Sort Button
           InkWell(
             onTap: () {
               final cubit = context.read<OwnerCreditCubit>();
+              final int? currentFilterValue = cubit.state.currentFilter;
 
-              // 1. Sync local selectedValue with Cubit's actual filter before opening
-              switch (cubit.state.currentFilter) {
-                case 1: selectedValue = "مستندات مقبوله"; break;
-                case 2: selectedValue = "مستندات مرفوضه"; break;
-                case 0: selectedValue = "مستندات قيد المراجعه"; break;
-                case null: selectedValue = "وقت الانشاء"; break;
-                default: selectedValue = "وقت الانشاء";
-              }
+              setState(() {
+                if (currentFilterValue == 1) {
+                  selectedValue = "مستندات مقبوله";
+                } else if (currentFilterValue == 2) {
+                  selectedValue = "مستندات مرفوضه";
+                } else if (currentFilterValue == 0 && currentFilterValue != null) {
+                  selectedValue = "مستندات قيد المراجعه";
+                } else {
+                  selectedValue = "وقت الانشاء";
+                }
+              });
 
               showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 builder: (context) {
-                  // 2. Use StatefulBuilder to make dropdown change visually inside the sheet
                   return StatefulBuilder(
                     builder: (BuildContext context, StateSetter setModalState) {
                       return FractionallySizedBox(
@@ -141,14 +142,17 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                               TwoTextRowWidget(
                                 firstText: 'ترتيب حسب',
                                 secondText: 'إعادة ضبط',
-                                // Note: Assuming TwoTextRowWidget has an onTap for secondText
+                                onTapSecond: () {
+                                  cubit.applyFilter(null, perPage);
+                                  Navigator.pop(context);
+                                },
                               ),
+                              const SizedBox(height: 10),
                               CustomDepartmentWidget(
                                 selectedValue: selectedValue,
                                 title: '',
                                 onChanged: (value) {
                                   if (value != null) {
-                                    // Update both the modal UI and the parent widget state
                                     setModalState(() => selectedValue = value);
                                     setState(() => selectedValue = value);
                                   }
@@ -160,19 +164,20 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                                 onPressed: () {
                                   int? filterValue;
                                   switch (selectedValue) {
-                                    case "وقت الانشاء": filterValue =null; break;
-                                    case "مستندات مقبوله": filterValue = 1; break;
-                                    case "مستندات مرفوضه": filterValue = 2; break;
-                                    case "مستندات قيد المراجعه": filterValue = 0; break;
-                                    default: filterValue = null;
+                                    case "مستندات مقبوله":
+                                      filterValue = 1;
+                                      break;
+                                    case "مستندات مرفوضه":
+                                      filterValue = 2;
+                                      break;
+                                    case "مستندات قيد المراجعه":
+                                      filterValue = 0;
+                                      break;
+                                    default:
+                                      filterValue = null;
                                   }
 
-                                  cubit.resetDocuments();
-                                  cubit.getDocumentList(
-                                    perPage: perPage,
-                                    isApproved: filterValue,
-                                    isRefresh: true,
-                                  );
+                                  cubit.applyFilter(filterValue, perPage);
                                   Navigator.pop(context);
                                 },
                                 text: 'تطبيق',
@@ -192,7 +197,6 @@ class _CreditsWidgetState extends State<CreditsWidget> {
       ),
     );
   }
-
   // --- Helper Widgets to keep code clean ---
 
   Widget _buildSearchButton(BuildContext context) {

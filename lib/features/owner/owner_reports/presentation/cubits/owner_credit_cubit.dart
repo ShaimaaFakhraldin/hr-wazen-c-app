@@ -201,4 +201,17 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
   }
 
 
+  void applyFilter(int? filterValue, int perPage) {
+
+    emit(state.copyWith(
+      documentModel: null,
+      allDocuments: [],
+      searchDocuments: [],
+      page: 1,
+      currentFilter: filterValue,
+      hasMoreDocuments: true,
+    ));
+
+    getDocumentList(perPage: perPage, isApproved: filterValue, isRefresh: true);
+  }
 }

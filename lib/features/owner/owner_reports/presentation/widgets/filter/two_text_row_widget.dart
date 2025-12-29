@@ -3,10 +3,10 @@ import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 class TwoTextRowWidget extends StatelessWidget {
   const TwoTextRowWidget({
-    required this.firstText,required this.secondText,super.key, this.reset});
+    required this.firstText,required this.secondText,super.key, this.onTapSecond});
   final String firstText;
   final String secondText;
-  final VoidCallback? reset;
+  final VoidCallback? onTapSecond;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +19,7 @@ class TwoTextRowWidget extends StatelessWidget {
             ),),
         const Spacer(),
         InkWell(
-          onTap: reset,
+          onTap: onTapSecond,
           child: Text(secondText,style: context.labelMedium?.copyWith(
               color: AppColors.lightPrimary,
               fontSize: AppDimens.fL,
