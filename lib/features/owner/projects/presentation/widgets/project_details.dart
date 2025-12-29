@@ -23,12 +23,15 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   TextEditingController taskController = TextEditingController();
   TextEditingController complateTaskaskController = TextEditingController();
   TextEditingController statusController = TextEditingController();
+  String? desc;
   @override
   void initState() {
     titleController.text = widget.project.name ?? '';
     taskController.text = widget.project.totalTasks.toString();
     complateTaskaskController.text = widget.project.completedTasks.toString();
     statusController.text = widget.project.status??'';
+    desc =widget.project.description.toString();
+
     super.initState();
   }
 
@@ -63,7 +66,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           InkWell(
             child: TaskDescriptionSectionWidget(
                 title: context.l10n.projectDescription,
-                textDescriptions:project.description.toString()
+                textDescriptions:desc ?? ''
             ),
           ),
 
