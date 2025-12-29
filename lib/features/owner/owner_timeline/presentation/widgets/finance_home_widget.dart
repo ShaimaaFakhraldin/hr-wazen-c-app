@@ -90,7 +90,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 });
               },
               child: Text(
-                'الدخل',
+                ' المبيعات',
                 style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -106,7 +106,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 });
               },
               child: Text(
-                'المصروفات',
+                'المشتريات',
                 style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -115,7 +115,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
               ),
             ),
             const Spacer(),
-            _buildCalendarHeader(context),
+          //  _buildCalendarHeader(context),
           ],
         ),
         const SizedBox(height: 5),
@@ -126,103 +126,108 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           transitionBuilder: (child, anim) =>
               FadeTransition(opacity: anim, child: child),
           child: selectedTabIndex == 0
-              ? Column(
-                  key: const ValueKey('incomeSection'),
-                  children: [
-                    SizedBox(
-                      height: 250,
-                      width: 250,
-                      child: CircularChart(
-                        data: [
-                          ChartData('مبيعات', 15190, context.primary),
-                          const ChartData('استثمار', 13020, ThemeColors.chartOrange),
-                          const ChartData('أخرى', 2590, ThemeColors.chartRed),
-                        ],
-                        centerText: '65%',
-                        innerRadius: '65%',
-                        textStyle:  context.labelSmall!.copyWith(
-                      color: context.adaptiveText,
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                      ),
-                        cornerStyle: CornerStyle.bothFlat,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        IndicatorChart(
-                          color: context.primary, // Teal for مبيعات
-                          title: 'مبيعات',
-                          value: '15,190',
-                          img: Assets.svg.icSar.path,
-                        ),
-                        IndicatorChart(
-                          color: ThemeColors.chartOrange, // Orange for استثمار
-                          title: 'استثمار',
-                          value: '13,020',
-                          img: Assets.svg.icSar.path,
-                        ),
-                        IndicatorChart(
-                          color: ThemeColors.chartRed, // Red for أخرى
-                          title: 'أخرى',
-                          value: '2,590',
-                          img: Assets.svg.icSar.path,
-                        ),
-                      ],
-                    ),
-                  ],
-                )
-              : Column(
-                  key: const ValueKey('expensesSection'),
-                  children: [
-                     SizedBox(
-                      height: 250,
-                      width: 250,
-                      child: CircularChart(
-                        data: [
-                          ChartData('رواتب', 7500, context.primary),
-                          const ChartData('إيجارات', 4500, ThemeColors.chartOrange),
-                          const ChartData('خدمات', 2200, ThemeColors.chartRed),
-                        ],
-                        centerText: '35%',
-                        innerRadius: '65%',
-                        textStyle:  context.labelSmall!.copyWith(
-                          color: context.adaptiveText,
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        cornerStyle: CornerStyle.bothFlat,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        IndicatorChart(
-                          color: context.primary,
-                          title: 'رواتب',
-                          value: '7,500',
-                          img: Assets.svg.icSar.path,
-                        ),
-                        IndicatorChart(
-                          color: ThemeColors.chartOrange,
-                          title: 'إيجارات',
-                          value: '4,500',
-                          img: Assets.svg.icSar.path,
-                        ),
-                        IndicatorChart(
-                          color: ThemeColors.chartRed,
-                          title: 'خدمات',
-                          value: '2,200',
-                          img: Assets.svg.icSar.path,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              ? _buildSalesSection(summaryEntityData, context)
+              : _buildPurchasesSection(summaryEntityData, context),
         ),
+        // AnimatedSwitcher(
+        //   duration: const Duration(milliseconds: 400),
+        //   transitionBuilder: (child, anim) =>
+        //       FadeTransition(opacity: anim, child: child),
+        //   child: selectedTabIndex == 0
+        //       ? Column(
+        //           key: const ValueKey('sales'),
+        //           children: [
+        //             SizedBox(
+        //               height: 250,
+        //               width: 250,
+        //               child: CircularChart(
+        //                 data: [
+        //                   ChartData('مبيعات',  double.parse('${summaryEntityData?.sales?.currentWeek ?? 0}'), context.primary),
+        //
+        //                 ],
+        //                 centerText:'${summaryEntityData?.sales?.currentWeek ?? 0}',
+        //                 innerRadius: '65%',
+        //                 textStyle:  context.labelSmall!.copyWith(
+        //               color: context.adaptiveText,
+        //                 fontSize: 25,
+        //                 fontWeight: FontWeight.bold,
+        //               ),
+        //                 cornerStyle: CornerStyle.bothFlat,
+        //               ),
+        //             ),
+        //             const SizedBox(height: 20),
+        //             // Row(
+        //             //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+        //             //   children: [
+        //             //     IndicatorChart(
+        //             //       color: context.primary, // Teal for مبيعات
+        //             //       title: 'مبيعات',
+        //             //       value: '15,190',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //     IndicatorChart(
+        //             //       color: ThemeColors.chartOrange, // Orange for استثمار
+        //             //       title: 'استثمار',
+        //             //       value: '13,020',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //     IndicatorChart(
+        //             //       color: ThemeColors.chartRed, // Red for أخرى
+        //             //       title: 'أخرى',
+        //             //       value: '2,590',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //   ],
+        //             // ),
+        //           ],
+        //         )
+        //       : Column(
+        //           key: const ValueKey('purchases'),
+        //           children: [
+        //              SizedBox(
+        //               height: 250,
+        //               width: 250,
+        //               child: CircularChart(
+        //                 data: [
+        //                   ChartData('purchases',double.parse('${summaryEntityData?.purchases?.currentWeek ?? 0}'), context.primary),
+        //                 ],
+        //                 centerText:'${summaryEntityData?.purchases?.percent ?? 0}',
+        //                 innerRadius: '65%',
+        //                 textStyle:  context.labelSmall!.copyWith(
+        //                   color: context.adaptiveText,
+        //                   fontSize: 25,
+        //                   fontWeight: FontWeight.bold,
+        //                 ),
+        //                 cornerStyle: CornerStyle.bothFlat,
+        //               ),
+        //             ),
+        //             // const SizedBox(height: 20),
+        //             // Row(
+        //             //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+        //             //   children: [
+        //             //     IndicatorChart(
+        //             //       color: context.primary,
+        //             //       title: 'رواتب',
+        //             //       value: '7,500',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //     IndicatorChart(
+        //             //       color: ThemeColors.chartOrange,
+        //             //       title: 'إيجارات',
+        //             //       value: '4,500',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //     IndicatorChart(
+        //             //       color: ThemeColors.chartRed,
+        //             //       title: 'خدمات',
+        //             //       value: '2,200',
+        //             //       img: Assets.svg.icSar.path,
+        //             //     ),
+        //             //   ],
+        //             // ),
+        //           ],
+        //         ),
+        // ),
 
         const SizedBox(height: 24),
         // SectionTitleContainerHeader(
@@ -502,26 +507,78 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
     );
   }
 
-  // Widget _buildFullWidthCalendar(BuildContext context) {
-  //   return Padding(
-  //     padding: const EdgeInsets.only(top: 10),
-  //     child: DateSelectorWidget(
-  //       showHeaderOnly: true,
-  //       backgroundColor: context.primary,
-  //       textColor: Colors.white,
-  //       lange: context.l10n.localeName,
-  //       events: const [],
-  //       eventDateKey: '',
-  //       eventsColorList: [],
-  //       selectedDate: _selectedDay ?? DateTime.now(),
-  //       onDateSelected: (date, focusedDay) {
-  //         setState(() {
-  //           _selectedDay = date;
-  //           _focusedDay = focusedDay;
-  //         });
-  //         //widget.onDateSelected(date, focusedDay);
-  //       },
-  //     ),
-  //   );
-  // }
+  Widget _buildSalesSection(FinancialSummaryEntityData? data, BuildContext context) {
+    final salesValue = double.tryParse('${data?.purchases?.currentWeek}') ?? 0;
+
+    final double remaining = (100 - salesValue) < 0 ? 0 : (100 - salesValue);
+
+    //
+    // if (salesValue == 0) {
+    //   return Center(
+    //     key: const ValueKey('sales_no_data'),
+    //     child: Padding(
+    //       padding: const EdgeInsets.all(40.0),
+    //       child: Text('لا توجد بيانات للمبيعات حالياً', style: context.labelMedium),
+    //     ),
+    //   );
+    // }
+    return SizedBox(
+      height: 250,
+      width: 250,
+      child: CircularChart(
+        data: [
+          ChartData('مبيعات', salesValue, context.primary),
+          ChartData('باقي', remaining, context.shimmerBase),
+        ],
+        centerText: '${salesValue.toInt()}%',
+        innerRadius: '65%',
+        textStyle: context.labelSmall!.copyWith(
+          color: context.adaptiveText,
+          fontSize: 25,
+          fontWeight: FontWeight.bold,
+        ),
+        cornerStyle: CornerStyle.bothFlat,
+
+      ),
+    );
+  }
+
+  Widget _buildPurchasesSection(FinancialSummaryEntityData? data, BuildContext context) {
+    final purchasesValue = double.tryParse('${data?.purchases?.currentWeek}') ?? 0;
+    final double remaining = (100 - purchasesValue) < 0 ? 0 : (100 - purchasesValue);
+
+    // if (purchasesValue == 0) {
+    //   return Center(
+    //     key: const ValueKey('purchases_no_data'),
+    //     child: Padding(
+    //       padding: const EdgeInsets.all(40.0),
+    //       child: Text('لا توجد بيانات للمشتريات حالياً', style: context.labelMedium),
+    //     ),
+    //   );
+    // }
+
+    return Column(
+      key: const ValueKey('purchases_data'),
+      children: [
+        SizedBox(
+          height: 250,
+          width: 250,
+          child: CircularChart(
+            data: [
+              ChartData('purchases', purchasesValue, context.primary),
+              ChartData('باقي', remaining, context.shimmerBase),
+            ],
+            centerText: '${purchasesValue.toInt()}%',
+            innerRadius: '65%',
+            textStyle: context.labelSmall!.copyWith(
+              color: context.adaptiveText,
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+            ),
+            cornerStyle: CornerStyle.bothFlat,
+          ),
+        ),
+      ],
+    );
+  }
 }
