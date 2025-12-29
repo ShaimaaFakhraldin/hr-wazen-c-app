@@ -1,101 +1,292 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/widget/bottom_sheet_content_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/active_closed_projects_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner_timeline_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner_timeline_state.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/achievment_card_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/projects_content_widget.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/buttons/primary_button.dart';
+import 'package:hr_wazen/shared/input_fields/input_field.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
-class ProjectsWidget extends StatelessWidget {
+
+class ProjectsWidget extends StatefulWidget {
   const ProjectsWidget({super.key});
+
+  @override
+  State<ProjectsWidget> createState() => _ProjectsWidgetState();
+}
+
+class _ProjectsWidgetState extends State<ProjectsWidget> {
+  String selectedValue = "Active";
+  final List<String> options = [
+    "Active",
+    "Closed",
+
+  ];
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<OwnerTimelineCubit, OwnerTimelineState>(
-        builder: (context, state) {
-          final activeCloseData = state.activeCloseData;
-          return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const AchievementCard(),
-        const SizedBox(height: AppDimens.f5XL),
+      builder: (context, state) {
+        final activeCloseData = state.activeCloseData;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const AchievementCard(),
+            const SizedBox(height: AppDimens.f5XL),
 
-        SectionTitleContainerHeader(
-          title: 'المشاريع',
-          subtitle: 'تقدر تتابع حالة المشاريع الحالية',
-          widget: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                    color: context.adaptiveBackground,
-                    border: Border.all(color: context.shimmerBase),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Center(
-                  child:
-                    Assets.svg.icSearch.svg(
-                    width: 24,
-                    height: 24,
-                      colorFilter: ColorFilter.mode(
-                        context.onSurface,
-                        BlendMode.srcIn,
+            SectionTitleContainerHeader(
+              title: 'المشاريع',
+              subtitle: 'تقدر تتابع حالة المشاريع الحالية',
+              widget: Row(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (context) {
+                          return FractionallySizedBox(
+                            heightFactor: 0.83, // 80% of screen height
+                            child: BlocProvider.value(
+                              value: context.read<ProjectsCubit>(),
+
+                              child: BlocBuilder<OwnerTimelineCubit, OwnerTimelineState>(
+                                builder: (context, state) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                      top: 20,
+                                      left: 20,
+                                      right: 20,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Center(
+                                          child: Text(
+                                            context.l10n.search,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        InputField(
+                                          hint: 'اكتب رقم او حرف',
+                                          onChanged: (value) {
+                                            context
+                                                .read<OwnerTimelineCubit>()
+                                                .searchProjects(value);
+                                          },
+                                          suffixIconConstraints:
+                                              const BoxConstraints(
+                                                minWidth: 40,
+                                                minHeight: 40,
+                                              ),
+                                          suffix: InkWell(
+                                            onTap: () {},
+                                            child: Container(
+                                              margin: EdgeInsets.only(
+                                                left: 5,
+                                              ),
+                                              width: 40,
+                                              height: 40,
+                                              decoration: BoxDecoration(
+                                                color: context
+                                                    .adaptiveContainerIconColor,
+                                                //border: Border.all(color: context.shimmerBase),
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      10,
+                                                    ),
+                                              ),
+                                              child: Center(
+                                                child: SvgPicture.asset(
+                                                  Assets.svg.icSearch.path,
+                                                  width: 24,
+                                                  height: 24,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          floatingLabelBehavior:
+                                              FloatingLabelBehavior.always,
+                                          //controller: controller,
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        const Divider(
+                                          color: ThemeColors.multiDropDownColor,
+                                        ),
+                                        Expanded(
+                                          child:
+                                              BlocBuilder<
+                                                OwnerTimelineCubit,
+                                                OwnerTimelineState
+                                              >(
+                                                builder: (context, state) {
+                                                  return SingleChildScrollView(
+                                                    child: ProjectListContent(
+                                                      list: state
+                                                          .filteredProjects,
+                                                      length: state
+                                                          .filteredProjects
+                                                          .length,
+                                                      isLoading: state
+                                                          .isActiveClosedLoading,
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: context.adaptiveBackground,
+                        border: Border.all(color: context.shimmerBase),
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                color: context.adaptiveBackground,
-                border: Border.all(color: context.shimmerBase),
-                  borderRadius:  BorderRadius.circular(10),
-                ),
-                child:  Center(
-                  child: Assets.svg.icSort.svg(
-                    width: 24,
-                    height: 24,
-                    colorFilter: ColorFilter.mode(
-                      context.onSurface,
-                      BlendMode.srcIn,
+                      child: Center(
+                        child: Assets.svg.icSearch.svg(
+                          width: 24,
+                          height: 24,
+                          colorFilter: ColorFilter.mode(
+                            context.onSurface,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (context) {
+                          return StatefulBuilder(
+                            builder:
+                                (
+                                  BuildContext context,
+                                  StateSetter setModalState,
+                                ) {
+                                  return FractionallySizedBox(
+                                    heightFactor: 0.35,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(20),
+                                      child: Column(
+                                        children: [
+                                          TwoTextRowWidget(
+                                            firstText: 'ترتيب حسب',
+                                            secondText: 'إعادة ضبط',
+                                            onTapSecond: () {
+                                              context.read<OwnerTimelineCubit>().filterProjectsByStatus("All");
+                                              setState(() => selectedValue = "Active"); // القيمة الافتراضية
+                                              Navigator.pop(context);
+                                            },
+                                          ),
+                                          const SizedBox(height: 10),
+                                          CustomDepartmentWidget(
+                                            selectedValue: selectedValue,
+                                            title: '',
+                                            onChanged: (value) {
+                                              if (value != null) {
+                                                setModalState(
+                                                  () => selectedValue = value,
+                                                );
+                                                setState(
+                                                  () => selectedValue = value,
+                                                );
+                                              }
+                                            },
+                                            options: options,
+                                          ),
+                                          const Spacer(),
+                                          PrimaryButton(
+                                            onPressed: () {
+
+                                              context.read<OwnerTimelineCubit>().filterProjectsByStatus(selectedValue);
+                                              Navigator.pop(context);
+                                            },
+                                            text: 'تطبيق',
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                          );
+                        },
+                      );
+                    },
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: context.adaptiveBackground,
+                        border: Border.all(color: context.shimmerBase),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(
+                        child: Assets.svg.icSort.svg(
+                          width: 24,
+                          height: 24,
+                          colorFilter: ColorFilter.mode(
+                            context.onSurface,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height:AppDimens.f5XL),
+            ),
+            const SizedBox(height: AppDimens.f5XL),
 
-        ProjectListContent(
-          list: state.isActiveClosedLoading
-              ?List.generate(2, (_) =>  const ActiveClosedProjectsModelDataList
-            (
-              id: 0,
-              name: '',
-              description: '',
-              totalTasks: 0,
-              completedTasks: 0,
-              completionPercentage: 0,
-              status: ''
-          ))
-              :activeCloseData?.list ?? [],
-          length: activeCloseData!.list!.length,
-          isLoading: state.isActiveClosedLoading,)
+            ProjectListContent(
+              isLoading: state.isActiveClosedLoading || state.isFiltering,
+              list: (state.isActiveClosedLoading || state.isFiltering)
+                  ? List.generate(3, (_) => const ActiveClosedProjectsModelDataList(
+                  id: 0, name: '', status: '',
+                  totalTasks: 0, completedTasks: 0, completionPercentage: 0))
+                  : state.filteredProjects,
+              length: (state.isActiveClosedLoading || state.isFiltering)
+                  ? 3
+                  : state.filteredProjects.length,
+            )
 
-      ],
-    );}, listener: (BuildContext context, OwnerTimelineState state) {  },
+          ],
+        );
+      },
+      listener: (BuildContext context, OwnerTimelineState state) {},
     );
   }
 }

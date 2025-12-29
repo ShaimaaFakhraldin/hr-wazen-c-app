@@ -23,6 +23,8 @@ class OwnerTimelineState with _$OwnerTimelineState {
     String? success,
    @Default(false) bool isSendingAlert,
     @Default(false) bool isSendingProject,
+    @Default([]) List<ActiveClosedProjectsModelDataList> filteredProjects,
+    @Default(false) bool isFiltering,
     ProjectResponseModel? projectResponseModel
   }) = _OwnerTimelineState;
 }

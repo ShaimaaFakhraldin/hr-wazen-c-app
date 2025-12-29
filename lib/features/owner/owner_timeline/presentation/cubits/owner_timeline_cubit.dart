@@ -87,9 +87,13 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       response.fold(
             (failure) => emit(state.copyWith(isActiveClosedLoading: false,
                 error: failure.message)),
-            (success) => emit(state.copyWith(isActiveClosedLoading: false,
-                activeCloseData: success.data)),
+            (success) {
+              emit(state.copyWith(isActiveClosedLoading: false,
+                activeCloseData: success.data, filteredProjects: success.data?.list ?? [],));
+            },
+
       );
+      print('filterdProject:::${state.filteredProjects}');
     } catch (e) {
       emit(state.copyWith(isActiveClosedLoading: false, error: e.toString()));
     }
@@ -222,5 +226,39 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
         error: e.toString(),
       ));
     }
+  }
+  void searchProjects(String query) {
+    final allProjects = state.activeCloseData?.list ?? [];
+
+    if (query.isEmpty) {
+      emit(state.copyWith(filteredProjects: allProjects));
+      return;
+    }
+    final filtered = allProjects.where((project) {
+      final name = project.name?.toLowerCase() ?? '';
+      final id = project.id.toString();
+      final searchInput = query.toLowerCase();
+
+      return name.contains(searchInput) || id.contains(searchInput);
+    }).toList();
+
+    emit(state.copyWith(filteredProjects: filtered));
+  }
+  void filterProjectsByStatus(String status) async {
+    emit(state.copyWith(isFiltering: true));
+    await Future.delayed(const Duration(milliseconds: 500));
+
+    final allProjects = state.activeCloseData?.list ?? [];
+    List<ActiveClosedProjectsModelDataList> filtered;
+
+    if (status == "Active" || status == "Closed") {
+      filtered = allProjects.where((p) => p.status?.toLowerCase() == status.toLowerCase()).toList();
+    } else {
+      filtered = allProjects;
+    }
+    emit(state.copyWith(
+      filteredProjects: filtered,
+      isFiltering: false,
+    ));
   }
 }
