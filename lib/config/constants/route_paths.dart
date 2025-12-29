@@ -34,5 +34,6 @@ class RoutePaths {
   static String ownerReportScreen = '/OwnerReportScreen';
   static String addProjectScreen = '/AddProjectScreen';
   static String generalAlertScreen = '/GeneralAlertScreen';
+  static String projectDetails = '/ProjectDetailsScreen';
 
 }

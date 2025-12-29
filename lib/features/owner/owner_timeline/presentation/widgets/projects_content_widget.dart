@@ -1,6 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/config/constants/route_paths.dart';
+import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/theme/theme_colors.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
@@ -166,6 +169,13 @@ class ProjectListContent extends StatelessWidget {
                 backgroundColor: Color(0xFFF4F4F5),
                 name: project.name!,
                 status: project.status!,
+                onTap: (){
+                  print('HELLLLO');
+                  print(project);
+                  context.router.push(
+                    ProjectDetailsRoute(project: project),
+                  );
+                },
               ));
         });
   }

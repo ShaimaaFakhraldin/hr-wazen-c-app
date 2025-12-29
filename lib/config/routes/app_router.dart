@@ -19,9 +19,11 @@ import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_s
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/owner_report_screen.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/active_closed_projects_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/screens/owner_timeline_screen.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/general_alert.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/screens/projects_screen.dart';
+import 'package:hr_wazen/features/owner/projects/presentation/widgets/project_details.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
 import 'package:hr_wazen/features/profile/presentation/screens/profile_data_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
@@ -145,6 +147,11 @@ class AppRouter extends RootStackRouter {
       path: RoutePaths.generalAlertScreen,
       page: GeneralAlertRoute.page,
     ),
+    AutoRoute(
+      path: RoutePaths.projectDetails,
+      page: ProjectDetailsRoute.page,
+    ),
+
   ];
 
   @override

@@ -15,13 +15,15 @@ class TaskTitleSectionWidget extends StatelessWidget {
     required this.controller,
     required this.onEditingComplete,
     this.withIcon = false,
-    super.key,
+    super.key, this.isEnable, this.iconPath,
   });
 
   final VoidCallback? onEditingComplete;
   final TextEditingController controller;
   final String title;
   final bool withIcon;
+  final bool? isEnable;
+  final String? iconPath;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
         children: [
           TaskSectionHeader(
             title: title,
-            iconPath: Assets.svg.icHighLight.path,
+            iconPath: iconPath ?? Assets.svg.icHighLight.path,
             isLoading: false,
           ),
 
@@ -50,6 +52,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
                   )
                 : null,
             controller: controller,
+            enable: isEnable ?? true,
           ),
         ],
       ),

@@ -19,7 +19,7 @@ class CustomProgressBarCard extends StatelessWidget {
       colors: [Color(0xFFFF4080), Color(0xFFFFBF1A)],
     ),
     this.backgroundColor = const Color(0xFFFFE6EC),
-    super.key,
+    super.key, this.onTap,
   });
 
   final String value;
@@ -31,6 +31,7 @@ class CustomProgressBarCard extends StatelessWidget {
   final LinearGradient progressGradient;
   final Color backgroundColor;
   final bool loading;
+  final VoidCallback? onTap;
 
   List<double> _getAdjustedStops(double percent, int colorCount) {
     if (colorCount <= 1) return const [0.0];
@@ -122,11 +123,15 @@ class CustomProgressBarCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 14),
-              SizedBox(
-                width: 40,
-                height: 40,
-                child: SvgPicture.asset(
-                  Assets.svg.frame60811.path,
+              // more for details
+              InkWell(
+                onTap:onTap,
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: SvgPicture.asset(
+                    Assets.svg.frame60811.path,
+                  ),
                 ),
               ),
             ],
