@@ -7,7 +7,8 @@ class OwnerTimelineEndpoint {
   static const String getGeneralAlert = 'owner-circulars-news/get-init-data';
   static const String addGeneralAlert = 'owner-circulars-news/set-news';
   static const String createProject = 'owner-tasks/create-project';
-
+  static const String getTaskData = 'owner-tasks/init-data';
+  static const String addTaskData = 'owner-tasks/add-task';
 
 
 }

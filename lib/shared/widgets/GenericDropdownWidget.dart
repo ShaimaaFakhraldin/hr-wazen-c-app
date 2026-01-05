@@ -114,24 +114,27 @@ class GenericDropdownWidget<T> extends StatelessWidget {
         // Label section
         if (showLabel) ...[
           Row(
+
             children: [
-              labelIcon ??
-                  Icon(
-                    Icons.info_outline,
-                    color: labelStyle?.color ?? colorScheme.onSurfaceVariant,
-                    size: 16,
-                  ),
-              const SizedBox(width: 4),
               Text(
                 label,
                 style:
-                    labelStyle ??
+                labelStyle ??
                     TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       color: colorScheme.onSurfaceVariant,
                     ),
               ),
+              const SizedBox(width: 4),
+              labelIcon ??
+                  Icon(
+                    Icons.info_outline,
+                    color: labelStyle?.color ?? colorScheme.onSurfaceVariant,
+                    size: 16,
+                  ),
+
+
             ],
           ),
           const SizedBox(height: 4),

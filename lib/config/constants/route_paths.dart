@@ -35,5 +35,6 @@ class RoutePaths {
   static String addProjectScreen = '/AddProjectScreen';
   static String generalAlertScreen = '/GeneralAlertScreen';
   static String projectDetails = '/ProjectDetailsScreen';
+  static String adTaskScreen = '/AddTaskScreen';
 
 }

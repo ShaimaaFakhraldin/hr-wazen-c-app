@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_task_data_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/project_response_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 
@@ -25,6 +26,7 @@ class OwnerTimelineState with _$OwnerTimelineState {
     @Default(false) bool isSendingProject,
     @Default([]) List<ActiveClosedProjectsModelDataList> filteredProjects,
     @Default(false) bool isFiltering,
-    ProjectResponseModel? projectResponseModel
+    ProjectResponseModel? projectResponseModel,
+    GetTaskDataModelData?  taskDataModel,
   }) = _OwnerTimelineState;
 }

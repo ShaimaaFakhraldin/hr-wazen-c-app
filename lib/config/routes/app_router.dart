@@ -13,6 +13,7 @@ import 'package:hr_wazen/features/login/presentation/screens/forget_password_scr
 import 'package:hr_wazen/features/login/presentation/screens/login_scene.dart';
 import 'package:hr_wazen/features/notification/presentation/screens/notification_screen.dart';
 import 'package:hr_wazen/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:hr_wazen/features/owner/add_tasks/presentation/screens/add_task_screen.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
@@ -90,6 +91,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.addProjectScreen,
       page: AddProjectRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.adTaskScreen,
+      page: AddTaskRoute.page,
     ),
     AutoRoute(
       path: RoutePaths.reportOverTimeDetails,

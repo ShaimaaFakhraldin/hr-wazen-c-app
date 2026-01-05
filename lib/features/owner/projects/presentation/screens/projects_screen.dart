@@ -92,7 +92,7 @@ class ProjectsScreen extends StatelessWidget {
                         title: 'إضافة مهمة',
                         image: Assets.svg.addCircle.path,
                         onTap: () {
-                          context.router.pushPath(RoutePaths.addProjectScreen);
+                         context.router.pushPath(RoutePaths.adTaskScreen);
                         },
                       ),
                     ),

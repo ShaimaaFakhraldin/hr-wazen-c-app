@@ -1,9 +1,12 @@
 import 'package:bloc/bloc.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_project_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_task_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/add_general_alert_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/add_task_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/create_project_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_general_alert_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_task_data_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
@@ -12,7 +15,7 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   OwnerTimelineCubit(this._ownerTimelineRepository,
       this._dashboardSummaryUseCase,
       this._activeClosedProjectsUseCase,
-      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase, this._createProjectUseCase) : super(const OwnerTimelineState());
+      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase, this._createProjectUseCase, this._getTaskDataUseCase, this._addTaskUseCase) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
   final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
   final GetActiveClosedProjectsUseCase _activeClosedProjectsUseCase;
@@ -20,6 +23,9 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   final GetGeneralAlertUseCase _generalAlertUseCase;
    final AddGeneralAlertUseCase _addGeneralAlertUseCase;
    final CreateProjectUseCase _createProjectUseCase;
+   final GetTaskDataUseCase _getTaskDataUseCase;
+   final AddTaskUseCase _addTaskUseCase;
+
   DashboardSummary dashboardSummary = const DashboardSummary(
     status: 'Not loaded',
   );
@@ -260,5 +266,79 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       filteredProjects: filtered,
       isFiltering: false,
     ));
+  }
+
+
+
+
+
+  Future<void> getTaskData({bool showLoader = true }) async {
+    if (showLoader) {
+      emit(state.copyWith(isLoading: true,
+          error: null));
+    }
+    try {
+      print('enter get task data model');
+      final response = await _getTaskDataUseCase.execute();
+      response.fold(
+              (failure) => emit(state.copyWith(isLoading: false,
+              error: failure.message)),
+              (success)  {
+            print('task data Model ${success.data}');
+            emit(state.copyWith(isLoading: false,
+                taskDataModel: success.data));
+          }
+      );
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: e.toString()));
+    }
+  }
+
+
+  Future<void> addTask({
+    required int projectId,
+    String? title,
+    String? description,
+    required List<int?> assignees,
+    String? dueDate,
+    String? priority,
+     int? stageId,
+
+  }) async {
+    emit(state.copyWith(isSendingAlert: true, error: null, success: null));
+
+    try {
+      final addModel = AddTaskModel(
+      projectId: projectId,
+        title: title,
+        description: description,
+        assignees: assignees,
+        dueDate: dueDate,
+        priority: priority,
+        stageId: stageId
+      );
+
+      final response = await _addTaskUseCase.execute(addModel);
+
+      response.fold(
+            (failure) {
+          emit(state.copyWith(
+            isSendingAlert: false,
+            error: failure.message,
+          ));
+        },
+            (success) {
+          emit(state.copyWith(
+            isSendingAlert: false,
+            success: success.message,
+          ));
+        },
+      );
+    } catch (e) {
+      emit(state.copyWith(
+        isSendingAlert: false,
+        error: e.toString(),
+      ));
+    }
   }
 }

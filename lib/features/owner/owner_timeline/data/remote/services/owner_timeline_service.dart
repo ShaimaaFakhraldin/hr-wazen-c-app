@@ -3,7 +3,10 @@ import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_general_alert_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_project_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_task_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/add_task_response_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_general_alert_model.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/data/model/get_task_data_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/project_response_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/data/model/projects_progress_model.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
@@ -39,5 +42,13 @@ abstract class OwnerTimelineService {
   @POST(OwnerTimelineEndpoint.createProject)
   Future<ProjectResponseModel> createProject(
       @Body() AddProjectModel addProjectModel
+      );
+
+  @GET(OwnerTimelineEndpoint.getTaskData)
+  Future<GetTaskDataModel> getTaskData();
+
+  @POST(OwnerTimelineEndpoint.addTaskData)
+  Future<AddTaskResponseModel> addTaskModel(
+      @Body() AddTaskModel addTaskModel
       );
 }
