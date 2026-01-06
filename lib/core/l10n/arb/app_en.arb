@@ -76,7 +76,7 @@
   "hours": "Hrs",
   "late": "Late",
   "early": "Early",
-  "absent": "Absent",
+  "absent": "Absence",
   "noNameFound": "No name found",
   "addComment": "Add Comment",
   "noDateFound": "No date found",
@@ -317,5 +317,42 @@
   "noDataAvailable": "No data available yet",
   "selectEmployee": "Select Employee",
   "selectItems": "Select Items",
-  "doneButton": "Done"
+  "doneButton": "Done",
+  "addProject": "Add Project",
+
+  "alertDesc": "Alert Description",
+  "descDetails": "Enter Alert Description",
+  "projectDesc": "Project Description",
+  "projectDetails": "Enter Project Description",
+  "addTask" : "Add Task",
+  "chooseProject": "Choose Project",
+  "taskDesc": "Task Description",
+  "chooseStage": "Choose Status",
+  "users": "Users",
+  "statue": "Status",
+  "enterTaskDesc": "Enter Task Description",
+  "selectProject": "Please select a project",
+  "enterTaskTitle": "Please enter a task title",
+  "selectUsers": "Please select users",
+
+  "@@OwnerEmployees": "*****************************************************",
+
+  "daily": "Daily",
+  "monthly": "Monthly",
+  "quarterly": "Quarterly",
+  "halfYearly": "Half Yearly",
+  "yearly": "Yearly",
+  "employee": "Employee",
+  "totalEmployees": "Total Employees",
+  "activeToday": "Active Today",
+  "attendanceRate": "Attendance Rate",
+  "averagePerformance": "Average Performance",
+
+  "attendanceTitle": "Attendance Rate",
+  "attendanceSubtitle": "Excellent attendance and clear commitment",
+
+  "employeesListTitle": "Employees List",
+  "employeesListSubtitle": "Keep recognizing top performers,the impact is always great",
+  "attenders" : "Attendence",
+  "vacations" : "Vacations"
 }

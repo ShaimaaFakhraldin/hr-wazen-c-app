@@ -882,4 +882,98 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get doneButton => 'Done';
+
+  @override
+  String get addProject => 'Add Project';
+
+  @override
+  String get alertDesc => 'Alert Description';
+
+  @override
+  String get descDetails => 'Enter Alert Description';
+
+  @override
+  String get projectDesc => 'Project Description';
+
+  @override
+  String get projectDetails => 'Enter Project Description';
+
+  @override
+  String get addTask => 'Add Task';
+
+  @override
+  String get chooseProject => 'Choose Project';
+
+  @override
+  String get taskDesc => 'Task Description';
+
+  @override
+  String get chooseStage => 'Choose Status';
+
+  @override
+  String get users => 'Users';
+
+  @override
+  String get statue => 'Status';
+
+  @override
+  String get enterTaskDesc => 'Enter Task Description';
+
+  @override
+  String get selectProject => 'Please select a project';
+
+  @override
+  String get enterTaskTitle => 'Please enter a task title';
+
+  @override
+  String get selectUsers => 'Please select users';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get quarterly => 'Quarterly';
+
+  @override
+  String get halfYearly => 'Half Yearly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get employee => 'Employee';
+
+  @override
+  String get totalEmployees => 'Total Employees';
+
+  @override
+  String get activeToday => 'Active Today';
+
+  @override
+  String get attendanceRate => 'Attendance Rate';
+
+  @override
+  String get averagePerformance => 'Average Performance';
+
+  @override
+  String get attendanceTitle => 'Attendance Rate';
+
+  @override
+  String get attendanceSubtitle => 'Excellent attendance and clear commitment';
+
+  @override
+  String get employeesListTitle => 'Employees List';
+
+  @override
+  String get employeesListSubtitle =>
+      'Keep recognizing top performers,the impact is always great';
+
+  @override
+  String get attenders => 'Attendence';
+
+  @override
+  String get vacations => 'Vacations';
 }

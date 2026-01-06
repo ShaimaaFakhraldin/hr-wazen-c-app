@@ -311,5 +311,41 @@
   "noDataAvailable": "لا توجد بيانات حتى الآن",
   "selectEmployee": "حدد موظف",
   "selectItems": "اختر العناصر",
-  "doneButton": "تم"
+  "doneButton": "تم",
+  "addProject": "إضافة مشروع",
+  "alertDesc": "وصف التنبيه",
+  "descDetails": "أدخل وصف التنبيه",
+  "projectDesc": "وصف المشروع",
+  "projectDetails": "أدخل وصف المشروع",
+  "addTask": "إضافة مهمة",
+  "chooseProject" : "اختر المشروع",
+  "taskDesc" : "وصف المهمة",
+  "chooseStage" : "اختر الحالة",
+  "users" : "المستخدمون",
+  "statue": "الحالة",
+  "enterTaskDesc": "ادخل وصف المهمة",
+  "selectProject": "يجب اختيار اسم المشروع",
+  "enterTaskTitle" : "يجب ادخال عنوان المهمة",
+  "selectUsers" : "يجب اختيار المستخدمون",
+
+  "@@OwnerEmployees": "*****************************************************",
+  "daily": "يومي",
+  "monthly": "شهري",
+  "quarterly": "ربع سنوي",
+  "halfYearly": "نصف سنوي",
+  "yearly": "سنوي",
+
+  "employee": "موظف",
+  "totalEmployees": "إجمالي الموظفين",
+  "activeToday": "النشطون اليوم",
+  "attendanceRate": "نسبة الحضور",
+  "averagePerformance": "متوسط الأداء",
+
+  "attendanceTitle": "معدل الحضور",
+  "attendanceSubtitle": "الحضور ممتاز والالتزام واضح",
+
+  "employeesListTitle": "قائمة الموظفين",
+  "employeesListSubtitle": "استمر بتقدير المتميزين، الأثر دائمًا كبير",
+  "attenders" : "حضور",
+  "vacations" : "إجازات"
 }

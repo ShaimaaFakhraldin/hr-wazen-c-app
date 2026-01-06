@@ -112,7 +112,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       backgroundColor: context.primary,
       body: MainScrollBody(
         header: SecondaryAppbar(
-          title: "Add Task",
+          title:context.l10n.addTask,
           withMore: false,
         ),
         mainView: _buildMainContent(context),
@@ -132,22 +132,18 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   final selectedEmployeeIds =
                   _selectedItems.map((e) => e!.id).toList();
                   if (selectedId == null ) {
-                    context.errorToast(message:context.l10n.pleaseSelectAlertType);
+                    context.errorToast(message:context.l10n.selectProject);
 
                     return;
                   }     if (titleController.text.isEmpty ) {
-                    context.errorToast(message: context.l10n.pleaseAddAlertTitle);
+                    context.errorToast(message: context.l10n.enterTaskTitle);
 
-                    return;
-                  }
-                  if (_discController.text == ' '|| _discController.text.isEmpty) {
-                    context.errorToast(message:context.l10n.pleaseAddDescription);
                     return;
                   }
 
                   if ( _selectedItems.isEmpty) {
 
-                    context.errorToast(message:context.l10n.pleaseSelectEmployees);
+                    context.errorToast(message:context.l10n.selectUsers);
                     return;
                   }
 
@@ -236,9 +232,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: CustomProjectListDropDown(
                     icon:Assets.svg.icHighLight.path,
-                    title: 'اختر المشروع',
+                    title: context.l10n.projectName,
                     width: double.infinity,
-                    selectedValue: selectedId!,
+                    selectedValue: selectedId ?? 0,
                     options: projectOptions,
                     projects: projectList,
                     onChanged: (value) {
@@ -254,14 +250,15 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
                 const SizedBox(height: 20),
                 TaskTitleSectionWidget(
-                  title: 'عنوان المهمه',
+                  title: context.l10n.taskTitle,
                   controller: titleController,
                   onEditingComplete: () {},
                 ),
                 const SizedBox(height: 20),
                 DescrptionWidget(
-                  title: 'وصف المهمة',
+                  title: context.l10n.taskDesc,
                   textController: _discController,
+                  hint: context.l10n.enterTaskDesc,
                   max: 5,
                 ),
                 const SizedBox(height: 20),
@@ -270,7 +267,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       TaskSectionHeader(
-                        title: ' حالة المهمة',
+                        title: context.l10n.taskStatus,
                         iconPath: Assets.svg.icFlagAlt.path,
                         withDirectionalSvg: false,
                         isLoading: isLoading,
@@ -283,9 +280,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                         children: [
                           Expanded(
                             child: GenericDropdownWidget<String>(
-                              hint:'choose stage' ,
+                              hint:context.l10n.chooseStage ,
                               currentValue: selectedStageValue,
-                              label: 'الحالة',
+                              label: context.l10n.statue,
                               items: stageOptions,
                               onChanged: (value) {
                                 final selectedStage = currentStages.firstWhere((e) => e?.name == value);
@@ -302,8 +299,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           const SizedBox(width: 16),
                           Expanded(
                             child: GenericDropdownWidget<String>(
-                              label: 'الأولوية',
-                              hint: 'choose piriority',
+                              label: context.l10n.priority,
+                              hint: context.l10n.choosePriority,
                               currentValue: selectedPriorityValue,
                               textColorOnBackground: ThemeColors.primary,
                               items: priorities,
@@ -329,7 +326,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TaskSectionHeader(
-                    title: 'مدة المهمة',
+                    title: context.l10n.taskDuration,
                     iconPath: Assets.svg.icClock.path,
                     isLoading: false,
                   ),
@@ -390,7 +387,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: UsersMultiSelectDropdown(
-                    title: context.l10n.employees,
+                    title: context.l10n.users,
                     employees: usersList,
                     onSelectionChanged: (selected) {
                       _selectedItems = selected;

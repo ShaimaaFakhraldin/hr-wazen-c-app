@@ -17,29 +17,34 @@ class SectionTitleContainerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Left titles
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: context.labelMedium?.copyWith(fontSize: 18,
-                  fontWeight: FontWeight.w700)
-              ,overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: AppDimens.eL),
-            Text(
-              subtitle,
-              style: context.labelMedium?.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: Colors.grey,overflow: TextOverflow.ellipsis,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: context.labelMedium?.copyWith(fontSize: 18,
+                    fontWeight: FontWeight.w700)
+                ,overflow: TextOverflow.ellipsis,
               ),
-            ),
-          ],
+              const SizedBox(height: AppDimens.eL),
+              Text(
+                subtitle,
+                maxLines: 2,
+                softWrap: true,
+                style: context.labelMedium?.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.grey,overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
-        const Spacer(),
+        const SizedBox(width: 10),
         if (widget != null) widget!,
       ],
     );

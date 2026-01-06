@@ -6,13 +6,14 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
 class DescrptionWidget extends StatelessWidget {
-  const DescrptionWidget({ required this.title, super.key, required this.textController, this.max,
+  const DescrptionWidget({ required this.title, super.key, required this.textController, this.max, this.hint,
 
   });
 
   final String title;
   final TextEditingController textController;
   final int? max;
+  final String? hint;
 
 
   @override
@@ -34,7 +35,7 @@ class DescrptionWidget extends StatelessWidget {
           InputField(
             maxLines: max?? 3,
             controller: textController,
-            hint:
+            hint:hint ??
             context.l10n.descHint,
           ),
         ],

@@ -8,30 +8,40 @@ class _EmployeeScrennContent extends StatefulWidget {
 }
 
 class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
-  String selectedValue = 'يومي';
   final TextEditingController controller = TextEditingController();
+// 1. Keep these keys static and English
   final List<String> options = [
-    'يومي',
-    'شهري',
-    'ربع سنوي',
-    'نصف سنوي',
-    'سنوي',
+    'daily',
+    'monthly',
+    'quarterly',
+    'half_yearly',
+    'yearly',
   ];
 
-  String _mapFilter(String value) {
-    switch (value) {
-      case 'يومي':
-        return 'day';
-      case 'شهري':
-        return 'month';
-      case 'ربع سنوي':
-        return 'quarter_year';
-      case 'نصف سنوي':
-        return 'half_year';
-      case 'سنوي':
-        return 'year';
-      default:
-        return 'year';
+// 2. Initialize with the static key
+  String selectedValue = 'daily';
+
+// 3. This maps the static key to the specific word the API wants
+  String _mapFilter(String key) {
+    switch (key) {
+      case 'daily': return 'day';
+      case 'monthly': return 'month';
+      case 'quarterly': return 'quarter_year';
+      case 'half_yearly': return 'half_year';
+      case 'yearly': return 'year';
+      default: return 'day';
+    }
+  }
+
+// 4. This maps the static key to the translation for the UI
+  String _getLabel(BuildContext context, String key) {
+    switch (key) {
+      case 'daily': return context.l10n.daily;
+      case 'monthly': return context.l10n.monthly;
+      case 'quarterly': return context.l10n.quarterly;
+      case 'half_yearly': return context.l10n.halfYearly;
+      case 'yearly': return context.l10n.yearly;
+      default: return key;
     }
   }
 
@@ -66,20 +76,20 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
           statistics: [
             {
               'number': '${cubit?.employeesCount ?? 0}',
-              'unitgmycv': 'موظف',
-              'label': 'إجمالي الموظفين',
+              'unit': context.l10n.employee,
+              'label': context.l10n.totalEmployees,
             },
             {
               'number': '${cubit?.activeEmployeesCount ?? 0}',
-              'unit': 'موظف',
-              'label': 'النشطين اليوم',
+              'unit': context.l10n.employee,
+              'label': context.l10n.activeToday,
             },
             {
               'number': '${cubit?.attendancePercentage ?? 0}',
               'unit': '',
-              'label': 'نسبة الحضور',
+              'label':context.l10n.attendanceRate,
             },
-            {'number': '8.6', 'unit': '\\10', 'label': 'متوسط الأداء'},
+            {'number': '8.6', 'unit': '\\10', 'label': context.l10n.averagePerformance},
           ],
           showCalendarByDefault: false,
           onDateSelected: (_, __) {},
@@ -107,10 +117,10 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                     child: Column(
                       children: [
                         SectionTitleContainerHeader(
-                          title: 'معدل الحضور',
-                          subtitle: 'الحضور ممتاز والالتزام واضح',
-                          widget: Expanded(
-                            flex: 3,
+                          title:context.l10n.attendanceTitle,
+                          subtitle:context.l10n.attendanceSubtitle,
+                          widget: SizedBox(
+                            width: 120,
                             child: GenericDropdownWidget<String>(
                               showLabel: false,
                               currentValue: selectedValue,
@@ -129,8 +139,8 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                                   // context.read<EmployeeCubit>().getEmployees();
                                 }
                               },
-                              itemBuilder: (value) => Text(value),
-                              selectedItemBuilder: (value) => Text(value),
+                              itemBuilder: (key) => Text(_getLabel(context, key)),
+                              selectedItemBuilder: (key) => Text(_getLabel(context, key)),
                               label: '',
                             ),
                           ),
@@ -138,13 +148,12 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                         const SizedBox(height: 20),
                         chartWidget(isRateLoading, reportDetails),
                         const SizedBox(height: 20),
-                        ChartDetailsWidget(reportDetails),
+                        ChartDetailsWidget(reportDetails,context),
                         const SizedBox(height: 25),
 
                         SectionTitleContainerHeader(
-                          title: 'قائمة الموظفين',
-                          subtitle:
-                              'استمر بتقدير المتميزين, الأثر دايمًا كبير ',
+                          title: context.l10n.employeesListTitle,
+                          subtitle:context.l10n.employeesListSubtitle,
                           widget: InkWell(
                             onTap: () {
                               showModalBottomSheet<void>(

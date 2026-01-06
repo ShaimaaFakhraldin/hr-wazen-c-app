@@ -32,7 +32,7 @@ class _AddProjectSectionState extends State<AddProjectSection> {
             child: StartWorkWidget(
               needToTransform: true,
 
-              title: 'إضافة مشروع',
+              title: context.l10n.addProject,
               image: Assets.svg.addCircle.path,
               onTap: () {
                 context.router.pushPath(RoutePaths.addProjectScreen);
@@ -45,7 +45,7 @@ class _AddProjectSectionState extends State<AddProjectSection> {
           ),
           Expanded(
             child: StartWorkWidget(
-              title: 'تنبيه عام',
+              title: context.l10n.generalAlert,
               image: Assets.images.notification1.path,
               onTap: () {
                 //context.read<OwnerTimelineCubit>().getGeneralAlertData();

@@ -882,4 +882,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doneButton => 'تم';
+
+  @override
+  String get addProject => 'إضافة مشروع';
+
+  @override
+  String get alertDesc => 'وصف التنبيه';
+
+  @override
+  String get descDetails => 'أدخل وصف التنبيه';
+
+  @override
+  String get projectDesc => 'وصف المشروع';
+
+  @override
+  String get projectDetails => 'أدخل وصف المشروع';
+
+  @override
+  String get addTask => 'إضافة مهمة';
+
+  @override
+  String get chooseProject => 'اختر المشروع';
+
+  @override
+  String get taskDesc => 'وصف المهمة';
+
+  @override
+  String get chooseStage => 'اختر الحالة';
+
+  @override
+  String get users => 'المستخدمون';
+
+  @override
+  String get statue => 'الحالة';
+
+  @override
+  String get enterTaskDesc => 'ادخل وصف المهمة';
+
+  @override
+  String get selectProject => 'يجب اختيار اسم المشروع';
+
+  @override
+  String get enterTaskTitle => 'يجب ادخال عنوان المهمة';
+
+  @override
+  String get selectUsers => 'يجب اختيار المستخدمون';
+
+  @override
+  String get daily => 'يومي';
+
+  @override
+  String get monthly => 'شهري';
+
+  @override
+  String get quarterly => 'ربع سنوي';
+
+  @override
+  String get halfYearly => 'نصف سنوي';
+
+  @override
+  String get yearly => 'سنوي';
+
+  @override
+  String get employee => 'موظف';
+
+  @override
+  String get totalEmployees => 'إجمالي الموظفين';
+
+  @override
+  String get activeToday => 'النشطون اليوم';
+
+  @override
+  String get attendanceRate => 'نسبة الحضور';
+
+  @override
+  String get averagePerformance => 'متوسط الأداء';
+
+  @override
+  String get attendanceTitle => 'معدل الحضور';
+
+  @override
+  String get attendanceSubtitle => 'الحضور ممتاز والالتزام واضح';
+
+  @override
+  String get employeesListTitle => 'قائمة الموظفين';
+
+  @override
+  String get employeesListSubtitle =>
+      'استمر بتقدير المتميزين، الأثر دائمًا كبير';
+
+  @override
+  String get attenders => 'حضور';
+
+  @override
+  String get vacations => 'إجازات';
 }

@@ -505,7 +505,7 @@ abstract class AppLocalizations {
   /// No description provided for @absent.
   ///
   /// In en, this message translates to:
-  /// **'Absent'**
+  /// **'Absence'**
   String get absent;
 
   /// No description provided for @noNameFound.
@@ -1827,6 +1827,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get doneButton;
+
+  /// No description provided for @addProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Project'**
+  String get addProject;
+
+  /// No description provided for @alertDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Description'**
+  String get alertDesc;
+
+  /// No description provided for @descDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Alert Description'**
+  String get descDetails;
+
+  /// No description provided for @projectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Description'**
+  String get projectDesc;
+
+  /// No description provided for @projectDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Project Description'**
+  String get projectDetails;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get addTask;
+
+  /// No description provided for @chooseProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Project'**
+  String get chooseProject;
+
+  /// No description provided for @taskDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Description'**
+  String get taskDesc;
+
+  /// No description provided for @chooseStage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Status'**
+  String get chooseStage;
+
+  /// No description provided for @users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get users;
+
+  /// No description provided for @statue.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statue;
+
+  /// No description provided for @enterTaskDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Task Description'**
+  String get enterTaskDesc;
+
+  /// No description provided for @selectProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a project'**
+  String get selectProject;
+
+  /// No description provided for @enterTaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a task title'**
+  String get enterTaskTitle;
+
+  /// No description provided for @selectUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select users'**
+  String get selectUsers;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @quarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get quarterly;
+
+  /// No description provided for @halfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Half Yearly'**
+  String get halfYearly;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
+  /// No description provided for @employee.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get employee;
+
+  /// No description provided for @totalEmployees.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Employees'**
+  String get totalEmployees;
+
+  /// No description provided for @activeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Today'**
+  String get activeToday;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate'**
+  String get attendanceRate;
+
+  /// No description provided for @averagePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Performance'**
+  String get averagePerformance;
+
+  /// No description provided for @attendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate'**
+  String get attendanceTitle;
+
+  /// No description provided for @attendanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent attendance and clear commitment'**
+  String get attendanceSubtitle;
+
+  /// No description provided for @employeesListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees List'**
+  String get employeesListTitle;
+
+  /// No description provided for @employeesListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep recognizing top performers,the impact is always great'**
+  String get employeesListSubtitle;
+
+  /// No description provided for @attenders.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendence'**
+  String get attenders;
+
+  /// No description provided for @vacations.
+  ///
+  /// In en, this message translates to:
+  /// **'Vacations'**
+  String get vacations;
 }
 
 class _AppLocalizationsDelegate

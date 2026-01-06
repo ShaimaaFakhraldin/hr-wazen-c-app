@@ -1,5 +1,7 @@
  import 'package:flutter/material.dart';
  import 'package:flutter_svg/flutter_svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 
  import 'package:hr_wazen/gen/assets.gen.dart';
@@ -38,8 +40,10 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
             emp.job?.nameEn ?? '',
             style: const TextStyle(fontSize: 12),
           ),
-          trailing: SvgPicture.asset(
-            Assets.svg.icMore.path,
+          trailing:FaIcon(
+            FontAwesomeIcons
+                .eye,
+            size: AppDimens.x3s,
           ),
         ),
       );

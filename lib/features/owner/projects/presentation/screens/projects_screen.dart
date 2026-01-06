@@ -76,7 +76,7 @@ class ProjectsScreen extends StatelessWidget {
                       child: StartWorkWidget(
                         needToTransform: true,
 
-                        title: 'إضافة مشروع',
+                        title: context.l10n.addProject,
                         image: Assets.svg.addCircle.path,
                         onTap: () {
                           context.router.pushPath(RoutePaths.addProjectScreen);
@@ -89,7 +89,7 @@ class ProjectsScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: StartWorkWidget(
-                        title: 'إضافة مهمة',
+                        title: context.l10n.addTask,
                         image: Assets.svg.addCircle.path,
                         onTap: () {
                          context.router.pushPath(RoutePaths.adTaskScreen);
