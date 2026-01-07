@@ -139,11 +139,11 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  IndicatorChart(color: const Color(0xFF3CBAB3), title: 'مستندات مقبولة', value: '${50}'),
+                  IndicatorChart(color: const Color(0xFF3CBAB3), title: 'مكتملة', value: '${50}'),
                   const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFFFA726), title: 'مستندات معلقة', value: '${20}'),
+                  IndicatorChart(color: const Color(0xFFFFA726), title: 'قيد التنفيذ', value: '${20}'),
                   const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFE57373), title: 'مستندات مرفوضة', value: '${10}'),
+                  IndicatorChart(color: const Color(0xFFE57373), title: 'متأخرة', value: '${10}'),
                 ],
               ),
               SizedBox(
