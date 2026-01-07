@@ -1,6 +1,8 @@
- import 'package:flutter/material.dart';
+ import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
  import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 
@@ -40,10 +42,17 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
             emp.job?.nameEn ?? '',
             style: const TextStyle(fontSize: 12),
           ),
-          trailing:FaIcon(
-            FontAwesomeIcons
-                .eye,
-            size: AppDimens.x3s,
+          trailing:InkWell(
+            onTap: (){
+              context.router.push(
+                EmployeeDetailsRoute(ownerEmployees: emp)
+              );
+            },
+            child: const FaIcon(
+              FontAwesomeIcons
+                  .eye,
+              size: AppDimens.x3s,
+            ),
           ),
         ),
       );

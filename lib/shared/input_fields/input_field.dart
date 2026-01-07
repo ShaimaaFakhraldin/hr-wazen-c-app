@@ -32,7 +32,7 @@ class InputField extends StatefulWidget {
     this.onEditingComplete,
     this.floatingLabelBehavior,
     this.enableInteractiveSelection = true,
-    this.obscuringCharacter = '●', this.suffixIconConstraints,
+    this.obscuringCharacter = '●', this.suffixIconConstraints, this.prefixIconConstraints,
   });
 
   final String? hint;
@@ -53,6 +53,7 @@ class InputField extends StatefulWidget {
   final bool enableEdit;
   final Widget? suffix;
   final BoxConstraints? suffixIconConstraints;
+  final BoxConstraints? prefixIconConstraints;
   final Widget? prefix;
   final int maxLines;
   final bool showCounter;
@@ -101,7 +102,7 @@ class _InputFieldState extends State<InputField> {
               return Text(
                 widget.label,
                 style: theme.inputDecorationTheme.labelStyle?.copyWith(
-                  color: isFocused ? colorScheme.secondary : null,
+                  color:(isFocused && !widget.readOnly )? colorScheme.secondary : null,
                 ),
               );
             },
@@ -137,6 +138,7 @@ class _InputFieldState extends State<InputField> {
                 prefixIcon: _buildIcon(widget.prefix),
                 suffixIcon: _buildIcon(widget.suffix),
                 suffixIconConstraints: widget.suffixIconConstraints,
+                prefixIconConstraints: widget.prefixIconConstraints,
                 counterText: widget.showCounter ? null : '',
                 floatingLabelBehavior:
                     widget.floatingLabelBehavior ?? FloatingLabelBehavior.auto,
