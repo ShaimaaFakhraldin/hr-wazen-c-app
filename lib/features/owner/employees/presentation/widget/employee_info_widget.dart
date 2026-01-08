@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
@@ -13,7 +14,7 @@ Widget buildEmployeeInfoTab(
       children: [
         InputField(
           hint: '',
-          label: 'الشركة',
+          label:context.l10n.company,
           controller: controller,
           readOnly: true,
           enableInteractiveSelection: false,
@@ -26,7 +27,7 @@ Widget buildEmployeeInfoTab(
         const SizedBox(height: 20,),
         InputField(
           hint: '',
-          label: 'الرقم الوظيفي',
+          label: context.l10n.employmentNo,
           controller: controller,
           readOnly: true,
           enableInteractiveSelection: false,
@@ -39,7 +40,7 @@ Widget buildEmployeeInfoTab(
         const SizedBox(height: 20,),
         InputField(
           hint: '',
-          label: 'نوع الدوام',
+          label:context.l10n.employmentType,
           controller: controller,
           readOnly: true,
           enableInteractiveSelection: false,
@@ -52,7 +53,7 @@ Widget buildEmployeeInfoTab(
         const SizedBox(height: 20,),
         InputField(
           hint: '',
-          label: 'الراتب',
+          label: context.l10n.salary,
           controller: controller,
           readOnly: true,
           enableInteractiveSelection: false,

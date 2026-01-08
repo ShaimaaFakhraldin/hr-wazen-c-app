@@ -974,4 +974,28 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vacations => 'Vacations';
+
+  @override
+  String get employeeDetail => 'Employee Details';
+
+  @override
+  String get generalInfo => 'General Info';
+
+  @override
+  String get employmentInfo => 'Employment Info';
+
+  @override
+  String get jobPerformance => 'Job Performance';
+
+  @override
+  String get company => 'Company';
+
+  @override
+  String get employmentType => 'Employment Type';
+
+  @override
+  String get salary => 'Salary';
+
+  @override
+  String get employmentNo => 'Employment No';
 }

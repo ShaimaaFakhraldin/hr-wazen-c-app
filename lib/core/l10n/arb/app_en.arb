@@ -354,5 +354,13 @@
   "employeesListTitle": "Employees List",
   "employeesListSubtitle": "Keep recognizing top performers,the impact is always great",
   "attenders" : "Attendence",
-  "vacations" : "Vacations"
+  "vacations" : "Vacations",
+  "employeeDetail" : "Employee Details",
+  "generalInfo": "General Info",
+  "employmentInfo": "Employment Info",
+  "jobPerformance": "Job Performance",
+  "company": "Company",
+  "employmentType": "Employment Type",
+  "salary": "Salary",
+  "employmentNo" : "Employment No"
 }

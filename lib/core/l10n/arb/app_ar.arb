@@ -347,5 +347,14 @@
   "employeesListTitle": "قائمة الموظفين",
   "employeesListSubtitle": "استمر بتقدير المتميزين، الأثر دائمًا كبير",
   "attenders" : "حضور",
-  "vacations" : "إجازات"
+  "vacations" : "إجازات",
+
+  "employeeDetail" : "تفاصيل الموظف",
+  "generalInfo": "بيانات عامة",
+  "employmentInfo": "بيانات التوظيف",
+  "jobPerformance": "الأداء الوظيفي",
+  "company": "الشركة",
+  "employmentType": "نوع الدوام",
+  "salary": "الراتب",
+  "employmentNo": "رقم التوظيف"
 }

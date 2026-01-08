@@ -976,4 +976,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vacations => 'إجازات';
+
+  @override
+  String get employeeDetail => 'تفاصيل الموظف';
+
+  @override
+  String get generalInfo => 'بيانات عامة';
+
+  @override
+  String get employmentInfo => 'بيانات التوظيف';
+
+  @override
+  String get jobPerformance => 'الأداء الوظيفي';
+
+  @override
+  String get company => 'الشركة';
+
+  @override
+  String get employmentType => 'نوع الدوام';
+
+  @override
+  String get salary => 'الراتب';
+
+  @override
+  String get employmentNo => 'رقم التوظيف';
 }

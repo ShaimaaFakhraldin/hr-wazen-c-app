@@ -2013,6 +2013,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vacations'**
   String get vacations;
+
+  /// No description provided for @employeeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee Details'**
+  String get employeeDetail;
+
+  /// No description provided for @generalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'General Info'**
+  String get generalInfo;
+
+  /// No description provided for @employmentInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment Info'**
+  String get employmentInfo;
+
+  /// No description provided for @jobPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Performance'**
+  String get jobPerformance;
+
+  /// No description provided for @company.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get company;
+
+  /// No description provided for @employmentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment Type'**
+  String get employmentType;
+
+  /// No description provided for @salary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get salary;
+
+  /// No description provided for @employmentNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Employment No'**
+  String get employmentNo;
 }
 
 class _AppLocalizationsDelegate

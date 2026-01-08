@@ -83,7 +83,7 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
               ),
             ),
           ),
-          SizedBox(height: 30,),
+          const SizedBox(height: 30,),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [

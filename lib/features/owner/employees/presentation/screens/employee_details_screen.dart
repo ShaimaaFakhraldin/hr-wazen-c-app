@@ -36,7 +36,7 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
       backgroundColor: context.surface,
       body: MainScrollBody(
         header: SecondaryAppbar(
-          title: 'Emplyee Details',
+          title:context.l10n.employeeDetail,
           withMore: false,
         ),
         onRefresh: () async {},
@@ -79,10 +79,10 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
                   ),
-                  tabs: const [
-                    Tab(text: 'بيانات عامة'),
-                    Tab(text: 'بيانات التوظيف'),
-                    Tab(text: 'الآداء الوظيفي'),
+                  tabs:  [
+                    Tab(text:context.l10n.generalInfo),
+                    Tab(text: context.l10n.employmentInfo),
+                    Tab(text:context.l10n.jobPerformance),
                   ],
                 ),
               ),
