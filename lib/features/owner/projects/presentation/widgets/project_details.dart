@@ -66,13 +66,13 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           InkWell(
             child: TaskDescriptionSectionWidget(
                 title: context.l10n.projectDescription,
-                textDescriptions:desc ?? ''
+                textDescriptions: desc==null ? desc! : ''
             ),
           ),
 
           const SizedBox(height: 20),
           TaskTitleSectionWidget(
-            title: 'عدد المهام',
+            title: context.l10n.totalTasks,
             controller: taskController,
             iconPath: Assets.svg.totalTask.path,
             onEditingComplete: () {},
@@ -80,7 +80,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           ),
           const SizedBox(height: 20),
           TaskTitleSectionWidget(
-            title: 'عدد المهام المكتملة',
+            title: context.l10n.completedTasks,
             controller: complateTaskaskController,
             iconPath: Assets.svg.complatedTask.path,
             onEditingComplete: () {},
@@ -88,7 +88,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           ),
           const SizedBox(height: 20),
           TaskTitleSectionWidget(
-            title: 'حالة المشروع',
+            title: context.l10n.projectStatus,
             iconPath: Assets.svg.icFlagAlt.path,
             controller: statusController,
             onEditingComplete: () {},

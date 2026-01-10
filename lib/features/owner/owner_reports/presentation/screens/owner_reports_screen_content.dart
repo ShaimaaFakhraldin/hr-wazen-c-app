@@ -44,7 +44,7 @@ class _OwnreReportScreenContent extends StatelessWidget {
             listener: (BuildContext context, OwnerCreditState state) {  },),
             StartWorkWidget(
               width: context.screenWidth * AppDimens.a9,
-              title: 'إنشاء تقرير',
+              title: context.l10n.createReport,
               image: Assets.svg.icAdd.path,
               onTap: () {
                 // context.openBottomSheet(
@@ -73,8 +73,8 @@ class _OwnreReportScreenContent extends StatelessWidget {
           child: Column(
             children: [
               SectionTitleContainerHeader(
-                title: 'آخر التحديثات',
-                subtitle: 'تابع اهم النقاط و الاحداث',
+                title: context.l10n.latestUpdates,
+                subtitle: context.l10n.followKeyEvents,
                 widget: Container(
                   height: 48,
                   padding: const EdgeInsets.all(4),
@@ -85,13 +85,13 @@ class _OwnreReportScreenContent extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SwitchButton(title: 'الأعتمادات',index:0,
+                      SwitchButton(title: context.l10n.credits,index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()
                             .changeTab(0) ;},),
                       const SizedBox(width: 8),
-                      SwitchButton(title:'التقارير',index:1,
+                      SwitchButton(title:context.l10n.reports,index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                         onTap: () { context.read<OwnerReportsCubit>()

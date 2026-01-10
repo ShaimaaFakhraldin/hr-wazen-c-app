@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,7 +33,7 @@ Widget bottomSheetContentWidget(BuildContext context ,EmployeeState  state,TextE
           height: 10,
         ),
         InputField(
-          hint: 'اكتب رقم او حرف',
+          hint: context.l10n.searchNoOrLetter,
           onChanged: (value) {
             context
                 .read<EmployeeCubit>()
@@ -62,6 +63,7 @@ Widget bottomSheetContentWidget(BuildContext context ,EmployeeState  state,TextE
             child: Container(
               margin: EdgeInsets.only(
                 left: 5,
+                right: 5
               ),
               width: 40,
               height: 40,
@@ -111,57 +113,64 @@ Widget bottomSheetContentWidget(BuildContext context ,EmployeeState  state,TextE
               final emp = state
                   .searchEmployees[index];
 
-              return Container(
-                decoration: BoxDecoration(
-                  borderRadius:
-                  BorderRadius.circular(
-                    16,
-                  ),
-                  border: Border.all(
-                    color: const Color(
-                      0xffCBCBDC,
-                    ).withAlpha(50),
-                  ),
-                ),
-                child: ListTile(
-                  leading: ClipRRect(
+              return InkWell(
+                onTap: (){
+                  context.router.push(
+                      EmployeeDetailsRoute(ownerEmployees: emp)
+                  );
+                },
+                child: Container(
+                  decoration: BoxDecoration(
                     borderRadius:
                     BorderRadius.circular(
-                      10,
+                      16,
                     ),
-                    child: Assets
-                        .images
-                        .avatar
-                        .image(
-                      width: 50,
-                      height: 50,
-                      fit: BoxFit
-                          .cover,
+                    border: Border.all(
+                      color: const Color(
+                        0xffCBCBDC,
+                      ).withAlpha(50),
                     ),
                   ),
-                  title: Text(
-                    emp.employeeName ??
-                        '',
-                    style:
-                    const TextStyle(
-                      fontWeight:
-                      FontWeight
-                          .w600,
-                      fontSize: 16,
+                  child: ListTile(
+                    leading: ClipRRect(
+                      borderRadius:
+                      BorderRadius.circular(
+                        10,
+                      ),
+                      child: Assets
+                          .images
+                          .avatar
+                          .image(
+                        width: 50,
+                        height: 50,
+                        fit: BoxFit
+                            .cover,
+                      ),
                     ),
-                  ),
-                  subtitle: Text(
-                    emp.job?.nameEn ??
-                        '',
-                    style:
-                    const TextStyle(
-                      fontSize: 12,
+                    title: Text(
+                      emp.employeeName ??
+                          '',
+                      style:
+                      const TextStyle(
+                        fontWeight:
+                        FontWeight
+                            .w600,
+                        fontSize: 16,
+                      ),
                     ),
-                  ),
-                  trailing: FaIcon(
-                    FontAwesomeIcons
-                        .eye,
-                    size: AppDimens.x3s,
+                    subtitle: Text(
+                      emp.job?.nameEn ??
+                          '',
+                      style:
+                      const TextStyle(
+                        fontSize: 12,
+                      ),
+                    ),
+                    trailing: FaIcon(
+                      FontAwesomeIcons
+                          .eye,
+                      size: AppDimens.x3s,
+                    ),
                   ),
                 ),
               );

@@ -362,5 +362,38 @@
   "company": "Company",
   "employmentType": "Employment Type",
   "salary": "Salary",
-  "employmentNo" : "Employment No"
+  "employmentNo" : "Employment No",
+  "workPeriod": "Work Period",
+  "generalPerformanceSummary": "Overall Performance Summary",
+
+  "documentsAccepted": "Accepted Documents",
+  "documentsPending": "Pending Documents",
+  "documentsRejected": "Rejected Documents",
+
+
+  "tasksCompleted": "Completed",
+  "tasksInProgress": "In Progress",
+  "tasksDelayed": "Overdue",
+
+  "accepted": "Accepted",
+  "rejected": "Rejected",
+  "searchNoOrLetter": "write a number or letter",
+  "project": "Project",
+  "currentProjects": "Current Projects",
+
+  "employeesCount": "Employees Count",
+
+  "sales": "Sales",
+  "latestUpdates": "Latest Updates",
+  "followKeyEvents": "Follow the key points and events",
+  "closedProjects": "Closed Projects",
+  "activeProjects": "Active Projects",
+  "trackCurrentProjects": "You can track the status of current projects",
+  "generalActivity": "General Activity",
+  "teamOverallProgress": "View your team’s overall progress clearly",
+  "totalTasks": "Total Tasks",
+  "completedTasks": "Completed Tasks",
+  "discoverCompanyProjectsDetails": "Explore your company’s project details",
+  "createReport" : "Create Report",
+  "credits": "Credits"
 }

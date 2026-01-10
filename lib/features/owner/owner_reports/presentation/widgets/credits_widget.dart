@@ -268,11 +268,11 @@ class _CreditsWidgetState extends State<CreditsWidget> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IndicatorChart(color: const Color(0xFF3CBAB3), title: 'مستندات مقبولة', value: '${creditStatistics?.data?.acceptedDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.documentsAccepted, value: '${creditStatistics?.data?.acceptedDocs ?? 0}'),
               const SizedBox(height: 20),
-              IndicatorChart(color: const Color(0xFFFFA726), title: 'مستندات معلقة', value: '${creditStatistics?.data?.pendingDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFFFFA726), title: context.l10n.documentsPending, value: '${creditStatistics?.data?.pendingDocs ?? 0}'),
               const SizedBox(height: 20),
-              IndicatorChart(color: const Color(0xFFE57373), title: 'مستندات مرفوضة', value: '${creditStatistics?.data?.rejectedDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.documentsRejected, value: '${creditStatistics?.data?.rejectedDocs ?? 0}'),
             ],
           ),
           SizedBox(

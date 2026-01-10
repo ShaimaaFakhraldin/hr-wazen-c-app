@@ -56,8 +56,8 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
       child: Column(
         children: [
           SectionTitleContainerHeader(
-            title:'الدوام',
-            subtitle:'ملخص الآداء العام',
+            title:context.l10n.workPeriod,
+            subtitle:context.l10n.generalPerformanceSummary,
             widget: SizedBox(
               width: 100,
               child: GenericDropdownWidget<String>(
@@ -85,16 +85,16 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
           ),
           const SizedBox(height: 30,),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  IndicatorChart(color: const Color(0xFF3CBAB3), title: 'مستندات مقبولة', value: '${50}'),
+                  IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.attenders, value: '${50}'),
                   const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFFFA726), title: 'مستندات معلقة', value: '${20}'),
+                  IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.vacations, value: '${20}'),
                   const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFE57373), title: 'مستندات مرفوضة', value: '${10}'),
+                  IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.absent, value: '${10}'),
                 ],
               ),
               SizedBox(
@@ -105,8 +105,8 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
           ),
           SizedBox(height: 20,),
           SectionTitleContainerHeader(
-            title:'المهام',
-            subtitle:'ملخص الآداء العام',
+            title:context.l10n.tasks,
+            subtitle:context.l10n.generalPerformanceSummary,
             widget: SizedBox(
               width: 100,
               child: GenericDropdownWidget<String>(
@@ -134,17 +134,19 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
           ),
           SizedBox(height: 30,),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  IndicatorChart(color: const Color(0xFF3CBAB3), title: 'مكتملة', value: '${50}'),
-                  const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFFFA726), title: 'قيد التنفيذ', value: '${20}'),
-                  const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFE57373), title: 'متأخرة', value: '${10}'),
-                ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.tasksCompleted, value: '${50}'),
+                    const SizedBox(height: 20),
+                    IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.tasksInProgress, value: '${20}'),
+                    const SizedBox(height: 20),
+                    IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.tasksDelayed, value: '${10}'),
+                  ],
+                ),
               ),
               SizedBox(
                 height: 175, width: 175,

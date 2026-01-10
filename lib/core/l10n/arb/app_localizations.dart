@@ -2061,6 +2061,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Employment No'**
   String get employmentNo;
+
+  /// No description provided for @workPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Period'**
+  String get workPeriod;
+
+  /// No description provided for @generalPerformanceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Performance Summary'**
+  String get generalPerformanceSummary;
+
+  /// No description provided for @documentsAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted Documents'**
+  String get documentsAccepted;
+
+  /// No description provided for @documentsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending Documents'**
+  String get documentsPending;
+
+  /// No description provided for @documentsRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected Documents'**
+  String get documentsRejected;
+
+  /// No description provided for @tasksCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tasksCompleted;
+
+  /// No description provided for @tasksInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get tasksInProgress;
+
+  /// No description provided for @tasksDelayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get tasksDelayed;
+
+  /// No description provided for @accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get accepted;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
+
+  /// No description provided for @searchNoOrLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'write a number or letter'**
+  String get searchNoOrLetter;
+
+  /// No description provided for @project.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get project;
+
+  /// No description provided for @currentProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Projects'**
+  String get currentProjects;
+
+  /// No description provided for @employeesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Employees Count'**
+  String get employeesCount;
+
+  /// No description provided for @sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get sales;
+
+  /// No description provided for @latestUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Updates'**
+  String get latestUpdates;
+
+  /// No description provided for @followKeyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the key points and events'**
+  String get followKeyEvents;
+
+  /// No description provided for @closedProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed Projects'**
+  String get closedProjects;
+
+  /// No description provided for @activeProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Projects'**
+  String get activeProjects;
+
+  /// No description provided for @trackCurrentProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'You can track the status of current projects'**
+  String get trackCurrentProjects;
+
+  /// No description provided for @generalActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'General Activity'**
+  String get generalActivity;
+
+  /// No description provided for @teamOverallProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'View your team’s overall progress clearly'**
+  String get teamOverallProgress;
+
+  /// No description provided for @totalTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Tasks'**
+  String get totalTasks;
+
+  /// No description provided for @completedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Tasks'**
+  String get completedTasks;
+
+  /// No description provided for @discoverCompanyProjectsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore your company’s project details'**
+  String get discoverCompanyProjectsDetails;
+
+  /// No description provided for @createReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Report'**
+  String get createReport;
+
+  /// No description provided for @credits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get credits;
 }
 
 class _AppLocalizationsDelegate

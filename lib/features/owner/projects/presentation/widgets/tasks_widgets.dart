@@ -40,8 +40,8 @@ class TasksWidget extends StatelessWidget {
             height: 30,
           ),
           SectionTitleContainerHeader(
-            title: 'المهام',
-            subtitle: 'تعرّف على تفاصيل مشاريع شركتك',
+            title: context.l10n.tasks,
+            subtitle: context.l10n.discoverCompanyProjectsDetails,
             widget: Row(
               children: [
                 InkWell(
@@ -398,7 +398,7 @@ class _taskCountSection extends StatelessWidget {
           children: [
             IndicatorChart(
               color: Color(0xFF3CBAB3),
-              title: 'مكتملة',
+              title: context.l10n.tasksCompleted,
               value: '$closed',
             ),
             SizedBox(
@@ -406,7 +406,7 @@ class _taskCountSection extends StatelessWidget {
             ),
             IndicatorChart(
               color: Color(0xFFFFA726),
-              title: 'قيد التنفيذ',
+              title: context.l10n.tasksInProgress,
               value: '$active',
             ),
             SizedBox(
@@ -414,7 +414,7 @@ class _taskCountSection extends StatelessWidget {
             ),
             IndicatorChart(
               color: Color(0xFFE57373),
-              title: 'متأخرة',
+              title: context.l10n.tasksDelayed,
               value: '$lateTasks',
             ),
           ],

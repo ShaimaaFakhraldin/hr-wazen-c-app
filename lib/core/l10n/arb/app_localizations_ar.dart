@@ -135,7 +135,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get urdu => 'اردو';
 
   @override
-  String get search => 'search';
+  String get search => 'بحث';
 
   @override
   String get delay => 'التأخير';
@@ -1000,4 +1000,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get employmentNo => 'رقم التوظيف';
+
+  @override
+  String get workPeriod => 'الدوام';
+
+  @override
+  String get generalPerformanceSummary => 'ملخص الأداء العام';
+
+  @override
+  String get documentsAccepted => 'مستندات مقبولة';
+
+  @override
+  String get documentsPending => 'مستندات معلقة';
+
+  @override
+  String get documentsRejected => 'مستندات مرفوضة';
+
+  @override
+  String get tasksCompleted => 'مكتملة';
+
+  @override
+  String get tasksInProgress => 'قيد التنفيذ';
+
+  @override
+  String get tasksDelayed => 'متأخرة';
+
+  @override
+  String get accepted => 'مقبولة';
+
+  @override
+  String get rejected => 'مرفوضة';
+
+  @override
+  String get searchNoOrLetter => 'اكتب رقم او حرف';
+
+  @override
+  String get project => 'مشروع';
+
+  @override
+  String get currentProjects => 'المشاريع الحالية';
+
+  @override
+  String get employeesCount => 'عدد الموظفين';
+
+  @override
+  String get sales => 'المبيعات';
+
+  @override
+  String get latestUpdates => 'آخر التحديثات';
+
+  @override
+  String get followKeyEvents => 'تابع أهم النقاط و الأحداث';
+
+  @override
+  String get closedProjects => 'المشاريع المغلقة';
+
+  @override
+  String get activeProjects => 'المشاريع النشطة';
+
+  @override
+  String get trackCurrentProjects => 'تقدر تتابع حالة المشاريع الحالية';
+
+  @override
+  String get generalActivity => 'النشاط العام';
+
+  @override
+  String get teamOverallProgress => 'شوف التقدم العام لفريقك بكل وضوح';
+
+  @override
+  String get totalTasks => 'عدد المهام';
+
+  @override
+  String get completedTasks => 'عدد المهام المكتملة';
+
+  @override
+  String get discoverCompanyProjectsDetails => 'تعرّف على تفاصيل مشاريع شركتك';
+
+  @override
+  String get createReport => 'إنشاء تقرير';
+
+  @override
+  String get credits => 'الأعتمادات';
 }

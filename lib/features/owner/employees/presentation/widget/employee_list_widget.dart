@@ -15,43 +15,50 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
     itemCount: ownerEmployees.length,
     itemBuilder: (context, index) {
       final emp = ownerEmployees[index];
-      return Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: const Color(0xffCBCBDC).withAlpha(50),
-          ),
-        ),
-        child: ListTile(
-          leading: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Assets.images.avatar.image(
-              width: 50,
-              height: 50,
-              fit: BoxFit.cover,
+      return InkWell(
+        onTap: (){
+          context.router.push(
+              EmployeeDetailsRoute(ownerEmployees: emp)
+          );
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: const Color(0xffCBCBDC).withAlpha(50),
             ),
           ),
-          title: Text(
-            emp.employeeName ?? '',
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 16,
+          child: ListTile(
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Assets.images.avatar.image(
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          subtitle: Text(
-            emp.job?.nameEn ?? '',
-            style: const TextStyle(fontSize: 12),
-          ),
-          trailing:InkWell(
-            onTap: (){
-              context.router.push(
-                EmployeeDetailsRoute(ownerEmployees: emp)
-              );
-            },
-            child: const FaIcon(
-              FontAwesomeIcons
-                  .eye,
-              size: AppDimens.x3s,
+            title: Text(
+              emp.employeeName ?? '',
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
+            ),
+            subtitle: Text(
+              emp.job?.nameEn ?? '',
+              style: const TextStyle(fontSize: 12),
+            ),
+            trailing:InkWell(
+              onTap: (){
+                context.router.push(
+                  EmployeeDetailsRoute(ownerEmployees: emp)
+                );
+              },
+              child: const FaIcon(
+                FontAwesomeIcons
+                    .eye,
+                size: AppDimens.x3s,
+              ),
             ),
           ),
         ),

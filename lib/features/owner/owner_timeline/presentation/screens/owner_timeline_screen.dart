@@ -3,6 +3,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/di/dependencies.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
@@ -42,18 +43,18 @@ class OwnerTimelineScreen extends StatelessWidget {
                     statistics:  [
                       {
                         'number': '${model?.projects ??''}',
-                        'unit': 'مشروع',
-                        'label': 'المشاريع الحالية',
+                        'unit': context.l10n.project,
+                        'label': context.l10n.currentProjects,
                       },
                       {
                         'number':'${model?.employees ??''}',
-                        'unit':'موظف',
-                        'label': 'عدد الموظفين',
+                        'unit':context.l10n.project,
+                        'label': context.l10n.employeesCount,
                       },
                       {
                         'number': '${model?.sales ??''}',
-                        'unit': ' ريال ',
-                        'label': 'المبيعات',
+                        'unit': context.l10n.sr,
+                        'label': context.l10n.sales,
                       },
                     ],
                     onDateSelected:

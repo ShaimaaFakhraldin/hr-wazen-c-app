@@ -17,8 +17,8 @@ class ProjectScreenContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitleContainerHeader(
-              title: 'آخر التحديثات',
-              subtitle: 'تابع أهم النقاط و الأحداث',
+              title:context.l10n.latestUpdates,
+              subtitle: context.l10n.followKeyEvents,
               widget: Container(
                 height: 48,
                 padding: const EdgeInsets.all(4),
@@ -29,14 +29,14 @@ class ProjectScreenContent extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SwitchButton(title: 'المهام',index:0,
+                    SwitchButton(title: context.l10n.tasks,index:0,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () { context.read<ProjectsCubit>()
                           .changeTab(0); },
                       ),
                     const SizedBox(width: 8),
-                    SwitchButton(title:'المشاريع',index:1,
+                    SwitchButton(title:context.l10n.projects,index:1,
                         context: context,
                         selectedIndex: selectedIndex,
                       onTap: () {

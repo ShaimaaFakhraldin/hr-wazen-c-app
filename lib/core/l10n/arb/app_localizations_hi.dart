@@ -1000,4 +1000,87 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get employmentNo => 'Employment No';
+
+  @override
+  String get workPeriod => 'Work Period';
+
+  @override
+  String get generalPerformanceSummary => 'Overall Performance Summary';
+
+  @override
+  String get documentsAccepted => 'Accepted Documents';
+
+  @override
+  String get documentsPending => 'Pending Documents';
+
+  @override
+  String get documentsRejected => 'Rejected Documents';
+
+  @override
+  String get tasksCompleted => 'Completed';
+
+  @override
+  String get tasksInProgress => 'In Progress';
+
+  @override
+  String get tasksDelayed => 'Overdue';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get searchNoOrLetter => 'write a number or letter';
+
+  @override
+  String get project => 'Project';
+
+  @override
+  String get currentProjects => 'Current Projects';
+
+  @override
+  String get employeesCount => 'Employees Count';
+
+  @override
+  String get sales => 'Sales';
+
+  @override
+  String get latestUpdates => 'Latest Updates';
+
+  @override
+  String get followKeyEvents => 'Follow the key points and events';
+
+  @override
+  String get closedProjects => 'Closed Projects';
+
+  @override
+  String get activeProjects => 'Active Projects';
+
+  @override
+  String get trackCurrentProjects =>
+      'You can track the status of current projects';
+
+  @override
+  String get generalActivity => 'General Activity';
+
+  @override
+  String get teamOverallProgress => 'View your team’s overall progress clearly';
+
+  @override
+  String get totalTasks => 'Total Tasks';
+
+  @override
+  String get completedTasks => 'Completed Tasks';
+
+  @override
+  String get discoverCompanyProjectsDetails =>
+      'Explore your company’s project details';
+
+  @override
+  String get createReport => 'Create Report';
+
+  @override
+  String get credits => 'Credits';
 }

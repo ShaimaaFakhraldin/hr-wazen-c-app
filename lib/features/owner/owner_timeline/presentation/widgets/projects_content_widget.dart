@@ -32,9 +32,9 @@ class ProjectsContent extends StatelessWidget {
             children: [
               const AchievementCard(),
               const SizedBox(height: AppDimens.f5XL),
-              const SectionTitleContainerHeader(
-                title: 'النشاط العام',
-                subtitle: 'شوف التقدم العام لفريقك بكل وضوح',
+               SectionTitleContainerHeader(
+                title: context.l10n.generalActivity,
+                subtitle:context.l10n.teamOverallProgress,
               ),
               const SizedBox(height: AppDimens.f5XL),
               Container(
@@ -72,8 +72,8 @@ class ProjectsContent extends StatelessWidget {
               ),
               const SizedBox(height: AppDimens.f5XL),
               SectionTitleContainerHeader(
-                title: 'المشاريع',
-                subtitle: 'تقدر تتابع حالة المشاريع الحالية',
+                title: context.l10n.projects,
+                subtitle: context.l10n.trackCurrentProjects,
                 widget: InkWell(
                   onTap: () {},
                   child: Text(
@@ -92,7 +92,7 @@ class ProjectsContent extends StatelessWidget {
                 children: [
                   Expanded(
                     child: buildSummaryCard(
-                        title: 'المشاريع النشطة',
+                        title: context.l10n.activeProjects,
                         value: '${activeCloseData?.activeCount ??''}',
                         color: context.primary,
                         svgPic: false,
@@ -104,7 +104,7 @@ class ProjectsContent extends StatelessWidget {
                   ),
                   Expanded(
                     child: buildSummaryCard(
-                        title: 'المشاريع المغلقة',
+                        title: context.l10n.closedProjects,
                         value: '${activeCloseData?.closedCount ??''}',
                         color: context.primary,
                         svgPic: false,

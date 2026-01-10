@@ -33,8 +33,8 @@ class OwnerTimelineMainView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SectionTitleContainerHeader(
-              title: 'آخر التحديثات',
-              subtitle: 'تابع أهم النقاط و الأحداث',
+              title: context.l10n.latestUpdates,
+              subtitle: context.l10n.followKeyEvents,
               widget: Container(
                 height: 48,
                 padding: const EdgeInsets.all(4),
@@ -46,7 +46,7 @@ class OwnerTimelineMainView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SwitchButton(
-                      title: 'المشاريع',
+                      title: context.l10n.projects,
                       index: 0,
                       context: context,
                       selectedIndex: selectedIndex,
@@ -56,7 +56,7 @@ class OwnerTimelineMainView extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     SwitchButton(
-                      title: 'المالية',
+                      title: context.l10n.finance,
                       index: 1,
                       context: context,
                       selectedIndex: selectedIndex,

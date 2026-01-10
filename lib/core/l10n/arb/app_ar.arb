@@ -1,7 +1,7 @@
 {
   "@@locale": "ar",
   "@@Login": "*****************************************************",
-  "search": "search",
+  "search": "بحث",
   "welcomMsg": "مرحبا بك في وازن",
   "loginTitle": "تسجيل الدخول",
   "invalid": "غير صالح",
@@ -356,5 +356,41 @@
   "company": "الشركة",
   "employmentType": "نوع الدوام",
   "salary": "الراتب",
-  "employmentNo": "رقم التوظيف"
+  "employmentNo": "رقم التوظيف",
+  "workPeriod": "الدوام",
+  "generalPerformanceSummary": "ملخص الأداء العام",
+
+  "documentsAccepted": "مستندات مقبولة",
+  "documentsPending": "مستندات معلقة",
+  "documentsRejected": "مستندات مرفوضة",
+
+  "tasksCompleted": "مكتملة",
+  "tasksInProgress": "قيد التنفيذ",
+  "tasksDelayed": "متأخرة",
+  "accepted": "مقبولة",
+  "rejected": "مرفوضة",
+  "searchNoOrLetter": "اكتب رقم او حرف",
+
+  "project": "مشروع",
+  "currentProjects": "المشاريع الحالية",
+
+  "employeesCount": "عدد الموظفين",
+
+  "sales": "المبيعات",
+ "latestUpdates": "آخر التحديثات",
+  "followKeyEvents": "تابع أهم النقاط و الأحداث",
+
+  "closedProjects": "المشاريع المغلقة",
+  "activeProjects": "المشاريع النشطة",
+  "trackCurrentProjects": "تقدر تتابع حالة المشاريع الحالية",
+  "generalActivity": "النشاط العام",
+  "teamOverallProgress": "شوف التقدم العام لفريقك بكل وضوح",
+  "totalTasks": "عدد المهام",
+  "completedTasks": "عدد المهام المكتملة",
+  "discoverCompanyProjectsDetails": "تعرّف على تفاصيل مشاريع شركتك",
+  "createReport": "إنشاء تقرير",
+  "credits": "الأعتمادات"
+
+
+
 }
