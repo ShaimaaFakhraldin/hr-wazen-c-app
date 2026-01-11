@@ -21,51 +21,51 @@ class AppLocalizationsBn extends AppLocalizations {
   String get loginSuccess => 'সফলভাবে লগইন হয়েছে';
 
   @override
-  String get openSetting => 'Open setting';
+  String get openSetting => 'সেটিং খোলুন';
 
   @override
   String get biometricsNotEnableFromSetting =>
-      'Biometrics not enable from setting';
+      'সেটিং থেকে বায়োমেট্রিক সক্ষম নয়';
 
   @override
-  String get loginWithBiometric => 'Attendance with biometric';
+  String get loginWithBiometric => 'বায়োমেট্রিক দিয়ে উপস্থিতি';
 
   @override
   String get biometricsNotEnableFromDevice =>
-      'Biometrics not enable from this device';
+      'এই ডিভাইসে বায়োমেট্রিক সক্ষম নয়';
 
   @override
   String get password => 'পাসওয়ার্ড';
 
   @override
-  String get noneBody => 'None Body';
+  String get noneBody => 'কোনো বডি নেই';
 
   @override
-  String get invalid => 'invalid';
+  String get invalid => 'অবৈধ';
 
   @override
-  String get noneTime => 'None Time';
+  String get noneTime => 'কোনো সময় নেই';
 
   @override
-  String get noneTitle => 'None Title';
+  String get noneTitle => 'কোনো শিরোনাম নেই';
 
   @override
-  String get noneDate => 'None Date';
+  String get noneDate => 'কোনো তারিখ নেই';
 
   @override
-  String get someErrorOccurred => 'Some error occurred';
+  String get someErrorOccurred => 'কিছু ত্রুটি ঘটেছে';
 
   @override
-  String get downloadFile => 'Download file';
+  String get downloadFile => 'ফাইল ডাউনলোড করুন';
 
   @override
   String downloadFileConfirm(Object fileName) {
-    return 'Do you want to download the file \"$fileName\"?\n\nThe app will need storage permission to save the file.';
+    return 'আপনি কি ফাইল \"$fileName\" ডাউনলোড করতে চান?\n\nঅ্যাপটি ফাইল সংরক্ষণ করতে স্টোরেজ অনুমতির প্রয়োজন হবে।';
   }
 
   @override
   String fileSizeLabel(Object fileSize) {
-    return 'File size: $fileSize';
+    return 'ফাইলের আকার: $fileSize';
   }
 
   @override
@@ -153,37 +153,37 @@ class AppLocalizationsBn extends AppLocalizations {
   String get totalOverTime => 'মোট অতিরিক্ত সময়';
 
   @override
-  String get revenuesTitle => 'Revenues';
+  String get revenuesTitle => 'রাজস্ব';
 
   @override
-  String get expensesTitle => 'Expenses';
+  String get expensesTitle => 'খরচ';
 
   @override
-  String get netProfitTitle => 'Net profit';
+  String get netProfitTitle => 'নিট লাভ';
 
   @override
-  String get generalReportsTitle => 'General reports';
+  String get generalReportsTitle => 'সাধারণ রিপোর্ট';
 
   @override
-  String get reportsSubtitle => 'List of specialized report cards';
+  String get reportsSubtitle => 'বিশেষায়িত রিপোর্ট কার্ডের তালিকা';
 
   @override
-  String get salesReportsTitle => 'Sales reports';
+  String get salesReportsTitle => 'বিক্রয় রিপোর্ট';
 
   @override
-  String get accountStatementReportsTitle => 'Account statement reports';
+  String get accountStatementReportsTitle => 'অ্যাকাউন্ট বিবরণী রিপোর্ট';
 
   @override
-  String get accountBalancesTitle => 'Account balances';
+  String get accountBalancesTitle => 'অ্যাকাউন্ট ব্যালান্স';
 
   @override
-  String get selectDateTitle => 'Select date';
+  String get selectDateTitle => 'তারিখ নির্বাচন করুন';
 
   @override
-  String get okButton => 'Ok';
+  String get okButton => 'ঠিক আছে';
 
   @override
-  String get cancelButton => 'Cancel';
+  String get cancelButton => 'বাতিল';
 
   @override
   String get appTitle => 'কাজসমূহ';
@@ -286,10 +286,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get updateDescriptionTitle => 'বিবরণ আপডেট করুন';
 
   @override
-  String get chooseAStatus => 'Choose a status';
+  String get chooseAStatus => 'একটি অবস্থা নির্বাচন করুন';
 
   @override
-  String get noDescription => 'There is no description';
+  String get noDescription => 'কোনো বিবরণ নেই';
 
   @override
   String get tasks => 'কাজসমূহ';
@@ -364,7 +364,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get start => 'লগইন করুন';
 
   @override
-  String get pleaseEnterValidEmail => 'Please enter valid email';
+  String get pleaseEnterValidEmail => 'একটি বৈধ ইমেইল লিখুন';
 
   @override
   String get titleOne =>
@@ -500,13 +500,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chooseRequestType => 'অনুরোধের ধরন নির্বাচন করুন';
 
   @override
-  String get biometricAuthentication => 'Biometric authentication';
+  String get biometricAuthentication => 'বায়োমেট্রিক প্রমাণীকরণ';
 
   @override
-  String get successfullyEnableBiometric => 'successfully enable biometric';
+  String get successfullyEnableBiometric => 'বায়োমেট্রিক সফলভাবে সক্ষম হয়েছে';
 
   @override
-  String get successfullyDisableBiometric => 'successfully disable biometric';
+  String get successfullyDisableBiometric =>
+      'বায়োমেট্রিক সফলভাবে নিষ্ক্রিয় হয়েছে';
 
   @override
   String get send => 'পাঠান';
@@ -689,25 +690,25 @@ class AppLocalizationsBn extends AppLocalizations {
   String get totalSalary => 'মোট বেতন';
 
   @override
-  String get newProject => 'New Project';
+  String get newProject => 'নতুন প্রকল্প';
 
   @override
-  String get projectName => 'Project name';
+  String get projectName => 'প্রকল্পের নাম';
 
   @override
-  String get projectDescription => 'Project description';
+  String get projectDescription => 'প্রকল্পের বিবরণ';
 
   @override
-  String get projectStatus => 'Project status';
+  String get projectStatus => 'প্রকল্পের অবস্থা';
 
   @override
-  String get durationOfProjectCompletion => 'Duration of project completion';
+  String get durationOfProjectCompletion => 'প্রকল্প সম্পূর্ণ করার সময়কাল';
 
   @override
-  String get initialBudget => 'Initial budget';
+  String get initialBudget => 'প্রাথমিক বাজেট';
 
   @override
-  String get team => 'Team';
+  String get team => 'দল';
 
   @override
   String get startFirstPeriod => 'প্রথম সময়ের কাজ শুরু';
@@ -817,269 +818,291 @@ class AppLocalizationsBn extends AppLocalizations {
   String get more => 'আরও';
 
   @override
-  String get employees => 'Employees';
+  String get employees => 'কর্মচারী';
 
   @override
-  String get projects => 'Projects';
+  String get projects => 'প্রকল্প';
 
   @override
-  String get performance => 'Performance';
+  String get performance => 'কার্যক্ষমতা';
 
   @override
-  String get docType => 'Doc Type:';
+  String get docType => 'ডকুমেন্টের ধরন:';
 
   @override
-  String get createdBy => 'Created by:';
+  String get createdBy => 'দ্বারা তৈরি:';
 
   @override
-  String get generalAlert => 'General Alert';
+  String get generalAlert => 'সাধারণ সতর্কতা';
 
   @override
-  String get alertType => 'Alert Type';
+  String get alertType => 'সতর্কতার ধরন';
 
   @override
-  String get selectAlertType => 'Select Alert Type';
+  String get selectAlertType => 'সতর্কতার ধরন নির্বাচন করুন';
 
   @override
-  String get alertTitle => 'Alert Title';
+  String get alertTitle => 'সতর্কতার শিরোনাম';
 
   @override
-  String get shortDescription => 'Short Description';
+  String get shortDescription => 'সংক্ষিপ্ত বিবরণ';
 
   @override
-  String get executionDuration => 'Execution Duration';
+  String get executionDuration => 'সম্পন্নের সময়কাল';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'তারিখ নির্বাচন করুন';
 
   @override
-  String get sending => 'Sending...';
+  String get sending => 'প্রেরণ হচ্ছে...';
 
   @override
-  String get pleaseSelectAlertType => 'Please select alert type';
+  String get pleaseSelectAlertType => 'সতর্কতার ধরন নির্বাচন করুন';
 
   @override
-  String get pleaseAddAlertTitle => 'Please add alert title';
+  String get pleaseAddAlertTitle => 'সতর্কতার শিরোনাম লিখুন';
 
   @override
-  String get pleaseAddDescription => 'Please add description';
+  String get pleaseAddDescription => 'বিবরণ লিখুন';
 
   @override
-  String get pleaseSelectEmployees => 'Please select employees';
+  String get pleaseSelectEmployees => 'কর্মচারী নির্বাচন করুন';
 
   @override
-  String get alertSentSuccessfully => 'Alert sent successfully';
+  String get alertSentSuccessfully => 'সতর্কতা সফলভাবে প্রেরণ হয়েছে';
 
   @override
-  String get noDataAvailable => 'No data available yet';
+  String get noDataAvailable => 'এখনও কোনো তথ্য নেই';
 
   @override
-  String get selectEmployee => 'Select Employee';
+  String get selectEmployee => 'কর্মচারী নির্বাচন করুন';
 
   @override
-  String get selectItems => 'Select Items';
+  String get selectItems => 'আইটেম নির্বাচন করুন';
 
   @override
-  String get doneButton => 'Done';
+  String get doneButton => 'সম্পন্ন';
 
   @override
-  String get addProject => 'Add Project';
+  String get addProject => 'নতুন প্রকল্প যোগ করুন';
 
   @override
-  String get alertDesc => 'Alert Description';
+  String get alertDesc => 'সতর্কতার বিবরণ';
 
   @override
-  String get descDetails => 'Enter Alert Description';
+  String get descDetails => 'সতর্কতার বিবরণ লিখুন';
 
   @override
-  String get projectDesc => 'Project Description';
+  String get projectDesc => 'প্রকল্পের বিবরণ';
 
   @override
-  String get projectDetails => 'Enter Project Description';
+  String get projectDetails => 'প্রকল্পের বিবরণ লিখুন';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'নতুন কাজ যোগ করুন';
 
   @override
-  String get chooseProject => 'Choose Project';
+  String get chooseProject => 'প্রকল্প নির্বাচন করুন';
 
   @override
-  String get taskDesc => 'Task Description';
+  String get taskDesc => 'কাজের বিবরণ';
 
   @override
-  String get chooseStage => 'Choose Status';
+  String get chooseStage => 'অবস্থা নির্বাচন করুন';
 
   @override
-  String get users => 'Users';
+  String get users => 'ব্যবহারকারী';
 
   @override
-  String get statue => 'Status';
+  String get statue => 'অবস্থা';
 
   @override
-  String get enterTaskDesc => 'Enter Task Description';
+  String get enterTaskDesc => 'কাজের বিবরণ লিখুন';
 
   @override
-  String get selectProject => 'Please select a project';
+  String get selectProject => 'প্রকল্পের নাম নির্বাচন করুন';
 
   @override
-  String get enterTaskTitle => 'Please enter a task title';
+  String get enterTaskTitle => 'কাজের শিরোনাম লিখুন';
 
   @override
-  String get selectUsers => 'Please select users';
+  String get selectUsers => 'ব্যবহারকারী নির্বাচন করুন';
 
   @override
-  String get daily => 'Daily';
+  String get daily => 'প্রতিদিন';
 
   @override
-  String get monthly => 'Monthly';
+  String get monthly => 'মাসিক';
 
   @override
-  String get quarterly => 'Quarterly';
+  String get quarterly => 'ত্রৈমাসিক';
 
   @override
-  String get halfYearly => 'Half Yearly';
+  String get halfYearly => 'ছয় মাসিক';
 
   @override
-  String get yearly => 'Yearly';
+  String get yearly => 'বার্ষিক';
 
   @override
-  String get employee => 'Employee';
+  String get employee => 'কর্মচারী';
 
   @override
-  String get totalEmployees => 'Total Employees';
+  String get totalEmployees => 'মোট কর্মচারী';
 
   @override
-  String get activeToday => 'Active Today';
+  String get activeToday => 'আজ সক্রিয়';
 
   @override
-  String get attendanceRate => 'Attendance Rate';
+  String get attendanceRate => 'হাজিরার হার';
 
   @override
-  String get averagePerformance => 'Average Performance';
+  String get averagePerformance => 'গড় কার্যক্ষমতা';
 
   @override
-  String get attendanceTitle => 'Attendance Rate';
+  String get attendanceTitle => 'হাজিরার হার';
 
   @override
-  String get attendanceSubtitle => 'Excellent attendance and clear commitment';
+  String get attendanceSubtitle => 'হাজিরা চমৎকার এবং প্রতিশ্রুতি স্পষ্ট';
 
   @override
-  String get employeesListTitle => 'Employees List';
+  String get employeesListTitle => 'কর্মচারীদের তালিকা';
 
   @override
   String get employeesListSubtitle =>
-      'Keep recognizing top performers,the impact is always great';
+      'সেরা কর্মীদের স্বীকৃতি দিতে থাকুন, প্রভাব সবসময় বড়';
 
   @override
-  String get attenders => 'Attendence';
+  String get attenders => 'হাজিরা';
 
   @override
-  String get vacations => 'Vacations';
+  String get vacations => 'ছুটি';
 
   @override
-  String get employeeDetail => 'Employee Details';
+  String get employeeDetail => 'কর্মচারীর বিবরণ';
 
   @override
-  String get generalInfo => 'General Info';
+  String get generalInfo => 'সাধারণ তথ্য';
 
   @override
-  String get employmentInfo => 'Employment Info';
+  String get employmentInfo => 'নিয়োগের তথ্য';
 
   @override
-  String get jobPerformance => 'Job Performance';
+  String get jobPerformance => 'কর্মক্ষমতা';
 
   @override
-  String get company => 'Company';
+  String get company => 'কোম্পানি';
 
   @override
-  String get employmentType => 'Employment Type';
+  String get employmentType => 'কাজের ধরন';
 
   @override
-  String get salary => 'Salary';
+  String get salary => 'বেতন';
 
   @override
-  String get employmentNo => 'Employment No';
+  String get employmentNo => 'নিয়োগ নম্বর';
 
   @override
-  String get workPeriod => 'Work Period';
+  String get workPeriod => 'কর্মকাল';
 
   @override
-  String get generalPerformanceSummary => 'Overall Performance Summary';
+  String get generalPerformanceSummary => 'সাধারণ কার্যক্ষমতার সংক্ষিপ্তসার';
 
   @override
-  String get documentsAccepted => 'Accepted Documents';
+  String get documentsAccepted => 'গ্রহণযোগ্য নথি';
 
   @override
-  String get documentsPending => 'Pending Documents';
+  String get documentsPending => 'মুলতুবি নথি';
 
   @override
-  String get documentsRejected => 'Rejected Documents';
+  String get documentsRejected => 'প্রত্যাখ্যাত নথি';
 
   @override
-  String get tasksCompleted => 'Completed';
+  String get tasksCompleted => 'সম্পন্ন';
 
   @override
-  String get tasksInProgress => 'In Progress';
+  String get tasksInProgress => 'চলমান';
 
   @override
-  String get tasksDelayed => 'Overdue';
+  String get tasksDelayed => 'বিলম্বিত';
 
   @override
-  String get accepted => 'Accepted';
+  String get accepted => 'গ্রহণযোগ্য';
 
   @override
-  String get rejected => 'Rejected';
+  String get rejected => 'প্রত্যাখ্যাত';
 
   @override
-  String get searchNoOrLetter => 'write a number or letter';
+  String get searchNoOrLetter => 'নম্বর বা অক্ষর লিখুন';
 
   @override
-  String get project => 'Project';
+  String get project => 'প্রকল্প';
 
   @override
-  String get currentProjects => 'Current Projects';
+  String get currentProjects => 'চলমান প্রকল্প';
 
   @override
-  String get employeesCount => 'Employees Count';
+  String get employeesCount => 'কর্মচারীর সংখ্যা';
 
   @override
-  String get sales => 'Sales';
+  String get sales => 'বিক্রয়';
 
   @override
-  String get latestUpdates => 'Latest Updates';
+  String get latestUpdates => 'সর্বশেষ আপডেট';
 
   @override
-  String get followKeyEvents => 'Follow the key points and events';
+  String get followKeyEvents => 'মুখ্য পয়েন্ট এবং ঘটনার অনুসরণ করুন';
 
   @override
-  String get closedProjects => 'Closed Projects';
+  String get closedProjects => 'বন্ধ প্রকল্প';
 
   @override
-  String get activeProjects => 'Active Projects';
+  String get activeProjects => 'সক্রিয় প্রকল্প';
 
   @override
   String get trackCurrentProjects =>
-      'You can track the status of current projects';
+      'আপনি চলমান প্রকল্পের অবস্থান অনুসরণ করতে পারেন';
 
   @override
-  String get generalActivity => 'General Activity';
+  String get generalActivity => 'সাধারণ কার্যক্রম';
 
   @override
-  String get teamOverallProgress => 'View your team’s overall progress clearly';
+  String get teamOverallProgress =>
+      'আপনার দলের সামগ্রিক অগ্রগতি স্পষ্টভাবে দেখুন';
 
   @override
-  String get totalTasks => 'Total Tasks';
+  String get totalTasks => 'মোট কাজ';
 
   @override
-  String get completedTasks => 'Completed Tasks';
+  String get completedTasks => 'সম্পন্ন কাজের সংখ্যা';
 
   @override
   String get discoverCompanyProjectsDetails =>
-      'Explore your company’s project details';
+      'আপনার কোম্পানির প্রকল্পের বিবরণ জানুন';
 
   @override
-  String get createReport => 'Create Report';
+  String get createReport => 'রিপোর্ট তৈরি করুন';
 
   @override
-  String get credits => 'Credits';
+  String get credits => 'ক্রেডিট';
+
+  @override
+  String get noDocuments => 'কোনো নথি নেই';
+
+  @override
+  String get latestDocumentsTitle => 'সর্বশেষ নথি';
+
+  @override
+  String get latestDocumentsSubtitle => 'সর্বশেষ পর্যালোচনা দেখুন';
+
+  @override
+  String get sortBy => 'ক্রম অনুযায়ী';
+
+  @override
+  String get reset => 'রিসেট';
+
+  @override
+  String get apply => 'প্রয়োগ করুন';
+
+  @override
+  String get sortByDate => 'নতুনতম থেকে পুরাতনতম';
 }

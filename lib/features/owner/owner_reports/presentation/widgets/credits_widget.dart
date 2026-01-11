@@ -30,14 +30,13 @@ class _CreditsWidgetState extends State<CreditsWidget> {
   final ScrollController _scrollController = ScrollController();
   final int perPage = 15;
 
-  // This state variable will now be synced with the Cubit on open
-  String selectedValue = "وقت الانشاء";
-  final List<String> options = [
-    "وقت الانشاء",
-    "مستندات مقبوله",
-    "مستندات مرفوضه",
-    "مستندات قيد المراجعه",
-  ];
+  String selectedFilterKey = "all";
+  Map<String, String> get optionsMap => {
+    "all": context.l10n.sortByDate,
+    "accepted": context.l10n.documentsAccepted,
+    "rejected": context.l10n.documentsRejected,
+    "pending": context.l10n.documentsPending,
+  };
 
   @override
   void initState() {
@@ -89,7 +88,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
               child: (state.isLoadingDocument && state.allDocuments.isEmpty)
                   ? _ListLoading(context)
                   : (state.allDocuments.isEmpty)
-                  ? Text("لا توجد مستندات")
+                  ? Text(context.l10n.noDocuments)
                   : _buildDocumentList(
                 data: state.documentModel!,
                 scrollController: _scrollController,
@@ -104,8 +103,8 @@ class _CreditsWidgetState extends State<CreditsWidget> {
 
   Widget _buildSectionHeader(BuildContext context) {
     return SectionTitleContainerHeader(
-      title: 'آخر المستندات',
-      subtitle: 'تعرّف على آخر المراجعات ',
+      title: context.l10n.latestDocumentsTitle,
+      subtitle: context.l10n.latestDocumentsSubtitle,
       widget: Row(
         children: [
           _buildSearchButton(context),
@@ -114,16 +113,27 @@ class _CreditsWidgetState extends State<CreditsWidget> {
             onTap: () {
               final cubit = context.read<OwnerCreditCubit>();
               final int? currentFilterValue = cubit.state.currentFilter;
-
+              //
+              // setState(() {
+              //   if (currentFilterValue == 1) {
+              //     selectedValue = "مستندات مقبوله";
+              //   } else if (currentFilterValue == 2) {
+              //     selectedValue = "مستندات مرفوضه";
+              //   } else if (currentFilterValue == 0 && currentFilterValue != null) {
+              //     selectedValue = "مستندات قيد المراجعه";
+              //   } else {
+              //     selectedValue = "وقت الانشاء";
+              //   }
+              // });
               setState(() {
                 if (currentFilterValue == 1) {
-                  selectedValue = "مستندات مقبوله";
+                  selectedFilterKey = "accepted";
                 } else if (currentFilterValue == 2) {
-                  selectedValue = "مستندات مرفوضه";
+                  selectedFilterKey = "rejected";
                 } else if (currentFilterValue == 0 && currentFilterValue != null) {
-                  selectedValue = "مستندات قيد المراجعه";
+                  selectedFilterKey = "pending";
                 } else {
-                  selectedValue = "وقت الانشاء";
+                  selectedFilterKey = "all";
                 }
               });
 
@@ -140,8 +150,8 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                           child: Column(
                             children: [
                               TwoTextRowWidget(
-                                firstText: 'ترتيب حسب',
-                                secondText: 'إعادة ضبط',
+                                firstText: context.l10n.sortBy,
+                                secondText: context.l10n.reset,
                                 onTapSecond: () {
                                   cubit.applyFilter(null, perPage);
                                   Navigator.pop(context);
@@ -149,38 +159,32 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                               ),
                               const SizedBox(height: 10),
                               CustomDepartmentWidget(
-                                selectedValue: selectedValue,
+                               // selectedValue: selectedValue,
+                                selectedValue: optionsMap[selectedFilterKey]!,
                                 title: '',
-                                onChanged: (value) {
-                                  if (value != null) {
-                                    setModalState(() => selectedValue = value);
-                                    setState(() => selectedValue = value);
-                                  }
+                                onChanged: (translatedValue) {
+                                  // Find the key corresponding to the translated value
+                                  final key = optionsMap.entries
+                                      .firstWhere((element) => element.value == translatedValue)
+                                      .key;
+                                  setModalState(() => selectedFilterKey = key);
+                                  setState(() => selectedFilterKey = key);
                                 },
-                                options: options,
+                                options: optionsMap.values.toList(),
                               ),
                               const Spacer(),
                               PrimaryButton(
                                 onPressed: () {
                                   int? filterValue;
-                                  switch (selectedValue) {
-                                    case "مستندات مقبوله":
-                                      filterValue = 1;
-                                      break;
-                                    case "مستندات مرفوضه":
-                                      filterValue = 2;
-                                      break;
-                                    case "مستندات قيد المراجعه":
-                                      filterValue = 0;
-                                      break;
-                                    default:
-                                      filterValue = null;
-                                  }
+                                  if (selectedFilterKey == "accepted") filterValue = 1;
+                                  else if (selectedFilterKey == "rejected") filterValue = 2;
+                                  else if (selectedFilterKey == "pending") filterValue = 0;
+                                  else filterValue = null;
 
                                   cubit.applyFilter(filterValue, perPage);
                                   Navigator.pop(context);
                                 },
-                                text: 'تطبيق',
+                                text: context.l10n.apply,
                               ),
                             ],
                           ),
@@ -263,20 +267,21 @@ class _CreditsWidgetState extends State<CreditsWidget> {
     return Skeletonizer(
       enabled: state.creditStatisticLoading,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.documentsAccepted, value: '${creditStatistics?.data?.acceptedDocs ?? 0}'),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               IndicatorChart(color: const Color(0xFFFFA726), title: context.l10n.documentsPending, value: '${creditStatistics?.data?.pendingDocs ?? 0}'),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.documentsRejected, value: '${creditStatistics?.data?.rejectedDocs ?? 0}'),
             ],
           ),
+          const SizedBox(width: 10),
           SizedBox(
-            height: 175, width: 175,
+            height: 160, width: 160,
             child: state.creditStatisticLoading
                 ? circularChartPlaceholder(context)
                 : _buildCircularChart(context, creditStatistics),
@@ -317,12 +322,43 @@ class _CreditsWidgetState extends State<CreditsWidget> {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  const Center(child: Text('بحث ', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
+                   Center(child: Text(context.l10n.search, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
                   const SizedBox(height: 12),
                   InputField(
-                    hint: 'ابحث برقم المستند أو النوع أو المنشئ',
-                    onChanged: (v) => cubit.searchDocuments(v),
-                    suffix: Icon(Icons.search, color: context.onSurface),
+                    hint: context.l10n.searchNoOrLetter,
+                    onChanged: (v) => cubit.searchDocuments(v), suffixIconConstraints:
+                  const BoxConstraints(
+                    minWidth: 40,
+                    minHeight: 40,
+                  ),
+                    suffix: Container(
+                      margin: EdgeInsets.only(
+                          left: 5,
+                          right: 5
+                      ),
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: context
+                            .adaptiveContainerIconColor,
+                        //border: Border.all(color: context.shimmerBase),
+                        borderRadius:
+                        BorderRadius.circular(
+                          10,
+                        ),
+                      ),
+                      child: Center(
+                        child: SvgPicture.asset(
+                          Assets
+                              .svg
+                              .icSearch
+                              .path,
+                          width: 24,
+                          height: 24,
+                        ),
+                      ),
+                    ),
+
                   ),
                   const Divider(
                     color: ThemeColors
@@ -330,7 +366,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                   ),
                   Expanded(
                     child: state.searchDocuments.isEmpty
-                        ? const Center(child: Text('لا توجد نتائج'))
+                        ?  Center(child: Text(context.l10n.noDocuments))
                         : ListView.separated(
                       itemCount: state.searchDocuments.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 6),

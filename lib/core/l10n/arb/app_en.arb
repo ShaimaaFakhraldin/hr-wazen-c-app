@@ -395,5 +395,12 @@
   "completedTasks": "Completed Tasks",
   "discoverCompanyProjectsDetails": "Explore your company’s project details",
   "createReport" : "Create Report",
-  "credits": "Credits"
+  "credits": "Credits",
+  "noDocuments": "No Documents Found",
+  "latestDocumentsTitle": "Latest Documents",
+  "latestDocumentsSubtitle": "Explore the latest reviews",
+  "sortBy": "Sort By",
+  "reset": "Reset",
+  "apply": "Apply",
+  "sortByDate": "Newest to Oldest"
 }

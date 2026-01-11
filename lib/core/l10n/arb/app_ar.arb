@@ -389,7 +389,14 @@
   "completedTasks": "عدد المهام المكتملة",
   "discoverCompanyProjectsDetails": "تعرّف على تفاصيل مشاريع شركتك",
   "createReport": "إنشاء تقرير",
-  "credits": "الأعتمادات"
+  "credits": "الأعتمادات",
+  "noDocuments": "لا توجد مستندات",
+  "latestDocumentsTitle": "آخر المستندات",
+  "latestDocumentsSubtitle": "تعرّف على آخر المراجعات",
+  "sortBy": "ترتيب حسب",
+  "reset": "إعادة ضبط",
+  "apply": "تطبيق",
+  "sortByDate": "من الأحدث إلى الأقدم"
 
 
 

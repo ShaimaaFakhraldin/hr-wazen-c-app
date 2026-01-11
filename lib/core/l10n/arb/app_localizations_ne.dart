@@ -1087,4 +1087,25 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get credits => 'Credits';
+
+  @override
+  String get noDocuments => 'No Documents Found';
+
+  @override
+  String get latestDocumentsTitle => 'Latest Documents';
+
+  @override
+  String get latestDocumentsSubtitle => 'Explore the latest reviews';
+
+  @override
+  String get sortBy => 'Sort By';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get sortByDate => 'Newest to Oldest';
 }

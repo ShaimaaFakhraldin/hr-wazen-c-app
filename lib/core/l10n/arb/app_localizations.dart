@@ -2223,6 +2223,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Credits'**
   String get credits;
+
+  /// No description provided for @noDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'No Documents Found'**
+  String get noDocuments;
+
+  /// No description provided for @latestDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Documents'**
+  String get latestDocumentsTitle;
+
+  /// No description provided for @latestDocumentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the latest reviews'**
+  String get latestDocumentsSubtitle;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort By'**
+  String get sortBy;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @sortByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest to Oldest'**
+  String get sortByDate;
 }
 
 class _AppLocalizationsDelegate

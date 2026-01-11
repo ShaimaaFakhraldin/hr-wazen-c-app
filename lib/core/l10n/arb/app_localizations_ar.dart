@@ -1081,4 +1081,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get credits => 'الأعتمادات';
+
+  @override
+  String get noDocuments => 'لا توجد مستندات';
+
+  @override
+  String get latestDocumentsTitle => 'آخر المستندات';
+
+  @override
+  String get latestDocumentsSubtitle => 'تعرّف على آخر المراجعات';
+
+  @override
+  String get sortBy => 'ترتيب حسب';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get sortByDate => 'من الأحدث إلى الأقدم';
 }

@@ -40,9 +40,9 @@ class IndicatorChart extends StatelessWidget {
             Text(
               title,
               style: context.labelMedium?.copyWith(
-                fontSize: 14,
+                fontSize: 12,
               //  color: Colors.black87,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 4),
