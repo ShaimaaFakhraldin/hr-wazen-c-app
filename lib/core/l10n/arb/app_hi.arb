@@ -395,5 +395,14 @@
   "sortBy": "क्रमबद्ध करें",
   "reset": "रीसेट",
   "apply": "लागू करें",
-  "sortByDate": "नवीनतम से पुराना"
+  "sortByDate": "नवीनतम से पुराना",
+
+  "totalSales": "कुल बिक्री",
+  "totalPurchases": "कुल खरीद",
+  "purchases": "खरीद",
+  "completedProject": "पूर्ण परियोजनाएँ",
+  "overdueProjects": "विलंबित परियोजनाएँ",
+  "employeeAccount": "कर्मचारी खाता",
+  "ownerAccount": "मालिक खाता"
+
 }

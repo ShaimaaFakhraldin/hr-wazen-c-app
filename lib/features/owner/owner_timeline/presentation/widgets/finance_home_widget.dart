@@ -63,7 +63,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
           children: [
             Expanded(
               child: buildSummaryCard(
-                title: 'إجمالي المبيعات',
+                title: context.l10n.totalSales,
                 value:  '${summaryEntityData?.sales?.currentWeek ?? 0}',
                 color: ThemeColors.primary, context: context,
               ),
@@ -73,7 +73,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
             ),
             Expanded(
               child: buildSummaryCard(
-                title: 'إجمالي المشتريات',
+                title: context.l10n.totalPurchases,
                 value: '${summaryEntityData?.purchases?.currentWeek ?? 0}',
                 color: ThemeColors.primary, context: context,
               ),
@@ -90,7 +90,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 });
               },
               child: Text(
-                ' المبيعات',
+                context.l10n.sales,
                 style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -106,7 +106,7 @@ class _FinanceHomeWidgetState extends State<FinanceHomeWidget> {
                 });
               },
               child: Text(
-                'المشتريات',
+                context.l10n.purchases,
                 style: context.labelMedium?.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,

@@ -396,7 +396,14 @@
   "sortBy": "ترتيب حسب",
   "reset": "إعادة ضبط",
   "apply": "تطبيق",
-  "sortByDate": "من الأحدث إلى الأقدم"
+  "sortByDate": "من الأحدث إلى الأقدم",
+  "totalSales": "إجمالي المبيعات",
+  "totalPurchases": "إجمالي المشتريات",
+  "purchases": "المشتريات",
+  "completedProject": "المشاريع المكتملة",
+  "overdueProjects": "المشاريع المتأخرة",
+   "employeeAccount":"حساب الموظف",
+  "ownerAccount": "حساب المدير",
 
 
 

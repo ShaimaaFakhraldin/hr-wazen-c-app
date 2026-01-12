@@ -1102,4 +1102,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sortByDate => 'من الأحدث إلى الأقدم';
+
+  @override
+  String get totalSales => 'إجمالي المبيعات';
+
+  @override
+  String get totalPurchases => 'إجمالي المشتريات';
+
+  @override
+  String get purchases => 'المشتريات';
+
+  @override
+  String get completedProject => 'المشاريع المكتملة';
+
+  @override
+  String get overdueProjects => 'المشاريع المتأخرة';
+
+  @override
+  String get employeeAccount => 'حساب الموظف';
+
+  @override
+  String get ownerAccount => 'حساب المدير';
 }

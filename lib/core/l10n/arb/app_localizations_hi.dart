@@ -1108,4 +1108,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sortByDate => 'नवीनतम से पुराना';
+
+  @override
+  String get totalSales => 'कुल बिक्री';
+
+  @override
+  String get totalPurchases => 'कुल खरीद';
+
+  @override
+  String get purchases => 'खरीद';
+
+  @override
+  String get completedProject => 'पूर्ण परियोजनाएँ';
+
+  @override
+  String get overdueProjects => 'विलंबित परियोजनाएँ';
+
+  @override
+  String get employeeAccount => 'कर्मचारी खाता';
+
+  @override
+  String get ownerAccount => 'मालिक खाता';
 }

@@ -1108,4 +1108,25 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sortByDate => 'Newest to Oldest';
+
+  @override
+  String get totalSales => 'Total Sales';
+
+  @override
+  String get totalPurchases => 'Total Purchases';
+
+  @override
+  String get purchases => 'Purchases';
+
+  @override
+  String get completedProject => 'Completed Projects';
+
+  @override
+  String get overdueProjects => 'Overdue Projects';
+
+  @override
+  String get employeeAccount => 'Employee Account';
+
+  @override
+  String get ownerAccount => 'Owner Account';
 }

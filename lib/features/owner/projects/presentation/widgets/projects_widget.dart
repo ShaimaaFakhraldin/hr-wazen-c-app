@@ -27,11 +27,17 @@ class ProjectsWidget extends StatefulWidget {
 
 class _ProjectsWidgetState extends State<ProjectsWidget> {
   String selectedValue = "Active";
-  final List<String> options = [
-    "Active",
-    "Closed",
-
-  ];
+  final List<String> technicalOptions = ["Active", "Closed"];
+  String _translate(BuildContext context, String key) {
+    if (key == "Active") return context.l10n.activeProjects;
+    if (key == "Closed") return context.l10n.closedProjects;
+    return key;
+  }
+  String _reverseTranslate(BuildContext context, String translated) {
+    if (translated == context.l10n.activeProjects) return "Active";
+    if (translated == context.l10n.closedProjects) return "Closed";
+    return "Active";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,8 +51,8 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
             const SizedBox(height: AppDimens.f5XL),
 
             SectionTitleContainerHeader(
-              title: 'المشاريع',
-              subtitle: 'تقدر تتابع حالة المشاريع الحالية',
+              title: context.l10n.projects,
+              subtitle: context.l10n.trackCurrentProjects,
               widget: Row(
                 children: [
                   InkWell(
@@ -84,7 +90,7 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                           height: 10,
                                         ),
                                         InputField(
-                                          hint: 'اكتب رقم او حرف',
+                                          hint: context.l10n.searchNoOrLetter,
                                           onChanged: (value) {
                                             context
                                                 .read<OwnerTimelineCubit>()
@@ -204,29 +210,26 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                       child: Column(
                                         children: [
                                           TwoTextRowWidget(
-                                            firstText: 'ترتيب حسب',
-                                            secondText: 'إعادة ضبط',
+                                            firstText:context.l10n.sortBy,
+                                            secondText: context.l10n.reset,
                                             onTapSecond: () {
                                               context.read<OwnerTimelineCubit>().filterProjectsByStatus("All");
-                                              setState(() => selectedValue = "Active"); // القيمة الافتراضية
+                                              setState(() => selectedValue = "Active");
                                               Navigator.pop(context);
                                             },
                                           ),
                                           const SizedBox(height: 10),
                                           CustomDepartmentWidget(
-                                            selectedValue: selectedValue,
+                                            selectedValue: _translate(context, selectedValue),
                                             title: '',
-                                            onChanged: (value) {
-                                              if (value != null) {
-                                                setModalState(
-                                                  () => selectedValue = value,
-                                                );
-                                                setState(
-                                                  () => selectedValue = value,
-                                                );
+                                            onChanged: (val) {
+                                              if (val != null) {
+                                                final technicalKey = _reverseTranslate(context, val);
+                                                setModalState(() => selectedValue = technicalKey);
+                                                setState(() => selectedValue = technicalKey);
                                               }
                                             },
-                                            options: options,
+                                            options: technicalOptions.map((opt) => _translate(context, opt)).toList(),
                                           ),
                                           const Spacer(),
                                           PrimaryButton(
@@ -235,7 +238,7 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                               context.read<OwnerTimelineCubit>().filterProjectsByStatus(selectedValue);
                                               Navigator.pop(context);
                                             },
-                                            text: 'تطبيق',
+                                            text:context.l10n.apply,
                                           ),
                                         ],
                                       ),

@@ -106,14 +106,14 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                     children: [
                                       Expanded(
                                         child: _toggleButton(
-                                          title: "دخول موظف",
+                                          title: context.l10n.employeeAccount,
                                           isActive: isEmployee,
                                           onTap: () => setState(() => isEmployee = true),
                                         ),
                                       ),
                                       Expanded(
                                         child: _toggleButton(
-                                          title: "دخول مدير",
+                                          title: context.l10n.ownerAccount,
                                           isActive: !isEmployee,
                                           onTap: () => setState(() => isEmployee = false),
                                         ),
@@ -188,7 +188,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
         duration: const Duration(milliseconds: 200),
         //height: 30,
         padding: const EdgeInsets.symmetric(
-            horizontal: 5,vertical: 6),
+            horizontal: 5,vertical: 10),
         decoration: BoxDecoration(
           color: isActive ? context.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
@@ -198,8 +198,8 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
           title,
           style: TextStyle(
             color: isActive ? Colors.white : context.primary,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
           ),
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:hr_wazen/shared/shared.dart';
 
@@ -18,7 +19,7 @@ class ContinueLanguageButtonWidget extends StatelessWidget {
         }
         languageCubit.saveLanguage();
       },
-      text: 'Save',
+      text: context.l10n.apply,
     );
   }
 }

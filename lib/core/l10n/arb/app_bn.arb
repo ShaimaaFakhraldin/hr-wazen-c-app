@@ -391,6 +391,13 @@
   "sortBy": "ক্রম অনুযায়ী",
   "reset": "রিসেট",
   "apply": "প্রয়োগ করুন",
-  "sortByDate": "নতুনতম থেকে পুরাতনতম"
+  "sortByDate": "নতুনতম থেকে পুরাতনতম",
+  "totalSales": "মোট বিক্রয়",
+  "totalPurchases": "মোট ক্রয়",
+  "purchases": "ক্রয়",
+  "completedProject": "সম্পন্ন প্রকল্পসমূহ",
+  "overdueProjects": "বিলম্বিত প্রকল্পসমূহ",
+  "employeeAccount": "কর্মচারী অ্যাকাউন্ট",
+  "ownerAccount": "মালিকের অ্যাকাউন্ট"
 
 }

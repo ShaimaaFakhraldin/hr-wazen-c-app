@@ -163,7 +163,6 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                                 selectedValue: optionsMap[selectedFilterKey]!,
                                 title: '',
                                 onChanged: (translatedValue) {
-                                  // Find the key corresponding to the translated value
                                   final key = optionsMap.entries
                                       .firstWhere((element) => element.value == translatedValue)
                                       .key;

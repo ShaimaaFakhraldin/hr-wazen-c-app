@@ -1105,4 +1105,25 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sortByDate => 'নতুনতম থেকে পুরাতনতম';
+
+  @override
+  String get totalSales => 'মোট বিক্রয়';
+
+  @override
+  String get totalPurchases => 'মোট ক্রয়';
+
+  @override
+  String get purchases => 'ক্রয়';
+
+  @override
+  String get completedProject => 'সম্পন্ন প্রকল্পসমূহ';
+
+  @override
+  String get overdueProjects => 'বিলম্বিত প্রকল্পসমূহ';
+
+  @override
+  String get employeeAccount => 'কর্মচারী অ্যাকাউন্ট';
+
+  @override
+  String get ownerAccount => 'মালিকের অ্যাকাউন্ট';
 }

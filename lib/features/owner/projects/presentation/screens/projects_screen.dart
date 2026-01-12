@@ -45,18 +45,18 @@ class ProjectsScreen extends StatelessWidget {
                   statistics: [
                     {
                       'number': '${model?.closed??''}',
-                      'unit': 'مشروع',
-                      'label': 'المشاريع المكتملة',
+                      'unit': context.l10n.project,
+                      'label': context.l10n.completedProject,
                     },
                      {
                       'number': '${model?.active?? ''}',
-                      'unit':'مشروع',
-                      'label': 'المشاريع الجارية',
+                      'unit': context.l10n.project,
+                      'label': context.l10n.currentProjects,
                     },
                      {
                       'number': '${model?.notStarted ??''}',
-                      'unit': ' مشروع ',
-                      'label': 'المشاريع المتأخرة',
+                      'unit':  context.l10n.project,
+                      'label':context.l10n.overdueProjects,
                     },
                   ],
                   onDateSelected:

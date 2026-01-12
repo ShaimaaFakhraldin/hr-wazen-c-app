@@ -402,5 +402,12 @@
   "sortBy": "Sort By",
   "reset": "Reset",
   "apply": "Apply",
-  "sortByDate": "Newest to Oldest"
+  "sortByDate": "Newest to Oldest",
+  "totalSales": "Total Sales",
+  "totalPurchases": "Total Purchases",
+  "purchases": "Purchases",
+  "completedProject": "Completed Projects",
+  "overdueProjects": "Overdue Projects",
+  "employeeAccount":"Employee Account",
+  "ownerAccount": "Owner Account"
 }

@@ -2265,6 +2265,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Newest to Oldest'**
   String get sortByDate;
+
+  /// No description provided for @totalSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sales'**
+  String get totalSales;
+
+  /// No description provided for @totalPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Purchases'**
+  String get totalPurchases;
+
+  /// No description provided for @purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchases;
+
+  /// No description provided for @completedProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Projects'**
+  String get completedProject;
+
+  /// No description provided for @overdueProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue Projects'**
+  String get overdueProjects;
+
+  /// No description provided for @employeeAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee Account'**
+  String get employeeAccount;
+
+  /// No description provided for @ownerAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Account'**
+  String get ownerAccount;
 }
 
 class _AppLocalizationsDelegate
