@@ -116,7 +116,7 @@ Widget bottomSheetContentWidget(BuildContext context ,EmployeeState  state,TextE
               return InkWell(
                 onTap: (){
                   context.router.push(
-                      EmployeeDetailsRoute(ownerEmployees: emp)
+                      EmployeeDetailsRoute(employeeId: int.parse(emp.id.toString()))
                   );
                 },
                 child: Container(

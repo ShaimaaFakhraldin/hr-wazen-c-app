@@ -1,18 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
+import 'package:hr_wazen/shared/input_fields/empty_value.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 
 TextEditingController controller = TextEditingController();
-Widget buildGeneralInfoTab(BuildContext context){
+Widget buildGeneralInfoTab(BuildContext context,EmployeeInfoModelDataEmployee? employee){
   return Padding(
     padding: const EdgeInsets.all(19),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         InputField(
-          hint: '',
+          hint: context.isArabic? employee?.nationalityAr ??'' :employee?.nationalityEn ??'',
           label:context.l10n.nationality,
           controller: controller,
           readOnly: true,
@@ -25,7 +27,7 @@ Widget buildGeneralInfoTab(BuildContext context){
         ),
         const SizedBox(height: 20,),
         InputField(
-          hint: '',
+          hint: formatValue(employee?.phone),
           label:context.l10n.phone,
           controller: controller,
           readOnly: true,
@@ -42,7 +44,7 @@ Widget buildGeneralInfoTab(BuildContext context){
         ),
         const SizedBox(height: 20,),
         InputField(
-          hint: '',
+          hint:formatValue(employee?.residenceNo),
           label: context.l10n.nationalId,
           controller: controller,
           readOnly: true,
@@ -58,7 +60,7 @@ Widget buildGeneralInfoTab(BuildContext context){
         ),
         const SizedBox(height: 20,),
         InputField(
-          hint: '',
+          hint: formatValue(employee?.email) ,
           label: context.l10n.email,
           controller: controller,
           readOnly: true,

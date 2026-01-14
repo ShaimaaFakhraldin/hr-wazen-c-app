@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/attendence_rate_model.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/data/remote/source/owner_employee_source.dart';
 import 'package:hr_wazen/features/owner/employees/data/repository/owner_employee_repository.dart';
@@ -32,6 +33,17 @@ class OwnerEmployeeRepositoryImpl implements OwnerEmployeeRepository {
   Future<Either<AppExceptions, OwnerEmployeesEntity>> getEmployees() async {
     try {final response = await _ownerEmployeeSource.getOwnerEmployees();
       return Right(response);
+    } catch (e) {
+      final exception = AppExceptions(message: e.toString());
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, EmployeeInfoModel>> getEmployeeInfo(int id) async{
+    try {
+      final response = await _ownerEmployeeSource.getOwnerEmployeeInfo(id);
+    return Right(response);
     } catch (e) {
       final exception = AppExceptions(message: e.toString());
       return Left(exception);

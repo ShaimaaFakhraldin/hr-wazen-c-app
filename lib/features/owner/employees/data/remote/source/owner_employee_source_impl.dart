@@ -1,5 +1,6 @@
 
 import 'package:hr_wazen/features/owner/employees/data/models/attendence_rate_model.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/data/remote/services/owner_employee_service.dart';
 import 'package:hr_wazen/features/owner/employees/data/remote/source/owner_employee_source.dart';
@@ -20,5 +21,10 @@ class OwnerEmployeeSourceImpl implements OwnerEmployeeSource {
   @override
   Future<OwnerEmployeesEntity> getOwnerEmployees() {
     return _ownerEmployeeService.getOwnerEmployees();
+  }
+
+  @override
+  Future<EmployeeInfoModel> getOwnerEmployeeInfo(int id) {
+ return _ownerEmployeeService.getOwnerEmployeeInfo(id);
   }
 }

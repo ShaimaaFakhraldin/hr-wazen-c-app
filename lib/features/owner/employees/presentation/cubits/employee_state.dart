@@ -1,6 +1,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/attendence_rate_model.dart';
+import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 
 part 'employee_state.freezed.dart';
@@ -10,6 +11,7 @@ class EmployeeState with _$EmployeeState {
     @Default(false) bool isLoadingRate,
     @Default(false) bool isLoadingEmployees,
     AttendenceRateModelData? rateData,
+    EmployeeInfoModelData? employeeInfoData,
     @Default([]) List<OwnerEmployeesEntityDataEmployees> employees,
     @Default([]) List<OwnerEmployeesEntityDataEmployees> searchEmployees,
     String? error,

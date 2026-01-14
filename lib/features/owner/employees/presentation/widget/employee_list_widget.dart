@@ -18,7 +18,7 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
       return InkWell(
         onTap: (){
           context.router.push(
-              EmployeeDetailsRoute(ownerEmployees: emp)
+              EmployeeDetailsRoute(employeeId: int.parse(emp.id.toString()))
           );
         },
         child: Container(
@@ -50,8 +50,9 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
             ),
             trailing:InkWell(
               onTap: (){
+
                 context.router.push(
-                  EmployeeDetailsRoute(ownerEmployees: emp)
+                    EmployeeDetailsRoute(employeeId: int.parse(emp.id.toString()))
                 );
               },
               child: const FaIcon(

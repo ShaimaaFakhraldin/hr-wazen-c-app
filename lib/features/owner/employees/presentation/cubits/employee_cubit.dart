@@ -2,17 +2,19 @@
 import 'package:bloc/bloc.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/doamin/use_cases/get_employee_attendence_rate_use_case.dart';
+import 'package:hr_wazen/features/owner/employees/doamin/use_cases/get_employee_info_use_case.dart';
 import 'package:hr_wazen/features/owner/employees/doamin/use_cases/get_owner_employees_use_case.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/cubits/employee_state.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class EmployeeCubit extends Cubit<EmployeeState> {
-  EmployeeCubit(this.getEmployeeAttendenceRateUseCase, this.getOwnerEmployeesUseCase)
+  EmployeeCubit(this.getEmployeeAttendenceRateUseCase, this.getOwnerEmployeesUseCase, this._getEmployeeInfoUseCase)
       : super(const EmployeeState());
 
   final GetEmployeeAttendenceRateUseCase getEmployeeAttendenceRateUseCase;
   final GetOwnerEmployeesUseCase getOwnerEmployeesUseCase;
+  final GetEmployeeInfoUseCase _getEmployeeInfoUseCase;
   OwnerEmployeesEntityData? ownerEmployeesEntityData;
   List<OwnerEmployeesEntityDataEmployees> _allEmployees = [];
   bool hasSearched = false;
@@ -56,6 +58,21 @@ class EmployeeCubit extends Cubit<EmployeeState> {
       emit(state.copyWith(isLoadingEmployees: false, error: e.toString()));
     }
   }
+
+  Future<void> getEmployeeInfo(int id , {bool showLoader = true}) async {
+    if (showLoader) emit(state.copyWith(isLoadingEmployees: true, error: null));
+    try {
+      print('enterINFOOOOOOOO:$id');
+      final response = await _getEmployeeInfoUseCase.execute(id);
+      response.fold(
+            (failure) => emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
+            (success) => emit(state.copyWith(isLoadingEmployees: false, employeeInfoData: success.data)),
+      );
+    } catch (e) {
+      emit(state.copyWith(isLoadingEmployees: false, error: e.toString()));
+    }
+  }
+
   void searchEmployees(String query) {
     hasSearched = true;
     print('DATTTA');
