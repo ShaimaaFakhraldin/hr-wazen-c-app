@@ -64,8 +64,6 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
       builder: (context, state) {
         final employees =state.employeeInfoData;
        final employee =employees?.employee;
-       final attendence =employees?.attendance;
-       final tasks= employees?.tasks;
 
         return Skeletonizer(
           enabled: state.isLoadingEmployees,
@@ -118,7 +116,7 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
                 children: [
                   _wrapInScroll(buildGeneralInfoTab(context,employee)),
                   _wrapInScroll(buildEmployeeInfoTab(context,employee)),
-                  _wrapInScroll(const buildPerformanceTab()),
+                  _wrapInScroll( buildPerformanceTab(employees:employees)),
                 ],
               ),
             ),
