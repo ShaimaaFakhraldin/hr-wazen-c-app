@@ -21,17 +21,17 @@ class _OwnreReportScreenContent extends StatelessWidget {
                 {
                   'number': '${model?.data?.sales?.currentMonth ??''}',
                   'unit': context.l10n.sr,
-                  'label': 'إجمالي الإيرادات',
+                  'label': context.l10n.totalRevenue,
                 },
                 {
                   'number': '${model?.data?.purchases?.currentMonth ??''}',
                   'unit': context.l10n.sr,
-                  'label': 'إجمالي المصروفات',
+                  'label': context.l10n.totalExpense,
                 },
                 {
                   'number': '${model?.data?.profit?.currentMonth ??''}',
                   'unit': context.l10n.sr,
-                  'label': 'صافي الأرباح',
+                  'label': context.l10n.netProfit,
                 },
               ],
               onDateSelected: (DateTime selectedDay, DateTime focusedDay) {

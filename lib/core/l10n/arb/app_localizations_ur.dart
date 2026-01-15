@@ -21,51 +21,51 @@ class AppLocalizationsUr extends AppLocalizations {
   String get loginSuccess => 'کامیابی سے لاگ ان ہو گیا';
 
   @override
-  String get openSetting => 'Open setting';
+  String get openSetting => 'سیٹنگ کھولیں';
 
   @override
   String get biometricsNotEnableFromSetting =>
-      'Biometrics not enable from setting';
+      'سیٹنگز سے بایومیٹرکس فعال نہیں ہیں';
 
   @override
-  String get loginWithBiometric => 'Attendance with biometric';
+  String get loginWithBiometric => 'بایومیٹرک کے ذریعے حاضری';
 
   @override
   String get biometricsNotEnableFromDevice =>
-      'Biometrics not enable from this device';
+      'اس ڈیوائس میں بایومیٹرکس فعال نہیں ہیں';
 
   @override
   String get password => 'پاس ورڈ';
 
   @override
-  String get noneBody => 'None Body';
+  String get noneBody => 'کوئی مواد نہیں';
 
   @override
-  String get invalid => 'invalid';
+  String get invalid => 'غلط';
 
   @override
-  String get noneTime => 'None Time';
+  String get noneTime => 'کوئی وقت نہیں';
 
   @override
-  String get noneTitle => 'None Title';
+  String get noneTitle => 'کوئی عنوان نہیں';
 
   @override
-  String get noneDate => 'None Date';
+  String get noneDate => 'کوئی تاریخ نہیں';
 
   @override
-  String get someErrorOccurred => 'Some error occurred';
+  String get someErrorOccurred => 'کچھ خرابی پیش آ گئی';
 
   @override
-  String get downloadFile => 'Download file';
+  String get downloadFile => 'فائل ڈاؤن لوڈ کریں';
 
   @override
   String downloadFileConfirm(Object fileName) {
-    return 'Do you want to download the file \"$fileName\"?\n\nThe app will need storage permission to save the file.';
+    return 'کیا آپ فائل \"$fileName\" ڈاؤن لوڈ کرنا چاہتے ہیں؟\n\nفائل محفوظ کرنے کے لیے ایپ کو اسٹوریج کی اجازت درکار ہوگی۔';
   }
 
   @override
   String fileSizeLabel(Object fileSize) {
-    return 'File size: $fileSize';
+    return 'فائل کا سائز: $fileSize';
   }
 
   @override
@@ -364,7 +364,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get start => 'لاگ ان';
 
   @override
-  String get pleaseEnterValidEmail => 'Please enter valid email';
+  String get pleaseEnterValidEmail => 'براہ کرم درست ای میل درج کریں';
 
   @override
   String get titleOne => 'آپ کے تمام روزانہ کے کام ترتیب شدہ اور مکمل قابو میں';
@@ -499,13 +499,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get chooseRequestType => 'درخواست کی قسم منتخب کریں';
 
   @override
-  String get biometricAuthentication => 'Biometric authentication';
+  String get biometricAuthentication => 'بایومیٹرک تصدیق';
 
   @override
-  String get successfullyEnableBiometric => 'successfully enable biometric';
+  String get successfullyEnableBiometric => 'بایومیٹرکس کامیابی سے فعال ہو گیا';
 
   @override
-  String get successfullyDisableBiometric => 'successfully disable biometric';
+  String get successfullyDisableBiometric =>
+      'بایومیٹرکس کامیابی سے غیر فعال ہو گیا';
 
   @override
   String get send => 'ارسال کریں';
@@ -816,311 +817,320 @@ class AppLocalizationsUr extends AppLocalizations {
   String get more => 'مزید';
 
   @override
-  String get employees => 'Employees';
+  String get employees => 'ملازمین';
 
   @override
-  String get projects => 'Projects';
+  String get projects => 'منصوبے';
 
   @override
-  String get performance => 'Performance';
+  String get performance => 'کارکردگی';
 
   @override
-  String get docType => 'Doc Type:';
+  String get docType => 'دستاویز کی قسم :';
 
   @override
-  String get createdBy => 'Created by:';
+  String get createdBy => 'تیار کردہ:';
 
   @override
-  String get generalAlert => 'General Alert';
+  String get generalAlert => 'عام اطلاع';
 
   @override
-  String get alertType => 'Alert Type';
+  String get alertType => 'اطلاع کی قسم';
 
   @override
-  String get selectAlertType => 'Select Alert Type';
+  String get selectAlertType => 'اطلاع کی قسم منتخب کریں';
 
   @override
-  String get alertTitle => 'Alert Title';
+  String get alertTitle => 'اطلاع کا عنوان';
 
   @override
-  String get shortDescription => 'Short Description';
+  String get shortDescription => 'مختصر وضاحت';
 
   @override
-  String get executionDuration => 'Execution Duration';
+  String get executionDuration => 'عملدرآمد کی مدت';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'تاریخ منتخب کریں';
 
   @override
-  String get sending => 'Sending...';
+  String get sending => 'بھیجا جا رہا ہے...';
 
   @override
-  String get pleaseSelectAlertType => 'Please select alert type';
+  String get pleaseSelectAlertType => 'براہ کرم اطلاع کی قسم منتخب کریں';
 
   @override
-  String get pleaseAddAlertTitle => 'Please add alert title';
+  String get pleaseAddAlertTitle => 'براہ کرم اطلاع کا عنوان شامل کریں';
 
   @override
-  String get pleaseAddDescription => 'Please add description';
+  String get pleaseAddDescription => 'براہ کرم وضاحت شامل کریں';
 
   @override
-  String get pleaseSelectEmployees => 'Please select employees';
+  String get pleaseSelectEmployees => 'براہ کرم ملازمین منتخب کریں';
 
   @override
-  String get alertSentSuccessfully => 'Alert sent successfully';
+  String get alertSentSuccessfully => 'اطلاع کامیابی سے بھیج دی گئی';
 
   @override
-  String get noDataAvailable => 'No data available yet';
+  String get noDataAvailable => 'ابھی کوئی ڈیٹا دستیاب نہیں';
 
   @override
-  String get selectEmployee => 'Select Employee';
+  String get selectEmployee => 'ملازم منتخب کریں';
 
   @override
-  String get selectItems => 'Select Items';
+  String get selectItems => 'آئٹمز منتخب کریں';
 
   @override
-  String get doneButton => 'Done';
+  String get doneButton => 'مکمل';
 
   @override
-  String get addProject => 'Add Project';
+  String get addProject => 'منصوبہ شامل کریں';
 
   @override
-  String get alertDesc => 'Alert Description';
+  String get alertDesc => 'اطلاع کی وضاحت';
 
   @override
-  String get descDetails => 'Enter Alert Description';
+  String get descDetails => 'اطلاع کی وضاحت درج کریں';
 
   @override
-  String get projectDesc => 'Project Description';
+  String get projectDesc => 'منصوبے کی وضاحت';
 
   @override
-  String get projectDetails => 'Enter Project Description';
+  String get projectDetails => 'منصوبے کی وضاحت درج کریں';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'کام شامل کریں';
 
   @override
-  String get chooseProject => 'Choose Project';
+  String get chooseProject => 'منصوبہ منتخب کریں';
 
   @override
-  String get taskDesc => 'Task Description';
+  String get taskDesc => 'کام کی وضاحت';
 
   @override
-  String get chooseStage => 'Choose Status';
+  String get chooseStage => 'حالت منتخب کریں';
 
   @override
-  String get users => 'Users';
+  String get users => 'صارفین';
 
   @override
-  String get statue => 'Status';
+  String get statue => 'حالت';
 
   @override
-  String get enterTaskDesc => 'Enter Task Description';
+  String get enterTaskDesc => 'کام کی وضاحت درج کریں';
 
   @override
-  String get selectProject => 'Please select a project';
+  String get selectProject => 'منصوبے کا نام منتخب کرنا ضروری ہے';
 
   @override
-  String get enterTaskTitle => 'Please enter a task title';
+  String get enterTaskTitle => 'کام کا عنوان درج کرنا ضروری ہے';
 
   @override
-  String get selectUsers => 'Please select users';
+  String get selectUsers => 'صارفین منتخب کرنا ضروری ہے';
 
   @override
-  String get daily => 'Daily';
+  String get daily => 'روزانہ';
 
   @override
-  String get monthly => 'Monthly';
+  String get monthly => 'ماہانہ';
 
   @override
-  String get quarterly => 'Quarterly';
+  String get quarterly => 'سہ ماہی';
 
   @override
-  String get halfYearly => 'Half Yearly';
+  String get halfYearly => 'نصف سالانہ';
 
   @override
-  String get yearly => 'Yearly';
+  String get yearly => 'سالانہ';
 
   @override
-  String get employee => 'Employee';
+  String get employee => 'ملازم';
 
   @override
-  String get totalEmployees => 'Total Employees';
+  String get totalEmployees => 'کل ملازمین';
 
   @override
-  String get activeToday => 'Active Today';
+  String get activeToday => 'آج فعال';
 
   @override
-  String get attendanceRate => 'Attendance Rate';
+  String get attendanceRate => 'حاضری کی شرح';
 
   @override
-  String get averagePerformance => 'Average Performance';
+  String get averagePerformance => 'اوسط کارکردگی';
 
   @override
-  String get attendanceTitle => 'Attendance Rate';
+  String get attendanceTitle => 'حاضری کی شرح';
 
   @override
-  String get attendanceSubtitle => 'Excellent attendance and clear commitment';
+  String get attendanceSubtitle => 'حاضری شاندار ہے اور وابستگی واضح ہے';
 
   @override
-  String get employeesListTitle => 'Employees List';
+  String get employeesListTitle => 'ملازمین کی فہرست';
 
   @override
   String get employeesListSubtitle =>
-      'Keep recognizing top performers,the impact is always great';
+      'نمایاں ملازمین کی حوصلہ افزائی جاری رکھیں، اثر ہمیشہ بڑا ہوتا ہے';
 
   @override
-  String get attenders => 'Attendence';
+  String get attenders => 'حاضر';
 
   @override
-  String get vacations => 'Vacations';
+  String get vacations => 'چھٹیاں';
 
   @override
-  String get employeeDetail => 'Employee Details';
+  String get employeeDetail => 'ملازم کی تفصیلات';
 
   @override
-  String get generalInfo => 'General Info';
+  String get generalInfo => 'عمومی معلومات';
 
   @override
-  String get employmentInfo => 'Employment Info';
+  String get employmentInfo => 'ملازمت کی معلومات';
 
   @override
-  String get jobPerformance => 'Job Performance';
+  String get jobPerformance => 'کارکردگی';
 
   @override
-  String get company => 'Company';
+  String get company => 'کمپنی';
 
   @override
-  String get employmentType => 'Employment Type';
+  String get employmentType => 'ملازمت کی قسم';
 
   @override
-  String get salary => 'Salary';
+  String get salary => 'تنخواہ';
 
   @override
-  String get employmentNo => 'Employment No';
+  String get employmentNo => 'ملازمت نمبر';
 
   @override
-  String get workPeriod => 'Work Period';
+  String get workPeriod => 'کام کا دورانیہ';
 
   @override
-  String get generalPerformanceSummary => 'Overall Performance Summary';
+  String get generalPerformanceSummary => 'عمومی کارکردگی کا خلاصہ';
 
   @override
-  String get documentsAccepted => 'Accepted Documents';
+  String get documentsAccepted => 'منظور شدہ دستاویزات';
 
   @override
-  String get documentsPending => 'Pending Documents';
+  String get documentsPending => 'زیر التواء دستاویزات';
 
   @override
-  String get documentsRejected => 'Rejected Documents';
+  String get documentsRejected => 'مسترد شدہ دستاویزات';
 
   @override
-  String get tasksCompleted => 'Completed';
+  String get tasksCompleted => 'مکمل';
 
   @override
-  String get tasksInProgress => 'In Progress';
+  String get tasksInProgress => 'جاری';
 
   @override
-  String get tasksDelayed => 'Overdue';
+  String get tasksDelayed => 'تاخیر کا شکار';
 
   @override
-  String get accepted => 'Accepted';
+  String get accepted => 'منظور شدہ';
 
   @override
-  String get rejected => 'Rejected';
+  String get rejected => 'مسترد شدہ';
 
   @override
-  String get searchNoOrLetter => 'write a number or letter';
+  String get searchNoOrLetter => 'نمبر یا حرف درج کریں';
 
   @override
-  String get project => 'Project';
+  String get project => 'منصوبہ';
 
   @override
-  String get currentProjects => 'Current Projects';
+  String get currentProjects => 'موجودہ منصوبے';
 
   @override
-  String get employeesCount => 'Employees Count';
+  String get employeesCount => 'ملازمین کی تعداد';
 
   @override
-  String get sales => 'Sales';
+  String get sales => 'فروخت';
 
   @override
-  String get latestUpdates => 'Latest Updates';
+  String get latestUpdates => 'تازہ ترین اپڈیٹس';
 
   @override
-  String get followKeyEvents => 'Follow the key points and events';
+  String get followKeyEvents => 'اہم نکات اور واقعات پر نظر رکھیں';
 
   @override
-  String get closedProjects => 'Closed Projects';
+  String get closedProjects => 'مکمل شدہ منصوبے';
 
   @override
-  String get activeProjects => 'Active Projects';
+  String get activeProjects => 'فعال منصوبے';
 
   @override
-  String get trackCurrentProjects =>
-      'You can track the status of current projects';
+  String get trackCurrentProjects => 'موجودہ منصوبوں کی حالت دیکھیں';
 
   @override
-  String get generalActivity => 'General Activity';
+  String get generalActivity => 'عمومی سرگرمی';
 
   @override
-  String get teamOverallProgress => 'View your team’s overall progress clearly';
+  String get teamOverallProgress =>
+      'اپنی ٹیم کی مجموعی پیش رفت واضح طور پر دیکھیں';
 
   @override
-  String get totalTasks => 'Total Tasks';
+  String get totalTasks => 'کل کام';
 
   @override
-  String get completedTasks => 'Completed Tasks';
+  String get completedTasks => 'مکمل کاموں کی تعداد';
 
   @override
   String get discoverCompanyProjectsDetails =>
-      'Explore your company’s project details';
+      'اپنی کمپنی کے منصوبوں کی تفصیلات دریافت کریں';
 
   @override
-  String get createReport => 'Create Report';
+  String get createReport => 'رپورٹ تیار کریں';
 
   @override
-  String get credits => 'Credits';
+  String get credits => 'کریڈٹس';
 
   @override
-  String get noDocuments => 'No Documents Found';
+  String get noDocuments => 'کوئی دستاویز موجود نہیں';
 
   @override
-  String get latestDocumentsTitle => 'Latest Documents';
+  String get latestDocumentsTitle => 'تازہ ترین دستاویزات';
 
   @override
-  String get latestDocumentsSubtitle => 'Explore the latest reviews';
+  String get latestDocumentsSubtitle => 'تازہ ترین جائزے دیکھیں';
 
   @override
-  String get sortBy => 'Sort By';
+  String get sortBy => 'ترتیب دیں';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'ری سیٹ';
 
   @override
-  String get apply => 'Apply';
+  String get apply => 'لاگو کریں';
 
   @override
-  String get sortByDate => 'Newest to Oldest';
+  String get sortByDate => 'نئے سے پرانے';
 
   @override
-  String get totalSales => 'Total Sales';
+  String get totalSales => 'کل فروخت';
 
   @override
-  String get totalPurchases => 'Total Purchases';
+  String get totalPurchases => 'کل خریداری';
 
   @override
-  String get purchases => 'Purchases';
+  String get purchases => 'خریداری';
 
   @override
-  String get completedProject => 'Completed Projects';
+  String get completedProject => 'مکمل منصوبے';
 
   @override
-  String get overdueProjects => 'Overdue Projects';
+  String get overdueProjects => 'تاخیر شدہ منصوبے';
 
   @override
-  String get employeeAccount => 'Employee Account';
+  String get employeeAccount => 'ملازم اکاؤنٹ';
 
   @override
-  String get ownerAccount => 'Owner Account';
+  String get ownerAccount => 'منیجر اکاؤنٹ';
+
+  @override
+  String get totalRevenue => 'Total Revenue';
+
+  @override
+  String get totalExpense => 'Total Expenses';
+
+  @override
+  String get netProfit => 'Net Profit';
 }

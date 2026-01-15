@@ -1129,4 +1129,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ownerAccount => 'मालिक खाता';
+
+  @override
+  String get totalRevenue => 'Total Revenue';
+
+  @override
+  String get totalExpense => 'Total Expenses';
+
+  @override
+  String get netProfit => 'Net Profit';
 }

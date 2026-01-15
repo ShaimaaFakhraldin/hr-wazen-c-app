@@ -1126,4 +1126,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get ownerAccount => 'মালিকের অ্যাকাউন্ট';
+
+  @override
+  String get totalRevenue => 'Total Revenue';
+
+  @override
+  String get totalExpense => 'Total Expenses';
+
+  @override
+  String get netProfit => 'Net Profit';
 }

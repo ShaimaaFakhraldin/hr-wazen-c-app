@@ -2307,6 +2307,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owner Account'**
   String get ownerAccount;
+
+  /// No description provided for @totalRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Revenue'**
+  String get totalRevenue;
+
+  /// No description provided for @totalExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expenses'**
+  String get totalExpense;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Profit'**
+  String get netProfit;
 }
 
 class _AppLocalizationsDelegate

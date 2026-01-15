@@ -1123,4 +1123,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ownerAccount => 'حساب المدير';
+
+  @override
+  String get totalRevenue => 'إجمالي الإيرادات';
+
+  @override
+  String get totalExpense => 'إجمالي المصروفات';
+
+  @override
+  String get netProfit => 'صافي الأرباح';
 }

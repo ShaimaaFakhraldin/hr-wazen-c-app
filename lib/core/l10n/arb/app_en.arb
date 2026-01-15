@@ -409,5 +409,8 @@
   "completedProject": "Completed Projects",
   "overdueProjects": "Overdue Projects",
   "employeeAccount":"Employee Account",
-  "ownerAccount": "Owner Account"
+  "ownerAccount": "Owner Account",
+  "totalRevenue": "Total Revenue",
+  "totalExpense": "Total Expenses",
+  "netProfit": "Net Profit"
 }
