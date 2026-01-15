@@ -31,11 +31,13 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       body: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           state.maybeWhen(
-            success: (isPasswordHidden, isChecked, data) {
+            success: (isPasswordHidden, isChecked, data) async {
+             await context.read<AttendanceCubit>().loadCurrentUserModel();
             context.router.replace(DashboardRoute(isFromLogin: true));
               // context.successToast(message: l10n.loginSuccess);
             },
-            successOwner: (isPasswordHidden, isChecked, data) {
+            successOwner: (isPasswordHidden, isChecked, data) async {
+              await context.read<AttendanceCubit>().loadCurrentUserModel();
                context.router.replace(OwnerDashboardRoute(isFromLogin: true));
 
               context.successToast(message: l10n.loginSuccess);

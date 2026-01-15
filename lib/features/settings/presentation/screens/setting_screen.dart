@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
+import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit.dart';
 import 'package:hr_wazen/features/language/presentation/widgets/language_widget.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
@@ -33,6 +35,8 @@ class SettingScreen extends StatelessWidget {
               },
               navigateToSplash: () {
                 DialogLoading.hideLoading();
+                context.read<AttendanceCubit>().reset();
+                context.read<BottomNavCubit>().changePage(page: 0);
                 context.router.pushAndPopUntil(
                   const SplashRoute(),
                   predicate: (route) => false,

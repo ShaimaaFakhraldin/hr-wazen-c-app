@@ -23,18 +23,36 @@ class SettingCubit extends Cubit<SettingState> {
   bool isNotificationsEnabled = false;
   final UnRegisterPushNotificationsUseCase unRegisterPushNotificationsUseCase;
 
+  // Future<void> logout() async {
+  //   emit(const SettingState.loading());
+  //   final role = await localStorage.get(StorageKeys.userRole);
+  //   final response = await signOutUseCase.execute(role!);
+  //   response.fold((failure) => emit(SettingState.logoutError(failure)), (
+  //     _,
+  //   ) async {
+  //     await localStorage.logout();
+  //     emit(const SettingState.navigateToSplash());
+  //   });
+  // }
+
+
   Future<void> logout() async {
     emit(const SettingState.loading());
-    final role = await localStorage.get(StorageKeys.userRole);
-    final response = await signOutUseCase.execute(role!);
-    response.fold((failure) => emit(SettingState.logoutError(failure)), (
-      _,
-    ) async {
-      await localStorage.logout();
-      emit(const SettingState.navigateToSplash());
-    });
-  }
+    try {
+      final role = await localStorage.get(StorageKeys.userRole);
+      // If role is null, skip the API call and just clear local
+      if (role != null) {
+        await signOutUseCase.execute(role);
+      }
 
+      // Clear everything from storage (Token, User JSON, Role, etc.)
+      await localStorage.logout();
+
+      emit(const SettingState.navigateToSplash());
+    } catch (e) {
+      emit(SettingState.logoutError(AppExceptions(message: e.toString())));
+    }
+  }
   Future<void> loadIsNotificationsEnabled() async {
     final isEnabled = await localStorage.get(
       StorageKeys.isNotificationsEnabled,

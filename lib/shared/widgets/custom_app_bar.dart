@@ -38,60 +38,69 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             BlocBuilder<AttendanceCubit, AttendanceState>(
-              buildWhen: (previous, current) => current.maybeWhen(
-                attendSummaryLoaded: (_) => true,
-                loadUserModel: (_) => true,
-                orElse: () => false,
-              ),
-              builder: (context, state) {
-                final userModel = state.maybeWhen(
-                  loadUserModel: (user) => user,
-                  orElse: () => context.read<AttendanceCubit>().userModel,
-                );
-                return Expanded(
-                  child: Row(
+        builder: (context, state) {
+          final userModel = state.maybeWhen(
+            loadUserModel: (user) => user,
+            orElse: () => context.read<AttendanceCubit>().userModel,
+          );
+
+          return Expanded(
+            child: Row(
+              children: [
+                // Constrained Image
+                SizedBox(
+                  width: 45,
+                  height: 45,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: (userModel.image != null && userModel.image!.isNotEmpty)
+                        ? Image.network(
+                      userModel.image!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(),
+                    )
+                        : Assets.images.avatar.image(),
+                  ),
+                ),
+                const SizedBox(width: AppDimens.fXS),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (userModel.image != null)
-                        Image.network(
-                          userModel.image!,
-                        )
-                      else
-                        Assets.images.avatar.image(),
-                      const SizedBox(
-                        width: AppDimens.fXS,
+                      Text(
+                        context.isArabic
+                            ? (userModel.nameAr ?? '...')
+                            : (userModel.nameEn ?? '...'),
+                        maxLines: 1,
+                        style: context.labelLarge?.copyWith(
+                          color: AppColors.white,
+                          fontWeight: FontWeight.bold,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.isArabic
-                                  ? (userModel.nameAr ?? 'مستخدم')
-                                  : (userModel.nameEn ?? 'User name'),
-                              style: context.labelLarge?.copyWith(
-                                color: AppColors.white,
-                                fontWeight: FontWeight.bold,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Text(
-                              context.isArabic
-                                  ? (userModel.jobNameAr ?? 'موظف')
-                                  : (userModel.jobNameEn ?? 'Employee'),
-                              style: context.labelLarge?.copyWith(
-                                color: AppColors.white,
-                                overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
+                      Text(
+
+                    userModel.role=='employee' ?
+                    context.isArabic
+                        ? (userModel.jobNameAr ?? '')
+                        : (userModel.jobNameEn ?? ''):
+                        userModel.role ??'',
+                        maxLines: 1,
+                        style: context.labelLarge?.copyWith(
+                          color: AppColors.white,
+                          overflow: TextOverflow.ellipsis,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
-                );
-              },
+                ),
+              ],
             ),
+          );
+        },
+        ),
 
             Row(
               children: [

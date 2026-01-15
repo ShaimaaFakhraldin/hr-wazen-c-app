@@ -46,7 +46,7 @@ class LoginCubit extends Cubit<LoginState> {
             ),
           );
         },
-        (success) {
+        (success) async {
           emit(
             LoginState.success(
               data: success,
@@ -54,7 +54,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-          saveToken(success);
+         await saveToken(success);
         },
       );
     } catch (e) {
@@ -140,7 +140,7 @@ class LoginCubit extends Cubit<LoginState> {
             ),
           );
         },
-            (success) {
+            (success) async {
           emit(
             LoginState.successOwner(
               data: success,
@@ -148,7 +148,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-          saveToken(success);
+         await saveToken(success);
         },
       );
     } catch (e) {

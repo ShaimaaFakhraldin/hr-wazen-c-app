@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:bloc/bloc.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_udid/flutter_udid.dart';
 import 'package:geolocator/geolocator.dart';
@@ -56,7 +57,7 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   AttendSummaryModel attendanceSummaryModel = const AttendSummaryModel(
     status: 'Not loaded',
   );
-  late UserModel userModel;
+   UserModel userModel=UserModel();
 
   // ─────────────────────────────────────────────────────────────
   // 🕒 Real-time Clock Stream
@@ -287,19 +288,42 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   // ─────────────────────────────────────────────────────────────
   // 👤 Current User
   // ─────────────────────────────────────────────────────────────
+  // attendance_cubit.dart
   Future<void> loadCurrentUserModel() async {
-    final jsonString = await localStorage.get(StorageKeys.currentUser);
-    if (jsonString != null) {
-      final jsonMap = jsonDecode(jsonString) as Map<String, dynamic>;
-      userModel = UserModel.fromJson(jsonMap);
-    } else {
-      userModel = UserModel.fromJson({});
-    }
-    emit(AttendanceState.loadUserModel(userModel));
-  }
+    debugPrint("🟡 Attempting to load user model...");
 
+    try {
+      final userJson = await localStorage.get(StorageKeys.currentUser);
+
+      if (userJson == null || userJson.isEmpty) {
+        debugPrint("❌ No user data found in storage!");
+        return;
+      }
+
+      debugPrint("🟢 Raw JSON found: $userJson");
+
+      final Map<String, dynamic> userMap = jsonDecode(userJson) as Map<String, dynamic>;
+      final userData = UserModel.fromJson(userMap);
+
+      this.userModel = userData;
+
+      // We emit the state to force the AppBar to rebuild
+      emit(AttendanceState.loadUserModel(userData));
+
+      debugPrint("✅ Header Updated for: ${userData.nameEn}");
+    } catch (e) {
+      debugPrint("🔴 Error in loadCurrentUserModel: $e");
+    }
+  }
   // ─────────────────────────────────────────────────────────────
   // 🧹 Cleanup
+  void reset() {
+
+    userModel = UserModel();
+
+    emit(const AttendanceState.initial());
+    debugPrint(" AttendanceCubit: User data cleared.");
+  }
   // ─────────────────────────────────────────────────────────────
   @override
   Future<void> close() {
