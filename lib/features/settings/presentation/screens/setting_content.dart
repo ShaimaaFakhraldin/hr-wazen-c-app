@@ -95,7 +95,10 @@ class _SettingContentState extends State<_SettingContent> {
                     title: context.l10n.personalInfo,
                     subtitle: context.l10n.personalTitle,
                     onTap: () {
-                      context.router.pushPath(RoutePaths.profile);
+                      final user=context.read<AttendanceCubit>().userModel;
+                      user.role=='employee' ?
+                      context.router.pushPath(RoutePaths.profile):
+                      context.router.pushPath(RoutePaths.ownerProfile);
                     },
                   ),
                   _buildSettingsItem(

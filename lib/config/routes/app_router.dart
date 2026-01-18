@@ -27,6 +27,7 @@ import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/gene
 import 'package:hr_wazen/features/owner/projects/presentation/screens/projects_screen.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/project_details.dart';
 import 'package:hr_wazen/features/permission/presentation/screens/permission_screen.dart';
+import 'package:hr_wazen/features/profile/presentation/screens/owner_profile_data_screen.dart';
 import 'package:hr_wazen/features/profile/presentation/screens/profile_data_screen.dart';
 import 'package:hr_wazen/features/reports/presentation/screens/reports_scene.dart';
 import 'package:hr_wazen/features/reports_details/presentation/screen/attendance/attendance_report_details_screen.dart';
@@ -160,6 +161,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.emplyeeDetailsRoute,
       page:EmployeeDetailsRoute.page ,
+    ),
+    AutoRoute(
+      path: RoutePaths.ownerProfile,
+      page: OwnerProfileDataRoute.page,
     ),
   ];
 
