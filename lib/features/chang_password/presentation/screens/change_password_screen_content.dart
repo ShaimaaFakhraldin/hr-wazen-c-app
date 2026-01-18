@@ -15,9 +15,10 @@ class ChangePasswordScreenContent extends StatelessWidget {
     return BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
       listener: (context, state) {
         state.maybeWhen(
-          success: (_, _, _, _, _, _, _, _, _, _, _, _) {
+          success: (message,_, _, _, _, _, _, _, _, _, _, _, _) {
             context.router.back();
-            context.successToast(message: 'تم تحديث كلمه المرور بنجاح');
+            context.successToast(message: message);
+            context.router.push(const LoginRoute());
           },
           error: (_, _, _, _, _, _, _, _, _, _, _, _, message) {
             context.errorToast(

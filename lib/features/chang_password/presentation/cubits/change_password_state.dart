@@ -42,6 +42,7 @@ class ChangePasswordState with _$ChangePasswordState {
   }) = _Loading;
 
   const factory ChangePasswordState.success({
+    @Default('') String message,
     @Default(true) bool isPasswordHidden,
     @Default(true) bool isNewPasswordHidden,
     @Default(true) bool isConfirmPasswordHidden,
