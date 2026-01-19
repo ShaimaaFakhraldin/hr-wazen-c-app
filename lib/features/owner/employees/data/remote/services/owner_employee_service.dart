@@ -27,6 +27,9 @@ abstract class OwnerEmployeeService {
   @GET(OwnerEmpolyeeDataEndpoint.getOwnerEmployeesInfo)
   Future<EmployeeInfoModel> getOwnerEmployeeInfo(
       @Query('id') int id,
+  @Query('attendance_date_type') String attendence,
+  @Query('task_date_type') String task
+
       );
 
 }

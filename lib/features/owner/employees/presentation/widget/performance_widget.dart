@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/employee_model.dart';
+import 'package:hr_wazen/features/owner/employees/presentation/cubits/employee_cubit.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
 import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
@@ -11,7 +13,8 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 
 class buildPerformanceTab extends StatefulWidget {
 final  EmployeeInfoModelData? employees;
-  const buildPerformanceTab({super.key, this.employees});
+final EmployeeInfoModelDataEmployee? employee;
+  const buildPerformanceTab({super.key, this.employees, this.employee});
 
   @override
   State<buildPerformanceTab> createState() => _buildPerformanceTabState();
@@ -25,9 +28,19 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
     'half_yearly',
     'yearly',
   ];
-  String selectedValue = 'daily';
-  EmployeeInfoModelDataAttendance? attendance;
-  EmployeeInfoModelDataTasks? tasks;
+  // 3. This maps the static key to the specific word the API wants
+  String _mapFilter(String key) {
+    switch (key) {
+      case 'daily': return 'day';
+      case 'monthly': return 'month';
+      case 'quarterly': return 'quarter_year';
+      case 'half_yearly': return 'half_year';
+      case 'yearly': return 'year';
+      default: return 'day';
+    }
+  }
+
+// 4. This maps the static key to the translation for the UI
   String _getLabel(BuildContext context, String key) {
     switch (key) {
       case 'daily': return context.l10n.daily;
@@ -38,6 +51,10 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
       default: return key;
     }
   }
+  String selectedTask = 'daily';
+  String selectedAttendence = 'daily';
+  EmployeeInfoModelDataAttendance? attendance;
+  EmployeeInfoModelDataTasks? tasks;
    @override
   void initState() {
     attendance=widget.employees?.attendance;
@@ -57,18 +74,17 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
               width: 120,
               child: GenericDropdownWidget<String>(
                 showLabel: false,
-                currentValue: selectedValue,
+                currentValue: selectedAttendence,
                 textColorOnBackground: ThemeColors.primary,
                 items: options,
                 onChanged: (value) {
                   if (value != null) {
-                    setState(() => selectedValue = value);
-                    //
-                    // context
-                    //     .read<EmployeeCubit>()
-                    //     .getEmployeeAttendenceRate(
-                    //   _mapFilter(value),
-                    // );
+                    setState(() => selectedAttendence = value);
+                    final id=int.parse(widget.employee!.id.toString());
+                    context.read<EmployeeCubit>()
+                        .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
+                        showLoader: false
+                    );
 
                   }
                 },
@@ -106,18 +122,17 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
               width: 120,
               child: GenericDropdownWidget<String>(
                 showLabel: false,
-                currentValue: selectedValue,
+                currentValue: selectedTask,
                 textColorOnBackground: ThemeColors.primary,
                 items: options,
                 onChanged: (value) {
                   if (value != null) {
-                    setState(() => selectedValue = value);
-                    //
-                    // context
-                    //     .read<EmployeeCubit>()
-                    //     .getEmployeeAttendenceRate(
-                    //   _mapFilter(value),
-                    // );
+                    setState(() => selectedTask = value);
+                    final id=int.parse(widget.employee!.id.toString());
+                    context.read<EmployeeCubit>()
+                        .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
+                        showLoader: false
+                    );
 
                   }
                 },

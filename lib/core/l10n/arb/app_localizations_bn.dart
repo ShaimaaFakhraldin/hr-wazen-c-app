@@ -1135,4 +1135,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get netProfit => 'Net Profit';
+
+  @override
+  String get lastLogin => 'Last login';
+
+  @override
+  String get companyPhone => 'Company Phone';
 }

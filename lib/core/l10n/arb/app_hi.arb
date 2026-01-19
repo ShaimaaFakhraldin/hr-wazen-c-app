@@ -403,6 +403,7 @@
   "completedProject": "पूर्ण परियोजनाएँ",
   "overdueProjects": "विलंबित परियोजनाएँ",
   "employeeAccount": "कर्मचारी खाता",
-  "ownerAccount": "मालिक खाता"
-
+  "ownerAccount": "मालिक खाता",
+  "lastLogin": "अंतिम लॉगिन",
+  "companyPhone": "कंपनी फ़ोन"
 }

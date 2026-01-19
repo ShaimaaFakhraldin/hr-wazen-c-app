@@ -354,7 +354,7 @@
   "employmentInfo": "بيانات التوظيف",
   "jobPerformance": "الأداء الوظيفي",
   "company": "الشركة",
-  "employmentType": "نوع الدوام",
+  "employmentType": "عدد ساعات العمل",
   "salary": "الراتب",
   "employmentNo": "رقم التوظيف",
   "workPeriod": "الدوام",
@@ -406,7 +406,7 @@
   "ownerAccount": "حساب المدير",
   "totalRevenue": "إجمالي الإيرادات",
   "totalExpense": "إجمالي المصروفات",
-  "netProfit": "صافي الأرباح"
-
-
+  "netProfit": "صافي الأرباح",
+  "lastLogin": "آخر تسجيل دخول",
+  "companyPhone": "هاتف الشركة"
 }

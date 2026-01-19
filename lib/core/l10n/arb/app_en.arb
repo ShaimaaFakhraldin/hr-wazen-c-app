@@ -360,7 +360,7 @@
   "employmentInfo": "Employment Info",
   "jobPerformance": "Job Performance",
   "company": "Company",
-  "employmentType": "Employment Type",
+  "employmentType": "Work Hours",
   "salary": "Salary",
   "employmentNo" : "Employment No",
   "workPeriod": "Work Period",
@@ -412,5 +412,7 @@
   "ownerAccount": "Owner Account",
   "totalRevenue": "Total Revenue",
   "totalExpense": "Total Expenses",
-  "netProfit": "Net Profit"
+  "netProfit": "Net Profit",
+  "lastLogin": "Last login",
+  "companyPhone": "Company Phone"
 }

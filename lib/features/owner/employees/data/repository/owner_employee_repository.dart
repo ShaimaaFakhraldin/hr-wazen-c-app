@@ -13,5 +13,7 @@ abstract class OwnerEmployeeRepository {
       );
   Future<Either<AppExceptions, EmployeeInfoModel>> getEmployeeInfo(
       int id,
+      String attendence,
+      String task
       );
 }

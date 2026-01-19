@@ -7,7 +7,7 @@ class ProfileInputField extends StatelessWidget {
   const ProfileInputField({
     required this.label, required this.hint, required this.controller, super.key,
     this.icon,
-    this.onChanged, this.focusNode, this.readOnly,
+    this.onChanged, this.focusNode, this.readOnly, this.color,
   });
   final String label;
   final String hint;
@@ -16,6 +16,7 @@ class ProfileInputField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
   final bool? readOnly;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +34,9 @@ class ProfileInputField extends StatelessWidget {
               height: 10, // smaller height
               child: SvgPicture.asset(
                 icon!,
+                  colorFilter: color != null
+                      ? ColorFilter.mode(color!, BlendMode.srcIn)
+                      : null,
               ),
             ),
           )

@@ -59,11 +59,11 @@ class EmployeeCubit extends Cubit<EmployeeState> {
     }
   }
 
-  Future<void> getEmployeeInfo(int id , {bool showLoader = true}) async {
+  Future<void> getEmployeeInfo(int id ,String attendence ,String task, {bool showLoader = true}) async {
     if (showLoader) emit(state.copyWith(isLoadingEmployees: true, error: null));
     try {
       print('enterINFOOOOOOOO:$id');
-      final response = await _getEmployeeInfoUseCase.execute(id);
+      final response = await _getEmployeeInfoUseCase.execute(id,attendence,task);
       response.fold(
             (failure) => emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
             (success) => emit(state.copyWith(isLoadingEmployees: false, employeeInfoData: success.data)),

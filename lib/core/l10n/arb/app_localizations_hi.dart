@@ -1138,4 +1138,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get netProfit => 'Net Profit';
+
+  @override
+  String get lastLogin => 'अंतिम लॉगिन';
+
+  @override
+  String get companyPhone => 'कंपनी फ़ोन';
 }

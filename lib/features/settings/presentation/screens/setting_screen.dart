@@ -36,12 +36,13 @@ class SettingScreen extends StatelessWidget {
               },
               navigateToSplash: () {
                 DialogLoading.hideLoading();
-                context.read<AttendanceCubit>().reset();
+
                 print('ENTERChANGEPAGE');
                 final user=context.read<AttendanceCubit>().userModel;
-                // user.role=='employee' ?
-                // context.read<BottomNavCubit>().changePage(page: 0):
-                // context.read<OwnerBottomNavCubit>().changePage(page: 0);
+                user.role=='employee' ?
+                context.read<BottomNavCubit>().changePage(page: 0):
+                context.read<OwnerBottomNavCubit>().changePage(page: 0);
+                context.read<AttendanceCubit>().reset();
                 context.router.pushAndPopUntil(
                   const SplashRoute(),
                   predicate: (route) => false,

@@ -33,6 +33,7 @@ class OwnerDataInfoData with _$OwnerDataInfoData {
     @JsonKey(name: 'company_name_ar') String? companyNameAr,
     @JsonKey(name: 'company_name_en') String? companyNameEn,
     @JsonKey(name: 'company_image') String? companyImage,
+    String? image,
     @JsonKey(name: 'company_tel') String? companyTel,
     @JsonKey(name: 'company_address') dynamic companyAddress,
   }) = _OwnerDataInfoData;

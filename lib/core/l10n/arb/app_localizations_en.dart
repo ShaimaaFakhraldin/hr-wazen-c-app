@@ -995,7 +995,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get company => 'Company';
 
   @override
-  String get employmentType => 'Employment Type';
+  String get employmentType => 'Work Hours';
 
   @override
   String get salary => 'Salary';
@@ -1136,4 +1136,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get netProfit => 'Net Profit';
+
+  @override
+  String get lastLogin => 'Last login';
+
+  @override
+  String get companyPhone => 'Company Phone';
 }

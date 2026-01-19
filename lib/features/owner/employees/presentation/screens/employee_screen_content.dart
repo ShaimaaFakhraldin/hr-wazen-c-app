@@ -199,9 +199,7 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
                   ),
 
                   ///  Employees list with placeholder
-                  isEmpLoading
-                      ? employeeLoadingList( context)
-                      : employeeListWidget(  ownerEmployees ),
+                  if (isEmpLoading) employeeLoadingList( context) else employeeListWidget(  ownerEmployees ),
                 ],
               ),
             );

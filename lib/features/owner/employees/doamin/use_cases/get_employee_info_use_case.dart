@@ -15,7 +15,9 @@ class GetEmployeeInfoUseCase {
 
   Future<Either<AppExceptions, EmployeeInfoModel>> execute(
       int id,
+      String attendence,
+      String task
       ) {
-    return _ownerEmployeeRepository.getEmployeeInfo(id);
+    return _ownerEmployeeRepository.getEmployeeInfo(id,attendence,task);
   }
 }

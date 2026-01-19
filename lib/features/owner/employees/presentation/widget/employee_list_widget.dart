@@ -31,7 +31,30 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
           child: ListTile(
             leading: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Assets.images.avatar.image(
+              child: (emp.employeeImage != null && emp.employeeImage!.isNotEmpty)
+                  ? Image.network(
+                emp.employeeImage!,
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover,
+                // This handles cases where the URL is invalid or the server returns 404
+                errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(
+                  width: 50,
+                  height: 50,
+                  fit: BoxFit.cover,
+                ),
+                // Optional: Show a loading spinner while the image downloads
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return Container(
+                    width: 50,
+                    height: 50,
+                    color: Colors.grey[200],
+                    child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                  );
+                },
+              )
+                  : Assets.images.avatar.image(
                 width: 50,
                 height: 50,
                 fit: BoxFit.cover,

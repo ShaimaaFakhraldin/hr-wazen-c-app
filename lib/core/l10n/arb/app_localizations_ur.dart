@@ -1133,4 +1133,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get netProfit => 'Net Profit';
+
+  @override
+  String get lastLogin => 'آخری لاگ ان';
+
+  @override
+  String get companyPhone => 'کمپنی فون';
 }

@@ -19,7 +19,7 @@ Widget buildGeneralInfoTab(BuildContext context,EmployeeInfoModelDataEmployee? e
           controller: controller,
           readOnly: true,
           enableInteractiveSelection: false,
-          prefix: Assets.svg.icFlagOfSaud.svg(width: 24,height: 24),
+          prefix: Assets.svg.icNationality.svg(width: 24,height: 24,),
           prefixIconConstraints: const BoxConstraints(
             minWidth: 50, // This adds space around the icon
             maxHeight: 50,
@@ -44,7 +44,7 @@ Widget buildGeneralInfoTab(BuildContext context,EmployeeInfoModelDataEmployee? e
         ),
         const SizedBox(height: 20,),
         InputField(
-          hint:formatValue(employee?.residenceNo),
+          hint:formatValue(employee?.civilNo),
           label: context.l10n.nationalId,
           controller: controller,
           readOnly: true,

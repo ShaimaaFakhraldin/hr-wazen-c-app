@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/services/whatsapp_tel_service.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
-import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_entity.dart';
 import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/cubits/employee_cubit.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/widget/employee_info_widget.dart';
@@ -14,7 +13,6 @@ import 'package:hr_wazen/features/owner/employees/presentation/widget/performanc
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
-import 'package:hr_wazen/shared/widgets/custom_app_bar.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
@@ -38,7 +36,7 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
     super.initState();
 
     context.read<EmployeeCubit>()
-        .getEmployeeInfo(widget.employeeId,
+        .getEmployeeInfo(widget.employeeId,'day','day',
       showLoader: true
     );
     _tabController = TabController(length: 3, vsync: this);
@@ -116,7 +114,7 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
                 children: [
                   _wrapInScroll(buildGeneralInfoTab(context,employee)),
                   _wrapInScroll(buildEmployeeInfoTab(context,employee)),
-                  _wrapInScroll( buildPerformanceTab(employees:employees)),
+                  _wrapInScroll( buildPerformanceTab(employee: employee,employees:employees)),
                 ],
               ),
             ),
@@ -151,21 +149,30 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
             height: 110,
             decoration: BoxDecoration(
               color: Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(20), // Rounded corners
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white, width: 3),
-              // boxShadow: [
-              //   BoxShadow(
-              //     color: Colors.black.withOpacity(0.1),
-              //     blurRadius: 10,
-              //     offset: const Offset(0, 4),
-              //   ),
-              // ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(
-                17,
-              ), // Slightly less than container
-              child: Image.asset(
+              borderRadius: BorderRadius.circular(17),
+              child: (employee?.employeeImage != null && employee!.employeeImage!.isNotEmpty)
+                  ? Image.network(
+                employee.employeeImage!,
+                fit: BoxFit.cover,
+                // Fallback if the URL itself fails to load (404, etc.)
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                  Assets.images.editAvatar.path,
+                  fit: BoxFit.cover,
+                ),
+                // Optional: Placeholder while the network image is downloading
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return Skeletonizer(
+                    enabled: true,
+                    child: Bone.square(size: 120),
+                  );
+                },
+              )
+                  : Image.asset(
                 Assets.images.editAvatar.path,
                 fit: BoxFit.cover,
               ),
@@ -176,7 +183,9 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
 
           // 2. Name and Job Title
           Text(
-          context.isArabic?  employee?.employeeNameAr ??' ' : employee?.employeeNameEn??"",
+            context.isArabic
+                ? employee?.employeeNameAr ?? ' '
+                : employee?.employeeNameEn ?? "",
             style: const TextStyle(
               color: Colors.black,
               fontSize: 20,
@@ -184,7 +193,9 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
             ),
           ),
           Text(
-            context.isArabic?  employee?.jobNameAr ??' ' : employee?.jobNameAr??"",
+            context.isArabic
+                ? employee?.jobNameAr ?? ' '
+                : employee?.jobNameEn ?? "", // Fixed to use jobNameEn for English
             style: const TextStyle(color: Colors.black, fontSize: 14),
           ),
 
@@ -192,9 +203,15 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildCircularAction(Assets.svg.call.path,onTap: () => launchCall(employee?.phone ?? ""),),
+              _buildCircularAction(
+                Assets.svg.call.path,
+                onTap: () => launchCall(employee?.phone ?? ""),
+              ),
               const SizedBox(width: 20),
-              _buildCircularAction(Assets.svg.message.path,onTap: () => launchWhatsApp(employee?.phone ?? "")),
+              _buildCircularAction(
+                Assets.svg.message.path,
+                onTap: () => launchWhatsApp(employee?.phone ?? ""),
+              ),
             ],
           ),
         ],

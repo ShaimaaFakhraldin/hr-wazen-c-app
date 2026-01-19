@@ -2047,7 +2047,7 @@ abstract class AppLocalizations {
   /// No description provided for @employmentType.
   ///
   /// In en, this message translates to:
-  /// **'Employment Type'**
+  /// **'Work Hours'**
   String get employmentType;
 
   /// No description provided for @salary.
@@ -2325,6 +2325,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net Profit'**
   String get netProfit;
+
+  /// No description provided for @lastLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Last login'**
+  String get lastLogin;
+
+  /// No description provided for @companyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Phone'**
+  String get companyPhone;
 }
 
 class _AppLocalizationsDelegate

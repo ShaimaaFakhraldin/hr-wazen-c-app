@@ -18,7 +18,7 @@ class OwnerEmployeesEntity with _$OwnerEmployeesEntity {
 @freezed
 class OwnerEmployeesEntityData with _$OwnerEmployeesEntityData {
   const factory OwnerEmployeesEntityData({
-    @Default([])  List<OwnerEmployeesEntityDataEmployees> employees,
+   @Default([]) List<OwnerEmployeesEntityDataEmployees> employees,
     @JsonKey(name: 'employees_count') int? employeesCount,
     @JsonKey(name: 'active_employees_count') int? activeEmployeesCount,
     @JsonKey(name: 'attendance_percentage') int? attendancePercentage,
@@ -33,10 +33,12 @@ class OwnerEmployeesEntityDataEmployees
     with _$OwnerEmployeesEntityDataEmployees {
   const factory OwnerEmployeesEntityDataEmployees({
     int? id,
-    @JsonKey(name: 'employee_no') int? employeeNo,
+    @JsonKey(name: 'Emp_No') int? EmpNo,
     @JsonKey(name: 'employee_name') String? employeeName,
     @JsonKey(name: 'Job_No') int? JobNo,
+    @JsonKey(name: 'employee_image') String? employeeImage,
     OwnerEmployeesEntityDataEmployeesJob? job,
+    OwnerEmployeesEntityDataEmployeesFinancial? financial,
   }) = _OwnerEmployeesEntityDataEmployees;
 
   factory OwnerEmployeesEntityDataEmployees.fromJson(
@@ -56,4 +58,18 @@ class OwnerEmployeesEntityDataEmployeesJob
   factory OwnerEmployeesEntityDataEmployeesJob.fromJson(
     Map<String, dynamic> json,
   ) => _$OwnerEmployeesEntityDataEmployeesJobFromJson(json);
+}
+
+@freezed
+class OwnerEmployeesEntityDataEmployeesFinancial
+    with _$OwnerEmployeesEntityDataEmployeesFinancial {
+  const factory OwnerEmployeesEntityDataEmployeesFinancial({
+    @JsonKey(name: 'ID_No') int? IDNo,
+    @JsonKey(name: 'Emp_No') int? EmpNo,
+    @JsonKey(name: 'EmployeeImg') String? EmployeeImg,
+  }) = _OwnerEmployeesEntityDataEmployeesFinancial;
+
+  factory OwnerEmployeesEntityDataEmployeesFinancial.fromJson(
+    Map<String, dynamic> json,
+  ) => _$OwnerEmployeesEntityDataEmployeesFinancialFromJson(json);
 }

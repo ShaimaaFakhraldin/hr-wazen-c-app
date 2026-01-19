@@ -42,6 +42,7 @@ class ProfileDataCubit extends Cubit<ProfileDataState> {
     emit(ProfileDataState.error(e.toString()));
   }
   }
+
   Future<void> getOwnerProfileData(bool isLoading) async {
     if (isLoading) {
       emit(const ProfileDataState.loading(true));

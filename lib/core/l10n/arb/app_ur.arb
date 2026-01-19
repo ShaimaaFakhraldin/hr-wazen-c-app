@@ -385,6 +385,8 @@
   "completedProject": "مکمل منصوبے",
   "overdueProjects": "تاخیر شدہ منصوبے",
   "employeeAccount": "ملازم اکاؤنٹ",
-  "ownerAccount": "منیجر اکاؤنٹ"
+  "ownerAccount": "منیجر اکاؤنٹ",
+  "lastLogin": "آخری لاگ ان",
+  "companyPhone": "کمپنی فون"
 
 }

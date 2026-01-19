@@ -74,11 +74,12 @@ class _OwnerProfileDataContentState extends State<_OwnerProfileDataContent> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  // ProfileAvatar(
-                  //   avatarUrl: profile?.data?.image,
-                  //   localAvatarPath: cubit.localAvatarPath,
-                  //   isLoading: isImageUpdate,
-                  // ),
+                  ClipRRect(
+                   borderRadius: BorderRadius.circular(AppDimens.x4s),
+                    child: (profile?.data?.image != null && profile!.data!.image!.isNotEmpty)
+                        ? _buildProfileImage(profile.data!.image!)
+                        : _buildAvatar(),
+                  ),
 
                   const SizedBox(height: AppDimens.x3s),
                   Text(
@@ -88,16 +89,16 @@ class _OwnerProfileDataContentState extends State<_OwnerProfileDataContent> {
                       fontSize: AppDimens.f2XL,
                     ),
                   ),
-                  Text(
-                    profile?.data?.companyName ?? '',
-                    style: context.labelMedium?.copyWith(
-                      color: context.labelMedium?.color?.withValues(
-                        alpha: .5,
-                      ),
-                      fontWeight: FontWeight.w500,
-                      fontSize: AppDimens.fL,
-                    ),
-                  ),
+                  // Text(
+                  //   profile?.data?.companyName ?? '',
+                  //   style: context.labelMedium?.copyWith(
+                  //     color: context.labelMedium?.color?.withValues(
+                  //       alpha: .5,
+                  //     ),
+                  //     fontWeight: FontWeight.w500,
+                  //     fontSize: AppDimens.fL,
+                  //   ),
+                  // ),
                   const SizedBox(height: AppDimens.f4XL),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,18 +120,19 @@ class _OwnerProfileDataContentState extends State<_OwnerProfileDataContent> {
                       ),
                       const SizedBox(height: AppDimens.f3XL),
                       ProfileInputField(
-                        label: context.l10n.nationality,
+                        label: context.l10n.lastLogin,
                         hint: profile?.data?.lastLogin ?? '',
                         controller: nationalityController,
-                        icon: Assets.svg.icNationality.path,
+                        icon: Assets.svg.icLogout.path,
+                        color: AppColors.grayTextTitle,
                         readOnly: true,
                       ),
                       const SizedBox(height: AppDimens.f3XL),
                       ProfileInputField(
-                        label: context.l10n.nationalId,
-                        hint: profile?.data?.username ?? '',
+                        label: context.l10n.companyPhone,
+                        hint: profile?.data?.companyTel ?? '',
                         controller: nationalIdController,
-                        icon: Assets.svg.icCreditCard.path,
+                        icon: Assets.svg.icCall.path,
                         readOnly: true,
                       ),
                     ],
@@ -151,5 +153,52 @@ class _OwnerProfileDataContentState extends State<_OwnerProfileDataContent> {
     nationalityController.dispose();
     nationalIdController.dispose();
     super.dispose();
+  }
+  Widget _buildProfileImage(String imageSource) {
+    const double width = 125;
+    const double height = 120;
+
+    // 1. Check if it's a Base64 string
+    if (imageSource.startsWith('data:image')) {
+      try {
+        // Remove the "data:image/png;base64," prefix to get the actual data
+        final base64String = imageSource.split(',').last;
+        return Image.memory(
+          base64Decode(base64String),
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => _buildAvatar(),
+        );
+      } catch (e) {
+        return _buildAvatar();
+      }
+    }
+
+    // 2. Otherwise, treat it as a Network URL
+    return Image.network(
+      imageSource,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => _buildAvatar(),
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          width: width,
+          height: height,
+          color: Colors.grey[200],
+          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        );
+      },
+    );
+  }
+
+  Widget _buildAvatar() {
+    return Assets.images.avatar.image(
+      width: 125,
+      height: 120,
+      fit: BoxFit.cover,
+    );
   }
 }

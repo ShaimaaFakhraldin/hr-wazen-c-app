@@ -24,7 +24,7 @@ class OwnerEmployeeSourceImpl implements OwnerEmployeeSource {
   }
 
   @override
-  Future<EmployeeInfoModel> getOwnerEmployeeInfo(int id) {
- return _ownerEmployeeService.getOwnerEmployeeInfo(id);
+  Future<EmployeeInfoModel> getOwnerEmployeeInfo(int id,String attendence,String task) {
+ return _ownerEmployeeService.getOwnerEmployeeInfo(id,attendence,task);
   }
 }

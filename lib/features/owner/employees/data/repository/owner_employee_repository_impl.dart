@@ -40,9 +40,9 @@ class OwnerEmployeeRepositoryImpl implements OwnerEmployeeRepository {
   }
 
   @override
-  Future<Either<AppExceptions, EmployeeInfoModel>> getEmployeeInfo(int id) async{
+  Future<Either<AppExceptions, EmployeeInfoModel>> getEmployeeInfo(int id,String attendence,String task) async{
     try {
-      final response = await _ownerEmployeeSource.getOwnerEmployeeInfo(id);
+      final response = await _ownerEmployeeSource.getOwnerEmployeeInfo(id,attendence,task);
     return Right(response);
     } catch (e) {
       final exception = AppExceptions(message: e.toString());

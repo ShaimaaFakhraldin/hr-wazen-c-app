@@ -993,7 +993,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get company => 'الشركة';
 
   @override
-  String get employmentType => 'نوع الدوام';
+  String get employmentType => 'عدد ساعات العمل';
 
   @override
   String get salary => 'الراتب';
@@ -1132,4 +1132,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get netProfit => 'صافي الأرباح';
+
+  @override
+  String get lastLogin => 'آخر تسجيل دخول';
+
+  @override
+  String get companyPhone => 'هاتف الشركة';
 }

@@ -5,6 +5,6 @@ import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_en
 abstract class OwnerEmployeeSource {
   Future<AttendenceRateModel> getOwnerEmployeeAttendenceRate(String dateType);
   Future<OwnerEmployeesEntity> getOwnerEmployees();
-  Future<EmployeeInfoModel> getOwnerEmployeeInfo(int id);
+  Future<EmployeeInfoModel> getOwnerEmployeeInfo(int id,String attendence,String task);
 
 }

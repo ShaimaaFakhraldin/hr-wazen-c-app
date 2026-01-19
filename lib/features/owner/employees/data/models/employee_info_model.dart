@@ -31,12 +31,14 @@ class EmployeeInfoModelData with _$EmployeeInfoModelData {
 class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
   const factory EmployeeInfoModelDataEmployee({
     int? id,
-    @JsonKey(name: 'employee_no') int? employeeNo,
+    @JsonKey(name: 'employee_no') dynamic employeeNo,
     @JsonKey(name: 'employee_name_ar') String? employeeNameAr,
     @JsonKey(name: 'employee_name_en') String? employeeNameEn,
     String? phone,
     dynamic email,
-    @JsonKey(name: 'gross_salary') dynamic grossSalary,
+    @JsonKey(name: 'employee_image') String? employeeImage,
+    @JsonKey(name: 'company_image') String? companyImage,
+    @JsonKey(name: 'gross_salary') int? grossSalary,
     @JsonKey(name: 'residence_no') dynamic residenceNo,
     @JsonKey(name: 'civil_no') dynamic civilNo,
     @JsonKey(name: 'nationality_ar') String? nationalityAr,
@@ -46,7 +48,7 @@ class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
     @JsonKey(name: 'company_name_en') String? companyNameEn,
     @JsonKey(name: 'job_name_ar') String? jobNameAr,
     @JsonKey(name: 'job_name_en') String? jobNameEn,
-    @JsonKey(name: 'work_hours') dynamic workHours,
+    @JsonKey(name: 'work_hours') int? workHours,
   }) = _EmployeeInfoModelDataEmployee;
 
   factory EmployeeInfoModelDataEmployee.fromJson(Map<String, dynamic> json) =>
@@ -57,9 +59,9 @@ class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
 class EmployeeInfoModelDataAttendance with _$EmployeeInfoModelDataAttendance {
   const factory EmployeeInfoModelDataAttendance({
     @JsonKey(name: 'attendance_days') int? attendanceDays,
-    @JsonKey(name: 'attendance_percentage') double? attendancePercentage,
+    @JsonKey(name: 'attendance_percentage') int? attendancePercentage,
     @JsonKey(name: 'absence_days') int? absenceDays,
-    @JsonKey(name: 'absence_percentage') double? absencePercentage,
+    @JsonKey(name: 'absence_percentage') int? absencePercentage,
     @JsonKey(name: 'vacation_days') int? vacationDays,
     @JsonKey(name: 'vacation_percentage') int? vacationPercentage,
   }) = _EmployeeInfoModelDataAttendance;

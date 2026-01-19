@@ -385,6 +385,7 @@
   "completedProject": "सम्पन्न परियोजनाहरू",
   "overdueProjects": "ढिलो भएका परियोजनाहरू",
   "employeeAccount": "कर्मचारी खाता",
-  "ownerAccount": "प्रबन्धक खाता"
-
+  "ownerAccount": "प्रबन्धक खाता",
+  "lastLogin": "अन्तिम लगइन",
+  "companyPhone": "कम्पनी फोन"
 }
