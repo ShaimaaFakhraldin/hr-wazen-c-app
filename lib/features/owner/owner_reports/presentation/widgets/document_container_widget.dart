@@ -9,7 +9,7 @@ class DocumentCard extends StatelessWidget {
     required this.createdBy,
     required this.status,
     required this.statusColor,
-    required this.onMorePressed,
+     this.onMorePressed,
     super.key,
     this.iconAssetPath,
   });
@@ -19,7 +19,7 @@ class DocumentCard extends StatelessWidget {
   final String createdBy;
   final String status;
   final Color statusColor;
-  final VoidCallback onMorePressed;
+  final VoidCallback? onMorePressed;
   final String? iconAssetPath;
 
   @override
@@ -103,7 +103,8 @@ class DocumentCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                GestureDetector(
+                // Inside DocumentCard's build method
+                if (onMorePressed != null) GestureDetector(
                   onTap: onMorePressed,
                   child: Container(
                     width: 40,
@@ -119,7 +120,7 @@ class DocumentCard extends StatelessWidget {
                           : const Icon(Icons.more_vert, color: Colors.grey),
                     ),
                   ),
-                ),
+                ) else const SizedBox.shrink(),
               ],
             ),
           ),

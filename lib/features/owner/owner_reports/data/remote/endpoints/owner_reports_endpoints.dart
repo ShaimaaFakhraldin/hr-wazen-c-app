@@ -48,4 +48,6 @@ class OwnerReportsEndpoints {
 
   static const String financialTable = '$ownerReports/financial-table';
 
+  static const String changeDocumentStatus = '$_creditsBase/approve-document';
+
 }

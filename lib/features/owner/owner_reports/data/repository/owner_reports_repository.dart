@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_form.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 
 abstract class OwnerReportsRepository {
@@ -28,5 +29,8 @@ abstract class OwnerReportsRepository {
   getFirstRecordReports();
   Future<Either<AppExceptions, FinancialTableModel>>
   getFinancialTable(String date);
+
+  Future<Either<AppExceptions,ApiResponse<dynamic>>>
+  changeDocumentStatus(DocumentForm documentFormModel);
 
 }

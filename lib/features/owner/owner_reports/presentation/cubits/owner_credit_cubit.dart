@@ -1,11 +1,12 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_form.dart';
+import 'package:hr_wazen/features/owner/owner_reports/domain/use_cases/change_document_status_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_state.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 
-part 'owner_credit_cubit.freezed.dart';
-part 'owner_credit_state.dart';
 
 @injectable
 class OwnerCreditCubit extends Cubit<OwnerCreditState> {
@@ -13,13 +14,14 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
       this._getCreditsStatitsticsUseCase,
       this._getDocumentUseCase,
       this._firstRecordUseCase,
-      this._financialTableUseCase)
+      this._financialTableUseCase, this._changeDocumentStatusUseCase)
     : super(const OwnerCreditState());
 
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;
   final GetFirstRecordUseCase _firstRecordUseCase;
   final GetFinancialTableUseCase _financialTableUseCase;
+  final ChangeDocumentStatusUseCase _changeDocumentStatusUseCase;
 
 
   /// Fetch credit statistics
@@ -213,5 +215,37 @@ class OwnerCreditCubit extends Cubit<OwnerCreditState> {
     ));
 
     getDocumentList(perPage: perPage, isApproved: filterValue, isRefresh: true);
+  }
+
+
+
+  Future<void> updateDocumentStatus(DocumentForm documentModelForm) async {
+
+    emit(state.copyWith(isLoadingDocumentStatus: true, error: null));
+    print('Enter UPDATEDOCUMENT:$documentModelForm');
+    final result = await _changeDocumentStatusUseCase.execute(
+      documentFormModel: documentModelForm,
+    );
+
+    result.fold(
+          (failure) => emit(state.copyWith(
+            isLoadingDocumentStatus: false,
+        error: failure.message,
+      )),
+          (success) {
+            emit(state.copyWith(
+              isLoadingDocumentStatus: false,
+              success: success.message,
+            ));
+        resetDocuments();
+        Future.wait([
+          getCreditsRate(showLoader: false),
+          getDocumentList(isRefresh: true),
+        ]);
+      },
+    );
+  }
+  void clearMessages() {
+    emit(state.copyWith(success: null, error: null));
   }
 }

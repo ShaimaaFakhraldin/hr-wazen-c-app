@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_form.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/owner_pagination_request.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
@@ -116,5 +117,15 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
     } catch (e) {
       return Left(AppExceptions.getDioException(e));
     }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> changeDocumentStatus(DocumentForm documentFormModel) async{
+      try {
+        final response = await _source.changeDocumentStatus(documentFormModel);
+        return Right(response);
+      } catch (e) {
+        return Left(AppExceptions.getDioException(e));
+      }
   }
 }

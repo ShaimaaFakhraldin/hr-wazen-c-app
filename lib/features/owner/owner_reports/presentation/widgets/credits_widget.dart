@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -5,8 +6,10 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/widget/employee_container_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/credits_rate_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_form.dart';
 import 'package:hr_wazen/features/owner/owner_reports/data/models/document_model.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_state.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/document_container_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
@@ -75,7 +78,18 @@ class _CreditsWidgetState extends State<CreditsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
+    return BlocListener<OwnerCreditCubit, OwnerCreditState>(
+  listener: (context, state) {
+    if (state.error != null) {
+      context.errorToast(message: state.error!);
+
+    }
+    if (state.success != null) {
+      context.successToast(message: state.success!);
+      context.read<OwnerCreditCubit>().clearMessages();
+    }
+  },
+  child: BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
       builder: (context, state) {
         return Column(
           children: [
@@ -83,22 +97,39 @@ class _CreditsWidgetState extends State<CreditsWidget> {
             const SizedBox(height: 30),
             _buildSectionHeader(context),
             const SizedBox(height: 15),
+            // SizedBox(
+            //   height: MediaQuery.of(context).size.height * 0.4,
+            //   child: (state.isLoadingDocument && state.allDocuments.isEmpty)
+            //       ? _ListLoading(context)
+            //       : (state.allDocuments.isEmpty)
+            //       ? Text(context.l10n.noDocuments)
+            //       : _buildDocumentList(
+            //     data: state.documentModel!,
+            //     scrollController: _scrollController,
+            //     isLoadingMore: state.isLoadingDocument && state.hasMoreDocuments || state.isLoadingDocumentStatus,
+            //   ),
+            // ),
+            // Inside CreditsWidget -> build -> BlocBuilder
             SizedBox(
               height: MediaQuery.of(context).size.height * 0.4,
-              child: (state.isLoadingDocument && state.allDocuments.isEmpty)
-                  ? _ListLoading(context)
-                  : (state.allDocuments.isEmpty)
-                  ? Text(context.l10n.noDocuments)
-                  : _buildDocumentList(
-                data: state.documentModel!,
-                scrollController: _scrollController,
-                isLoadingMore: state.isLoadingDocument && state.hasMoreDocuments,
+              child: Skeletonizer(
+                // Trigger skeleton when either loading the list OR updating a status
+                enabled: state.isLoadingDocumentStatus || (state.isLoadingDocument && state.allDocuments.isEmpty),
+                child: (state.allDocuments.isEmpty && !state.isLoadingDocument)
+                    ? Center(child: Text(context.l10n.noDocuments))
+                    : _buildDocumentList(
+                  // While status is updating, we show the current documents as skeletons
+                  data: state.documentModel ?? _dummyData(),
+                  scrollController: _scrollController,
+                  isLoadingMore: state.isLoadingDocument && state.hasMoreDocuments,
+                ),
               ),
             ),
           ],
         );
       },
-    );
+    ),
+);
   }
 
   Widget _buildSectionHeader(BuildContext context) {
@@ -113,18 +144,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
             onTap: () {
               final cubit = context.read<OwnerCreditCubit>();
               final int? currentFilterValue = cubit.state.currentFilter;
-              //
-              // setState(() {
-              //   if (currentFilterValue == 1) {
-              //     selectedValue = "مستندات مقبوله";
-              //   } else if (currentFilterValue == 2) {
-              //     selectedValue = "مستندات مرفوضه";
-              //   } else if (currentFilterValue == 0 && currentFilterValue != null) {
-              //     selectedValue = "مستندات قيد المراجعه";
-              //   } else {
-              //     selectedValue = "وقت الانشاء";
-              //   }
-              // });
+
               setState(() {
                 if (currentFilterValue == 1) {
                   selectedFilterKey = "accepted";
@@ -139,6 +159,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
 
               showModalBottomSheet<void>(
                 context: context,
+                useSafeArea: true,
                 isScrollControlled: true,
                 builder: (context) {
                   return StatefulBuilder(
@@ -208,6 +229,7 @@ class _CreditsWidgetState extends State<CreditsWidget> {
         final cubit = context.read<OwnerCreditCubit>();
         cubit.searchDocuments('');
         showModalBottomSheet(
+          useSafeArea: true,
           context: context,
           isScrollControlled: true,
           builder: (context) => _buildSearchSheet(context, cubit),
@@ -246,13 +268,16 @@ class _CreditsWidgetState extends State<CreditsWidget> {
       itemBuilder: (context, index) {
         if (index < data.data.length) {
           final item = data.data[index]!;
+          final isPending = item.isApproved == 0;
           return DocumentCard(
             documentNumber: '# ${item.documentNo}',
             documentType: item.documentType.toString(),
             createdBy: item.createdBy.toString(),
             status: item.isApprovedName.toString(),
             statusColor: getStatusColor(item.isApproved),
-            onMorePressed: () {},
+            onMorePressed: isPending
+                ? () => _showActionMenu(context, int.parse(item.id.toString()))
+                : null,
           );
         }
         return const Padding(padding: EdgeInsets.all(8.0), child: Center(child: CircularProgressIndicator()));
@@ -371,13 +396,16 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                       separatorBuilder: (_, __) => const SizedBox(height: 6),
                       itemBuilder: (context, index) {
                         final item = state.searchDocuments[index];
+                        final isPending = item.isApproved == 0;
                         return DocumentCard(
                           documentNumber: '# ${item.documentNo}',
                           documentType: item.documentType ?? '',
                           createdBy: item.createdBy ?? '',
                           status: item.isApprovedName ?? '',
                           statusColor: getStatusColor(item.isApproved),
-                          onMorePressed: () {},
+                          onMorePressed: isPending
+                              ? () => _showActionMenu(context, int.parse(item.id.toString()))
+                              : null,
                         );
                       },
                     ),
@@ -392,33 +420,72 @@ class _CreditsWidgetState extends State<CreditsWidget> {
   }
 }
 
-Widget _ListLoading(BuildContext context) {
-  return ListView.separated(
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    itemCount: 3,
-    itemBuilder: (_, __) => Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xffCBCBDC).withAlpha(50)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: List.generate(3, (index) {
-          final width = index == 2 ? 80.0 : 150.0;
-          final height = index == 2 ? 12.0 : 14.0;
-          return Container(
-            height: height,
-            width: width,
-            margin: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: context.shimmerColor,
-              borderRadius: BorderRadius.circular(10),
-            ),
-          );
-        }),
+DocumentModel _dummyData() {
+  return DocumentModel(
+    data: List.generate(
+      5,
+          (index) => DocumentModelData(
+        id: index,
+        documentNo: 0000,
+        documentType: "Loading Type",
+        createdBy: "Loading User",
+        isApprovedName: "Pending",
+       // isApproved: 0,
       ),
     ),
-    separatorBuilder: (_, __) => const SizedBox(height: 8),
+  );
+}
+void _showActionMenu(BuildContext context, int documentId) {
+  final cubit = context.read<OwnerCreditCubit>();
+
+  showModalBottomSheet(
+    context: context,
+    useSafeArea: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    ),
+    builder: (context) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Drag Handle
+          Container(
+            width: 32, height: 4,
+            decoration: BoxDecoration(
+              color: context.shimmerBase,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'chooseAction',
+            style: context.labelMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+
+          // Accept Option
+          ListTile(
+            leading: const Icon(Icons.check_circle_outline, color: Colors.green),
+            title: Text(context.l10n.documentsAccepted),
+            onTap: () {
+              cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
+              Navigator.pop(context);
+            },
+          ),
+
+          // Reject Option
+          ListTile(
+            leading: const Icon(Icons.cancel_outlined, color: Colors.red),
+            title: Text(context.l10n.documentsRejected),
+            onTap: () {
+              cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'reject'));
+              Navigator.pop(context);
+            },
+          ),
+          const SizedBox(height: 10),
+        ],
+      ),
+    ),
   );
 }

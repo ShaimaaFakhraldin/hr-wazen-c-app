@@ -1,4 +1,5 @@
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/owner/owner_reports/data/models/document_form.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:injectable/injectable.dart';
 
@@ -62,5 +63,10 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   @override
   Future<FinancialTableModel> getFinancialTable(String date){
     return _service.getFinancialTable(date);
+  }
+
+  @override
+  Future<ApiResponse<dynamic>> changeDocumentStatus(DocumentForm documentFormModel) {
+    return _service.changeDocumentStatus(documentFormModel);
   }
 }
