@@ -1138,4 +1138,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get companyPhone => 'هاتف الشركة';
+
+  @override
+  String get accept => 'قبول';
+
+  @override
+  String get reject => 'رفض';
+
+  @override
+  String get chooseAction => 'اختر الإجراء';
 }

@@ -1141,4 +1141,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get companyPhone => 'Company Phone';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get chooseAction => 'Choose Action';
 }

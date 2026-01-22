@@ -459,7 +459,7 @@ void _showActionMenu(BuildContext context, int documentId) {
           ),
           const SizedBox(height: 16),
           Text(
-            'chooseAction',
+            context.l10n.chooseAction,
             style: context.labelMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
@@ -467,7 +467,7 @@ void _showActionMenu(BuildContext context, int documentId) {
           // Accept Option
           ListTile(
             leading: const Icon(Icons.check_circle_outline, color: Colors.green),
-            title: Text(context.l10n.documentsAccepted),
+            title: Text(context.l10n.accept),
             onTap: () {
               cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
               Navigator.pop(context);
@@ -477,7 +477,7 @@ void _showActionMenu(BuildContext context, int documentId) {
           // Reject Option
           ListTile(
             leading: const Icon(Icons.cancel_outlined, color: Colors.red),
-            title: Text(context.l10n.documentsRejected),
+            title: Text(context.l10n.reject),
             onTap: () {
               cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'reject'));
               Navigator.pop(context);

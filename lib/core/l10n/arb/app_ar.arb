@@ -408,5 +408,8 @@
   "totalExpense": "إجمالي المصروفات",
   "netProfit": "صافي الأرباح",
   "lastLogin": "آخر تسجيل دخول",
-  "companyPhone": "هاتف الشركة"
+  "companyPhone": "هاتف الشركة",
+  "accept": "قبول",
+  "reject": "رفض",
+  "chooseAction": "اختر الإجراء"
 }

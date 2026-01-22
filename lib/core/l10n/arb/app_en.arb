@@ -414,5 +414,8 @@
   "totalExpense": "Total Expenses",
   "netProfit": "Net Profit",
   "lastLogin": "Last login",
-  "companyPhone": "Company Phone"
+  "companyPhone": "Company Phone",
+  "accept": "Accept",
+  "reject": "Reject",
+  "chooseAction": "Choose Action"
 }

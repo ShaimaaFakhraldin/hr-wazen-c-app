@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
@@ -53,13 +55,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   height: 45,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: (userModel.image != null && userModel.image!.isNotEmpty)
-                        ? Image.network(
-                      userModel.image!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(),
-                    )
-                        : Assets.images.avatar.image(),
+                    child: (userModel.avatar != null && userModel.avatar!.isNotEmpty)
+                      ? _buildProfileImage(userModel.avatar!)
+                      : _buildAvatar()
                   ),
                 ),
                 const SizedBox(width: AppDimens.fXS),
@@ -194,4 +192,51 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 20);
+}
+Widget _buildProfileImage(String imageSource) {
+  const double width = 45;
+  const double height = 45;
+
+  // 1. Check if it's a Base64 string
+  if (imageSource.startsWith('data:image')) {
+    try {
+      // Remove the "data:image/png;base64," prefix to get the actual data
+      final base64String = imageSource.split(',').last;
+      return Image.memory(
+        base64Decode(base64String),
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _buildAvatar(),
+      );
+    } catch (e) {
+      return _buildAvatar();
+    }
+  }
+
+  // 2. Otherwise, treat it as a Network URL
+  return Image.network(
+    imageSource,
+    width: width,
+    height: height,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) => _buildAvatar(),
+    loadingBuilder: (context, child, loadingProgress) {
+      if (loadingProgress == null) return child;
+      return Container(
+        width: width,
+        height: height,
+        color: Colors.grey[200],
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    },
+  );
+}
+
+Widget _buildAvatar() {
+  return Assets.images.avatar.image(
+    width: 45,
+    height: 45,
+    fit: BoxFit.cover,
+  );
 }

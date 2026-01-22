@@ -1139,4 +1139,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get companyPhone => 'کمپنی فون';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get chooseAction => 'Choose Action';
 }

@@ -1147,4 +1147,13 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get companyPhone => 'कम्पनी फोन';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get chooseAction => 'Choose Action';
 }

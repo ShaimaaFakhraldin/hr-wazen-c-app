@@ -2337,6 +2337,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Company Phone'**
   String get companyPhone;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @chooseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Action'**
+  String get chooseAction;
 }
 
 class _AppLocalizationsDelegate

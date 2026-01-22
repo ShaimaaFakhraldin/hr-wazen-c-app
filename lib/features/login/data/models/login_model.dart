@@ -40,6 +40,7 @@ class UserModel with _$UserModel {
     String? countryNameEn,
     int? shiftNumber,
     int? empType,
+    String? avatar,
     int? allowBreaks,
     int? allowFingerprintVerification,
     int? allowChangeLocations,
