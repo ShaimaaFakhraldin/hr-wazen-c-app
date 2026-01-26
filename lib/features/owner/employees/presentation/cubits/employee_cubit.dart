@@ -59,17 +59,27 @@ class EmployeeCubit extends Cubit<EmployeeState> {
     }
   }
 
-  Future<void> getEmployeeInfo(int id ,String attendence ,String task, {bool showLoader = true}) async {
-    if (showLoader) emit(state.copyWith(isLoadingEmployees: true, error: null));
+// Inside EmployeeCubit
+  Future<void> getEmployeeInfo(int id, String attendence, String task, {bool showLoader = true, bool isUpdate = false}) async {
+    // If it's an update from dropdown, only set the rate loading flag
+    if (isUpdate) {
+      emit(state.copyWith(isLoadingRate: true));
+    } else if (showLoader) {
+      emit(state.copyWith(isLoadingEmployees: true, error: null));
+    }
+
     try {
-      print('enterINFOOOOOOOO:$id');
-      final response = await _getEmployeeInfoUseCase.execute(id,attendence,task);
+      final response = await _getEmployeeInfoUseCase.execute(id, attendence, task);
       response.fold(
-            (failure) => emit(state.copyWith(isLoadingEmployees: false, error: failure.message)),
-            (success) => emit(state.copyWith(isLoadingEmployees: false, employeeInfoData: success.data)),
+            (failure) => emit(state.copyWith(isLoadingEmployees: false, isLoadingRate: false, error: failure.message)),
+            (success) => emit(state.copyWith(
+            isLoadingEmployees: false,
+            isLoadingRate: false,
+            employeeInfoData: success.data
+        )),
       );
     } catch (e) {
-      emit(state.copyWith(isLoadingEmployees: false, error: e.toString()));
+      emit(state.copyWith(isLoadingEmployees: false, isLoadingRate: false, error: e.toString()));
     }
   }
 

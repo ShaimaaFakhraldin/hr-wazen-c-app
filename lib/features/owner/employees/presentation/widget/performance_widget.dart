@@ -4,11 +4,13 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/employee_info_model.dart';
 import 'package:hr_wazen/features/owner/employees/data/models/employee_model.dart';
+import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/cubits/employee_cubit.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/owner_chart/home_chart_scetion.dart';
 import 'package:hr_wazen/shared/widgets/GenericDropdownWidget.dart';
 import 'package:hr_wazen/shared/widgets/indicator_chart.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class buildPerformanceTab extends StatefulWidget {
@@ -53,120 +55,135 @@ class _buildPerformanceTabState extends State<buildPerformanceTab> {
   }
   String selectedTask = 'daily';
   String selectedAttendence = 'daily';
-  EmployeeInfoModelDataAttendance? attendance;
-  EmployeeInfoModelDataTasks? tasks;
-   @override
-  void initState() {
-    attendance=widget.employees?.attendance;
-    tasks=widget.employees?.tasks;
-    super.initState();
-  }
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 20),
-      child: Column(
-        children: [
-          SectionTitleContainerHeader(
-            title:context.l10n.workPeriod,
-            subtitle:context.l10n.generalPerformanceSummary,
-            widget: SizedBox(
-              width: 120,
-              child: GenericDropdownWidget<String>(
-                showLabel: false,
-                currentValue: selectedAttendence,
-                textColorOnBackground: ThemeColors.primary,
-                items: options,
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => selectedAttendence = value);
-                    final id=int.parse(widget.employee!.id.toString());
-                    context.read<EmployeeCubit>()
-                        .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
-                        showLoader: false
-                    );
+    return BlocBuilder<EmployeeCubit, EmployeeState>(
+  builder: (context, state) {
+    final currentAttendance = state.employeeInfoData?.attendance ?? widget.employees?.attendance;
+    final currentTasks = state.employeeInfoData?.tasks ?? widget.employees?.tasks;
+    return Skeletonizer(
+      enabled: state.isLoadingRate,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 20),
+        child: Column(
+          children: [
+            SectionTitleContainerHeader(
+              title:context.l10n.workPeriod,
+              subtitle:context.l10n.generalPerformanceSummary,
+              widget: SizedBox(
+                width: 120,
+                child: GenericDropdownWidget<String>(
+                  showLabel: false,
+                  currentValue: selectedAttendence,
+                  textColorOnBackground: ThemeColors.primary,
+                  items: options,
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => selectedAttendence = value);
+                      final id=int.parse(widget.employee!.id.toString());
+                      context.read<EmployeeCubit>()
+                          .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
+                          showLoader: false,isUpdate: true
 
-                  }
-                },
-                itemBuilder: (key) => Text(_getLabel(context, key)),
-                selectedItemBuilder: (key) => Text(_getLabel(context, key)),
-                label: '',
-              ),
-            ),
-          ),
-          const SizedBox(height: 30,),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.attenders, value: '${attendance?.attendanceDays ??0}'),
-                  const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.vacations, value: '${attendance?.vacationDays ??0}'),
-                  const SizedBox(height: 20),
-                  IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.absent, value: '${attendance?.absenceDays ??0}'),
-                ],
-              ),
-              SizedBox(
-                height: 175, width: 175,
-                child: _buildAttendenceChart(context,attendance),
-              ),
-            ],
-          ),
-          SizedBox(height: 20,),
-          SectionTitleContainerHeader(
-            title:context.l10n.tasks,
-            subtitle:context.l10n.generalPerformanceSummary,
-            widget: SizedBox(
-              width: 120,
-              child: GenericDropdownWidget<String>(
-                showLabel: false,
-                currentValue: selectedTask,
-                textColorOnBackground: ThemeColors.primary,
-                items: options,
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => selectedTask = value);
-                    final id=int.parse(widget.employee!.id.toString());
-                    context.read<EmployeeCubit>()
-                        .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
-                        showLoader: false
-                    );
+                      );
 
-                  }
-                },
-                itemBuilder: (key) => Text(_getLabel(context, key)),
-                selectedItemBuilder: (key) => Text(_getLabel(context, key)),
-                label: '',
-              ),
-            ),
-          ),
-          SizedBox(height: 30,),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.tasksCompleted, value: '${tasks?.completedTasks ??0 }'),
-                    const SizedBox(height: 20),
-                    IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.tasksInProgress, value: '${tasks?.inProgressTasks ??0}'),
-                    const SizedBox(height: 20),
-                    IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.tasksDelayed, value: '${tasks?.notStartedTasks ??0}'),
-                  ],
+                    }
+                  },
+                  itemBuilder: (key) => Text(_getLabel(context, key)),
+                  selectedItemBuilder: (key) => Text(_getLabel(context, key)),
+                  label: '',
                 ),
               ),
-              SizedBox(
-                height: 175, width: 175,
-                child: _buildTaskChart(context,tasks),
+            ),
+            const SizedBox(height: 30,),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.attenders, value: '${currentAttendance?.attendanceDays ??0}'),
+                    const SizedBox(height: 20),
+                    IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.vacations, value: '${currentAttendance?.vacationDays ??0}'),
+                    const SizedBox(height: 20),
+                    IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.absent, value: '${currentAttendance?.absenceDays ??0}'),
+                  ],
+                ),
+                SizedBox(
+                  height: 175, width: 175,
+                    child: Skeleton.replace(
+                      // replacement is what shows while state.isLoadingRate is true
+                      replacement: Bone.circle(size: 160),
+
+                      child: _buildAttendenceChart(context,currentAttendance),
+                    )
+
+                ),
+              ],
+            ),
+            SizedBox(height: 20,),
+            SectionTitleContainerHeader(
+              title:context.l10n.tasks,
+              subtitle:context.l10n.generalPerformanceSummary,
+              widget: SizedBox(
+                width: 120,
+                child: GenericDropdownWidget<String>(
+                  showLabel: false,
+                  currentValue: selectedTask,
+                  textColorOnBackground: ThemeColors.primary,
+                  items: options,
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() => selectedTask = value);
+                      final id=int.parse(widget.employee!.id.toString());
+                      context.read<EmployeeCubit>()
+                          .getEmployeeInfo(id, _mapFilter(selectedAttendence), _mapFilter(selectedTask),
+                          showLoader: false,
+                        isUpdate: true
+                      );
+
+                    }
+                  },
+                  itemBuilder: (key) => Text(_getLabel(context, key)),
+                  selectedItemBuilder: (key) => Text(_getLabel(context, key)),
+                  label: '',
+                ),
               ),
-            ],
-          ),
-        ],
+            ),
+            SizedBox(height: 30,),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.tasksCompleted, value: '${currentTasks?.completedTasks ??0 }'),
+                      const SizedBox(height: 20),
+                      IndicatorChart(color: const Color(0xFFFFA726), title:context.l10n.tasksInProgress, value: '${currentTasks?.inProgressTasks ??0}'),
+                      const SizedBox(height: 20),
+                      IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.tasksDelayed, value: '${currentTasks?.notStartedTasks ??0}'),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 175, width: 175,
+                  child: Skeleton.replace(
+                    // replacement is what shows while state.isLoadingRate is true
+                    replacement: Bone.circle(size: 175),
+
+                  child: _buildTaskChart(context,currentTasks),
+                       )
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
+  },
+);
   }
 }
 
