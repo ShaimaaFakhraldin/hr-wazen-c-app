@@ -164,49 +164,53 @@ class _CreditsWidgetState extends State<CreditsWidget> {
                 builder: (context) {
                   return StatefulBuilder(
                     builder: (BuildContext context, StateSetter setModalState) {
-                      return FractionallySizedBox(
-                        heightFactor: 0.35,
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            children: [
-                              TwoTextRowWidget(
-                                firstText: context.l10n.sortBy,
-                                secondText: context.l10n.reset,
-                                onTapSecond: () {
-                                  cubit.applyFilter(null, perPage);
-                                  Navigator.pop(context);
-                                },
-                              ),
-                              const SizedBox(height: 10),
-                              CustomDepartmentWidget(
-                               // selectedValue: selectedValue,
-                                selectedValue: optionsMap[selectedFilterKey]!,
-                                title: '',
-                                onChanged: (translatedValue) {
-                                  final key = optionsMap.entries
-                                      .firstWhere((element) => element.value == translatedValue)
-                                      .key;
-                                  setModalState(() => selectedFilterKey = key);
-                                  setState(() => selectedFilterKey = key);
-                                },
-                                options: optionsMap.values.toList(),
-                              ),
-                              const Spacer(),
-                              PrimaryButton(
-                                onPressed: () {
-                                  int? filterValue;
-                                  if (selectedFilterKey == "accepted") filterValue = 1;
-                                  else if (selectedFilterKey == "rejected") filterValue = 2;
-                                  else if (selectedFilterKey == "pending") filterValue = 0;
-                                  else filterValue = null;
-
-                                  cubit.applyFilter(filterValue, perPage);
-                                  Navigator.pop(context);
-                                },
-                                text: context.l10n.apply,
-                              ),
-                            ],
+                      return SafeArea(
+                        child: FractionallySizedBox(
+                          heightFactor: 0.35,
+                          
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TwoTextRowWidget(
+                                  firstText: context.l10n.sortBy,
+                                  secondText: context.l10n.reset,
+                                  onTapSecond: () {
+                                    cubit.applyFilter(null, perPage);
+                                    Navigator.pop(context);
+                                  },
+                                ),
+                                const SizedBox(height: 10),
+                                CustomDepartmentWidget(
+                                 // selectedValue: selectedValue,
+                                  selectedValue: optionsMap[selectedFilterKey]!,
+                                  title: '',
+                                  onChanged: (translatedValue) {
+                                    final key = optionsMap.entries
+                                        .firstWhere((element) => element.value == translatedValue)
+                                        .key;
+                                    setModalState(() => selectedFilterKey = key);
+                                    setState(() => selectedFilterKey = key);
+                                  },
+                                  options: optionsMap.values.toList(),
+                                ),
+                                const Spacer(),
+                                PrimaryButton(
+                                  onPressed: () {
+                                    int? filterValue;
+                                    if (selectedFilterKey == "accepted") filterValue = 1;
+                                    else if (selectedFilterKey == "rejected") filterValue = 2;
+                                    else if (selectedFilterKey == "pending") filterValue = 0;
+                                    else filterValue = null;
+                        
+                                    cubit.applyFilter(filterValue, perPage);
+                                    Navigator.pop(context);
+                                  },
+                                  text: context.l10n.apply,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       );
@@ -336,84 +340,86 @@ class _CreditsWidgetState extends State<CreditsWidget> {
   }
 
   Widget _buildSearchSheet(BuildContext context, OwnerCreditCubit cubit) {
-    return FractionallySizedBox(
-      heightFactor: 0.83,
-      child: BlocProvider.value(
-        value: cubit,
-        child: BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
-          builder: (context, state) {
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                   Center(child: Text(context.l10n.search, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
-                  const SizedBox(height: 12),
-                  InputField(
-                    hint: context.l10n.searchNoOrLetter,
-                    onChanged: (v) => cubit.searchDocuments(v), suffixIconConstraints:
-                  const BoxConstraints(
-                    minWidth: 40,
-                    minHeight: 40,
-                  ),
-                    suffix: Container(
-                      margin: EdgeInsets.only(
-                          left: 5,
-                          right: 5
-                      ),
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: context
-                            .adaptiveContainerIconColor,
-                        //border: Border.all(color: context.shimmerBase),
-                        borderRadius:
-                        BorderRadius.circular(
-                          10,
+    return SafeArea(
+      child: FractionallySizedBox(
+        heightFactor: 0.83,
+        child: BlocProvider.value(
+          value: cubit,
+          child: BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
+            builder: (context, state) {
+              return Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                     Center(child: Text(context.l10n.search, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16))),
+                    const SizedBox(height: 12),
+                    InputField(
+                      hint: context.l10n.searchNoOrLetter,
+                      onChanged: (v) => cubit.searchDocuments(v), suffixIconConstraints:
+                    const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+                      suffix: Container(
+                        margin: EdgeInsets.only(
+                            left: 5,
+                            right: 5
+                        ),
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: context
+                              .adaptiveContainerIconColor,
+                          //border: Border.all(color: context.shimmerBase),
+                          borderRadius:
+                          BorderRadius.circular(
+                            10,
+                          ),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            Assets
+                                .svg
+                                .icSearch
+                                .path,
+                            width: 24,
+                            height: 24,
+                          ),
                         ),
                       ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          Assets
-                              .svg
-                              .icSearch
-                              .path,
-                          width: 24,
-                          height: 24,
-                        ),
+      
+                    ),
+                    const Divider(
+                      color: ThemeColors
+                          .multiDropDownColor,
+                    ),
+                    Expanded(
+                      child: state.searchDocuments.isEmpty
+                          ?  Center(child: Text(context.l10n.noDocuments))
+                          : ListView.separated(
+                        itemCount: state.searchDocuments.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 6),
+                        itemBuilder: (context, index) {
+                          final item = state.searchDocuments[index];
+                          final isPending = item.isApproved == 0;
+                          return DocumentCard(
+                            documentNumber: '# ${item.documentNo}',
+                            documentType: item.documentType ?? '',
+                            createdBy: item.createdBy ?? '',
+                            status: item.isApprovedName ?? '',
+                            statusColor: getStatusColor(item.isApproved),
+                            onMorePressed: isPending
+                                ? () => _showActionMenu(context, int.parse(item.id.toString()))
+                                : null,
+                          );
+                        },
                       ),
                     ),
-
-                  ),
-                  const Divider(
-                    color: ThemeColors
-                        .multiDropDownColor,
-                  ),
-                  Expanded(
-                    child: state.searchDocuments.isEmpty
-                        ?  Center(child: Text(context.l10n.noDocuments))
-                        : ListView.separated(
-                      itemCount: state.searchDocuments.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 6),
-                      itemBuilder: (context, index) {
-                        final item = state.searchDocuments[index];
-                        final isPending = item.isApproved == 0;
-                        return DocumentCard(
-                          documentNumber: '# ${item.documentNo}',
-                          documentType: item.documentType ?? '',
-                          createdBy: item.createdBy ?? '',
-                          status: item.isApprovedName ?? '',
-                          statusColor: getStatusColor(item.isApproved),
-                          onMorePressed: isPending
-                              ? () => _showActionMenu(context, int.parse(item.id.toString()))
-                              : null,
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -440,52 +446,59 @@ void _showActionMenu(BuildContext context, int documentId) {
 
   showModalBottomSheet(
     context: context,
+    // IMPORTANT: useSafeArea should be true to respect the top/bottom boundaries
     useSafeArea: true,
+    // This allows the sheet to calculate its height based on content + padding
+    isScrollControlled: true,
+    backgroundColor: context.surface, // Ensure it matches your theme
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
-    builder: (context) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Drag Handle
-          Container(
-            width: 32, height: 4,
-            decoration: BoxDecoration(
-              color: context.shimmerBase,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.chooseAction,
-            style: context.labelMedium?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 10),
+    builder: (context) {
+      return SafeArea( // <--- This is the key. It forces content ABOVE the buttons
+        bottom: true,
+        child: Padding(
+          // Use symmetric horizontal and a specific top padding
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min, // Wrap content height
+            children: [
+              // Drag Handle
+              Container(
+                width: 32, height: 4,
+                decoration: BoxDecoration(
+                  color: context.shimmerBase,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                context.l10n.chooseAction,
+                style: context.labelMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
 
-          // Accept Option
-          ListTile(
-            leading: const Icon(Icons.check_circle_outline, color: Colors.green),
-            title: Text(context.l10n.accept),
-            onTap: () {
-              cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
-              Navigator.pop(context);
-            },
-          ),
+              ListTile(
+                leading: const Icon(Icons.check_circle_outline, color: Colors.green),
+                title: Text(context.l10n.accept),
+                onTap: () {
+                  cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
+                  Navigator.pop(context);
+                },
+              ),
 
-          // Reject Option
-          ListTile(
-            leading: const Icon(Icons.cancel_outlined, color: Colors.red),
-            title: Text(context.l10n.reject),
-            onTap: () {
-              cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'reject'));
-              Navigator.pop(context);
-            },
+              ListTile(
+                leading: const Icon(Icons.cancel_outlined, color: Colors.red),
+                title: Text(context.l10n.reject),
+                onTap: () {
+                  cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'reject'));
+                  Navigator.pop(context);
+                },
+              ),
+            ],
           ),
-          const SizedBox(height: 10),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 }
