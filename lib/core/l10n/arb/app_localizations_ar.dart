@@ -882,4 +882,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doneButton => 'تم';
+
+  @override
+  String get resetB => 'إعادة ضبط';
+
+  @override
+  String get selectItemB => 'اختر عنصر';
+
+  @override
+  String get noItemsFound => 'لم يتم العثور على بيانات';
+
+  @override
+  String get errorLoadingFilters1 => 'حدث خطأ أثناء تحميل الفلاتر';
+
+  @override
+  String get pleaseSelectDateRange => 'من فضلك اختر نطاق التاريخ';
+
+  @override
+  String get noData => 'لا توجد بيانات';
+
+  @override
+  String get noSalesFound => 'لا توجد مبيعات';
+
+  @override
+  String get noAccountStatementFound => 'لا يوجد كشف حساب';
+
+  @override
+  String get noAccountBalancesFound => 'لا توجد أرصدة حساب';
+
+  @override
+  String get noLabel => 'لا يوجد تصنيف';
+
+  @override
+  String get noBranchesAvailable => 'لا توجد فروع';
+
+  @override
+  String get noAccountTypesAvailable => 'لا توجد أنواع حساب';
+
+  @override
+  String get noAccountsAvailable => 'لا توجد حسابات';
+
+  @override
+  String get noNatureOfAccountAvailable => 'لا توجد طبيعة للحساب';
+
+  @override
+  String get pleaseSelectLevel => 'الرجاء اختيار المستوى';
+
+  @override
+  String get pleaseSelectFromAccount => 'الرجاء اختيار الحساب من';
+
+  @override
+  String get pleaseSelectToAccount => 'الرجاء اختيار الحساب إلى';
+
+  @override
+  String get generalLedger => 'دفتر الأستاذ العام';
+
+  @override
+  String get allowAnalyticAccounts => 'السماح بالحسابات التحليلية';
+
+  @override
+  String get hideBeginningBalance => 'إخفاء الرصيد الافتتاحي';
+
+  @override
+  String get branches => 'الفروع';
+
+  @override
+  String get accounts => 'الحسابات';
+
+  @override
+  String get costCenters => 'مراكز التكلفة';
+
+  @override
+  String get analyticAccounts => 'الحسابات التحليلية';
+
+  @override
+  String get noCostCentersAvailable => 'لا توجد مراكز تكلفة متاحة';
+
+  @override
+  String get pleaseSelectAccount => 'من فضلك اختر الحساب';
+
+  @override
+  String get generalReports => 'تقارير عامة';
+
+  @override
+  String get generalReportsSubtitle => 'قائمة من كروت التقارير المتخصصة';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
+  String get noItemsAvailable => 'لا توجد عناصر متاحة';
 }

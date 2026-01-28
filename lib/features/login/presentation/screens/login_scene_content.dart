@@ -1,5 +1,5 @@
-
 part of 'login_scene.dart';
+
 class _LoginSceneContent extends StatefulWidget {
   const _LoginSceneContent();
 
@@ -32,11 +32,11 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
         listener: (context, state) {
           state.maybeWhen(
             success: (isPasswordHidden, isChecked, data) {
-            context.router.replace(DashboardRoute(isFromLogin: true));
+              context.router.replace(DashboardRoute(isFromLogin: true));
               // context.successToast(message: l10n.loginSuccess);
             },
             successOwner: (isPasswordHidden, isChecked, data) {
-               context.router.replace(OwnerDashboardRoute(isFromLogin: true));
+              context.router.replace(OwnerDashboardRoute(isFromLogin: true));
 
               context.successToast(message: l10n.loginSuccess);
             },
@@ -97,7 +97,9 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                 const SizedBox(height: AppDimens.xs),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,vertical: 9),
+                                    horizontal: 8,
+                                    vertical: 9,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: context.adaptiveTabColor,
                                     borderRadius: BorderRadius.circular(14),
@@ -108,60 +110,75 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                         child: _toggleButton(
                                           title: "دخول موظف",
                                           isActive: isEmployee,
-                                          onTap: () => setState(() => isEmployee = true),
+                                          onTap: () =>
+                                              setState(() => isEmployee = true),
                                         ),
                                       ),
                                       Expanded(
                                         child: _toggleButton(
                                           title: "دخول مدير",
                                           isActive: !isEmployee,
-                                          onTap: () => setState(() => isEmployee = false),
+                                          onTap: () =>
+                                              setState(
+                                                    () => isEmployee = false,
+                                              ),
                                         ),
                                       ),
-
                                     ],
                                   ),
                                 ),
                                 const SizedBox(height: AppDimens.xs),
-                                if (isEmployee) LoginForm(
+                                if (isEmployee)
+                                  LoginForm(
                                     emailController: emailController,
                                     passwordController: passwordController,
-                                    onSubmit:() async {
-                                 if (formKey.currentState?.validate() ?? false)
-                                 {
-                                   final email = emailController.text.trim();
-                                   final password = passwordController.text.
-                                   trim();
+                                    onSubmit: () async {
+                                      if (formKey.currentState?.validate() ??
+                                          false) {
+                                        final email = emailController.text
+                                            .trim();
+                                        final password = passwordController.text
+                                            .trim();
 
                                         await context.read<LoginCubit>().login(
-                                            LoginFormModel(username: email,
-                                              password: password,
-                                              //  deviceIp:"d072d3502e687a5f20c9080c4296842a60b5bf9f697a0e902d4bb9b539351e56"
-                                             // await FlutterUdid.consistentUdid
-                                                ),
-                                              context
+                                          LoginFormModel(
+                                            username: email,
+                                            password: password,
+                                            deviceIp: await FlutterUdid
+                                                .consistentUdid,
+                                          ),
                                         );
                                       }
                                     },
-                                    isLoading: isLoading),
-                                if (!isEmployee) LoginForm(
-                                  emailController: emailOwnerController,
-                                  passwordController: passwordOwnerController,
-                                  onSubmit:() async {
-                                  if (formKey.currentState?.validate() ?? false)
-                                      {
-                                  final email =
-                                  emailOwnerController.text.trim();
-                                  final password =
-                                  passwordOwnerController.text.trim();
+                                    isLoading: isLoading,
+                                  ),
+                                if (!isEmployee)
+                                  LoginForm(
+                                    emailController: emailOwnerController,
+                                    passwordController: passwordOwnerController,
+                                    onSubmit: () async {
+                                      if (formKey.currentState?.validate() ??
+                                          false) {
+                                        final email = emailOwnerController.text
+                                            .trim();
+                                        final password = passwordOwnerController
+                                            .text
+                                            .trim();
 
-                                    await context.read<LoginCubit>().loginOwner(
-                                            LoginFormModel(username: email,
-                                                password: password),
-                                            context
+                                        await context
+                                            .read<LoginCubit>()
+                                            .loginOwner(
+                                            LoginFormModel(
+                                              username: email,
+                                              password: password,
+                                              deviceIp: await FlutterUdid
+                                                  .consistentUdid,
+                                            )
                                         );
                                       }
-                                    }, isLoading: isLoading),
+                                    },
+                                    isLoading: isLoading,
+                                  ),
                               ],
                             ),
                           ),
@@ -177,6 +194,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       ),
     );
   }
+
   Widget _toggleButton({
     required String title,
     required bool isActive,
@@ -187,8 +205,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         //height: 30,
-        padding: const EdgeInsets.symmetric(
-            horizontal: 5,vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
         decoration: BoxDecoration(
           color: isActive ? context.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
@@ -205,17 +222,22 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       ),
     );
   }
-
 }
+
 class LoginForm extends StatelessWidget {
-  const LoginForm({required this.emailController,
+  const LoginForm({
+    required this.emailController,
     required this.passwordController,
     required this.onSubmit,
-    required this.isLoading,super.key});
+    required this.isLoading,
+    super.key,
+  });
+
   final TextEditingController emailController;
   final TextEditingController passwordController;
   final VoidCallback onSubmit;
   final bool isLoading;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -225,8 +247,7 @@ class LoginForm extends StatelessWidget {
         PasswordField(controller: passwordController),
         const SizedBox(height: AppDimens.x4s),
         const Row(
-          mainAxisAlignment:
-          MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [RememberMe(), ForgetPasswordTxt()],
         ),
 

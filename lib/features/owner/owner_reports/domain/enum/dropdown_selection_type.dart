@@ -1,0 +1,4 @@
+enum DropdownSelectionType {
+  single,
+  multi,
+}

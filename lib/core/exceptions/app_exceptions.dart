@@ -18,9 +18,9 @@ class AppExceptions implements Exception {
       AppExceptions(message: message, statusCode: StatusCode.notFound.value);
 
   factory AppExceptions.internalServer({String? message}) => DataException(
-        message: message,
-        statusCode: StatusCode.internalServer.value,
-      );
+    message: message,
+    statusCode: StatusCode.internalServer.value,
+  );
 
   factory AppExceptions.business({String? message}) =>
       AppExceptions(message: message, statusCode: StatusCode.business.value);
@@ -68,11 +68,18 @@ class AppExceptions implements Exception {
                 errorObject?['category'] as String? ?? '',
               )..message = message;
             default:
-              final messageObject =
-                  error.response?.data as Map<String, dynamic>?;
-              final message = messageObject?['message'] as String? ??
-                  'Something went wrong';
-              networkExceptions = AppExceptions(message: message);
+              if (error.response?.data is Map) {
+                final messageObject =
+                    error.response?.data as Map<String, dynamic>?;
+                final message =
+                    messageObject?['message'] as String? ??
+                    'Something went wrong';
+                networkExceptions = AppExceptions(message: message);
+              } else {
+                networkExceptions = AppExceptions(
+                  message: 'Something went wrong',
+                );
+              }
           }
         case DioExceptionType.sendTimeout:
           networkExceptions = NetworkException.sendTimeout();

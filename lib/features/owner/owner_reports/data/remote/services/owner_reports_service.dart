@@ -20,39 +20,39 @@ abstract class OwnerReportsService {
     @Body() RequestAccountBalanceModel requestAccountBalanceModel,
   );
 
-  @POST(OwnerReportsEndpoints.accountBalancesFilter)
-  Future<FilterAccountBalanceModel> getAccountBalancesFilter(
+  @GET(OwnerReportsEndpoints.accountBalancesFilter)
+  Future<ApiResponse<FilterAccountBalanceModel>> getAccountBalancesFilter(
     @Query('levelNo') String levelNo,
   );
 
   @POST(OwnerReportsEndpoints.accountStatementList)
-  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
+  Future<PaginatedResponse<List<AccountStatementModel>>>
+  getAccountStatementList(
     @Body() RequestAccountStatementModel requestAccountStatementModel,
   );
 
-  @POST(OwnerReportsEndpoints.accountStatementFilter)
-  Future<FilterAccountStatementModel> getAccountStatementFilter();
+  @GET(OwnerReportsEndpoints.accountStatementFilter)
+  Future<ApiResponse<FilterAccountStatementModel>> getAccountStatementFilter();
 
   @POST(OwnerReportsEndpoints.salesList)
   Future<PaginatedResponse<List<SalesModel>>> getSalesList(
     @Body() RequestSalesModel requestSalesModel,
   );
 
-  @POST(OwnerReportsEndpoints.salesFilter)
-  Future<FilterSalesModel> getSalesFilter();
+  @GET(OwnerReportsEndpoints.salesFilter)
+  Future<ApiResponse<FilterSalesModel>> getSalesFilter();
 
   @GET(OwnerReportsEndpoints.creditsStatitstics)
   Future<CreditsRateModel> getCreditsStatitstics();
 
   @GET(OwnerReportsEndpoints.getDocuments)
   Future<DocumentModel> getOwnerDocuments(
-      @Body() OwnerPaginationRequest ownerPaginationModel,
-      );
+    @Body() OwnerPaginationRequest ownerPaginationModel,
+  );
+
   @GET(OwnerReportsEndpoints.firstRecord)
   Future<ReportsFirstRecordModel> getFirstRecordReports();
 
   @GET(OwnerReportsEndpoints.financialTable)
-  Future<FinancialTableModel> getFinancialTable(
-      @Query('date') String date,
-      );
+  Future<FinancialTableModel> getFinancialTable(@Query('date') String date,);
 }

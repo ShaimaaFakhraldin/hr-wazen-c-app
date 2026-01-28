@@ -849,7 +849,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get executionDuration => 'Execution Duration';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'Select date';
 
   @override
   String get sending => 'Sending...';
@@ -880,4 +880,94 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get doneButton => 'Done';
+
+  @override
+  String get resetB => 'Reset';
+
+  @override
+  String get selectItemB => 'Select item';
+
+  @override
+  String get noItemsFound => 'No Items Found';
+
+  @override
+  String get errorLoadingFilters1 => 'Error loading filters';
+
+  @override
+  String get pleaseSelectDateRange => 'Please select date range';
+
+  @override
+  String get noData => 'No Data';
+
+  @override
+  String get noSalesFound => 'No Sales found';
+
+  @override
+  String get noAccountStatementFound => 'No Account Statement found';
+
+  @override
+  String get noAccountBalancesFound => 'No Account Balances found';
+
+  @override
+  String get noLabel => 'No label';
+
+  @override
+  String get noBranchesAvailable => 'No branches available';
+
+  @override
+  String get noAccountTypesAvailable => 'No Account Types available';
+
+  @override
+  String get noAccountsAvailable => 'No Accounts available';
+
+  @override
+  String get noNatureOfAccountAvailable => 'No Nature of account available';
+
+  @override
+  String get pleaseSelectLevel => 'Please select a level';
+
+  @override
+  String get pleaseSelectFromAccount => 'Please select a from account';
+
+  @override
+  String get pleaseSelectToAccount => 'Please select a to account';
+
+  @override
+  String get generalLedger => 'General Ledger';
+
+  @override
+  String get allowAnalyticAccounts => 'Allow Analytic Accounts';
+
+  @override
+  String get hideBeginningBalance => 'Hide Beginning Balance';
+
+  @override
+  String get branches => 'Branches';
+
+  @override
+  String get accounts => 'Accounts';
+
+  @override
+  String get costCenters => 'Cost Centers';
+
+  @override
+  String get analyticAccounts => 'Analytic Accounts';
+
+  @override
+  String get noCostCentersAvailable => 'No cost centers available';
+
+  @override
+  String get pleaseSelectAccount => 'Please select an account';
+
+  @override
+  String get generalReports => 'General Reports';
+
+  @override
+  String get generalReportsSubtitle => 'A list of specialized report cards';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get noItemsAvailable => 'No items available';
 }

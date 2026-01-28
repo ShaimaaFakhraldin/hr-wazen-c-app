@@ -2,32 +2,61 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 
 part 'filter_account_statement_model.freezed.dart';
-
 part 'filter_account_statement_model.g.dart';
 
 @freezed
-abstract class FilterAccountStatementModel with _$FilterAccountStatementModel {
+class FilterAccountStatementModel with _$FilterAccountStatementModel {
   const factory FilterAccountStatementModel({
-    @JsonKey(name: 'accounts') @Default([]) List<AccountsModel> accounts,
-    @JsonKey(name: 'branches') @Default([]) List<BranchesModel> branches,
-    @JsonKey(name: 'costCenters') @Default([]) List<CostCenters> costCenters,
-    @JsonKey(name: 'analyticAccounts')
-    @Default([])
-    List<dynamic> analyticAccounts,
-    @JsonKey(name: 'fromAccount') @Default(0) int fromAccount,
+    @Default([]) List<AccountsModel?>? accounts,
+    @Default([]) List<BranchesModel?> branches,
+    @Default([]) List<FilterAccountStatementDataCostCentersModel?> costCenters,
+    @Default([]) List<
+        FilterAccountStatementDataAnalyticAccountsModel?> analyticAccounts,
+    @Default(false) @JsonKey(
+        name: 'allow_analytic_accounts') bool allowAnalyticAccounts,
+    int? fromAccount,
   }) = _FilterAccountStatementModel;
 
-  factory FilterAccountStatementModel.fromJson(Map<String, Object?> json) =>
+  factory FilterAccountStatementModel.fromJson(Map<String, dynamic> json) =>
       _$FilterAccountStatementModelFromJson(json);
+
+  // ---------------------------------------------------------------------------
+  // ⭐ CREATE DEFAULT (for API requests / initial state)
+  // ---------------------------------------------------------------------------
+  factory FilterAccountStatementModel.createDefault() {
+    return const FilterAccountStatementModel(
+      accounts: [],
+      branches: [],
+      costCenters: [],
+      analyticAccounts: [],
+      allowAnalyticAccounts: false,
+      fromAccount: 0,
+    );
+  }
 }
 
 @freezed
-abstract class CostCenters with _$CostCenters {
-  const factory CostCenters({
-    @JsonKey(name: 'Costcntr_No') @Default(0) int CostcntrNo,
-    @JsonKey(name: 'name') @Default('') String name,
-  }) = _CostCenters;
+class FilterAccountStatementDataCostCentersModel
+    with _$FilterAccountStatementDataCostCentersModel {
+  const factory FilterAccountStatementDataCostCentersModel({
+    @JsonKey(name: 'Costcntr_No') int? CostcntrNo,
+    String? name,
+  }) = _FilterAccountStatementDataCostCentersModel;
 
-  factory CostCenters.fromJson(Map<String, Object?> json) =>
-      _$CostCentersFromJson(json);
+  factory FilterAccountStatementDataCostCentersModel.fromJson(
+      Map<String, dynamic> json) =>
+      _$FilterAccountStatementDataCostCentersModelFromJson(json);
+}
+
+@freezed
+class FilterAccountStatementDataAnalyticAccountsModel
+    with _$FilterAccountStatementDataAnalyticAccountsModel {
+  const factory FilterAccountStatementDataAnalyticAccountsModel({
+    @JsonKey(name: 'AccAnalytic_No') String? AccAnalyticNo,
+    String? name,
+  }) = _FilterAccountStatementDataAnalyticAccountsModel;
+
+  factory FilterAccountStatementDataAnalyticAccountsModel.fromJson(
+      Map<String, dynamic> json) =>
+      _$FilterAccountStatementDataAnalyticAccountsModelFromJson(json);
 }

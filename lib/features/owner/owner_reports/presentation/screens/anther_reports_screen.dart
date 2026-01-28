@@ -1,13 +1,18 @@
+// ignore_for_file: use_build_context_synchronously
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/account_statement_reports_item_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/sales_reports_item_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
+import 'package:hr_wazen/shared/shared.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 @RoutePage()
 class AnotherReportsScreen extends StatelessWidget {
@@ -24,7 +29,7 @@ class AnotherReportsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<OwnerReportsCubit>(
+    return BlocProvider(
       create: (_) => getIt<OwnerReportsCubit>(),
       child: AnotherReportsScreenMain(
         title: title,
@@ -53,227 +58,50 @@ class AnotherReportsScreenMain extends StatefulWidget {
 }
 
 class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
-  DateTime? fromDate;
-  DateTime? toDate;
+  late final OwnerReportsCubit _cubit;
 
   @override
   void initState() {
     super.initState();
-    final cubit = context.read<OwnerReportsCubit>();
-    fromDate = DateTime(2025, 1, 1);
-    toDate = DateTime(2025, 12, 17);
-
-    _loadData(cubit);
+    _cubit = context.read<OwnerReportsCubit>();
+    _loadData();
+    // _refreshData();
   }
 
-  void _loadData(OwnerReportsCubit cubit) {
+  void _loadData() {
     switch (widget.enumReportsScreens) {
       case EnumReportsScreens.balances:
-        cubit.loadAccountBalances(
-          RequestAccountBalanceModel(
-            page: 1,
-            perPage: 15,
-            accNature: [2],
-            generalLedger: true,
-            branchNos: [],
-            fromDate: fromDate!
-                .toIso8601String()
-                .split('T')
-                .first,
-            toDate: toDate!
-                .toIso8601String()
-                .split('T')
-                .first,
-          ),
-        );
+        _cubit.getAccountBalances(RequestAccountBalanceModel.createDefault());
       case EnumReportsScreens.statement:
-        cubit.loadAccountStatement(
-          RequestAccountStatementModel(
-            page: 1,
-            perPage: 15,
-            fromDate: fromDate!
-                .toIso8601String()
-                .split('T')
-                .first,
-            toDate: toDate!
-                .toIso8601String()
-                .split('T')
-                .first,
-            costCenterNo: null,
-            accountNo: 303
-          ),
+        _cubit.getAccountStatement(
+          RequestAccountStatementModel.createDefault(),
         );
       case EnumReportsScreens.sales:
-        cubit.loadSales(
-            RequestSalesModel.fromJson({
-              "page": 1,
-              "per_page": 5,
-              "accountNo": 303, // رقم الحساب // required  هنختاره من get accounts
-              "fromDate": "2025-01-01", // required
-              "toDate": "2025-12-17", // required
-              "branchNos": [ // الفروع
-                // 554601
-              ],
-              "analyticNos": [ // الحساب التحليلى
-              ],
-              "costCenterNo": null, // مركز التكلفة
-              "hideBeginningBalance": false //  بدون رصيد أول المدة
-            })
-          // RequestSalesModel(
-          //   page: 1,
-          //   perPage: 15,
-          //   fromDate:  "2025-01-01",
-          //   toDate: "2025-11-19",
-          //   branchNos: [],
-          // ),
-        );
+        _cubit.getSales(RequestSalesModel.createDefault());
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<OwnerReportsCubit>();
+  void _refreshData() {
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        _cubit.accountBalancesPagingController.addListener(() {
+          _cubit.getAccountBalances(RequestAccountBalanceModel.createDefault());
+        });
+      case EnumReportsScreens.statement:
+        _cubit.accountStatementPagingController.addListener(() {
+          _cubit.getAccountStatement(
+            RequestAccountStatementModel.createDefault(),
+          );
+        });
 
-    return Scaffold(
-      backgroundColor: context.primary,
-      body: MainScrollBody(
-        header: SecondaryAppbar(
-          title: widget.title,
-          withMore: true,
-          moreWidget: InkWell(
-            onTap: () {
-              Widget? bottomSheetContent;
-              switch (widget.enumReportsScreens) {
-                case EnumReportsScreens.balances:
-                  bottomSheetContent = AccountBalanceReportFilter(
-                    onApply: cubit.loadAccountBalances,
-                  );
-                case EnumReportsScreens.statement:
-                  bottomSheetContent = AccountStatementReportFilter(
-                    onApply: cubit.loadAccountStatement,
-                  );
-                case EnumReportsScreens.sales:
-                  bottomSheetContent = ReportFilterWidget(
-                    onApply: cubit.loadSales,
-                  );
-              }
-
-              _openCleanBottomSheet(context, bottomSheetContent);
-            },
-            child: Container(
-              margin: const EdgeInsetsDirectional.only(end: 20),
-              child: Assets.svg.icFilter.svg(),
-            ),
-          ),
-        ),
-        mainView: Column(
-          children: [
-            InkWell(
-              onTap: () {},
-              child: Container(
-                margin: const EdgeInsets.only(right: 20, left: 20, top: 20),
-                child: SectionTitleContainerHeader(
-                  title: widget.title,
-                  subtitle: widget.subTitle,
-                  widget: Row(
-                    children: [
-                      IconCustomButton(
-                        onTap: () {},
-                        svgIconPath: Assets.svg.icPrintDuotone.path,
-                      ),
-                      const SizedBox(width: 5),
-                      IconCustomButton(
-                        onTap: () {},
-                        svgIconPath: Assets.svg.icSearchIcon.path,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: BlocConsumer<OwnerReportsCubit, OwnerReportsState>(
-                listener: (previous, current) {
-                  current.maybeWhen(
-                    accountBalancesError: (error) =>
-                        context.errorToast(message: error.message ?? ''),
-                    accountStatementError: (error) =>
-                        context.errorToast(message: error.message ?? ''),
-                    salesError: (error) =>
-                        context.errorToast(message: error.message ?? ''),
-                    orElse: () {},
-                  );
-                },
-                builder: (context, state) {
-                  return state.maybeWhen(
-                    accountBalancesLoading: () =>
-                    const Center(child: CircularProgressIndicator()),
-                    accountBalancesEmpty: () =>
-                    const Center(child: Text('No Account Balances found')),
-                    accountBalancesLoaded: (data) => _buildList(data.data),
-                    accountStatementLoading: () =>
-                    const Center(child: CircularProgressIndicator()),
-                    accountStatementEmpty: () =>
-                    const Center(child: Text('No Account Statement found')),
-                    accountStatementLoaded: (data) =>
-                        _buildaccountStatementList(data.data!),
-                    salesLoading: () =>
-                    const Center(child: CircularProgressIndicator()),
-                    salesEmpty: () =>
-                    const Center(child: Text('No Sales found')),
-                    salesLoaded: (data) => _buildSalesList(data.data!),
-                    orElse: () => const SizedBox.shrink(),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-        onRefresh: () async => _loadData(cubit),
-      ),
-    );
-  }
-
-  Widget _buildList(List<AccountBalanceModel>? data) {
-    if (data == null || data.isEmpty) {
-      return const Center(child: Text('No Data'));
+      case EnumReportsScreens.sales:
+        _cubit.salesPagingController.addListener(() {
+          _cubit.getSales(RequestSalesModel.createDefault());
+        });
     }
-
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: data.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemBuilder: (_, index) => AccountBalanceReportsItemWidget(model:data[index]),
-    );
-  }
-  Widget _buildSalesList( List<SalesModel> dataSales) {
-    if (dataSales.isEmpty) {
-      return const Center(child: Text('No Data'));
-    }
-
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: dataSales.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemBuilder: (_, index) => SalesReportsItemWidget(
-          salesModelItem:dataSales[index]),
-    );
-  }
-  Widget _buildaccountStatementList( List<AccountStatementModel> dataSales) {
-    if (dataSales.isEmpty) {
-      return const Center(child: Text('No Data'));
-    }
-
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: dataSales.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemBuilder: (_, index) => AccountStatementReportsItemWidget(
-          modelItem:dataSales[index]),
-    );
   }
 
-  void _openCleanBottomSheet(BuildContext context, Widget child) {
+  void _openFilterBottomSheet(Widget child) {
     context.openBottomSheet(
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -281,7 +109,272 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
       ),
       clipBehavior: Clip.antiAlias,
       backgroundColor: Colors.white,
-      child: child,
+      child: BlocProvider.value(value: _cubit, child: child),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      backgroundColor: context.primary,
+      body: MainScrollBody(
+        header: _buildHeader(context),
+        mainView: Column(
+          children: [
+            _buildHeaderSection(),
+            Expanded(child: _buildReportContent()),
+          ],
+        ),
+        onRefresh: () async => _loadData(),
+      ),
+    );
+  }
+
+  /// Header with filter icon
+  Widget _buildHeader(BuildContext context) {
+    return SecondaryAppbar(
+      title: widget.title,
+      withMore: true,
+      moreWidget: InkWell(
+        onTap: () {
+          Widget bottomSheetContent;
+          switch (widget.enumReportsScreens) {
+            case EnumReportsScreens.balances:
+              bottomSheetContent = AccountBalanceReportFilterPage(
+                onApply: _cubit.getAccountBalances,
+              );
+            case EnumReportsScreens.statement:
+              bottomSheetContent = AccountStatementReportFilter(
+                onApply: _cubit.getAccountStatement,
+              );
+            case EnumReportsScreens.sales:
+              bottomSheetContent = SalesFilterPage(onApply: _cubit.getSales);
+          }
+          _openFilterBottomSheet(bottomSheetContent);
+        },
+        child: Container(
+          margin: const EdgeInsetsDirectional.only(end: 20),
+          child: Assets.svg.icFilter.svg(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeaderSection() {
+    return InkWell(
+      onTap: () {},
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: SectionTitleContainerHeader(
+          title: widget.title,
+          subtitle: widget.subTitle,
+          widget: Row(
+            children: [
+              IconCustomButton(
+                onTap: () {},
+                svgIconPath: Assets.svg.icPrintDuotone.path,
+              ),
+              const SizedBox(width: 5),
+              IconCustomButton(
+                onTap: () {},
+                svgIconPath: Assets.svg.icSearchIcon.path,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Report content based on enum type
+  Widget _buildReportContent() {
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        return _buildBalancesBloc();
+      case EnumReportsScreens.statement:
+        return _buildStatementBloc();
+      case EnumReportsScreens.sales:
+        return _buildSalesBloc();
+    }
+  }
+
+  // ===================== BlocConsumers using maybeWhen =====================
+  Widget _buildBalancesBloc() {
+    return BlocConsumer<OwnerReportsCubit, OwnerReportsState>(
+      buildWhen: (_, curr) {
+        return curr.maybeWhen(
+          accountBalancesLoading: () => true,
+          accountBalancesEmpty: () => true,
+          accountBalancesError: (_) => true,
+          accountBalancesLoaded: (_) => true,
+          orElse: () => false,
+        );
+      },
+      listenWhen: (_, curr) {
+        return curr.maybeWhen(
+          accountBalancesLoading: () => true,
+          accountBalancesEmpty: () => true,
+          accountBalancesError: (_) => true,
+          accountBalancesLoaded: (_) => true,
+          orElse: () => false,
+        );
+      },
+      listener: (_, state) {
+        state.maybeWhen(
+          accountBalancesError: (error) =>
+              context.errorToast(message: error.message ?? ''),
+          orElse: () {},
+        );
+      },
+      builder: (_, state) {
+        return state.maybeWhen(
+          accountBalancesLoading: () => LoadingListView.column(
+            child: AccountBalanceReportsItemWidget.loading(),
+          ),
+          accountBalancesEmpty: () =>
+              EmptyView(emptyMessage: context.l10n.noAccountBalancesFound),
+          accountBalancesError: (error) => EmptyView(
+            emptyMessage: error.message ?? context.l10n.someErrorOccurred,
+          ),
+          accountBalancesLoaded: (data) => _buildAccountBalanceList(data.data),
+          orElse: () => const SizedBox.shrink(),
+        );
+      },
+    );
+  }
+
+  Widget _buildStatementBloc() {
+    return BlocConsumer<OwnerReportsCubit, OwnerReportsState>(
+      buildWhen: (_, curr) => curr.maybeWhen(
+        accountStatementLoading: () => true,
+        accountStatementEmpty: () => true,
+        accountStatementError: (_) => true,
+        accountStatementLoaded: (_) => true,
+        orElse: () => false,
+      ),
+      listenWhen: (_, curr) => curr.maybeWhen(
+        accountStatementError: (_) => true,
+        orElse: () => false,
+      ),
+      listener: (_, state) {
+        state.maybeWhen(
+          accountStatementError: (error) =>
+              context.errorToast(message: error.message ?? ''),
+          orElse: () {},
+        );
+      },
+      builder: (_, state) {
+        return state.maybeWhen(
+          accountStatementLoading: () => LoadingListView.column(
+            child: AccountStatementReportsItemWidget.loading(),
+          ),
+          accountStatementEmpty: () => EmptyView(
+            emptyMessage: context.l10n.noAccountStatementFound,
+          ),
+          accountStatementError: (error) => EmptyView(
+            emptyMessage: error.message ?? context.l10n.someErrorOccurred,
+          ),
+          accountStatementLoaded: (data) =>
+              _buildAccountStatementList(data.data ?? []),
+          orElse: () => const SizedBox.shrink(),
+        );
+      },
+    );
+  }
+
+  Widget _buildSalesBloc() {
+    return BlocConsumer<OwnerReportsCubit, OwnerReportsState>(
+      buildWhen: (_, curr) => curr.maybeWhen(
+        salesLoading: () => true,
+        salesEmpty: () => true,
+        salesError: (_) => true,
+        salesLoaded: (_) => true,
+        orElse: () => false,
+      ),
+      listenWhen: (_, curr) => curr.maybeWhen(
+        salesError: (_) => true,
+        orElse: () => false,
+      ),
+      listener: (_, state) {
+        state.maybeWhen(
+          salesError: (error) =>
+              context.errorToast(message: error.message ?? ''),
+          orElse: () {},
+        );
+      },
+      builder: (_, state) {
+        return state.maybeWhen(
+          salesLoading: () =>
+              LoadingListView.column(child: SalesReportsItemWidget.loading()),
+          salesError: (error) => EmptyView(
+            emptyMessage: error.message ?? context.l10n.someErrorOccurred,
+          ),
+          salesEmpty: () => EmptyView(emptyMessage: context.l10n.noSalesFound),
+          salesLoaded: (data) => _buildSalesList(data.data ?? []),
+          orElse: () => const SizedBox.shrink(),
+        );
+      },
+    );
+  }
+
+  // ===================== Lists per report type =====================
+  Widget _buildAccountBalanceList(List<AccountBalanceModel>? data) {
+    if (data == null || data.isEmpty) {
+      return Center(child: Text(context.l10n.noData));
+    }
+    return RefreshIndicator.adaptive(
+      onRefresh: () async => _cubit.accountBalancesPagingController.refresh(),
+      child: PagedListView<int, AccountBalanceModel>(
+        padding: const EdgeInsets.all(16),
+        pagingController: _cubit.accountBalancesPagingController,
+        builderDelegate: PagedChildBuilderDelegate<AccountBalanceModel>(
+          firstPageProgressIndicatorBuilder: (_) =>
+              AccountBalanceReportsItemWidget.loading(),
+          noItemsFoundIndicatorBuilder: (_) =>
+              Center(child: Text(context.l10n.noItemsFound)),
+          itemBuilder: (_, item, _) =>
+              AccountBalanceReportsItemWidget(model: item),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAccountStatementList(List<AccountStatementModel> data) {
+    if (data.isEmpty) return Center(child: Text(context.l10n.noData));
+    return RefreshIndicator.adaptive(
+      onRefresh: () async => _cubit.accountStatementPagingController.refresh(),
+      child: PagedListView<int, AccountStatementModel>(
+        padding: const EdgeInsets.all(16),
+        pagingController: _cubit.accountStatementPagingController,
+        builderDelegate: PagedChildBuilderDelegate<AccountStatementModel>(
+          firstPageProgressIndicatorBuilder: (_) =>
+              AccountStatementReportsItemWidget.loading(),
+          noItemsFoundIndicatorBuilder: (_) =>
+              Center(child: Text(context.l10n.noItemsFound)),
+          itemBuilder: (_, item, _) =>
+              AccountStatementReportsItemWidget(modelItem: item),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSalesList(List<SalesModel> data) {
+    if (data.isEmpty) return Center(child: Text(context.l10n.noData));
+    return RefreshIndicator.adaptive(
+      onRefresh: () async => _cubit.salesPagingController.refresh(),
+      child: PagedListView<int, SalesModel>(
+        padding: const EdgeInsets.all(16),
+        pagingController: _cubit.salesPagingController,
+        builderDelegate: PagedChildBuilderDelegate<SalesModel>(
+          firstPageProgressIndicatorBuilder: (_) =>
+              SalesReportsItemWidget.loading(),
+          noItemsFoundIndicatorBuilder: (_) =>
+              Center(child: Text(context.l10n.noItemsFound)),
+          itemBuilder: (_, item, _) =>
+              SalesReportsItemWidget(salesModelItem: item),
+        ),
+      ),
     );
   }
 }

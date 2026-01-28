@@ -9,7 +9,8 @@ class GetAccountBalancesFilterUseCase {
 
   final OwnerReportsRepository _repository;
 
-  Future<Either<AppExceptions, FilterAccountBalanceModel>> execute({
+  Future<Either<AppExceptions, ApiResponse<FilterAccountBalanceModel>>>
+  execute({
     required String levelNo,
   }) {
     return _repository.getAccountBalancesFilter(levelNo: levelNo);

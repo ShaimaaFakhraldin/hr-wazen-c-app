@@ -25,7 +25,7 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(isChecked: !state.isChecked));
   }
 
-  Future<void> login(LoginFormModel loginForm, BuildContext context) async {
+  Future<void> login(LoginFormModel loginForm) async {
     emit(
       LoginState.loading(
         isPasswordHidden: state.isPasswordHidden,
@@ -118,7 +118,8 @@ class LoginCubit extends Cubit<LoginState> {
       );
     }
   }
-  Future<void> loginOwner(LoginFormModel loginForm, BuildContext context)
+
+  Future<void> loginOwner(LoginFormModel loginForm)
   async {
     emit(
       LoginState.loading(

@@ -24,7 +24,7 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, FilterAccountBalanceModel>>
+  Future<Either<AppExceptions, ApiResponse<FilterAccountBalanceModel>>>
   getAccountBalancesFilter({required String levelNo}) async {
     try {
       final response = await _source.getAccountBalancesFilter(levelNo: levelNo);
@@ -46,7 +46,7 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, FilterAccountStatementModel>>
+  Future<Either<AppExceptions, ApiResponse<FilterAccountStatementModel>>>
   getAccountStatementFilter() async {
     try {
       final response = await _source.getAccountStatementFilter();
@@ -68,7 +68,8 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter() async {
+  Future<Either<AppExceptions, ApiResponse<FilterSalesModel>>>
+  getSalesFilter() async {
     try {
       final response = await _source.getSalesFilter();
       return Right(response);
@@ -85,10 +86,12 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
     } catch (e) {
       return Left(AppExceptions.getDioException(e));
     }
-}
+  }
 
   @override
-  Future<Either<AppExceptions, DocumentModel>> getOwnerDocument(OwnerPaginationRequest ownerDocumentModel) async {
+  Future<Either<AppExceptions, DocumentModel>> getOwnerDocument(
+    OwnerPaginationRequest ownerDocumentModel,
+  ) async {
     try {
       print('PaginationReq:${ownerDocumentModel}');
       final response = await _source.getOwnerDocument(ownerDocumentModel);
@@ -99,7 +102,8 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
   }
 
   @override
-  Future<Either<AppExceptions, ReportsFirstRecordModel>> getFirstRecordReports() async {
+  Future<Either<AppExceptions, ReportsFirstRecordModel>>
+  getFirstRecordReports() async {
     try {
       final response = await _source.getFirstRecordReports();
       return Right(response);
@@ -107,9 +111,11 @@ class OwnerReportsRepositoryImpl implements OwnerReportsRepository {
       return Left(AppExceptions.getDioException(e));
     }
   }
+
   @override
-  Future<Either<AppExceptions, FinancialTableModel>>
-          getFinancialTable(String date) async {
+  Future<Either<AppExceptions, FinancialTableModel>> getFinancialTable(
+    String date,
+  ) async {
     try {
       final response = await _source.getFinancialTable(date);
       return Right(response);

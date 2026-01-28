@@ -6,28 +6,30 @@ abstract class OwnerReportsSource {
     RequestAccountBalanceModel request,
   );
 
-  Future<FilterAccountBalanceModel> getAccountBalancesFilter({
+  Future<ApiResponse<FilterAccountBalanceModel>> getAccountBalancesFilter({
     required String levelNo,
   });
 
-  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
+  Future<PaginatedResponse<List<AccountStatementModel>>>
+  getAccountStatementList(
     RequestAccountStatementModel request,
   );
 
-  Future<FilterAccountStatementModel> getAccountStatementFilter();
+  Future<ApiResponse<FilterAccountStatementModel>> getAccountStatementFilter();
 
   Future<PaginatedResponse<List<SalesModel>>> getSalesList(
     RequestSalesModel request,
   );
 
-  Future<FilterSalesModel> getSalesFilter();
+  Future<ApiResponse<FilterSalesModel>> getSalesFilter();
+
   Future<CreditsRateModel> getCreditStatistics();
 
   Future<DocumentModel> getOwnerDocument(
-      OwnerPaginationRequest ownerPaginationModel,
-      );
+    OwnerPaginationRequest ownerPaginationModel,
+  );
+
   Future<ReportsFirstRecordModel> getFirstRecordReports();
 
-  Future<FinancialTableModel>getFinancialTable(String date);
-
+  Future<FinancialTableModel> getFinancialTable(String date);
 }

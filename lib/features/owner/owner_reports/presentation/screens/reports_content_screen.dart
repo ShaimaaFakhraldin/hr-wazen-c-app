@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/account_statement_reports_item_widget.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/sales_reports_item_widget.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
 import 'package:hr_wazen/shared/project/main_card_widget.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';
@@ -26,72 +28,75 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
   Widget build(BuildContext context) {
     return body(context);
   }
+
   Widget body(BuildContext context) {
     return SingleChildScrollView(
-          child: Column(
-    children: [
-      MainCardWidget(
-        padding: const EdgeInsets.all(16),
-        child:
-        BlocConsumer<OwnerCreditCubit, OwnerCreditState>(
-            builder: (context, state) {
-              final model = state.financialChartData?.data;
-              return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildFullWidthCalendar(context),
-            const SizedBox(height: 10),
-            BuildItemRow(
-              title: context.l10n.revenuesTitle,
-              value: '${model?.sales?.currentMonth ??''}',
-              percent: model?.sales?.differencePercent ??0,
-              color: Colors.green,
-              isIncrease: true,
+      child: Column(
+        children: [
+          MainCardWidget(
+            padding: const EdgeInsets.all(16),
+            child: BlocConsumer<OwnerCreditCubit, OwnerCreditState>(
+              builder: (context, state) {
+                final model = state.financialChartData?.data;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _buildFullWidthCalendar(context),
+                    const SizedBox(height: 10),
+                    BuildItemRow(
+                      title: context.l10n.revenuesTitle,
+                      value: '${model?.sales?.currentMonth ?? ''}',
+                      percent: model?.sales?.differencePercent ?? 0,
+                      color: Colors.green,
+                      isIncrease: true,
+                    ),
+                    const SizedBox(height: 16),
+                    BuildItemRow(
+                      title: context.l10n.expensesTitle,
+                      value: '${model?.purchases?.currentMonth ?? ''}',
+                      percent: model?.purchases?.differencePercent ?? 0,
+                      color: Colors.red,
+                      isIncrease: false,
+                    ),
+                    const SizedBox(height: 16),
+                    BuildItemRow(
+                      title: context.l10n.netProfitTitle,
+                      value: '${model?.profit?.currentMonth ?? ''}',
+                      percent: model?.profit?.differencePercent ?? 0,
+                      color: Colors.green,
+                      isIncrease: true,
+                    ),
+                  ],
+                );
+              },
+              listener: (BuildContext context, OwnerCreditState state) {},
             ),
-            const SizedBox(height: 16),
-            BuildItemRow(
-              title: context.l10n.expensesTitle,
-              value: '${model?.purchases?.currentMonth ??''}',
-              percent:  model?.purchases?.differencePercent ??0,
-              color: Colors.red,
-              isIncrease: false,
-            ),
-            const SizedBox(height: 16),
-            BuildItemRow(
-              title: context.l10n.netProfitTitle,
-              value: '${model?.profit?.currentMonth ??''}',
-              percent:  model?.profit?.differencePercent ??0,
-              color: Colors.green,
-              isIncrease: true,
-            ),
-          ],
-        );}, listener: (BuildContext context, OwnerCreditState state) {  },),
-      ),
-      // const SizedBox(height: 20),
-      // InkWell(
-      //   onTap: () {
-      //     context.router.pushPath(RoutePaths.generalReportsRoute);
-      //   },
-      //   child: SectionTitleContainerHeader(
-      //     title: context.l10n.generalReportsTitle,
-      //     subtitle: context.l10n.reportsSubtitle,
-      //     widget: Text(
-      //       context.l10n.viewAll,
-      //       style: context.titleSmall?.copyWith(
-      //         color: context.primary,
-      //         fontSize: 13,
-      //         fontWeight: FontWeight.w500,
-      //       ),
-      //     ),
-      //   ),
-      // ),
-      // const SizedBox(height: 20),
-      // const ReportsItemWidget(),
-      const SizedBox(height: 20),
-      const ReportsSection()
-    ],
           ),
-        );
+          // const SizedBox(height: 20),
+          // InkWell(
+          //   onTap: () {
+          //     context.router.pushPath(RoutePaths.generalReportsRoute);
+          //   },
+          //   child: SectionTitleContainerHeader(
+          //     title: context.l10n.generalReportsTitle,
+          //     subtitle: context.l10n.reportsSubtitle,
+          //     widget: Text(
+          //       context.l10n.viewAll,
+          //       style: context.titleSmall?.copyWith(
+          //         color: context.primary,
+          //         fontSize: 13,
+          //         fontWeight: FontWeight.w500,
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          // const SizedBox(height: 20),
+          // const ReportsItemWidget(),
+          const SizedBox(height: 20),
+          const ReportsSection(),
+        ],
+      ),
+    );
   }
 
   Widget _buildFullWidthCalendar(BuildContext context) {
@@ -116,17 +121,47 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
     );
   }
 }
+
 class ReportsSection extends StatelessWidget {
   const ReportsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return  BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
-        builder: (context, state) {
-          final model = state.firstRecordData?.data;
-     return Skeletonizer(
-      enabled: state.isFirstRecordLoading,
-        child: Column(
+    return BlocBuilder<OwnerCreditCubit, OwnerCreditState>(
+      builder: (context, state) {
+        final recordModelData = state.firstRecordData?.data;
+        return Skeletonizer(
+          enabled: state.isFirstRecordLoading,
+          child: Column(
+            children: [
+              /// sales row
+              _salesRow(context, recordModelData?.firstSale),
+              const SizedBox(height: 20),
+
+              /// account statement row
+              _accountStatementRow(
+                context,
+                recordModelData?.firstAccountStatement,
+              ),
+
+              const SizedBox(height: 20),
+
+              /// account balances row
+              _accountBalancesRow(
+                context,
+                recordModelData?.firstAccountBalance,
+              ),
+
+              const SizedBox(height: 20),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _salesRow(BuildContext context, SalesModel? salesModelItem) {
+    return Column(
       children: [
         InkWell(
           onTap: () {
@@ -152,10 +187,19 @@ class ReportsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-         SalesReportsItemWidget(
-           salesModelItem:model?.firstSale ??
-           const SalesModel(),),
-        const SizedBox(height: 20),
+        SalesReportsItemWidget(
+          salesModelItem: salesModelItem ?? const SalesModel(),
+        ),
+      ],
+    );
+  }
+
+  Widget _accountStatementRow(
+    BuildContext context,
+    AccountStatementModel? modelItem,
+  ) {
+    return Column(
+      children: [
         InkWell(
           onTap: () {
             context.router.push(
@@ -180,10 +224,16 @@ class ReportsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-         AccountStatementReportsItemWidget(
-           modelItem:model?.firstAccountStatement ??
-              const AccountStatementModel(),),
-        const SizedBox(height: 20),
+        AccountStatementReportsItemWidget(
+          modelItem: modelItem ?? const AccountStatementModel(),
+        ),
+      ],
+    );
+  }
+
+  Widget _accountBalancesRow(BuildContext context, AccountBalanceModel? model) {
+    return Column(
+      children: [
         InkWell(
           onTap: () {
             context.router.push(
@@ -209,11 +259,10 @@ class ReportsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-         AccountBalanceReportsItemWidget(
-           model:model?.firstAccountBalance ??
-        const AccountBalanceModel(),),
-        const SizedBox(height: 20),
+        AccountBalanceReportsItemWidget(
+          model: model ?? const AccountBalanceModel(),
+        ),
       ],
-    ));
-  });
-}}
+    );
+  }
+}
