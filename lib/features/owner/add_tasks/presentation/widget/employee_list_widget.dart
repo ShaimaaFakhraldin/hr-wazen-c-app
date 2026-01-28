@@ -70,11 +70,11 @@ class _UsersMultiSelectDropdownState extends State<UsersMultiSelectDropdown> {
           listType: MultiSelectListType.LIST,
           itemsTextStyle: context.labelMedium,
           buttonText:  Text(
-            context.l10n.selectEmployee,
+            context.l10n.selectUsers,
             style: const TextStyle(fontSize: AppDimens.fL, color: Color(0xff666666)),
           ),
           title: Text(
-            context.l10n.selectItems,
+            context.l10n.selectUser,
             style: context.labelLarge,
           ),
           selectedColor: AppColors.lightPrimary,

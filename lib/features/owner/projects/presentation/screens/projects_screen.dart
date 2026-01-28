@@ -24,90 +24,88 @@ class ProjectsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ProjectsCubit>(
-      create: (context) => getIt<ProjectsCubit>()
-        ..getTasksCount()
-        ..getOwnerTasks()
-        ..getTasksSummary(true),
-        child: Scaffold(
-          body: MainScrollBody(
-            onRefresh: () async {
-              //await context.read<TimelineCubit>().loadTimeLine();
-            },
-            header: Column(
+    context.read<ProjectsCubit>()
+      ..getTasksCount()
+      ..getOwnerTasks()
+      ..getTasksSummary(true);
+    return Scaffold(
+      body: MainScrollBody(
+        onRefresh: () async {
+          //await context.read<TimelineCubit>().loadTimeLine();
+        },
+        header: Column(
+          children: [
+            const CustomAppBar(),
+          BlocConsumer<ProjectsCubit, ProjectsState>(
+              builder: (context, state) {
+                final model = context.read<ProjectsCubit>().tasksCountModel.data;
+                return
+            CustomActionAppBarWidget(
+              statistics: [
+                {
+                  'number': '${model?.closed??''}',
+                  'unit': context.l10n.project,
+                  'label': context.l10n.completedProject,
+                },
+                 {
+                  'number': '${model?.active?? ''}',
+                  'unit': context.l10n.project,
+                  'label': context.l10n.currentProjects,
+                },
+                 {
+                  'number': '${model?.notStarted ??''}',
+                  'unit':  context.l10n.project,
+                  'label':context.l10n.overdueProjects,
+                },
+              ],
+              onDateSelected:
+                  (DateTime selectedDay, DateTime focusedDay) {
+                context.read<ProjectsCubit>().getTasksSummary(
+                  false,
+                  datetime: selectedDay,
+                );
+              },
+            );}, listener: (BuildContext context, ProjectsState state) {  },),
+            const SizedBox(
+              height: 10,
+            ),
+            Row(
               children: [
-                const CustomAppBar(),
-              BlocConsumer<ProjectsCubit, ProjectsState>(
-                  builder: (context, state) {
-                    final model = context.read<ProjectsCubit>().tasksCountModel.data;
-                    return
-                CustomActionAppBarWidget(
-                  statistics: [
-                    {
-                      'number': '${model?.closed??''}',
-                      'unit': context.l10n.project,
-                      'label': context.l10n.completedProject,
-                    },
-                     {
-                      'number': '${model?.active?? ''}',
-                      'unit': context.l10n.project,
-                      'label': context.l10n.currentProjects,
-                    },
-                     {
-                      'number': '${model?.notStarted ??''}',
-                      'unit':  context.l10n.project,
-                      'label':context.l10n.overdueProjects,
-                    },
-                  ],
-                  onDateSelected:
-                      (DateTime selectedDay, DateTime focusedDay) {
-                    context.read<ProjectsCubit>().getTasksSummary(
-                      false,
-                      datetime: selectedDay,
-                    );
-                  },
-                );}, listener: (BuildContext context, ProjectsState state) {  },),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: StartWorkWidget(
-                        needToTransform: true,
+                Expanded(
+                  child: StartWorkWidget(
+                    needToTransform: true,
 
-                        title: context.l10n.addProject,
-                        image: Assets.svg.addCircle.path,
-                        onTap: () {
-                          context.router.pushPath(RoutePaths.addProjectScreen);
+                    title: context.l10n.addProject,
+                    image: Assets.svg.addCircle.path,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.addProjectScreen);
 
-                        },
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: StartWorkWidget(
-                        title: context.l10n.addTask,
-                        image: Assets.svg.addCircle.path,
-                        onTap: () {
-                         context.router.pushPath(RoutePaths.adTaskScreen);
-                        },
-                      ),
-                    ),
-                  ],
+                    },
+                  ),
                 ),
                 const SizedBox(
-                  height: 20,
+                  width: 10,
                 ),
-
-                // Main view
+                Expanded(
+                  child: StartWorkWidget(
+                    title: context.l10n.addTask,
+                    image: Assets.svg.addCircle.path,
+                    onTap: () {
+                     context.router.pushPath(RoutePaths.adTaskScreen);
+                    },
+                  ),
+                ),
               ],
             ),
-            mainView: const ProjectScreenContent(),
-          ),
+            const SizedBox(
+              height: 20,
+            ),
+
+            // Main view
+          ],
         ),
+        mainView: const ProjectScreenContent(),
+      ),
     );
   }
 }

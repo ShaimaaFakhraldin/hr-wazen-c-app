@@ -1156,4 +1156,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get chooseAction => 'Choose Action';
+
+  @override
+  String get selectUser => 'Choose Users';
+
+  @override
+  String get alertDuration => 'Alert Duration';
 }

@@ -411,5 +411,7 @@
   "companyPhone": "هاتف الشركة",
   "accept": "قبول",
   "reject": "رفض",
-  "chooseAction": "اختر الإجراء"
+  "chooseAction": "اختر الإجراء",
+  "selectUser": "اختر المستخدمون",
+  "alertDuration": "فتره التنبيه"
 }

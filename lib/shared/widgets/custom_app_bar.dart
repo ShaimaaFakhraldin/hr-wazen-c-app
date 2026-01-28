@@ -138,8 +138,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   width: AppDimens.fXS,
                 ),
                 InkWell(
+
                   onTap: () {
-                    context.router.pushPath(RoutePaths.notificationScreen);
+                    final userModel = context.read<AttendanceCubit>().userModel;
+                    userModel.role=='employee' ?
+                    context.router.pushPath(RoutePaths.notificationScreen):
+                      context.infoToast(message: context.l10n.comingSoon);
+
                   },
                   child: BlocBuilder<NotificationCubit, NotificationState>(
                     buildWhen: (previous, current) => current.maybeWhen(

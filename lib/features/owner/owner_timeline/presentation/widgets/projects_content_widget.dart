@@ -6,7 +6,10 @@ import 'package:hr_wazen/config/constants/route_paths.dart';
 import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/theme/theme_colors.dart';
+import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owner_bottom_nav_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_dashboard/presentation/widgets/owner_bottom_nav.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
+import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/reports/presentation/widgets/progress_bar_widget.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
@@ -75,7 +78,11 @@ class ProjectsContent extends StatelessWidget {
                 title: context.l10n.projects,
                 subtitle: context.l10n.trackCurrentProjects,
                 widget: InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    context.read<OwnerBottomNavCubit>().changePage(page: 1);
+                    context.read<ProjectsCubit>()
+                        .changeTab(1);
+                  },
                   child: Text(
                     context.l10n.viewAll,
                     style: context.labelLarge?.copyWith(

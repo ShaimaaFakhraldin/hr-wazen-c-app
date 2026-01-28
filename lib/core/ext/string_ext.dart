@@ -46,7 +46,14 @@ extension StringExtension on String {
   String toFormattedDate([
     String pattern = AppConstants.clientDateFormatPattern,
   ]) {
-    final dateTime = DateTime.parse(this);
+    if (isEmpty) {
+      return '';
+    }
+    final dateTime = DateTime.tryParse(this);
+
+    if (dateTime == null) {
+      return '';
+    }
     return DateFormat(pattern).format(dateTime);
   }
 

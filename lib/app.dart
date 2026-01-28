@@ -66,9 +66,9 @@ class App extends StatelessWidget {
         BlocProvider<OwnerBottomNavCubit>(
           create: (context) => getIt.get<OwnerBottomNavCubit>(),
         ),
-        BlocProvider<ProjectsCubit>(
-          create: (context) => getIt.get<ProjectsCubit>(),
-        ),
+        // BlocProvider<ProjectsCubit>(
+        //   create: (context) => getIt.get<ProjectsCubit>(),
+        //),
         BlocProvider<TimelineCubit>(
           create: (context) => getIt.get<TimelineCubit>(),
         ),

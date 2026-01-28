@@ -34,10 +34,12 @@ class LoginState with _$LoginState {
   const factory LoginState.forgetPasswordSuccess({
     @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
+     String? message,
   }) = _ForgetPasswordSuccess;
 
   const factory LoginState.forgetPasswordError({
-    required AppExceptions message, @Default(true) bool isPasswordHidden,
+    AppExceptions? message,
+    @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
   }) = _ForgetPasswordError;
 

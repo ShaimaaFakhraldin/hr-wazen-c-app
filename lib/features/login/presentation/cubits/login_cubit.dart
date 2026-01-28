@@ -93,9 +93,13 @@ class LoginCubit extends Cubit<LoginState> {
 
       response.fold(
         (failure) {
+          print("Error Message: ${failure.message}");
           emit(
             LoginState.forgetPasswordError(
+
               message: failure,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
             ),
           );
         },
@@ -104,14 +108,15 @@ class LoginCubit extends Cubit<LoginState> {
             LoginState.forgetPasswordSuccess(
               isPasswordHidden: state.isPasswordHidden,
               isChecked: state.isChecked,
+              message: success.message
             ),
           );
         },
       );
     } catch (e) {
       emit(
-        LoginState.error(
-          message: AppExceptions(message: e.toString()),
+        LoginState.forgetPasswordError(
+          message:AppExceptions(message: e.toString()),
           isPasswordHidden: state.isPasswordHidden,
           isChecked: state.isChecked,
         ),

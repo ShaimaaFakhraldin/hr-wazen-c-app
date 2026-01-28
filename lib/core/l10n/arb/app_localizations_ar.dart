@@ -1147,4 +1147,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chooseAction => 'اختر الإجراء';
+
+  @override
+  String get selectUser => 'اختر المستخدمون';
+
+  @override
+  String get alertDuration => 'فتره التنبيه';
 }

@@ -417,5 +417,7 @@
   "companyPhone": "Company Phone",
   "accept": "Accept",
   "reject": "Reject",
-  "chooseAction": "Choose Action"
+  "chooseAction": "Choose Action",
+  "selectUser": "Choose Users",
+  "alertDuration": "Alert Duration"
 }

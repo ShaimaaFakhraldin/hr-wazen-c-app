@@ -48,7 +48,7 @@ class OwnerTimelineScreen extends StatelessWidget {
                       },
                       {
                         'number':'${model?.employees ??''}',
-                        'unit':context.l10n.project,
+                        'unit':context.l10n.employee,
                         'label': context.l10n.employeesCount,
                       },
                       {

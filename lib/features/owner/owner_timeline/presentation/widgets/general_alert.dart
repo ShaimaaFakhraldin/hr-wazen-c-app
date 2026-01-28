@@ -230,7 +230,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TaskSectionHeader(
-                    title:context.l10n.executionDuration,
+                    title:context.l10n.alertDuration,
                     iconPath: Assets.svg.icClock.path,
                     isLoading: isLoading,
                   ),

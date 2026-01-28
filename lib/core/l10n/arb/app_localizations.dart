@@ -2355,6 +2355,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose Action'**
   String get chooseAction;
+
+  /// No description provided for @selectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Users'**
+  String get selectUser;
+
+  /// No description provided for @alertDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Duration'**
+  String get alertDuration;
 }
 
 class _AppLocalizationsDelegate

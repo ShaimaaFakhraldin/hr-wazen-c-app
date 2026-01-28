@@ -17,7 +17,9 @@ class ChangePasswordScreenContent extends StatelessWidget {
         state.maybeWhen(
           success: (message,_, _, _, _, _, _, _, _, _, _, _, _) {
             context.router.back();
-            context.successToast(message: message);
+            context.successToast(
+              message: message.isNotEmpty ? message : context.l10n.logOut,
+            );
             context.router.push(const LoginRoute());
           },
           error: (_, _, _, _, _, _, _, _, _, _, _, _, message) {

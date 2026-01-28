@@ -44,7 +44,7 @@ class TaskItem extends StatelessWidget {
                   flex: 2,
                   child: DateSection(
                     data: task.startDate.toFormattedDate(
-                      AppConstants.timeDateFormatPattern,
+                      AppConstants.timeDateFormatPattern ,
                     ),
                     loading: loading,
                   ),
@@ -62,7 +62,7 @@ class TaskItem extends StatelessWidget {
                     itemBuilder: (StagesTaskModel status) => Text(
                       status.name,
                       style: context.labelSmall?.copyWith(
-                        color: AppColors.white,
+                        color: context.adaptiveText,
                       ),
                     ),
                     selectedItemBuilder: (StagesTaskModel status) => Text(
