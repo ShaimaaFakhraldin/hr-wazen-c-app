@@ -21,14 +21,17 @@ class _ForgetPasswordContentState extends State<ForgetPasswordContent> {
         body: BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
               state.maybeWhen(
-                forgetPasswordSuccess: (isPasswordHidden, isChecked,message) {
-                 context.router.replace(const LoginRoute());
-                  context.successToast(message:message ?? l10n.loginSuccess);
-                },
-                forgetPasswordError: (message,_,_) {
-                  context.errorToast(message: message?.message
-                      ?? context.l10n.unexpectedError);
-                },
+                  forgetPasswordSuccess: (isPasswordHidden, isChecked, message) {
+                    context.router.replace(const LoginRoute());
+                    // Shows success message from API or fallback
+                    context.successToast(message: message ?? l10n.loginSuccess);
+                  },
+                  forgetPasswordError: (exception, _, _) {
+                    // exception is the AppExceptions object returned by the repository
+                    context.errorToast(
+                      message: exception?.message ?? context.l10n.unexpectedError,
+                    );
+                  },
                 orElse: () {},
               );
             },

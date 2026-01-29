@@ -191,9 +191,10 @@ class TasksCubit extends Cubit<TasksState> {
         } else {
           emit(
             TasksState.taskStatusUpdateError(
-              AppExceptions(message: 'something wrong'),
+
+              AppExceptions(message: success.message),
             ),
-          );
+          );;
         }
       },
     );

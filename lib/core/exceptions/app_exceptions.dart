@@ -48,8 +48,16 @@ class AppExceptions implements Exception {
               networkExceptions = NetworkException.unauthorisedRequest();
             case 403:
               networkExceptions = NetworkException.unauthorisedRequest();
+            // case 404:
+            //   networkExceptions = NetworkException.notFound();
             case 404:
-              networkExceptions = NetworkException.notFound();
+              final errorObject = error.response?.data as Map<String, dynamic>?;
+              final message = errorObject?['message'] as String? ?? 'Not Found';
+              // Use businessError or a custom factory that accepts the message
+              networkExceptions = NetworkException.businessError(
+                message,
+                '404',
+              )..message = message;
             case 409:
               networkExceptions = NetworkException.conflict();
             case 408:
@@ -58,11 +66,20 @@ class AppExceptions implements Exception {
               networkExceptions = NetworkException.internalServerError();
             case 503:
               networkExceptions = NetworkException.serviceUnavailable();
+            // case 400:
+            // case 422:
+            //   final errorObject = error.response?.data as Map<String, dynamic>?;
+            //   final message =
+            //       errorObject?['message'] as String? ?? 'Something went wrong';
+            //   networkExceptions = NetworkException.businessError(
+            //     message,
+            //     errorObject?['category'] as String? ?? '',
+            //   )..message = message;
+          // Inside getDioException -> badResponse switch:
             case 400:
             case 422:
               final errorObject = error.response?.data as Map<String, dynamic>?;
-              final message =
-                  errorObject?['message'] as String? ?? 'Something went wrong';
+              final message = errorObject?['message'] as String? ?? 'Something went wrong';
               networkExceptions = NetworkException.businessError(
                 message,
                 errorObject?['category'] as String? ?? '',
@@ -75,6 +92,8 @@ class AppExceptions implements Exception {
           messageObject?['error'] as String? ??
           'Something went wrong';
           networkExceptions = AppExceptions(message: message, statusCode: error.response?.statusCode?.toString());
+
+
             // default:
             //   final messageObject =
             //       error.response?.data as Map<String, dynamic>?;

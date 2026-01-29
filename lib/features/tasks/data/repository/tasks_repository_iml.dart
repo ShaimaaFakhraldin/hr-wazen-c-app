@@ -34,7 +34,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.updateTaskStatus(request);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions(message: e.toString()));
+      return Left(AppExceptions.getDioException(e));
     }
   }
 
@@ -46,7 +46,7 @@ class TasksRepositoryImpl implements TasksRepository {
       final response = await _dataSource.updateTaskInfo(request);
       return Right(response);
     } catch (e) {
-      return Left(AppExceptions(message: e.toString()));
+      return Left(AppExceptions.getDioException(e));
     }
   }
 

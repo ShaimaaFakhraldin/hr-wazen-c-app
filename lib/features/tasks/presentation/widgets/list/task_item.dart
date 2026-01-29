@@ -44,7 +44,7 @@ class TaskItem extends StatelessWidget {
                   flex: 2,
                   child: DateSection(
                     data: task.startDate.toFormattedDate(
-                      AppConstants.timeDateFormatPattern ,
+                      AppConstants.dateFormatPattern ,
                     ),
                     loading: loading,
                   ),
