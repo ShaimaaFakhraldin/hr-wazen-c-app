@@ -109,7 +109,7 @@ class DateTimePickerDialog extends StatelessWidget {
                   Expanded(
                     child: Center(
                       child: Text(
-                        'اختر التاريخ والوقت',
+                        context.l10n.chooseTimeDate,
                         style: textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: ThemeColors.onSurface,
@@ -153,14 +153,14 @@ class DateTimePickerDialog extends StatelessWidget {
                         }
                         Navigator.pop(context);
                       },
-                      text: 'OK',
+                      text: context.l10n.okButton,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: PrimaryButton(
                       onPressed: () => Navigator.pop(context),
-                      text: 'Cancel',
+                      text: context.l10n.cancel,
                     ),
                   ),
                 ],

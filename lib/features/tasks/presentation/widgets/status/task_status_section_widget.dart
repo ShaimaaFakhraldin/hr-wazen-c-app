@@ -89,33 +89,19 @@ class TaskStatusSectionWidget extends StatelessWidget {
               Expanded(
                 child: GenericDropdownWidget<TaskPriorityEnum>(
                   label: context.l10n.priority,
-                  currentValue: TaskPriorityEnum.getTaskPriority(
-                    priority,
-                  ),
+                  currentValue: TaskPriorityEnum.getTaskPriority(priority),
                   items: TaskPriorityEnum.values,
                   hint: context.l10n.choosePriority,
-                  labelIcon: const Icon(
-                    Icons.info_outline,
-                    size: 16,
-                  ),
-                  itemBuilder: (TaskPriorityEnum priority) {
+                  itemBuilder: (TaskPriorityEnum p) {
                     return Text(
-                      priority.getLocalizedTitle(context),
-                      style: context.labelSmall?.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.60,
-                      ),
+                      p.getLocalizedTitle(context), // This handles Ar/En automatically
+                      style: context.labelSmall?.copyWith(fontSize: 13),
                     );
                   },
-                  selectedItemBuilder: (TaskPriorityEnum priority) {
+                  selectedItemBuilder: (TaskPriorityEnum p) {
                     return Text(
-                      priority.getLocalizedTitle(context),
-                      style: context.labelSmall?.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        height: 1.60,
-                      ),
+                      p.getLocalizedTitle(context),
+                      style: context.labelSmall?.copyWith(fontSize: 13),
                     );
                   },
                   onChanged: onPriorityChanged,

@@ -1154,4 +1154,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get alertDuration => 'Alert Duration';
+
+  @override
+  String get chooseTimeDate => 'Choose Date and Time';
 }

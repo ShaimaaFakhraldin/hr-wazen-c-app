@@ -2367,6 +2367,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alert Duration'**
   String get alertDuration;
+
+  /// No description provided for @chooseTimeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Date and Time'**
+  String get chooseTimeDate;
 }
 
 class _AppLocalizationsDelegate

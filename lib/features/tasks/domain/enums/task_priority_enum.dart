@@ -19,36 +19,19 @@ enum TaskPriorityEnum {
   final String valueEn;
   final String valueAr;
 
-  /// Returns the matching [TaskPriorityEnum] from English or Arabic text.
   static TaskPriorityEnum getTaskPriority(String? priority) {
     if (priority == null || priority.isEmpty) return low;
 
-    if (priority.isArabic) {
-      final value = values.firstWhereOrNull(
-        (e) => e.valueAr == priority,
-      );
-      return value ?? low;
-    } else {
-      final value = values.firstWhereOrNull(
-        (e) => e.valueEn.toLowerCase() == priority.toLowerCase(),
-      );
-      return value ?? low;
-    }
+    // Check both English and Arabic values to find a match
+    return values.firstWhere(
+          (e) => e.valueEn.toLowerCase() == priority.toLowerCase() ||
+          e.valueAr == priority,
+      orElse: () => low,
+    );
   }
 
-  /// Returns the localized display title.
+  /// Returns the localized title based on the context's current locale
   String getLocalizedTitle(BuildContext context) {
-    switch (this) {
-      case low:
-        return 'Low';
-      case normal:
-        return 'Normal';
-      case medium:
-        return 'Medium';
-      case high:
-        return 'High';
-      case critical:
-        return 'Critical';
-    }
+    return context.isArabic ? valueAr : valueEn;
   }
 }

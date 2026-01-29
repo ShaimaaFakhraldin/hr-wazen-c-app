@@ -120,7 +120,7 @@ class TaskItem extends StatelessWidget {
             Text(
               task.description.isNotEmpty
                   ? task.description
-                  : context.l10n.noDateFound,
+                  :'',
               textAlign: TextAlign.start,
               overflow: TextOverflow.ellipsis,
               maxLines: 2,

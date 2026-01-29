@@ -413,5 +413,6 @@
   "reject": "رفض",
   "chooseAction": "اختر الإجراء",
   "selectUser": "اختر المستخدمون",
-  "alertDuration": "فتره التنبيه"
+  "alertDuration": "فتره التنبيه",
+  "chooseTimeDate" : "اختر التاريخ والوقت"
 }

@@ -1153,4 +1153,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertDuration => 'فتره التنبيه';
+
+  @override
+  String get chooseTimeDate => 'اختر التاريخ والوقت';
 }

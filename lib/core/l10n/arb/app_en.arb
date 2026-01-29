@@ -419,5 +419,6 @@
   "reject": "Reject",
   "chooseAction": "Choose Action",
   "selectUser": "Choose Users",
-  "alertDuration": "Alert Duration"
+  "alertDuration": "Alert Duration",
+  "chooseTimeDate": "Choose Date and Time"
 }

@@ -155,18 +155,18 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
           TaskStatusSectionWidget(
             title: context.l10n.taskStatus,
             stagesTaskModel: task.stage,
-            priority: TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
+            priority: task.priority ,
             items: task.project?.stages ?? [],
             onStatusChanged: (stage) {
               if (stage?.id != task.stage?.id) {
                 _updateTask(stageId: stage?.id, isUpdateTaskInfo: false);
               }
             },
-            onPriorityChanged: (priority) {
-              if (priority?.valueEn != task.priority) {
-                _updateTask(priority: priority?.valueEn);
-              }
-            },
+              onPriorityChanged: (priorityEnum) {
+                if (priorityEnum?.valueEn != task.priority) {
+                  _updateTask(priority: priorityEnum?.valueEn);
+                }
+              },
           ),
           const SizedBox(height: 20),
           TaskDurationSectionWidget(
