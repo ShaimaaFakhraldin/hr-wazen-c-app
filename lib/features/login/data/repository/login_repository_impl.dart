@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:hr_wazen/core/data/models/api_response.dart';
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
@@ -26,7 +27,7 @@ class LoginRepositoryImpl implements LoginRepository{
 
 
   @override
-  Future<Either<AppExceptions, ApiResponse<dynamic>>>
+  Future<Either<AppExceptions, GeneralApiResponseEntity>>
   forgetPassword(ForgetPasswordFormModel formEntity) async{
     try
     {

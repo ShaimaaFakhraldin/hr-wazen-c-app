@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:hr_wazen/core/data/models/api_response.dart';
+import 'package:hr_wazen/core/data/models/general_api_response_entity.dart';
 import 'package:hr_wazen/features/login/login.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
@@ -15,7 +16,7 @@ abstract class LoginService{
   Future<LoginModel> login(@Body() LoginFormModel loginFormEntity);
 
   @POST(LoginEndPoints.forgetPasswordUrl)
-  Future<ApiResponse<dynamic>> forgetPassword(@Body()
+  Future<GeneralApiResponseEntity> forgetPassword(@Body()
   ForgetPasswordFormModel form);
 
   @POST(LoginEndPoints.loginOwnerUrl)

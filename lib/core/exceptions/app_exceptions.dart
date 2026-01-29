@@ -67,12 +67,20 @@ class AppExceptions implements Exception {
                 message,
                 errorObject?['category'] as String? ?? '',
               )..message = message;
-            default:
-              final messageObject =
-                  error.response?.data as Map<String, dynamic>?;
-              final message = messageObject?['message'] as String? ??
-                  'Something went wrong';
-              networkExceptions = AppExceptions(message: message);
+          // Inside getDioException -> switch (error.response?.statusCode)
+          default:
+          final messageObject = error.response?.data as Map<String, dynamic>?;
+          // Look for 'message' or 'error' keys commonly used by APIs
+          final message = messageObject?['message'] as String? ??
+          messageObject?['error'] as String? ??
+          'Something went wrong';
+          networkExceptions = AppExceptions(message: message, statusCode: error.response?.statusCode?.toString());
+            // default:
+            //   final messageObject =
+            //       error.response?.data as Map<String, dynamic>?;
+            //   final message = messageObject?['message'] as String? ??
+            //       'Something went wrong';
+            //   networkExceptions = AppExceptions(message: message);
           }
         case DioExceptionType.sendTimeout:
           networkExceptions = NetworkException.sendTimeout();
