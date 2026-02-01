@@ -7,7 +7,7 @@ abstract class OwnerReportsRepository {
   Future<Either<AppExceptions, PaginatedResponse<List<AccountBalanceModel>>>>
   getAccountBalancesList(RequestAccountBalanceModel request);
 
-  Future<Either<AppExceptions, FilterAccountBalanceModel>>
+  Future<Either<AppExceptions, ApiResponse<FilterAccountBalanceModel>>>
   getAccountBalancesFilter({
     required String levelNo,
   });
@@ -15,13 +15,14 @@ abstract class OwnerReportsRepository {
   Future<Either<AppExceptions, PaginatedResponse<List<AccountStatementModel>>>>
   getAccountStatementList(RequestAccountStatementModel request);
 
-  Future<Either<AppExceptions, FilterAccountStatementModel>>
+  Future<Either<AppExceptions, ApiResponse<FilterAccountStatementModel>>>
   getAccountStatementFilter();
 
   Future<Either<AppExceptions, PaginatedResponse<List<SalesModel>>>>
   getSalesList(RequestSalesModel request);
 
-  Future<Either<AppExceptions, FilterSalesModel>> getSalesFilter();
+  Future<Either<AppExceptions, ApiResponse<FilterSalesModel>>> getSalesFilter();
+
   Future<Either<AppExceptions, CreditsRateModel>> getCreditStatistics();
   Future<Either<AppExceptions, DocumentModel>>
   getOwnerDocument(OwnerPaginationRequest ownerDocumentModel);

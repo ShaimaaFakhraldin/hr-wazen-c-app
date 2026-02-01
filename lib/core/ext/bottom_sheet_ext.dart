@@ -25,6 +25,6 @@ extension BottomSheetExtension on BuildContext {
       enableDrag: enableDrag,
       isDismissible: isDismissible,
       builder: (BuildContext context) => child,
-    );
+    ).then((value) {});
   }
 }

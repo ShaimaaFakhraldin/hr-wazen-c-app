@@ -17,21 +17,22 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   }
 
   @override
-  Future<FilterAccountBalanceModel> getAccountBalancesFilter({
+  Future<ApiResponse<FilterAccountBalanceModel>> getAccountBalancesFilter({
     required String levelNo,
   }) {
     return _service.getAccountBalancesFilter(levelNo);
   }
 
   @override
-  Future<PaginatedResponse<List<AccountStatementModel>>> getAccountStatementList(
+  Future<PaginatedResponse<List<AccountStatementModel>>>
+  getAccountStatementList(
     RequestAccountStatementModel request,
   ) {
     return _service.getAccountStatementList(request);
   }
 
   @override
-  Future<FilterAccountStatementModel> getAccountStatementFilter() {
+  Future<ApiResponse<FilterAccountStatementModel>> getAccountStatementFilter() {
     return _service.getAccountStatementFilter();
   }
 
@@ -43,7 +44,7 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   }
 
   @override
-  Future<FilterSalesModel> getSalesFilter() {
+  Future<ApiResponse<FilterSalesModel>> getSalesFilter() {
     return _service.getSalesFilter();
   }
 
@@ -53,15 +54,19 @@ class OwnerReportsSourceImpl implements OwnerReportsSource {
   }
 
   @override
-  Future<DocumentModel> getOwnerDocument(OwnerPaginationRequest ownerPaginationModel) {
-  return _service.getOwnerDocuments(ownerPaginationModel);
+  Future<DocumentModel> getOwnerDocument(
+    OwnerPaginationRequest ownerPaginationModel,
+  ) {
+    return _service.getOwnerDocuments(ownerPaginationModel);
   }
+
   @override
-  Future<ReportsFirstRecordModel> getFirstRecordReports(){
+  Future<ReportsFirstRecordModel> getFirstRecordReports() {
     return _service.getFirstRecordReports();
   }
+
   @override
-  Future<FinancialTableModel> getFinancialTable(String date){
+  Future<FinancialTableModel> getFinancialTable(String date) {
     return _service.getFinancialTable(date);
   }
 

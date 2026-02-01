@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/reports_item_widget.dart';
-import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
@@ -20,14 +19,12 @@ class GeneralReportsScreen extends StatelessWidget {
       backgroundColor: context.primary,
       body: MainScrollBody(
         header: SecondaryAppbar(
-          title: 'تقارير عامة',
+          title: context.l10n.generalReports,
           withMore: true,
           moreWidget: InkWell(
-            onTap: () {
-              _showDialog(context);
-            },
+            onTap: () => _showDialog(context),
             child: Container(
-              margin: const EdgeInsetsGeometry.directional(end: 20),
+              margin: const EdgeInsetsDirectional.only(end: 20),
               child: Assets.svg.icCalender.svg(
                 colorFilter: ColorFilter.mode(
                   context.onSurface,
@@ -42,15 +39,14 @@ class GeneralReportsScreen extends StatelessWidget {
             InkWell(
               onTap: () {},
               child: Container(
-                margin: const EdgeInsetsGeometry.only(
+                margin: const EdgeInsets.only(
                   right: 20,
                   left: 20,
                   top: 20,
                 ),
-
                 child: SectionTitleContainerHeader(
-                  title: 'تقارير عامة',
-                  subtitle: 'قائمة من كروت التقارير المتخصصة',
+                  title: context.l10n.generalReports,
+                  subtitle: context.l10n.generalReportsSubtitle,
                   widget: IconCustomButton(
                     onTap: () {},
                     svgIconPath: Assets.svg.icSearchIcon.path,
@@ -62,11 +58,8 @@ class GeneralReportsScreen extends StatelessWidget {
               child: ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: 10,
-                shrinkWrap: true,
-                // physics: const NeverScrollableScrollPhysics(),
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 16),
-                itemBuilder: (context, index) {
+                separatorBuilder: (_, __) => const SizedBox(height: 16),
+                itemBuilder: (_, __) {
                   return const ReportsItemWidget();
                 },
               ),
@@ -78,18 +71,19 @@ class GeneralReportsScreen extends StatelessWidget {
     );
   }
 
-  void _showDialog(
-    BuildContext context,
-  ) {
+  // ===========================================================================
+  // DATE FILTER DIALOG
+  // ===========================================================================
+  void _showDialog(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (BuildContext context) {
+      builder: (context) {
         return AlertDialog(
           key: UniqueKey(),
           backgroundColor: context.surface,
-          title: const Text(
-            'Select date ',
-            style: TextStyle(
+          title: Text(
+            context.l10n.selectDate,
+            style: const TextStyle(
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -97,12 +91,11 @@ class GeneralReportsScreen extends StatelessWidget {
             child: SizedBox(
               height: 380,
               width: 300,
-
               child: DateSelectorWidget(
                 selectedDate: DateTime.now(),
                 onDateSelected: (date, focusedDay) {},
                 lange: context.l10n.localeName,
-                events: [],
+                events: const [],
                 eventDateKey: 'startDate',
                 eventsColorList: const [
                   Color(0xFFE65100),
@@ -116,22 +109,12 @@ class GeneralReportsScreen extends StatelessWidget {
           ),
           actions: [
             TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text(
-                context.l10n.cancel,
-                style: const TextStyle(),
-              ),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.l10n.cancel),
             ),
             ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-
-              child: Text(
-                'Ok',
-              ),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.l10n.ok),
             ),
           ],
         );

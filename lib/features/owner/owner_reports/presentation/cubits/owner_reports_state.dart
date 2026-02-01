@@ -25,6 +25,13 @@ class OwnerReportsState with _$OwnerReportsState {
   const factory OwnerReportsState.accountBalancesEmpty() =
       _AccountBalancesEmpty;
 
+  const factory OwnerReportsState.salesFilterEmpty() = _SalesFilterEmpty;
+
+  const factory OwnerReportsState.accountBalancesFilterEmpty() =
+      _AccountBalancesFilterEmpty;
+
+  const factory OwnerReportsState.accountStatementFilterEmpty() =
+      _accountStatementFilterEmpty;
   const factory OwnerReportsState.accountBalancesError(
     AppExceptions error,
   ) = _AccountBalancesError;

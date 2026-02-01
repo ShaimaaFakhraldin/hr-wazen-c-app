@@ -14,7 +14,7 @@ class FilterDateField extends StatelessWidget {
   Widget build(BuildContext context) {
     return InputDecorator(
       decoration: InputDecoration(
-          contentPadding:EdgeInsetsGeometry.symmetric(horizontal: 10),
+          contentPadding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
         //labelText: label,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

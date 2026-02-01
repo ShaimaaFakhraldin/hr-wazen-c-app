@@ -2373,6 +2373,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose Date and Time'**
   String get chooseTimeDate;
+
+  /// No description provided for @resetB.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetB;
+
+  /// No description provided for @selectItemB.
+  ///
+  /// In en, this message translates to:
+  /// **'Select item'**
+  String get selectItemB;
+
+  /// No description provided for @noItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get noItemsFound;
+
+  /// No description provided for @errorLoadingFilters1.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading filters'**
+  String get errorLoadingFilters1;
+
+  /// No description provided for @pleaseSelectDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a date rang'**
+  String get pleaseSelectDateRange;
+
+  /// No description provided for @noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data'**
+  String get noData;
+
+  /// No description provided for @noSalesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Sales found'**
+  String get noSalesFound;
+
+  /// No description provided for @noAccountStatementFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Account Statement found'**
+  String get noAccountStatementFound;
+
+  /// No description provided for @noAccountBalancesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Account Balances found'**
+  String get noAccountBalancesFound;
+
+  /// No description provided for @noLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No label'**
+  String get noLabel;
+
+  /// No description provided for @noBranchesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No branches available'**
+  String get noBranchesAvailable;
+
+  /// No description provided for @noAccountTypesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Account Types available'**
+  String get noAccountTypesAvailable;
+
+  /// No description provided for @noAccountsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Accounts available'**
+  String get noAccountsAvailable;
+
+  /// No description provided for @noNatureOfAccountAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nature of account available'**
+  String get noNatureOfAccountAvailable;
+
+  /// No description provided for @pleaseSelectLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a level'**
+  String get pleaseSelectLevel;
+
+  /// No description provided for @pleaseSelectFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a from account'**
+  String get pleaseSelectFromAccount;
+
+  /// No description provided for @pleaseSelectToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a to account'**
+  String get pleaseSelectToAccount;
+
+  /// No description provided for @generalLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'General Ledger'**
+  String get generalLedger;
+
+  /// No description provided for @allowAnalyticAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Analytic Accounts'**
+  String get allowAnalyticAccounts;
+
+  /// No description provided for @hideBeginningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Beginning Balance'**
+  String get hideBeginningBalance;
+
+  /// No description provided for @branches.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches'**
+  String get branches;
+
+  /// No description provided for @accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get accounts;
+
+  /// No description provided for @costCenters.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Centers'**
+  String get costCenters;
+
+  /// No description provided for @analyticAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytic Accounts'**
+  String get analyticAccounts;
+
+  /// No description provided for @noCostCentersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No cost centers available'**
+  String get noCostCentersAvailable;
+
+  /// No description provided for @pleaseSelectAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an account'**
+  String get pleaseSelectAccount;
+
+  /// No description provided for @generalReports.
+  ///
+  /// In en, this message translates to:
+  /// **'General Reports'**
+  String get generalReports;
+
+  /// No description provided for @generalReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A list of specialized report cards'**
+  String get generalReportsSubtitle;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @noItemsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No items available'**
+  String get noItemsAvailable;
 }
 
 class _AppLocalizationsDelegate
