@@ -29,6 +29,8 @@ class _HomeScreenState extends State<DashboardScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // context.read<BottomNavCubit>()
+    // .changePage(page: 0);
     if (widget.isFromLogin) {
       context.read<AttendanceCubit>().getAttendSummary(false);
       context.read<AttendanceCubit>().loadCurrentUserModel();

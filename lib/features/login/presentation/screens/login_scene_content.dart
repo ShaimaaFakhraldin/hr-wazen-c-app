@@ -142,7 +142,7 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                               //  deviceIp:"d072d3502e687a5f20c9080c4296842a60b5bf9f697a0e902d4bb9b539351e56"
                                            deviceIp:await FlutterUdid.consistentUdid
                                                 ),
-                                              //context
+                                              context
                                         );
                                       }
                                     },

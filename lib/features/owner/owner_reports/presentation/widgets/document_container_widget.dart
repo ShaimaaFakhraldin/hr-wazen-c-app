@@ -78,7 +78,7 @@ class DocumentCard extends StatelessWidget {
 
           // Details row
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
             child: Row(
               children: [
                 Expanded(
@@ -107,8 +107,8 @@ class DocumentCard extends StatelessWidget {
                 if (onMorePressed != null) GestureDetector(
                   onTap: onMorePressed,
                   child: Container(
-                    width: 40,
-                    height: 40,
+                    width: 35,
+                    height: 35,
                     decoration: BoxDecoration(
                       color: context.adaptiveBackground,
                       border: Border.all(color: context.shimmerBase),

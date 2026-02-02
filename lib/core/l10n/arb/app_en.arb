@@ -455,6 +455,7 @@
   "toAccount": "To Account",
   "accountTypes": "Account Types",
   "accountNature": "Nature of Account",
-  "pendingR": "Pending "
+  "pendingR": "Pending ",
+  "selectAll" : "Select All"
 
 }

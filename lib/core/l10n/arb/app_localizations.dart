@@ -2589,6 +2589,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pending '**
   String get pendingR;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get selectAll;
 }
 
 class _AppLocalizationsDelegate

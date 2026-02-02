@@ -1264,4 +1264,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pendingR => 'المعلقة';
+
+  @override
+  String get selectAll => 'تحديد الكل';
 }

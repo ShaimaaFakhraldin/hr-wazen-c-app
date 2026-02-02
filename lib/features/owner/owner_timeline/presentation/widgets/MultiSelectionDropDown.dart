@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
@@ -11,27 +12,45 @@ class MultiSelectDropdown extends StatefulWidget {
   const MultiSelectDropdown({
     super.key,
     this.title,
-    this.employees, this.onSelectionChanged,
+    this.employees,
+    this.onSelectionChanged,
   });
 
   final String? title;
   final List<GetGeneralAlertModelDataEmployees?>? employees;
-  final void Function(List<GetGeneralAlertModelDataEmployees?>)? onSelectionChanged;
+  final void Function(List<GetGeneralAlertModelDataEmployees>)? onSelectionChanged;
+
   @override
   State<MultiSelectDropdown> createState() => _MultiSelectDropdownState();
 }
 
 class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
-  /// selected employees
   List<GetGeneralAlertModelDataEmployees> _selectedItems = [];
+
+  // Use the GlobalKey to access the FormFieldState
+  final GlobalKey<FormFieldState<List<GetGeneralAlertModelDataEmployees>>> _fieldKey =
+  GlobalKey<FormFieldState<List<GetGeneralAlertModelDataEmployees>>>();
+
+  // Create a unique Dummy for 'Select All'
+  final _selectAllDummy = const GetGeneralAlertModelDataEmployees(
+    id: -1,
+    employeeNameAr: "Select All",
+  );
+
+  List<GetGeneralAlertModelDataEmployees> get _pureEmployees =>
+      widget.employees?.whereType<GetGeneralAlertModelDataEmployees>().toList() ?? [];
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-    AppColors.lightPrimary.withValues(alpha: AppDimens.a5);
+    // 1. Prepare the items list
+    final items = [
+      MultiSelectItem(_selectAllDummy, context.l10n.selectAll),
+      ..._pureEmployees.map((e) => MultiSelectItem(e, e.employeeNameAr ?? '')),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+
       children: [
         /// title
         Row(
@@ -48,32 +67,19 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
           ],
         ),
         const SizedBox(height: 12),
-
-        /// dropdown
         MultiSelectDialogField<GetGeneralAlertModelDataEmployees>(
           dialogHeight: context.screenHeight * .3,
           backgroundColor: context.surface,
           buttonIcon: const Icon(Icons.arrow_drop_down),
-
-          /// employees list
-          items: widget.employees
-              !.whereType<GetGeneralAlertModelDataEmployees>()
-              .map(
-                (e) => MultiSelectItem<GetGeneralAlertModelDataEmployees>(
-              e,
-              e.employeeNameAr ?? '',
-            ),
-          )
-              .toList(),
-
-          listType: MultiSelectListType.LIST,
-          itemsTextStyle: context.labelMedium,
+          searchIcon: Icon(Icons.person_search,size: 30,),
+          key: _fieldKey,
+          items: items,
           buttonText:  Text(
-          context.l10n.selectEmployee,
+            context.l10n.selectEmployee,
             style: const TextStyle(fontSize: AppDimens.fL, color: Color(0xff666666)),
           ),
           title: Text(
-            context.l10n.selectItems,
+            context.l10n.selectEmployee,
             style: context.labelLarge,
           ),
           selectedColor: AppColors.lightPrimary,
@@ -85,88 +91,65 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
             ),
           ),
           cancelText:  Text(
-    context.l10n.cancel,
+            context.l10n.cancel,
             style: const TextStyle(
               color: AppColors.lightPrimary,
               fontSize: AppDimens.f3XL,
             ),
           ),
+          initialValue: _selectedItems,
+         searchable: true,
+
+          // THIS IS THE LIVE ENGINE
+          onSelectionChanged: (values) {
+            final bool hadSelectAll = _selectedItems.contains(_selectAllDummy);
+            final bool hasSelectAllNow = values.contains(_selectAllDummy);
+
+            List<GetGeneralAlertModelDataEmployees> newSelection;
+
+            if (!hadSelectAll && hasSelectAllNow) {
+              // User checked "Select All" -> Select everything
+              newSelection = [_selectAllDummy, ..._pureEmployees];
+            }
+            else if (hadSelectAll && !hasSelectAllNow) {
+              // User unchecked "Select All" -> Clear everything
+              newSelection = [];
+            }
+            else if (hasSelectAllNow && values.length < items.length) {
+              // User manually unchecked a single employee -> Remove "Select All" from selection
+              newSelection = List.from(values)..remove(_selectAllDummy);
+            }
+            else {
+              newSelection = values;
+            }
+
+            // UPDATE THE STATE
+            _selectedItems = newSelection;
+
+            // FORCE THE DIALOG TO RE-RENDER THE CHECKBOXES LIVE
+            // Calling didChange updates the internal list of the Dialog
+            _fieldKey.currentState?.didChange(newSelection);
+
+            // IMPORTANT: Manually update the 'selected' property of the items
+            // inside the open Dialog state to ensure they flip checkmarks immediately.
+            for (var item in items) {
+              item.selected = newSelection.contains(item.value);
+            }
+          },
+
+          onConfirm: (values) {
+            // Remove dummy from final data
+            final results = values.where((e) => e.id != -1).toList();
+            widget.onSelectionChanged?.call(results);
+          },
+
           chipDisplay: MultiSelectChipDisplay.none(),
           decoration: BoxDecoration(
             color: context.adaptiveBgColor,
             borderRadius: BorderRadius.circular(AppDimens.rL),
-            border: Border.all(
-              color: context.adaptiveBorderColor,
-              width: 1.2,
-            ),
+            border: Border.all(color: context.adaptiveBorderColor, width: 1.2),
           ),
-
-          /// on confirm
-          onConfirm: (values) {
-            setState(() {
-              _selectedItems = values;
-            });
-            widget.onSelectionChanged?.call(values);
-          },
         ),
-
-        const SizedBox(height: AppDimens.x2s),
-
-        /// selected employees chips
-        Wrap(
-          spacing: AppDimens.x5s,
-          runSpacing: AppDimens.x5s,
-          children: _selectedItems.map((item) {
-            return Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.pS,
-                vertical: AppDimens.x5s,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: borderColor, width: 1.3),
-                borderRadius: BorderRadius.circular(AppDimens.fXS),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _selectedItems.remove(item);
-                      });
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: AppDimens.pS,
-                      ),
-                      padding: const EdgeInsets.all(AppDimens.pS),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        size: AppDimens.f2XL,
-                        color: AppColors.black,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    item.employeeNameAr ?? '',
-                    style: const TextStyle(
-                      color: AppColors.black,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        ),
-
-        const SizedBox(height: AppDimens.x6s),
-        const Divider(color: ThemeColors.multiDropDownColor),
       ],
     );
   }

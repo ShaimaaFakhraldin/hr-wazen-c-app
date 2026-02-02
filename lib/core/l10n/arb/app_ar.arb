@@ -451,5 +451,6 @@
   "toAccount": "إلى حساب",
   "accountTypes": "أنواع الحسابات",
   "accountNature": "طبيعة الحساب",
-  "pendingR": "المعلقة"
+  "pendingR": "المعلقة",
+  "selectAll" : "تحديد الكل"
 }
