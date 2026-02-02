@@ -1262,4 +1262,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get accountNature => 'Nature of Account';
+
+  @override
+  String get pendingR => 'Pending ';
 }

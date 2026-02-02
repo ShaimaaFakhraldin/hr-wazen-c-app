@@ -450,5 +450,6 @@
   "fromAccount": "من حساب",
   "toAccount": "إلى حساب",
   "accountTypes": "أنواع الحسابات",
-  "accountNature": "طبيعة الحساب"
+  "accountNature": "طبيعة الحساب",
+  "pendingR": "المعلقة"
 }

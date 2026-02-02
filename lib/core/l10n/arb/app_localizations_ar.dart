@@ -1261,4 +1261,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountNature => 'طبيعة الحساب';
+
+  @override
+  String get pendingR => 'المعلقة';
 }

@@ -103,7 +103,7 @@ class _SettingContentState extends State<_SettingContent> {
                   ),
                   _buildSettingsItem(
                     iconPath: Assets.svg.icScurity.path,
-                    title: context.l10n.security,
+                    title: context.l10n.password,
                     subtitle: context.l10n.securityTitle,
                     onTap: () {
                       context.router.pushPath(RoutePaths.changePasswordScreen);

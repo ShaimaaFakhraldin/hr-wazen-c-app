@@ -454,6 +454,7 @@
   "fromAccount": "From Account",
   "toAccount": "To Account",
   "accountTypes": "Account Types",
-  "accountNature": "Nature of Account"
+  "accountNature": "Nature of Account",
+  "pendingR": "Pending "
 
 }

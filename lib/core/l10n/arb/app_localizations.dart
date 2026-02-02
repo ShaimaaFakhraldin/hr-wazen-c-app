@@ -2583,6 +2583,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nature of Account'**
   String get accountNature;
+
+  /// No description provided for @pendingR.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending '**
+  String get pendingR;
 }
 
 class _AppLocalizationsDelegate

@@ -40,7 +40,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     return Scaffold(
       body: MainScrollBody(
         header: SecondaryAppbar(
-          title: "Project Details",
+          title: context.l10n.projectDetails,
           withMore: false,
         ),
         mainView: _buildMainContent(context,widget.project),

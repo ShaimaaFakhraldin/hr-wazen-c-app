@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/chang_password/chang_password.dart';
 import 'package:hr_wazen/features/chang_password/data/models/change_password_form.dart';
@@ -35,7 +36,7 @@ class ConfirmButton extends StatelessWidget {
             child: PrimaryButton(
                 key: UniqueKey(),
                 onPressed: () => _onPressed(context),
-                text: 'Confirm',
+                text: context.l10n.confirm,
                 isLoading: isLoading
       ),
       );
