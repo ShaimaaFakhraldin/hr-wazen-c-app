@@ -153,6 +153,7 @@ class TasksCubit extends Cubit<TasksState> {
       (success) async {
         if (success.data != null && success.data!.isNotEmpty) {
           _allComments = success.data!;
+          print('AllComment:$_allComments');
           emit(TasksState.commentsLoaded(_allComments));
         } else {
           _allComments = [];

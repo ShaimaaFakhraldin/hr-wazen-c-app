@@ -130,7 +130,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   // ────────────────────────────────────────────────
   Widget _buildMainContent(BuildContext context) {
     final task = tasksCubit.selectedTask;
-
+      print('SelectedTask:${task.comments}');
     return SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 80),
       child: Column(
@@ -197,7 +197,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
               context.l10n.attachments,
             ],
             borderRadius: 12,
-            firstTabSection: CommentsSectionWidget(taskId: '${task.id}'),
+            firstTabSection: CommentsSectionWidget(taskId: '${task.id}',isFromTasks: true,),
             secondTabSection: const UpdatesSectionWidget(),
             thirdTabSection: const AttachmentsSectionWidget(),
             onTabbedChanged: (_) {
