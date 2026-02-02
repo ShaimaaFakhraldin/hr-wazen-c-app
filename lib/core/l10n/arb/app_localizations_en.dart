@@ -1250,4 +1250,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noItemsAvailable => 'No items available';
+
+  @override
+  String get levels => 'Levels';
+
+  @override
+  String get fromAccount => 'From Account';
+
+  @override
+  String get toAccount => 'To Account';
+
+  @override
+  String get accountTypes => 'Account Types';
+
+  @override
+  String get accountNature => 'Nature of Account';
 }

@@ -1246,4 +1246,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noItemsAvailable => 'لا توجد عناصر متاحة';
+
+  @override
+  String get levels => 'المستويات';
+
+  @override
+  String get fromAccount => 'من حساب';
+
+  @override
+  String get toAccount => 'إلى حساب';
+
+  @override
+  String get accountTypes => 'أنواع الحسابات';
+
+  @override
+  String get accountNature => 'طبيعة الحساب';
 }

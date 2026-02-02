@@ -1162,7 +1162,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chooseTimeDate => 'Choose Date and Time';
-  String get doneButton => 'Done';
 
   @override
   String get resetB => 'Reset';
@@ -1253,4 +1252,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noItemsAvailable => 'No items available';
+
+  @override
+  String get levels => 'Levels';
+
+  @override
+  String get fromAccount => 'From Account';
+
+  @override
+  String get toAccount => 'To Account';
+
+  @override
+  String get accountTypes => 'Account Types';
+
+  @override
+  String get accountNature => 'Nature of Account';
 }

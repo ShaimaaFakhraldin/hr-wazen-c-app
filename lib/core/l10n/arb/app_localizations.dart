@@ -2553,6 +2553,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No items available'**
   String get noItemsAvailable;
+
+  /// No description provided for @levels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get levels;
+
+  /// No description provided for @fromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From Account'**
+  String get fromAccount;
+
+  /// No description provided for @toAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To Account'**
+  String get toAccount;
+
+  /// No description provided for @accountTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Types'**
+  String get accountTypes;
+
+  /// No description provided for @accountNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature of Account'**
+  String get accountNature;
 }
 
 class _AppLocalizationsDelegate
