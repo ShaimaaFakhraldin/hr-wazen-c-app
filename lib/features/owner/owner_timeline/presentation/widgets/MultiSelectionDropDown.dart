@@ -24,6 +24,7 @@ class MultiSelectDropdown extends StatefulWidget {
   State<MultiSelectDropdown> createState() => _MultiSelectDropdownState();
 }
 
+
 class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
   List<GetGeneralAlertModelDataEmployees> _selectedItems = [];
 
@@ -42,107 +43,93 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    // 1. Prepare the items list
+    // 1. Move items logic here to ensure they are stable
     final items = [
       MultiSelectItem(_selectAllDummy, context.l10n.selectAll),
-      ..._pureEmployees.map((e) => MultiSelectItem(e, e.employeeNameAr ?? '')),
+      ..._pureEmployees.map((e) {
+        final item = MultiSelectItem(e, e.employeeNameAr ?? '');
+        item.selected = _selectedItems.contains(e);
+        return item;
+      }),
     ];
+
+    // 2. Logic for the text MUST be accessible to the whole build method
+    final selectedRealEmployees = _selectedItems.where((e) => e.id != -1).toList();
+    String buttonDisplay;
+    if (selectedRealEmployees.isEmpty) {
+      buttonDisplay = context.l10n.pleaseSelectEmployees;
+    } else if (selectedRealEmployees.length <= 2) {
+      buttonDisplay = selectedRealEmployees.map((e) => e.employeeNameAr).join(', ');
+    } else {
+      final firstTwo = selectedRealEmployees.take(1).map((e) => e.employeeNameAr).join(', ');
+      final othersCount = selectedRealEmployees.length - 1;
+      buttonDisplay = '$firstTwo +$othersCount';
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-
       children: [
-        /// title
         Row(
           children: [
-            SvgPicture.asset(Assets.svg.notebook.path,width: 20,),
-            SizedBox(width: 8,),
+            SvgPicture.asset(Assets.svg.notebook.path, width: 20),
+            const SizedBox(width: 8),
             Text(
               widget.title ?? '',
-              style: context.labelMedium?.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-              ),
+              style: context.labelMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
             ),
           ],
         ),
         const SizedBox(height: 12),
+        // Use a standard builder to avoid state isolation issues
         MultiSelectDialogField<GetGeneralAlertModelDataEmployees>(
+          key: _fieldKey, // This MUST be the GlobalKey defined in your State class
           dialogHeight: context.screenHeight * .3,
           backgroundColor: context.surface,
           buttonIcon: const Icon(Icons.arrow_drop_down),
-          searchIcon: Icon(Icons.person_search,size: 30,),
-          key: _fieldKey,
+          searchIcon: const Icon(Icons.person_search, size: 30),
           items: items,
-          buttonText:  Text(
-            context.l10n.selectEmployee,
+          buttonText: Text(
+            buttonDisplay,
             style: const TextStyle(fontSize: AppDimens.fL, color: Color(0xff666666)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          title: Text(
-            context.l10n.selectEmployee,
-            style: context.labelLarge,
-          ),
+          title: Text(context.l10n.selectEmployee, style: context.labelLarge),
           selectedColor: AppColors.lightPrimary,
-          confirmText:  Text(
-            context.l10n.doneButton,
-            style: const TextStyle(
-              color: AppColors.lightPrimary,
-              fontSize: AppDimens.f3XL,
-            ),
-          ),
-          cancelText:  Text(
-            context.l10n.cancel,
-            style: const TextStyle(
-              color: AppColors.lightPrimary,
-              fontSize: AppDimens.f3XL,
-            ),
-          ),
+          confirmText: Text(context.l10n.doneButton, style: const TextStyle(color: AppColors.lightPrimary, fontSize: AppDimens.f3XL)),
+          cancelText: Text(context.l10n.cancel, style: const TextStyle(color: AppColors.lightPrimary, fontSize: AppDimens.f3XL)),
           initialValue: _selectedItems,
-         searchable: true,
-
-          // THIS IS THE LIVE ENGINE
+          searchable: true,
           onSelectionChanged: (values) {
             final bool hadSelectAll = _selectedItems.contains(_selectAllDummy);
             final bool hasSelectAllNow = values.contains(_selectAllDummy);
 
             List<GetGeneralAlertModelDataEmployees> newSelection;
-
             if (!hadSelectAll && hasSelectAllNow) {
-              // User checked "Select All" -> Select everything
               newSelection = [_selectAllDummy, ..._pureEmployees];
-            }
-            else if (hadSelectAll && !hasSelectAllNow) {
-              // User unchecked "Select All" -> Clear everything
+            } else if (hadSelectAll && !hasSelectAllNow) {
               newSelection = [];
-            }
-            else if (hasSelectAllNow && values.length < items.length) {
-              // User manually unchecked a single employee -> Remove "Select All" from selection
-              newSelection = List.from(values)..remove(_selectAllDummy);
-            }
-            else {
+            } else {
               newSelection = values;
             }
 
-            // UPDATE THE STATE
-            _selectedItems = newSelection;
+            // Use the main setState to update the button text IMMEDIATELY
+            setState(() {
+              _selectedItems = newSelection;
+            });
 
-            // FORCE THE DIALOG TO RE-RENDER THE CHECKBOXES LIVE
-            // Calling didChange updates the internal list of the Dialog
+            // Sync the field internal state
             _fieldKey.currentState?.didChange(newSelection);
-
-            // IMPORTANT: Manually update the 'selected' property of the items
-            // inside the open Dialog state to ensure they flip checkmarks immediately.
             for (var item in items) {
               item.selected = newSelection.contains(item.value);
             }
           },
-
           onConfirm: (values) {
-            // Remove dummy from final data
-            final results = values.where((e) => e.id != -1).toList();
-            widget.onSelectionChanged?.call(results);
+            final finalResults = _selectedItems.where((e) => e.id != -1).toList();
+            widget.onSelectionChanged?.call(finalResults);
+            // Focus fix: Ensure keyboard is closed to prevent scroll jumps
+            FocusScope.of(context).unfocus();
           },
-
           chipDisplay: MultiSelectChipDisplay.none(),
           decoration: BoxDecoration(
             color: context.adaptiveBgColor,
@@ -152,5 +139,4 @@ class _MultiSelectDropdownState extends State<MultiSelectDropdown> {
         ),
       ],
     );
-  }
-}
+  }}

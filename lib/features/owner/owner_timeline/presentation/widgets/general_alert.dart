@@ -104,7 +104,7 @@ class _GeneralAlertScreenState extends State<GeneralAlertScreen> {
           builder: (context, state) {
             return Container(
               color: context.surface,
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
               child: SafeArea(
                 top: false,
                 child: PrimaryButton(
