@@ -95,6 +95,7 @@ abstract class Task with _$Task {
     @JsonKey(name: 'position') @Default(0) int position,
     @JsonKey(name: 'color') dynamic color,
     @JsonKey(name: 'createdAt') @Default('') String createdAt,
+
   }) = _Task;
 
   factory Task.fromJson(Map<String, Object?> json) => _$TaskFromJson(json);

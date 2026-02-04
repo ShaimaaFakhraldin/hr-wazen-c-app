@@ -123,7 +123,7 @@ class OwnerTimelineRepositoryImpl implements OwnerTimelineRepository {
       return right(response);
     }
     catch(e){
-      final exception=AppExceptions(message: e.toString());
+      final exception=AppExceptions.getDioException(e);
       return left(exception);
     }
   }

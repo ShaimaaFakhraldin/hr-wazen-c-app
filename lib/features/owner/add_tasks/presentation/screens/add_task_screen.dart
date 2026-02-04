@@ -146,6 +146,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     context.errorToast(message:context.l10n.selectUsers);
                     return;
                   }
+                  if ( selectedStageId==null) {
+
+                    context.errorToast(message:context.l10n.chooseAStatus);
+                    return;
+                  }
 
 
                   print('selectedItem:${_selectedItems}');

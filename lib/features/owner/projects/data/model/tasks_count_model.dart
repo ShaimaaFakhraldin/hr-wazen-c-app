@@ -20,8 +20,13 @@ class TasksCountModel with _$TasksCountModel {
 class TasksCountModelData with _$TasksCountModelData {
   const factory TasksCountModelData({
     @JsonKey(name: 'not_started') int? notStarted,
+    @JsonKey(name: 'not_started_percent') int? notStartedPercent,
     int? active,
+    @JsonKey(name: 'active_percent') int? activePercent,
     int? closed,
+    @JsonKey(name: 'closed_percent') int? closePercent,
+
+
   }) = _TasksCountModelData;
 
   factory TasksCountModelData.fromJson(Map<String, dynamic> json) =>

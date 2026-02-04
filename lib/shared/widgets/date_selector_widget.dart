@@ -306,6 +306,7 @@ class _DateSelectorWidgetState extends State<DateSelectorWidget> {
                 firstDay: DateTime.utc(2020),
                 lastDay: DateTime.utc(2030, 12, 31),
                 focusedDay: _focusedDay,
+                eventLoader: _getEventsForDay,
                 selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
                 onDaySelected: (selectedDay, focusedDay) {
                   setState(() {

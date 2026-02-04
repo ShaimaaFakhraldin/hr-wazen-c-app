@@ -320,15 +320,16 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
             context.l10n.editCommentTitle,
             style: const TextStyle(
               fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
+              color: AppColors.darkText,
             ),
           ),
           content: TextField(
             controller: editController,
             maxLines: 4,
             decoration: InputDecoration(
+              fillColor: AppColors.white,
               hintStyle: const TextStyle(
-                color: AppColors.secondaryText,
+                color: AppColors.primaryTextDark,
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -340,7 +341,7 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
               ),
             ),
             style: const TextStyle(
-              color: AppColors.primaryText,
+              color: AppColors.primaryTextDark,
             ),
           ),
           actions: [
@@ -399,13 +400,13 @@ class _CommentItemWidgetState extends State<CommentItemWidget> {
             context.l10n.deleteCommentTitle,
             style: const TextStyle(
               fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
+              color: AppColors.darkText,
             ),
           ),
           content: Text(
             context.l10n.deleteCommentConfirmation,
             style: const TextStyle(
-              color: AppColors.primaryText,
+              color: AppColors.primaryTextDark,
             ),
           ),
           actions: [

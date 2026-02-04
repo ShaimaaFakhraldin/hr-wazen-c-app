@@ -22,153 +22,119 @@ class UsersMultiSelectDropdown extends StatefulWidget {
   State<UsersMultiSelectDropdown> createState() => _UsersMultiSelectDropdownState();
 }
 
+
 class _UsersMultiSelectDropdownState extends State<UsersMultiSelectDropdown> {
-  /// selected employees
   List<GetTaskDataModelDataUsers> _selectedItems = [];
+
+  // Use the GlobalKey to access the FormFieldState
+  final GlobalKey<FormFieldState<List<GetTaskDataModelDataUsers>>> _fieldKey =
+  GlobalKey<FormFieldState<List<GetTaskDataModelDataUsers>>>();
+
+  // Create a unique Dummy for 'Select All'
+  final _selectAllDummy = const GetTaskDataModelDataUsers(
+    id: -1,
+    employeeNameAr: "Select All",
+  );
+
+  List<GetTaskDataModelDataUsers> get _pureEmployees =>
+      widget.employees?.whereType<GetTaskDataModelDataUsers>().toList() ?? [];
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-    AppColors.lightPrimary.withValues(alpha: AppDimens.a5);
+    // 1. Move items logic here to ensure they are stable
+    final items = [
+      MultiSelectItem(_selectAllDummy, context.l10n.selectAll),
+      ..._pureEmployees.map((e) {
+        final item = MultiSelectItem(e, e.employeeNameAr ?? '');
+        item.selected = _selectedItems.contains(e);
+        return item;
+      }),
+    ];
+
+    // 2. Logic for the text MUST be accessible to the whole build method
+    final selectedRealEmployees = _selectedItems.where((e) => e.id != -1).toList();
+    String buttonDisplay;
+    if (selectedRealEmployees.isEmpty) {
+      buttonDisplay = context.l10n.selectUsers;
+    } else if (selectedRealEmployees.length <= 2) {
+      buttonDisplay = selectedRealEmployees.map((e) => e.employeeNameAr).join(', ');
+    } else {
+      final firstTwo = selectedRealEmployees.take(2).map((e) => e.employeeNameAr).join(', ');
+      final othersCount = selectedRealEmployees.length - 2;
+      buttonDisplay = '$firstTwo +$othersCount';
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /// title
         Row(
           children: [
-            SvgPicture.asset(Assets.svg.notebook.path,width: 20,),
-            SizedBox(width: 8,),
+            SvgPicture.asset(Assets.svg.notebook.path, width: 20),
+            const SizedBox(width: 8),
             Text(
               widget.title ?? '',
-              style: context.labelMedium?.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-              ),
+              style: context.labelMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
             ),
           ],
         ),
         const SizedBox(height: 12),
-
-        /// dropdown
+        // Use a standard builder to avoid state isolation issues
         MultiSelectDialogField<GetTaskDataModelDataUsers>(
+          key: _fieldKey, // This MUST be the GlobalKey defined in your State class
           dialogHeight: context.screenHeight * .3,
           backgroundColor: context.surface,
           buttonIcon: const Icon(Icons.arrow_drop_down),
-
-          /// employees list
-          items: widget.employees
-          !.whereType<GetTaskDataModelDataUsers>()
-              .map(
-                (e) => MultiSelectItem<GetTaskDataModelDataUsers>(
-              e,
-              e.employeeNameAr ?? '',
-            ),
-          )
-              .toList(),
-
-          listType: MultiSelectListType.LIST,
-          itemsTextStyle: context.labelMedium,
-          buttonText:  Text(
-            context.l10n.selectUsers,
+          searchIcon: const Icon(Icons.person_search, size: 30),
+          items: items,
+          buttonText: Text(
+            buttonDisplay,
             style: const TextStyle(fontSize: AppDimens.fL, color: Color(0xff666666)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          title: Text(
-            context.l10n.selectUser,
-            style: context.labelLarge,
-          ),
+          title: Text(context.l10n.selectUsers, style: context.labelLarge),
           selectedColor: AppColors.lightPrimary,
-          confirmText:  Text(
-            context.l10n.doneButton,
-            style: const TextStyle(
-              color: AppColors.lightPrimary,
-              fontSize: AppDimens.f3XL,
-            ),
-          ),
-          cancelText:  Text(
-            context.l10n.cancel,
-            style: const TextStyle(
-              color: AppColors.lightPrimary,
-              fontSize: AppDimens.f3XL,
-            ),
-          ),
+          confirmText: Text(context.l10n.doneButton, style: const TextStyle(color: AppColors.lightPrimary, fontSize: AppDimens.f3XL)),
+          cancelText: Text(context.l10n.cancel, style: const TextStyle(color: AppColors.lightPrimary, fontSize: AppDimens.f3XL)),
+          initialValue: _selectedItems,
+          searchable: true,
+          onSelectionChanged: (values) {
+            final bool hadSelectAll = _selectedItems.contains(_selectAllDummy);
+            final bool hasSelectAllNow = values.contains(_selectAllDummy);
+
+            List<GetTaskDataModelDataUsers> newSelection;
+            if (!hadSelectAll && hasSelectAllNow) {
+              newSelection = [_selectAllDummy, ..._pureEmployees];
+            } else if (hadSelectAll && !hasSelectAllNow) {
+              newSelection = [];
+            } else {
+              newSelection = values;
+            }
+
+            // Use the main setState to update the button text IMMEDIATELY
+            setState(() {
+              _selectedItems = newSelection;
+            });
+
+            // Sync the field internal state
+            _fieldKey.currentState?.didChange(newSelection);
+            for (var item in items) {
+              item.selected = newSelection.contains(item.value);
+            }
+          },
+          onConfirm: (values) {
+            final finalResults = _selectedItems.where((e) => e.id != -1).toList();
+            widget.onSelectionChanged?.call(finalResults);
+            // Focus fix: Ensure keyboard is closed to prevent scroll jumps
+            FocusScope.of(context).unfocus();
+          },
           chipDisplay: MultiSelectChipDisplay.none(),
           decoration: BoxDecoration(
             color: context.adaptiveBgColor,
             borderRadius: BorderRadius.circular(AppDimens.rL),
-            border: Border.all(
-              color: context.adaptiveBorderColor,
-              width: 1.2,
-            ),
+            border: Border.all(color: context.adaptiveBorderColor, width: 1.2),
           ),
-
-          /// on confirm
-          onConfirm: (values) {
-            setState(() {
-              _selectedItems = values;
-            });
-            widget.onSelectionChanged?.call(values);
-          },
         ),
-
-        const SizedBox(height: AppDimens.x2s),
-
-        /// selected employees chips
-        Wrap(
-          spacing: AppDimens.x5s,
-          runSpacing: AppDimens.x5s,
-          children: _selectedItems.map((item) {
-            return Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.pS,
-                vertical: AppDimens.x5s,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: borderColor, width: 1.3),
-                borderRadius: BorderRadius.circular(AppDimens.fXS),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _selectedItems.remove(item);
-                      });
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: AppDimens.pS,
-                      ),
-                      padding: const EdgeInsets.all(AppDimens.pS),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        size: AppDimens.f2XL,
-                        color: AppColors.black,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    item.employeeNameAr ?? '',
-                    style: const TextStyle(
-                      color: AppColors.black,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        ),
-
-        const SizedBox(height: AppDimens.x6s),
-        const Divider(color: ThemeColors.multiDropDownColor),
       ],
     );
-  }
-}
+  }}

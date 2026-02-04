@@ -8,7 +8,6 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
 import 'package:hr_wazen/shared/dialogs/dialog_loading.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
-import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 
 @RoutePage()
@@ -37,17 +36,20 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   @override
   void initState() {
     super.initState();
-
     final taskId = '${widget.task.id}';
     tasksCubit
       ..onSelectedTask(widget.task)
-      // ..loadCommentsList(taskId)
       ..loadActivitiesList(taskId)
       ..loadAttachmentsList(taskId, 'tm_task');
 
     _tabController = TabController(length: 3, vsync: this);
     _discController.text = widget.task.description;
     _titleController.text = widget.task.name;
+
+    // Listener to update FAB visibility when switching tabs
+    _tabController.addListener(() {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -64,21 +66,155 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
       listener: _handleCubitListener,
       buildWhen: (prev, curr) =>
           curr.maybeWhen(selectedTaskChanged: (_) => true, orElse: () => false),
-      builder: (_, __) => Scaffold(
-        backgroundColor: context.primary,
-        floatingActionButton: _tabController.index == 0
-            ? _buildFAB(context)
-            : null,
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        body: MainScrollBody(
-          header: SecondaryAppbar(
-            title: context.l10n.taskDetails,
-            withMore: true,
+      builder: (context, state) {
+        final task = tasksCubit.selectedTask;
+
+        return Scaffold(
+          backgroundColor: context.primary,
+          floatingActionButton: _tabController.index == 0
+              ? _buildFAB(context)
+              : null,
+          body: Column(
+            children: [
+              SecondaryAppbar(
+                title: context.l10n.taskDetails,
+                withMore: true,
+              ),
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: context.surface,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(24),
+                    ),
+                  ),
+                  child: NestedScrollView(
+                    headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                      // 1. Scrollable Task Info
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 20),
+                              TaskTitleSectionWidget(
+                                title: context.l10n.taskTitle,
+                                controller: _titleController,
+                                onEditingComplete: () => _updateTask(
+                                  name: _titleController.text.trim(),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              InkWell(
+                                onTap: () =>
+                                    _showUpdateDescriptionDialog(context),
+                                child: TaskDescriptionSectionWidget(
+                                  title: context.l10n.taskDescriptionTitle,
+                                  textDescriptions: task.description,
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              TaskStatusSectionWidget(
+                                title: context.l10n.taskStatus,
+                                stagesTaskModel: task.stage,
+                                priority: task.priority,
+                                items: task.project?.stages ?? [],
+                                onStatusChanged: (stage) {
+                                  if (stage?.id != task.stage?.id) {
+                                    _updateTask(
+                                      stageId: stage?.id,
+                                      isUpdateTaskInfo: false,
+                                    );
+                                  }
+                                },
+                                onPriorityChanged: (priorityEnum) {
+                                  if (priorityEnum?.valueEn != task.priority) {
+                                    _updateTask(
+                                      priority: priorityEnum?.valueEn,
+                                    );
+                                  }
+                                },
+                              ),
+                              const SizedBox(height: 20),
+                              TaskDurationSectionWidget(
+                                title: context.l10n.taskDuration,
+                                selectedStartDate: task.startDate.isNotEmpty
+                                    ? parseFlexibleDate(task.startDate)
+                                    : null,
+                                selectedEndDate: task.endDate.isNotEmpty
+                                    ? parseFlexibleDate(task.endDate)
+                                    : null,
+                                onStartDateSelected: (date) => _updateTask(
+                                  startDate: date.toString().toFormattedDate(
+                                    AppConstants.serverDateFormatPattern,
+                                  ),
+                                ),
+                                onEndDateSelected: (date) => _updateTask(
+                                  endDate: date.toString().toFormattedDate(
+                                    AppConstants.serverDateFormatPattern,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // 2. Sticky TabBar
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: _SliverAppBarDelegate(
+                          TabBar(
+                            controller: _tabController,
+                            labelColor: context.primary,
+                            unselectedLabelColor: Colors.grey,
+                            indicatorColor: context.primary,
+                            indicator: UnderlineTabIndicator(
+                              borderSide: BorderSide(
+                                width: 2.0,
+                                color: context
+                                    .primary, // This will definitely change the color
+                              ),
+                              insets: const EdgeInsets.symmetric(horizontal: 10.0),
+                            ),
+                            dividerColor: Colors.grey.shade300,
+                            indicatorAnimation: TabIndicatorAnimation.elastic,
+                            dividerHeight: 0.5,
+                            indicatorSize: TabBarIndicatorSize.tab,
+                            labelStyle: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                            tabs: [
+                              Tab(text: context.l10n.comments),
+                              Tab(text: context.l10n.updates),
+                              Tab(text: context.l10n.attachments),
+                            ],
+                          ),
+                          context.surface,
+                        ),
+                      ),
+                    ],
+                    // 3. Tab Content
+                    body: TabBarView(
+                      controller: _tabController,
+                      children: [
+                        CommentsSectionWidget(
+                          taskId: '${task.id}',
+                          isFromTasks: true,
+                        ),
+                        const UpdatesSectionWidget(),
+                        const AttachmentsSectionWidget(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          mainView: _buildMainContent(context),
-          onRefresh: () async {},
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -126,100 +262,6 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   }
 
   // ────────────────────────────────────────────────
-  // Main Content
-  // ────────────────────────────────────────────────
-  Widget _buildMainContent(BuildContext context) {
-    final task = tasksCubit.selectedTask;
-      print('SelectedTask:${task.comments}');
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 80),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 20),
-          TaskTitleSectionWidget(
-            title: context.l10n.taskTitle,
-            controller: _titleController,
-            onEditingComplete: () =>
-                _updateTask(name: _titleController.text.trim()),
-          ),
-          const SizedBox(height: 20),
-          InkWell(
-            onTap: () => _showUpdateDescriptionDialog(context),
-            child: TaskDescriptionSectionWidget(
-              title: context.l10n.taskDescriptionTitle,
-              textDescriptions: task.description,
-            ),
-          ),
-          const SizedBox(height: 20),
-          TaskStatusSectionWidget(
-            title: context.l10n.taskStatus,
-            stagesTaskModel: task.stage,
-            priority: task.priority ,
-            items: task.project?.stages ?? [],
-            onStatusChanged: (stage) {
-              if (stage?.id != task.stage?.id) {
-                _updateTask(stageId: stage?.id, isUpdateTaskInfo: false);
-              }
-            },
-              onPriorityChanged: (priorityEnum) {
-                if (priorityEnum?.valueEn != task.priority) {
-                  _updateTask(priority: priorityEnum?.valueEn);
-                }
-              },
-          ),
-          const SizedBox(height: 20),
-          TaskDurationSectionWidget(
-            title: context.l10n.taskDuration,
-            selectedStartDate: task.startDate.isNotEmpty
-                ? parseFlexibleDate(task.startDate)
-                : null,
-            selectedEndDate: task.endDate.isNotEmpty
-                ? parseFlexibleDate(task.endDate)
-                : null,
-            onStartDateSelected: (date) => _updateTask(
-              startDate: date.toString().toFormattedDate(
-                AppConstants.serverDateFormatPattern,
-              ),
-            ),
-            onEndDateSelected: (date) => _updateTask(
-              endDate: date.toString().toFormattedDate(
-                AppConstants.serverDateFormatPattern,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          TabSectionWidget(
-            tabController: _tabController,
-            tabsNames: [
-              context.l10n.comments,
-              context.l10n.updates,
-              context.l10n.attachments,
-            ],
-            borderRadius: 12,
-            firstTabSection: CommentsSectionWidget(taskId: '${task.id}',isFromTasks: true,),
-            secondTabSection: const UpdatesSectionWidget(),
-            thirdTabSection: const AttachmentsSectionWidget(),
-            onTabbedChanged: (_) {
-              if (mounted) setState(() {});
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ────────────────────────────────────────────────
-  // Floating Action Button
-  // ────────────────────────────────────────────────
-  Widget _buildFAB(BuildContext context) => FloatingActionButton(
-    shape: const CircleBorder(),
-    backgroundColor: context.primary,
-    onPressed: () => _showAddCommentDialog(context),
-    child: const Icon(Icons.add, color: Colors.white, size: 24),
-  );
-
-  // ────────────────────────────────────────────────
   // Centralized Task Update Logic
   // ────────────────────────────────────────────────
   void _updateTask({
@@ -235,27 +277,27 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
 
     final model = isUpdateTaskInfo
         ? TaskFormRequestModel.updateUserInfo(
-            taskId: task.id,
-            name: name ?? task.name,
-            description: description ?? task.description,
-            priority:
-                priority ??
-                TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
-            startDate:
-                startDate ??
-                (task.startDate.isNotEmpty
-                    ? task.startDate.toFormattedDate(
-                        AppConstants.serverDateFormatPattern,
-                      )
-                    : null),
-            endDate:
-                endDate ??
-                (task.endDate.isNotEmpty
-                    ? task.endDate.toFormattedDate(
-                        AppConstants.serverDateFormatPattern,
-                      )
-                    : null),
+      taskId: task.id,
+      name: name ?? task.name,
+      description: description ?? task.description,
+      priority:
+      priority ??
+          TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
+      startDate:
+      startDate ??
+          (task.startDate.isNotEmpty
+              ? task.startDate.toFormattedDate(
+            AppConstants.serverDateFormatPattern,
           )
+              : null),
+      endDate:
+      endDate ??
+          (task.endDate.isNotEmpty
+              ? task.endDate.toFormattedDate(
+            AppConstants.serverDateFormatPattern,
+          )
+              : null),
+    )
         : TaskFormRequestModel(stageId: stageId, taskId: task.id);
 
     tasksCubit.updateTaskData(model);
@@ -301,11 +343,15 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
       ),
     );
   }
+
+  Widget _buildFAB(BuildContext context) => FloatingActionButton(
+    shape: const CircleBorder(),
+    backgroundColor: context.primary,
+    onPressed: () => _showAddCommentDialog(context),
+    child: const Icon(Icons.add, color: Colors.white, size: 24),
+  );
 }
 
-// ────────────────────────────────────────────────
-// Reusable Dialog Widget
-// ────────────────────────────────────────────────
 class _DialogWrapper extends StatelessWidget {
   const _DialogWrapper({
     required this.title,
@@ -353,4 +399,34 @@ class _DialogWrapper extends StatelessWidget {
       ],
     );
   }
+}
+
+// ────────────────────────────────────────────────
+// TabBar Delegate for Sticky Effect
+// ────────────────────────────────────────────────
+class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverAppBarDelegate(this._tabBar, this.backgroundColor);
+
+  final TabBar _tabBar;
+  final Color backgroundColor;
+
+  @override
+  double get minExtent => _tabBar.preferredSize.height;
+  @override
+  double get maxExtent => _tabBar.preferredSize.height;
+
+  @override
+  Widget build(
+      BuildContext context,
+      double shrinkOffset,
+      bool overlapsContent,
+      ) {
+    return Container(
+      color: backgroundColor,
+      child: _tabBar,
+    );
+  }
+
+  @override
+  bool shouldRebuild(_SliverAppBarDelegate oldDelegate) => false;
 }

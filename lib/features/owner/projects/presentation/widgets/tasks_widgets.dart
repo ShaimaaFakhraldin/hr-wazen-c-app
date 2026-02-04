@@ -390,6 +390,10 @@ class _taskCountSection extends StatelessWidget {
     final closed = tasksCount?.closed ?? 0;
     final active = tasksCount?.active ?? 0;
     final lateTasks = tasksCount?.notStarted ?? 0;
+    final closedPercentage = tasksCount?.closePercent ?? 0;
+    final activePercentage = tasksCount?.activePercent ?? 0;
+    final lateTasksPercentage = tasksCount?.notStartedPercent ?? 0;
+    final maxValue = [closedPercentage, activePercentage, lateTasksPercentage].reduce((a, b) => a > b ? a : b);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
@@ -435,7 +439,7 @@ class _taskCountSection extends StatelessWidget {
                   double.parse(lateTasks.toString())
                   , Color(0xFFE57373)),
             ],
-            centerText: '',
+            centerText: "${maxValue.toStringAsFixed(0)}%",
             innerRadius: '65%',
             cornerStyle: CornerStyle.bothFlat,
             textStyle: context.labelSmall!.copyWith(
@@ -448,4 +452,5 @@ class _taskCountSection extends StatelessWidget {
       ],
     );
   }
+
 }

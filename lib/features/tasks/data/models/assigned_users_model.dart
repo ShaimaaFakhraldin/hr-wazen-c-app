@@ -1,35 +1,25 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hr_wazen/core/utilities/helper.dart';
-import 'package:hr_wazen/shared/avatar/avatar_model.dart';
 
 part 'assigned_users_model.freezed.dart';
 
 part 'assigned_users_model.g.dart';
 
 @freezed
-abstract class AssignedUsersModel with _$AssignedUsersModel {
+class AssignedUsersModel with _$AssignedUsersModel {
   const factory AssignedUsersModel({
-    @JsonKey(name: 'id') @Default('') String id,
-    @JsonKey(name: 'name') @Default('') String name,
-    @JsonKey(name: 'imageUrl') @Default('') String imageUrl,
-    @JsonKey(name: 'backgroundColor') @Default('') String backgroundColor,
+    dynamic id,
+   @Default('') String username,
+    @Default('') String  email,
+    @JsonKey(name: 'first_name') @Default('') String firstName,
+    @JsonKey(name: 'last_name') @Default('') String lastName,
+    String? avatar,
+    @JsonKey(name: 'employee_id') int? employeeId,
+    @JsonKey(name: 'user_type') @Default('') String userType,
+    @JsonKey(name: 'commentsCount')  int? commentsCount,
+
+
   }) = _AssignedUsersModel;
 
-  factory AssignedUsersModel.fromJson(Map<String, Object?> json) =>
+  factory AssignedUsersModel.fromJson(Map<String, dynamic> json) =>
       _$AssignedUsersModelFromJson(json);
-
-  static List<AvatarModel> convertUsersToAvatars(
-    List<AssignedUsersModel> users,
-  ) {
-    return users
-        .map(
-          (user) => AvatarModel(
-            id: user.id,
-            name: user.name,
-            imageUrl: user.imageUrl,
-            backgroundColor: colorFromHex(user.backgroundColor),
-          ),
-        )
-        .toList();
-  }
 }

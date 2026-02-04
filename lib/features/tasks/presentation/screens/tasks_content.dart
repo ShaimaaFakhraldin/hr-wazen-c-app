@@ -27,10 +27,12 @@ class _TasksContent extends StatelessWidget {
                     backgroundColor: context.primary,
                     textColor: Colors.white,
                     lange: context.l10n.localeName,
+                    // Ensure this list is being generated from 'allTasks'
                     events: TaskModel.getEventsMap(tasksCubit.allTasks),
                     eventDateKey: 'startDate',
-                    eventsColorList: TaskModel.getStatusColorList(
-                        tasksCubit.allTasks),
+                    // Check if your widget uses this key to find the color inside the map
+                    // If your widget is custom, make sure it looks for event['color']
+                    eventsColorList: TaskModel.getStatusColorList(tasksCubit.allTasks),
                   ),
                   Container(
                     color: context.primary,
