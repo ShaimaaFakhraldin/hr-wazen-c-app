@@ -23,42 +23,73 @@ class HelperDialog {
     );
   }
 
- static  Future<void> showPasswordDialog(
+  static Future<void> showPasswordDialog(
       BuildContext context, {
         required Future<void> Function(String password) onSubmit,
-      })
-  {
+      }) {
     final controller = TextEditingController();
+    bool isLoading = false;
 
     return showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) {
-        return AlertDialog(
-          title: const Text('تأكيد الهوية'),
-          content: TextField(
-            controller: controller,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'كلمة المرور',
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('إلغاء'),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                final password = controller.text.trim();
-                if (password.isEmpty) return;
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('تأكيد الهوية'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: controller,
+                    obscureText: true,
+                    enabled: !isLoading,
+                    decoration: const InputDecoration(
+                      labelText: 'كلمة المرور',
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: isLoading ? null : () => Navigator.pop(context),
+                  child: const Text('إلغاء'),
+                ),
+                ElevatedButton(
+                  onPressed: isLoading
+                      ? null
+                      : () async {
+                    final password = controller.text.trim();
+                    if (password.isEmpty) return;
 
-                Navigator.pop(context);
-                await onSubmit(password);
-              },
-              child: const Text('تأكيد'),
-            ),
-          ],
+                    setState(() => isLoading = true); // بدء التحميل
+
+                    try {
+                      await onSubmit(password);
+                      // إذا نجحت العملية، نغلق الديالوج
+                      if (context.mounted) Navigator.pop(context);
+                    } finally {
+                      // في حال حدوث خطأ، نوقف التحميل لنسمح بالمحاولة مرة أخرى
+                      if (context.mounted) {
+                        setState(() => isLoading = false);
+                      }
+                    }
+                  },
+                  child: isLoading
+                      ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                      : const Text('تأكيد'),
+                ),
+              ],
+            );
+          },
         );
       },
     );
