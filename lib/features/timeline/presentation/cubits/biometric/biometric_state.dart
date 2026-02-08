@@ -31,4 +31,12 @@ abstract class BiometricState with _$BiometricState {
 
   const factory BiometricState.errorBiometricAuth(AppExceptions error) =
       _ErrorBiometricAuth;
+
+  const factory BiometricState.loadingCheckPassword() = _LoadingCheckPassword;
+  const factory BiometricState.successCheckPassword(
+      String m,
+      Future<void> Function() function,) = _SucessCheckPassword;
+  const factory BiometricState.errorCheckPassword(AppExceptions error) = _ErrorCheckPassword;
+
+
 }

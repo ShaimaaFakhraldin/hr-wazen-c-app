@@ -22,4 +22,45 @@ class HelperDialog {
       },
     );
   }
+
+ static  Future<void> showPasswordDialog(
+      BuildContext context, {
+        required Future<void> Function(String password) onSubmit,
+      })
+  {
+    final controller = TextEditingController();
+
+    return showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('تأكيد الهوية'),
+          content: TextField(
+            controller: controller,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'كلمة المرور',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('إلغاء'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final password = controller.text.trim();
+                if (password.isEmpty) return;
+
+                Navigator.pop(context);
+                await onSubmit(password);
+              },
+              child: const Text('تأكيد'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
