@@ -332,6 +332,10 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
             isSendingAlert: false,
             success: success.message,
           ));
+          emit(state.copyWith(
+            success: null,
+            error: null,
+          ));
         },
       );
     } catch (e) {

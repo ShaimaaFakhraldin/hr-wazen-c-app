@@ -28,5 +28,6 @@ class OwnerTimelineState with _$OwnerTimelineState {
     @Default(false) bool isFiltering,
     ProjectResponseModel? projectResponseModel,
     GetTaskDataModelData?  taskDataModel,
+
   }) = _OwnerTimelineState;
 }

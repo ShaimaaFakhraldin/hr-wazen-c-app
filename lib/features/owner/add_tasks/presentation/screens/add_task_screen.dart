@@ -52,7 +52,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   bool _isEventInitialized = false;
   bool _isPriorityEventInitialized =false;
   List<GetTaskDataModelDataUsers?> _selectedItems = [];
-  final dateFormat = DateFormat('dd-MM-yyyy');
+  final dateFormat = DateFormat('yyyy-MM-dd');
 
   Future<void> _pickDate({required bool isStart}) async {
     final picked = await showDatePicker(
@@ -129,6 +129,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 onPressed: state.isSendingAlert
                     ? null
                     : () {
+                  print('selectedItem:${dateFormat.format(endDate!)}');
                   final selectedEmployeeIds =
                   _selectedItems.map((e) => e!.id).toList();
                   if (selectedId == null ) {
@@ -162,9 +163,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                       assignees: selectedEmployeeIds,
 
                       dueDate: endDate != null
-                          ? dateFormat.format(endDate!).toFormattedDate(
-                        AppConstants.dateFormatPattern ,
-                      )
+                          ? dateFormat.format(endDate!)
                           : null,
                   priority: selectedPriority,
                     stageId: selectedStageId
