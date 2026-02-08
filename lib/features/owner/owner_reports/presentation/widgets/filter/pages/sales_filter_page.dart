@@ -73,11 +73,14 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
                   orElse: () => const SizedBox.shrink(),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: PrimaryButton(
-                  onPressed: _applyFilter,
-                  text: context.l10n.doneButton,
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: PrimaryButton(
+                    onPressed: _applyFilter,
+                    text: context.l10n.doneButton,
+                  ),
                 ),
               ),
             ],
