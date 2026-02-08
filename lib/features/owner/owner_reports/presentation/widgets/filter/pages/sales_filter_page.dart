@@ -108,8 +108,7 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
           ),
 
           const Divider(),
-          GenericSingleFilter<FilterChooseModel>(
-            title: 'Sort by',
+          GenericSingleFilter<FilterChooseModel>(title: context.l10n.sortBy,
             items: const [
               FilterChooseModel(label: 'From new to old (new first)', id: 0),
               FilterChooseModel(label: 'From old to new (new old)', id: 1),

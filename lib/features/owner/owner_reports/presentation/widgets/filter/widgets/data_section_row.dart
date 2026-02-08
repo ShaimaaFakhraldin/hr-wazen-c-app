@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_date_selection_type.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:intl/intl.dart';
@@ -151,7 +152,7 @@ class _DataSectionRowState extends State<DataSectionRow> {
                   date: widget.startDate != null
                       ? dateFormat.format(widget.startDate!)
                       : "اختر التاريخ",
-                  label: "من",
+                  label:context.l10n.fromDate,
                 ),
               ),
             ),
@@ -163,7 +164,7 @@ class _DataSectionRowState extends State<DataSectionRow> {
                   date: widget.endDate != null
                       ? dateFormat.format(widget.endDate!)
                       : "اختر التاريخ",
-                  label: "إلى",
+                  label:context.l10n.toDate,
                 ),
               ),
             ),
