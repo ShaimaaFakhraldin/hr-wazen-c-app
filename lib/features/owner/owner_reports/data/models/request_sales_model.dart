@@ -39,7 +39,7 @@ class RequestSalesModel with _$RequestSalesModel {
     return RequestSalesModel(
       page: page,
       perPage: perPage,
-      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 30))),
+      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 60))),
       toDate: toDate ?? _formatDate(now),
       branchNos: branchNos ?? [],
       customerId: customerId ?? 0,

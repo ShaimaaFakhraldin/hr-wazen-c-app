@@ -162,7 +162,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                       assignees: selectedEmployeeIds,
 
                       dueDate: endDate != null
-                          ? dateFormat.format(endDate!)
+                          ? dateFormat.format(endDate!).toFormattedDate(
+                        AppConstants.dateFormatPattern ,
+                      )
                           : null,
                   priority: selectedPriority,
                     stageId: selectedStageId

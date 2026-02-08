@@ -80,7 +80,7 @@ class RequestAccountBalanceModel with _$RequestAccountBalanceModel {
       levelNo: 1,
       generalLedger: generalLedger,
       branchNos: branchNos ?? [],
-      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 30))),
+      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 60))),
       toDate: toDate ?? _formatDate(now),
     );
   }

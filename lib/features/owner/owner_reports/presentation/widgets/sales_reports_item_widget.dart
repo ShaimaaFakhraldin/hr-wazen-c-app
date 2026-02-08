@@ -42,7 +42,7 @@ class SalesReportsItemWidget extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Text(
-              '${salesModelItem.DocNo ?? '-'}#',
+              '#${salesModelItem.DocNo ?? '-'}',
               style: context.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -83,6 +83,7 @@ class SalesReportsItemWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: _LeftColumn(context)),
+          SizedBox(width: 30,),
           Expanded(child: _RightColumn(context)),
         ],
       ),
@@ -98,17 +99,17 @@ class SalesReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'تاريخ الفاتورة',
+         context.l10n.invoiceDate,
           salesModelItem.DocDt,
         ),
         _InfoRow(
           context,
-          'اسم العميل',
+         context.l10n.customerName,
           salesModelItem.customerName,
         ),
         _InfoRow(
           context,
-          'اسم المندوب',
+          context.l10n.salesmanName,
           salesModelItem.salesmanName,
         ),
       ],
@@ -124,17 +125,17 @@ class SalesReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'قيمة البيع',
+          context.l10n.totalSale,
           formatNumber(salesModelItem.totalSales),
         ),
         _InfoRow(
           context,
-          'قيمة الخصم',
+         context.l10n.totalDiscount,
           formatNumber(salesModelItem.totalDiscount),
         ),
         _InfoRow(
           context,
-          'الصافي',
+        context.l10n.netAmount,
           formatNumber(salesModelItem.net),
         ),
       ],

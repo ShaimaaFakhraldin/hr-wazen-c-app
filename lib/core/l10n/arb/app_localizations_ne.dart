@@ -1276,4 +1276,70 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get selectAll => 'Select All';
+
+  @override
+  String get invoiceDate => 'Invoice Date';
+
+  @override
+  String get customerName => 'Customer Name';
+
+  @override
+  String get salesmanName => 'Salesman Name';
+
+  @override
+  String get totalSale => 'Total Sales';
+
+  @override
+  String get totalDiscount => 'Total Discount';
+
+  @override
+  String get netAmount => 'Net Amount';
+
+  @override
+  String get accountStatement => 'Account Statement';
+
+  @override
+  String get statementDate => 'Statement Date';
+
+  @override
+  String get entryNumber => 'Entry Number';
+
+  @override
+  String get entryType => 'Entry Type';
+
+  @override
+  String get debit => 'Debit';
+
+  @override
+  String get credit => 'Credit';
+
+  @override
+  String get balance => 'Balance';
+
+  @override
+  String get accountBalance => 'Account Balance';
+
+  @override
+  String get accountName => 'Account Name';
+
+  @override
+  String get accountNumber => 'Account Number';
+
+  @override
+  String get debitBeginningBalance => 'Beginning Debit Balance';
+
+  @override
+  String get debitMovement => 'Debit Movement';
+
+  @override
+  String get debitEndingBalance => 'Ending Debit Balance';
+
+  @override
+  String get creditBeginningBalance => 'Beginning Credit Balance';
+
+  @override
+  String get creditMovement => 'Credit Movement';
+
+  @override
+  String get creditEndingBalance => 'Ending Credit Balance';
 }

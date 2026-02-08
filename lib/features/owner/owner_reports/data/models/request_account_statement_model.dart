@@ -43,7 +43,7 @@ class RequestAccountStatementModel with _$RequestAccountStatementModel {
       page: page,
       perPage: perPage,
       accountNo: accountNo,
-      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 30))),
+      fromDate: fromDate ?? _formatDate(now.subtract(const Duration(days: 60))),
       toDate: toDate ?? _formatDate(now),
       branchNos: branchNos ?? [],
       analyticNos: analyticNos ?? [],

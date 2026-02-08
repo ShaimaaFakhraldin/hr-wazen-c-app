@@ -98,17 +98,17 @@ class AccountBalanceReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'رصيد أول المدة مدين',
+        context.l10n.debitBeginningBalance,
           model.debitBeginning,
         ),
         _InfoRow(
           context,
-          'الحركة مدين',
+          context.l10n.debitMovement,
           model.debitTotal,
         ),
         _InfoRow(
           context,
-          'رصيد آخر المدة مدين',
+         context.l10n.debitEndingBalance,
           model.debitEnding,
         ),
       ],
@@ -124,17 +124,17 @@ class AccountBalanceReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'رصيد أول المدة دائن',
+          context.l10n.creditBeginningBalance,
           model.creditBeginning,
         ),
         _InfoRow(
           context,
-          'الحركة دائن',
+         context.l10n.creditMovement,
           model.creditTotal,
         ),
         _InfoRow(
           context,
-          'رصيد آخر المدة دائن',
+         context.l10n.creditEndingBalance,
           model.creditEnding,
         ),
       ],
@@ -144,23 +144,59 @@ class AccountBalanceReportsItemWidget extends StatelessWidget {
   // ---------------------------------------------------------------------------
   // REUSABLE ROW
   // ---------------------------------------------------------------------------
+  // Widget _InfoRow(BuildContext context, String title, dynamic value) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(bottom: 4),
+  //     child: Row(
+  //       children: [
+  //         Text(
+  //           '$title :',
+  //           style: context.bodyMedium?.copyWith(
+  //             fontSize: 12,
+  //             color: context.bodyMedium?.color?.withValues(alpha: .8),
+  //           ),
+  //         ),
+  //         const SizedBox(width: 4),
+  //         Flexible(
+  //           child: Text(
+  //             formatNumber(value),
+  //             overflow: TextOverflow.ellipsis,
+  //             style: context.bodyMedium?.copyWith(
+  //               fontSize: 12,
+  //               fontWeight: FontWeight.w500,
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
   Widget _InfoRow(BuildContext context, String title, dynamic value) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '$title :',
-            style: context.bodyMedium?.copyWith(
-              fontSize: 12,
-              color: context.bodyMedium?.color?.withValues(alpha: .8),
+          Expanded(
+            flex: 2, // 👈 العنوان
+            child: Text(
+              '$title :',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.bodyMedium?.copyWith(
+                fontSize: 12,
+                color: context.bodyMedium?.color?.withValues(alpha: .8),
+              ),
             ),
           ),
-          const SizedBox(width: 4),
-          Flexible(
+          const SizedBox(width: 6),
+          Expanded(
+            flex: 1, // 👈 القيمة
             child: Text(
               formatNumber(value),
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.start,
               style: context.bodyMedium?.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -171,4 +207,5 @@ class AccountBalanceReportsItemWidget extends StatelessWidget {
       ),
     );
   }
+
 }

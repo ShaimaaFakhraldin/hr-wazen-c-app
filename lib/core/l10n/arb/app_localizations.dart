@@ -2595,6 +2595,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select All'**
   String get selectAll;
+
+  /// No description provided for @invoiceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice Date'**
+  String get invoiceDate;
+
+  /// No description provided for @customerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Name'**
+  String get customerName;
+
+  /// No description provided for @salesmanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Salesman Name'**
+  String get salesmanName;
+
+  /// No description provided for @totalSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sales'**
+  String get totalSale;
+
+  /// No description provided for @totalDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Discount'**
+  String get totalDiscount;
+
+  /// No description provided for @netAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Amount'**
+  String get netAmount;
+
+  /// No description provided for @accountStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Statement'**
+  String get accountStatement;
+
+  /// No description provided for @statementDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement Date'**
+  String get statementDate;
+
+  /// No description provided for @entryNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Number'**
+  String get entryNumber;
+
+  /// No description provided for @entryType.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Type'**
+  String get entryType;
+
+  /// No description provided for @debit.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit'**
+  String get debit;
+
+  /// No description provided for @credit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get credit;
+
+  /// No description provided for @balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balance;
+
+  /// No description provided for @accountBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Balance'**
+  String get accountBalance;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Name'**
+  String get accountName;
+
+  /// No description provided for @accountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number'**
+  String get accountNumber;
+
+  /// No description provided for @debitBeginningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginning Debit Balance'**
+  String get debitBeginningBalance;
+
+  /// No description provided for @debitMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit Movement'**
+  String get debitMovement;
+
+  /// No description provided for @debitEndingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending Debit Balance'**
+  String get debitEndingBalance;
+
+  /// No description provided for @creditBeginningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginning Credit Balance'**
+  String get creditBeginningBalance;
+
+  /// No description provided for @creditMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Movement'**
+  String get creditMovement;
+
+  /// No description provided for @creditEndingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending Credit Balance'**
+  String get creditEndingBalance;
 }
 
 class _AppLocalizationsDelegate

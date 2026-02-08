@@ -456,6 +456,33 @@
   "accountTypes": "Account Types",
   "accountNature": "Nature of Account",
   "pendingR": "Pending ",
-  "selectAll" : "Select All"
+  "selectAll" : "Select All",
+
+  "invoiceDate": "Invoice Date",
+  "customerName": "Customer Name",
+  "salesmanName": "Salesman Name",
+  "totalSale": "Total Sales",
+  "totalDiscount": "Total Discount",
+  "netAmount": "Net Amount",
+
+  "accountStatement": "Account Statement",
+  "statementDate": "Statement Date",
+  "entryNumber": "Entry Number",
+  "entryType": "Entry Type",
+  "debit": "Debit",
+  "credit": "Credit",
+  "balance": "Balance",
+
+  "accountBalance": "Account Balance",
+  "accountName": "Account Name",
+  "accountNumber": "Account Number",
+
+  "debitBeginningBalance": "Beginning Debit Balance",
+  "debitMovement": "Debit Movement",
+  "debitEndingBalance": "Ending Debit Balance",
+
+  "creditBeginningBalance": "Beginning Credit Balance",
+  "creditMovement": "Credit Movement",
+  "creditEndingBalance": "Ending Credit Balance"
 
 }

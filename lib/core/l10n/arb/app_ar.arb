@@ -452,5 +452,32 @@
   "accountTypes": "أنواع الحسابات",
   "accountNature": "طبيعة الحساب",
   "pendingR": "المعلقة",
-  "selectAll" : "تحديد الكل"
+  "selectAll" : "تحديد الكل",
+
+  "invoiceDate": "تاريخ الفاتورة",
+  "customerName": "اسم العميل",
+  "salesmanName": "اسم المندوب",
+  "totalSale": "قيمة البيع",
+  "totalDiscount": "قيمة الخصم",
+  "netAmount": "الصافي",
+
+  "accountStatement": "كشف حساب",
+  "accountName": "اسم الحساب",
+  "statementDate": "تاريخ الكشف",
+  "entryNumber": "رقم القيد",
+  "entryType": "نوع القيد",
+  "accountNumber": "رقم الحساب",
+  "debit": "مدين",
+  "credit": "دائن",
+  "balance": "الرصيد",
+
+  "accountBalance": "رصيد الحساب",
+
+  "debitBeginningBalance": "رصيد أول المدة مدين",
+  "debitMovement": "الحركة مدين",
+  "debitEndingBalance": "رصيد آخر المدة مدين",
+
+  "creditBeginningBalance": "رصيد أول المدة دائن",
+  "creditMovement": "الحركة دائن",
+  "creditEndingBalance": "رصيد آخر المدة دائن"
 }

@@ -42,7 +42,7 @@ class AccountStatementReportsItemWidget extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Text(
-              'كشف حساب ${modelItem.accountName ?? '-'}',
+              '${context.l10n.accountStatement}${modelItem.accountName ?? '-'}',
               style: context.titleMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -82,6 +82,7 @@ class AccountStatementReportsItemWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: _LeftColumn(context)),
+          SizedBox(width: 30,),
           Expanded(child: _RightColumn(context)),
         ],
       ),
@@ -97,18 +98,18 @@ class AccountStatementReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'رقم القيد',
+          context.l10n.entryNumber,
           modelItem.entryNo,
         ),
 
         _InfoRow(
           context,
-          'نوع القيد',
+         context.l10n.entryType,
           modelItem.entryType ?? '-',
         ),
         _InfoRow(
           context,
-          'رقم الحساب',
+          context.l10n.accountNumber,
           modelItem.accountNo,
         ),
       ],
@@ -124,17 +125,17 @@ class AccountStatementReportsItemWidget extends StatelessWidget {
       children: [
         _InfoRow(
           context,
-          'مدين',
+         context.l10n.debit,
           modelItem.debit,
         ),
         _InfoRow(
           context,
-          'دائن',
+         context.l10n.credit,
           modelItem.credit,
         ),
         _InfoRow(
           context,
-          'الرصيد',
+          context.l10n.balance,
           modelItem.balance,
         ),
       ],

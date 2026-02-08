@@ -1267,4 +1267,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectAll => 'تحديد الكل';
+
+  @override
+  String get invoiceDate => 'تاريخ الفاتورة';
+
+  @override
+  String get customerName => 'اسم العميل';
+
+  @override
+  String get salesmanName => 'اسم المندوب';
+
+  @override
+  String get totalSale => 'قيمة البيع';
+
+  @override
+  String get totalDiscount => 'قيمة الخصم';
+
+  @override
+  String get netAmount => 'الصافي';
+
+  @override
+  String get accountStatement => 'كشف حساب';
+
+  @override
+  String get statementDate => 'تاريخ الكشف';
+
+  @override
+  String get entryNumber => 'رقم القيد';
+
+  @override
+  String get entryType => 'نوع القيد';
+
+  @override
+  String get debit => 'مدين';
+
+  @override
+  String get credit => 'دائن';
+
+  @override
+  String get balance => 'الرصيد';
+
+  @override
+  String get accountBalance => 'رصيد الحساب';
+
+  @override
+  String get accountName => 'اسم الحساب';
+
+  @override
+  String get accountNumber => 'رقم الحساب';
+
+  @override
+  String get debitBeginningBalance => 'رصيد أول المدة مدين';
+
+  @override
+  String get debitMovement => 'الحركة مدين';
+
+  @override
+  String get debitEndingBalance => 'رصيد آخر المدة مدين';
+
+  @override
+  String get creditBeginningBalance => 'رصيد أول المدة دائن';
+
+  @override
+  String get creditMovement => 'الحركة دائن';
+
+  @override
+  String get creditEndingBalance => 'رصيد آخر المدة دائن';
 }
