@@ -74,6 +74,7 @@ class _SettingContentState extends State<_SettingContent> {
 
   @override
   Widget build(BuildContext context) {
+    final user=context.read<AttendanceCubit>().userModel;
     return Scaffold(
       body: MainScrollBody(
         onRefresh: () async {},
@@ -95,7 +96,7 @@ class _SettingContentState extends State<_SettingContent> {
                     title: context.l10n.personalInfo,
                     subtitle: context.l10n.personalTitle,
                     onTap: () {
-                      final user=context.read<AttendanceCubit>().userModel;
+
                       user.role=='employee' ?
                       context.router.pushPath(RoutePaths.profile):
                       context.router.pushPath(RoutePaths.ownerProfile);
@@ -132,14 +133,14 @@ class _SettingContentState extends State<_SettingContent> {
                     value: isDarkModeEnabled,
                     onChanged: (value) {},
                   ),
-                  _buildToggleItem(
+                  if (user.role=='employee') _buildToggleItem(
                     iconPath: Assets.svg.svgBiometric2.path,
                     title: context.l10n.biometricAuthentication,
                     subtitle: 'Enable or Disable biometric',
                     value: isBiometricEnabled,
                     controller: controllerBiometric,
                     onChanged: (value) {},
-                  ),
+                  ) else const SizedBox(),
                   _buildToggleItem(
                     iconPath: Assets.svg.icBell.path,
                     title: context.l10n.notification,
