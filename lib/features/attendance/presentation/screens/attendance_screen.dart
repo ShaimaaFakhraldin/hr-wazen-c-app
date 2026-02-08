@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:hr_wazen/config/config.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/ext/snack_bar_ext.dart';
+import 'package:hr_wazen/features/timeline/data/models/check_password_request.dart';
 import 'package:hr_wazen/features/attendance/data/models/clock_data.dart';
 import 'package:hr_wazen/features/attendance/data/models/current_attendance_model.dart';
 import 'package:hr_wazen/features/attendance/data/models/shift_data.dart';
@@ -33,6 +34,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   late final TabController _tabController;
   late AttendanceCubit attendanceCubit;
   late Locale currentLanguage;
+  Future<void> Function()? _pendingFunction;
 
   @override
   void initState() {
@@ -56,38 +58,46 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     super.dispose();
   }
 
+
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<BiometricCubit, BiometricState>(
-      listener: (context, state) {
-        print(state);
-        state.whenOrNull(
-          authenticateSuccess:
-              (
+        listener: (context, state) {
+          state.whenOrNull(
+
+            authenticateSuccess: (
                 bool isSuccess,
                 Future<void> Function() function,
-              ) async {
-                await function();
-              },
-          errorBiometricAuth: (appExceptions) {
-            HelperDialog.openSettingAlert(context);
-          },
-          errorNotEnableFromDevice: () {
-            HelperDialog.openSettingAlert(context);
-          },
-          errorNotEnableFromSetting: () {
-            context.errorToast(
-              message: 'Need to enable biometrics from setting',
-            );
-          },
-          errorInvalid: () {
-            context.errorToast(message: 'invalid');
-          },
-          errorNotEnabled: () {
-            context.errorToast(message: 'biometricsNotEnableFromSetting');
-          },
-        );
-      },
+                ) async {
+              await function();
+            },
+
+            successCheckPassword: (
+                String message,
+                Future<void> Function() function,
+                ) async {
+              context.successToast(message: message);
+              await function();
+            },
+
+            errorNotEnableFromDevice: () {
+              _showPasswordDialog(context, _pendingFunction);
+            },
+
+            errorNotEnableFromSetting: () {
+              _showPasswordDialog(context, _pendingFunction);
+            },
+
+            errorBiometricAuth: (_) {
+              context.errorToast(message: 'فشل التحقق بالبصمة');
+            },
+
+            errorInvalid: () {
+              context.errorToast(message: 'بيانات غير صحيحة');
+            },
+          );
+        },
       builder: (context, state) {
         return Column(
           children: [
@@ -98,6 +108,24 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       },
     );
   }
+
+  void _showPasswordDialog(
+      BuildContext context,
+      Future<void> Function()? function,
+      ) {
+    if (function == null) return;
+
+    HelperDialog.showPasswordDialog(
+      context,
+      onSubmit: (password) async {
+        await context.read<BiometricCubit>().loginWithPassword(
+          password: CheckPasswordRequest(password: password),
+          function: function,
+        );
+      },
+    );
+  }
+
 
   // ============================================================
   Widget _buildMapSection() {
@@ -480,16 +508,18 @@ class _AttendanceScreenState extends State<AttendanceScreen>
         return InkWell(
           onTap: item.isCurrent
               ? () async {
-                  await biometricCubit.loginWithBiometrics(
-                    cancelTitle: context.l10n.cancel,
-                    title: 'wazen',
-                    useYourBiometricCredentials: 'useYourBiometricCredentials',
-                    function: item.function,
-                  );
-                }
+            _pendingFunction = item.function;
+
+            await biometricCubit.loginWithBiometrics(
+              cancelTitle: context.l10n.cancel,
+              title: 'wazen',
+              useYourBiometricCredentials: 'useYourBiometricCredentials',
+              function: item.function,
+            );
+          }
               : () {
-                  context.errorToast(message: 'Need to select current period');
-                },
+            context.errorToast(message: 'Need to select current period');
+          },
           child: MainCardWidget(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
