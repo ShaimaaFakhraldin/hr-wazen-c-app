@@ -1333,4 +1333,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get creditEndingBalance => 'رصيد آخر المدة دائن';
+
+  @override
+  String get companies => 'الشركات';
+
+  @override
+  String get changeCompany => 'تغيير الشركة الحالية';
+
+  @override
+  String get noCompanies => 'لا توجد شركات';
 }

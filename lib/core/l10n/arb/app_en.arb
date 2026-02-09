@@ -483,6 +483,9 @@
 
   "creditBeginningBalance": "Beginning Credit Balance",
   "creditMovement": "Credit Movement",
-  "creditEndingBalance": "Ending Credit Balance"
+  "creditEndingBalance": "Ending Credit Balance",
+  "companies" : "Companies",
+  "changeCompany" : "Change Current Company",
+  "noCompanies" : "No Companies Found"
 
 }

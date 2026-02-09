@@ -102,6 +102,15 @@ class _SettingContentState extends State<_SettingContent> {
                       context.router.pushPath(RoutePaths.ownerProfile);
                     },
                   ),
+
+                  if (user.role!='employee') _buildSettingsItem(
+                    iconPath: Assets.svg.company.path,
+                    title: context.l10n.companies,
+                    subtitle:context.l10n.changeCompany,
+                    onTap: () {
+                      context.router.pushPath(RoutePaths.ownerCompanies);
+                    },
+                  ) else SizedBox(),
                   _buildSettingsItem(
                     iconPath: Assets.svg.icScurity.path,
                     title: context.l10n.password,

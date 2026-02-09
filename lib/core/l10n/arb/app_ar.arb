@@ -479,5 +479,8 @@
 
   "creditBeginningBalance": "رصيد أول المدة دائن",
   "creditMovement": "الحركة دائن",
-  "creditEndingBalance": "رصيد آخر المدة دائن"
+  "creditEndingBalance": "رصيد آخر المدة دائن",
+  "companies" : "الشركات",
+  "changeCompany" : "تغيير الشركة الحالية",
+  "noCompanies" : "لا توجد شركات"
 }

@@ -1334,4 +1334,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get creditEndingBalance => 'Ending Credit Balance';
+
+  @override
+  String get companies => 'Companies';
+
+  @override
+  String get changeCompany => 'Change Current Company';
+
+  @override
+  String get noCompanies => 'No Companies Found';
 }
