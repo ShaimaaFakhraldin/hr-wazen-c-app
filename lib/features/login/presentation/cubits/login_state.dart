@@ -47,4 +47,10 @@ class LoginState with _$LoginState {
     required LoginModel data, @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,
   }) = _SuccessOwner;
+  const factory LoginState.roleLoaded({
+    required UserRole role,
+  @Default(true) bool isPasswordHidden,
+  @Default(false) bool isChecked,
+}) = _RoleLoaded;
+
 }

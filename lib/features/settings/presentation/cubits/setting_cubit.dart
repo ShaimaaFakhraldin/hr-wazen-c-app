@@ -21,6 +21,7 @@ class SettingCubit extends Cubit<SettingState> {
   final DeviceInfoService deviceInfoService;
   final SignOutUseCase signOutUseCase;
   bool isNotificationsEnabled = false;
+  bool allowToggle = false;
   final UnRegisterPushNotificationsUseCase unRegisterPushNotificationsUseCase;
 
   // Future<void> logout() async {
@@ -53,6 +54,34 @@ class SettingCubit extends Cubit<SettingState> {
       emit(SettingState.logoutError(AppExceptions(message: e.toString())));
     }
   }
+
+  // ================= LOAD PERMISSIONS =================
+
+  Future<void> allowToggleEnabled() async {
+    final value = await localStorage.get(StorageKeys.allowToggle);
+    allowToggle = value == 'true';
+    emit(SettingState.allowToggle(allowToggle));
+  }
+  // ================= SWITCH ROLE =================
+
+
+
+  // Future<void> allowToggleEnabled() async {
+  //   final isEnabled = await localStorage.get(
+  //     StorageKeys.allowToggle,
+  //   );
+  //   allowToggle = isEnabled == null || isEnabled == 'true';
+  //   emit(SettingState.allowToggle(allowToggle));
+  // }
+  //
+  // Future<void> saveToggleEnabled(bool isEnabled) async {
+  //   allowToggle = isEnabled;
+  //   await localStorage.save(
+  //     StorageKeys.allowToggle,
+  //     '$isEnabled',
+  //   );
+  //   emit(SettingState.saveIsToggleEnabled(allowToggle));
+  // }
   Future<void> loadIsNotificationsEnabled() async {
     final isEnabled = await localStorage.get(
       StorageKeys.isNotificationsEnabled,

@@ -36,7 +36,7 @@ class _HomeScreenState extends State<OwnerDashboardScreen>
       context.read<AttendanceCubit>().loadCurrentUserModel();
       context.read<AttendanceCubit>().getCurrentLocation();
       // context.read<NotificationCubit>().loadNotificationList();
-      context.read<NotificationCubit>().initializeNotifications();
+      //context.read<NotificationCubit>().initializeNotifications();
       context.read<OwnerTimelineCubit>().getOwnerDashboardSummary(false);
 
     }

@@ -1,3 +1,4 @@
+import 'package:hr_wazen/core/data/enums/loading_list_type.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -21,4 +22,15 @@ abstract class SettingState with _$SettingState {
       _UnRegisterPushError;
 
   const factory SettingState.logoutError(AppExceptions error) = _LogoutError;
+
+  const factory SettingState.allowToggle(bool isAllowed) = _AllowToggle;
+
+  const factory SettingState.roleLoaded(UserRole role) = _RoleLoaded;
+
+  const factory SettingState.roleSwitched(UserRole role) = _RoleSwitched;
+
+  const factory SettingState.switchRoleError(AppExceptions error) =
+  _SwitchRoleError;
+
+
 }

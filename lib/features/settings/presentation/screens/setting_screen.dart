@@ -7,6 +7,8 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit.dart';
 import 'package:hr_wazen/features/language/presentation/widgets/language_widget.dart';
+import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
+import 'package:hr_wazen/features/login/presentation/cubits/login_state.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/owner_dashboard.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
@@ -87,6 +89,30 @@ class SettingScreen extends StatelessWidget {
             );
           },
         ),
+        BlocListener<LoginCubit, LoginState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              success: (data, isPasswordHidden, isChecked) async {
+                if (data.loginType == 'owner') {
+                await context.read<AttendanceCubit>().loadCurrentUserModel();
+                context.router.replace(OwnerDashboardRoute(isFromLogin: true));
+                context.read<OwnerBottomNavCubit>().changePage(page: 0);
+                } else {
+                  await context.read<AttendanceCubit>().loadCurrentUserModel();
+                  context.router.replace(DashboardRoute(isFromLogin: true));
+                  context.read<BottomNavCubit>().changePage(page: 0);
+
+                }
+              },
+              error: (message, _, _) {
+                context.errorToast(
+                  message: message.message ?? context.l10n.unexpectedError,
+                );
+              },
+              orElse: () {},
+            );
+          },
+        )
       ],
       child: const _SettingContent(),
     );

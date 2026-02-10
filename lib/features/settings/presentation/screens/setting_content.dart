@@ -11,9 +11,12 @@ class _SettingContentState extends State<_SettingContent> {
   bool isDarkModeEnabled = false;
   bool isBiometricEnabled = false;
   bool isNotificationsEnabled = false;
+  bool isAllowToggle = false;
+ // bool isOwner = true;
   late ValueNotifier<bool> controllerThem;
   late ValueNotifier<bool> controllerNotification;
   late ValueNotifier<bool> controllerBiometric;
+  late ValueNotifier<bool> controllerToggle;
 
   @override
   void initState() {
@@ -70,6 +73,26 @@ class _SettingContentState extends State<_SettingContent> {
         }
       });
     });
+
+    //toggle user
+    final cubit = context.read<LoginCubit>();
+    final cubitSetting = context.read<SettingCubit>()
+
+    ..allowToggleEnabled();
+    cubit.loadCurrentRole();
+    isAllowToggle = cubitSetting.allowToggle;
+    controllerToggle = ValueNotifier<bool>(
+      cubit.currentRole == UserRole.owner,
+    );
+    controllerToggle.addListener(() {
+      final role = controllerToggle.value
+          ? UserRole.owner
+          : UserRole.employee;
+
+      cubit.switchRole(role);
+      setState(() {});
+    });
+
   }
 
   @override
@@ -110,7 +133,7 @@ class _SettingContentState extends State<_SettingContent> {
                     onTap: () {
                       context.router.pushPath(RoutePaths.ownerCompanies);
                     },
-                  ) else SizedBox(),
+                  ) else const SizedBox(),
                   _buildSettingsItem(
                     iconPath: Assets.svg.icScurity.path,
                     title: context.l10n.password,
@@ -119,6 +142,16 @@ class _SettingContentState extends State<_SettingContent> {
                       context.router.pushPath(RoutePaths.changePasswordScreen);
                     },
                   ),
+                  if (isAllowToggle ==true) _buildToggleItem(
+                    iconPath: Assets.svg.people.path,
+                    title: 'وضع الموظف/المدير',
+                    subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
+                     value: controllerToggle.value,
+                    controller: controllerToggle,
+                      onChanged: (value) {
+                        controllerToggle.value = value;
+                      },
+                  ) else const SizedBox(),
                 ]),
                 const SizedBox(height: 16),
                 // // Preferences Section

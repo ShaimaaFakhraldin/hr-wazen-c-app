@@ -9,6 +9,7 @@ class LoginFormModel with _$LoginFormModel {
     String? username,
     String? password,
     String? deviceIp,
+    String? login_type,
   }) = _LoginFormModel;
 
   factory LoginFormModel.fromJson(Map<String, dynamic> json) =>

@@ -18,6 +18,8 @@ class LoginCubit extends Cubit<LoginState> {
   final SignInUseCase _signInUseCase;
   final OwnerLoginUseCase _ownerLoginUseCase;
   final LocalStorage localStorage;
+  UserRole currentRole = UserRole.owner;
+
 
   void togglePasswordVisibility() {
     emit(state.copyWith(isPasswordHidden: !state.isPasswordHidden));
@@ -56,7 +58,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-         await saveToken(success);
+        // await saveToken(success);
         },
       );
     } catch (e) {
@@ -98,9 +100,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-          await localStorage.save(StorageKeys.email, loginForm.username);
-          await localStorage.save(StorageKeys.password, loginForm.password);
-          await saveToken(success);
+          await saveToken(success,loginForm);
         },
       );
     } catch (e) {
@@ -114,11 +114,14 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
-  Future<void> saveToken(LoginModel loginModel) async {
+  Future<void> saveToken(LoginModel loginModel,LoginFormModel loginForm) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
     await localStorage.save(StorageKeys.userRole, loginModel.data?.role);
     await localStorage.save(StorageKeys.loginType, loginModel.loginType);
-    await localStorage.save(StorageKeys.allowToggle, loginModel.data?.allow_toggle);
+    await localStorage.save(StorageKeys.allowToggle,
+        loginModel.data?.allow_toggle);
+    await localStorage.save(StorageKeys.email, loginForm.username);
+    await localStorage.save(StorageKeys.password, loginForm.password);
     await localStorage.save(
       StorageKeys.currentUser,
       jsonEncode(loginModel.data?.toJson()),
@@ -202,7 +205,7 @@ class LoginCubit extends Cubit<LoginState> {
               isChecked: state.isChecked,
             ),
           );
-         await saveToken(success);
+        // await saveToken(success);
         },
       );
     } catch (e) {
@@ -215,16 +218,60 @@ class LoginCubit extends Cubit<LoginState> {
       );
     }
   }
-  // Future<void> saveOwnerToken(LoginModel loginModel) async {
-  //   await localStorage.save(StorageKeys.token, loginModel.token);
-  //   await localStorage.save(StorageKeys.userType, loginModel.user?.userType);
-  //   await localStorage.save(
-  //     StorageKeys.currentUser,
-  //     jsonEncode(loginModel.user?.toJson()),
-  //   );
-  //   if (state.isChecked) {
-  //     await localStorage.save(StorageKeys.isLogged, 'Logged');
-  //   }
-  // }
+
+  Future<void> switchRole(UserRole targetRole) async {
+    if (targetRole == currentRole) return;
+
+    emit(const LoginState.loading());
+
+    try {
+      final loginForm=LoginFormModel(
+          username:await localStorage.get(StorageKeys.email)
+          ,password: await localStorage.get(StorageKeys.password),
+           login_type: targetRole.name);
+      final result = await _signInUseCase.execute(loginForm: loginForm);
+
+      result.fold(
+            (failure) =>
+            emit(LoginState.error(message: failure)),
+            (data) async {
+          // await localStorage.save(
+          //   StorageKeys.token,
+          //   data.token,
+          // );
+          // await localStorage.save(
+          //   StorageKeys.userRole,
+          //   targetRole.name,
+          // );
+              await saveToken(data,loginForm);
+
+            currentRole = targetRole;
+
+          emit(LoginState.success(
+            data: data,
+            isPasswordHidden: state.isPasswordHidden,
+            isChecked: state.isChecked,
+          ),);
+        },
+      );
+    } catch (e) {
+      emit(
+        LoginState.error(
+         message: AppExceptions(message: e.toString()),
+        ),
+      );
+    }
+  }
+
+
+  // ================= LOAD ROLE =================
+
+  Future<void> loadCurrentRole() async {
+    final role = await localStorage.get(StorageKeys.loginType);
+    currentRole =
+    role == 'employee' ? UserRole.employee : UserRole.owner;
+
+    emit(LoginState.roleLoaded(role: currentRole));
+  }
 
 }

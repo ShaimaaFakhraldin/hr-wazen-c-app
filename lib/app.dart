@@ -8,6 +8,7 @@ import 'package:hr_wazen/core/l10n/arb/app_localizations.dart';
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit.dart';
 import 'package:hr_wazen/features/language/language.dart';
+import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owner_bottom_nav_cubit.dart';
@@ -55,7 +56,8 @@ class App extends StatelessWidget {
         ),
         BlocProvider<SettingCubit>(
           lazy: false,
-          create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled(),
+          create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled()
+                        ..allowToggleEnabled(),
         ),
         BlocProvider(
           create: (_) => getIt<LanguageCubit>()..loadLanguage(context: context),
@@ -95,6 +97,9 @@ class App extends StatelessWidget {
         ),
         BlocProvider<EmployeeCubit>(
           create: (context) => getIt.get<EmployeeCubit>(),
+        ),
+        BlocProvider<LoginCubit>(
+          create: (_) => getIt<LoginCubit>(),
         ),
       ],
       child: GestureDetector(
