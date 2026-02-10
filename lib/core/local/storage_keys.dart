@@ -11,5 +11,9 @@ class StorageKeys {
   static const themeMode = ' theme_mode';
   static const isNotificationsEnabled = ' isNotificationsEnabled';
   static const userRole = 'userRole';
+  static const loginType = 'loginType';
+  static const allowToggle='allowToggle';
+  static const email='email';
+  static const password='password';
 
 }

@@ -9,11 +9,13 @@ import 'package:injectable/injectable.dart';
 @injectable
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._loginUseCase, this.localStorage,
+      this._signInUseCase,
       this._forgetPasswordUseCase
       ,this._ownerLoginUseCase)
     : super(const LoginState.initial());
   final LoginUseCase _loginUseCase;
   final ForgetPasswordUseCase _forgetPasswordUseCase;
+  final SignInUseCase _signInUseCase;
   final OwnerLoginUseCase _ownerLoginUseCase;
   final LocalStorage localStorage;
 
@@ -67,10 +69,56 @@ class LoginCubit extends Cubit<LoginState> {
       );
     }
   }
+  Future<void> signIn(LoginFormModel loginForm ) async {
+    emit(
+      LoginState.loading(
+        isPasswordHidden: state.isPasswordHidden,
+        isChecked: state.isChecked,
+      ),
+    );
+
+    try {
+      final response = await _signInUseCase.execute(loginForm: loginForm);
+
+      response.fold(
+            (failure) {
+          emit(
+            LoginState.error(
+              message: failure,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+        },
+            (success) async {
+          emit(
+            LoginState.success(
+              data: success,
+              isPasswordHidden: state.isPasswordHidden,
+              isChecked: state.isChecked,
+            ),
+          );
+          await localStorage.save(StorageKeys.email, loginForm.username);
+          await localStorage.save(StorageKeys.password, loginForm.password);
+          await saveToken(success);
+        },
+      );
+    } catch (e) {
+      emit(
+        LoginState.error(
+          message: AppExceptions(message: e.toString()),
+          isPasswordHidden: state.isPasswordHidden,
+          isChecked: state.isChecked,
+        ),
+      );
+    }
+  }
 
   Future<void> saveToken(LoginModel loginModel) async {
     await localStorage.save(StorageKeys.token, loginModel.accessToken);
     await localStorage.save(StorageKeys.userRole, loginModel.data?.role);
+    await localStorage.save(StorageKeys.loginType, loginModel.loginType);
+    await localStorage.save(StorageKeys.allowToggle, loginModel.data?.allow_toggle);
     await localStorage.save(
       StorageKeys.currentUser,
       jsonEncode(loginModel.data?.toJson()),

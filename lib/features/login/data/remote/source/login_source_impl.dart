@@ -27,4 +27,11 @@ Future<LoginModel> loginOwner(
     ){
   return _loginService.loginOwner(loginFormEntity);
 }
+
+@override
+Future<LoginModel> signIn(
+    LoginFormModel loginFormEntity,
+    ){
+  return _loginService.signIn(loginFormEntity);
+}
 }

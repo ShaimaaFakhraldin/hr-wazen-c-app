@@ -14,4 +14,7 @@ login(LoginFormModel loginFormEntity);
 
   Future<Either<AppExceptions, LoginModel>>
   loginOwner(LoginFormModel loginFormEntity);
+
+  Future<Either<AppExceptions, LoginModel>>
+  signIn(LoginFormModel loginFormEntity);
 }

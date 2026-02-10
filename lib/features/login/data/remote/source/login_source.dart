@@ -14,4 +14,7 @@ abstract class LoginSource {
   Future<LoginModel> loginOwner(
       LoginFormModel loginFormEntity,
       );
+  Future<LoginModel> signIn(
+      LoginFormModel loginFormEntity,
+      );
 }

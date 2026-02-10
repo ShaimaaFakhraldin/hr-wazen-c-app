@@ -15,6 +15,10 @@ abstract class LoginService{
   @POST(LoginEndPoints.loginUrl)
   Future<LoginModel> login(@Body() LoginFormModel loginFormEntity);
 
+  @POST(LoginEndPoints.signInUrl)
+  Future<LoginModel> signIn(@Body() LoginFormModel loginFormEntity);
+
+
   @POST(LoginEndPoints.forgetPasswordUrl)
   Future<GeneralApiResponseEntity> forgetPassword(@Body()
   ForgetPasswordFormModel form);

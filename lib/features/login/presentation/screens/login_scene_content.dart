@@ -32,17 +32,22 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
       body: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           state.maybeWhen(
-            success: (isPasswordHidden, isChecked, data) async {
-             await context.read<AttendanceCubit>().loadCurrentUserModel();
-            context.router.replace(DashboardRoute(isFromLogin: true));
-              // context.successToast(message: l10n.loginSuccess);
-            },
-            successOwner: (isPasswordHidden, isChecked, data) async {
-              await context.read<AttendanceCubit>().loadCurrentUserModel();
-               context.router.replace(OwnerDashboardRoute(isFromLogin: true));
+            success: (data, isPasswordHidden, isChecked) async {
+              if (data.loginType == 'owner') {
+                await context.read<AttendanceCubit>().loadCurrentUserModel();
+                context.router.replace(OwnerDashboardRoute(isFromLogin: true));
+              } else {
+                await context.read<AttendanceCubit>().loadCurrentUserModel();
+                context.router.replace(DashboardRoute(isFromLogin: true));
 
-              context.successToast(message: l10n.loginSuccess);
+              }
             },
+            // successOwner: (isPasswordHidden, isChecked, data) async {
+            //   await context.read<AttendanceCubit>().loadCurrentUserModel();
+            //  context.router.replace(OwnerDashboardRoute(isFromLogin: true));
+            //
+            //   context.successToast(message: l10n.loginSuccess);
+           // },
             error: (message, _, _) {
               context.errorToast(
                 message: message.message ?? context.l10n.unexpectedError,
@@ -97,36 +102,39 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                     color: context.primary,
                                   ),
                                 ),
+                             //   const SizedBox(height: AppDimens.xs),
+                                // Container(
+                                //   padding: const EdgeInsets.symmetric(
+                                //       horizontal: 8,vertical: 9),
+                                //   decoration: BoxDecoration(
+                                //     color: context.adaptiveTabColor,
+                                //     borderRadius: BorderRadius.circular(14),
+                                //   ),
+                                //   child: Row(
+                                //     children: [
+                                //       Expanded(
+                                //         child: _toggleButton(
+                                //     title: context.l10n.employeeAccount,
+                                //           isActive: isEmployee,
+                                //  onTap: () =>
+                                //  setState(() => isEmployee = true),
+                                //         ),
+                                //       ),
+                                //       Expanded(
+                                //         child: _toggleButton(
+                                //           title: context.l10n.ownerAccount,
+                                //           isActive: !isEmployee,
+                                //           onTap: () =>
+                                //           setState(() => isEmployee = false),
+                                //         ),
+                                //       ),
+                                //
+                                //     ],
+                                //   ),
+                                // ),
                                 const SizedBox(height: AppDimens.xs),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,vertical: 9),
-                                  decoration: BoxDecoration(
-                                    color: context.adaptiveTabColor,
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: _toggleButton(
-                                          title: context.l10n.employeeAccount,
-                                          isActive: isEmployee,
-                                          onTap: () => setState(() => isEmployee = true),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: _toggleButton(
-                                          title: context.l10n.ownerAccount,
-                                          isActive: !isEmployee,
-                                          onTap: () => setState(() => isEmployee = false),
-                                        ),
-                                      ),
-
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: AppDimens.xs),
-                                if (isEmployee) LoginForm(
+                                // if (isEmployee)
+                                  LoginForm(
                                     emailController: emailController,
                                     passwordController: passwordController,
                                     onSubmit:() async {
@@ -136,35 +144,34 @@ class _LoginSceneContentState extends State<_LoginSceneContent> {
                                    final password = passwordController.text.
                                    trim();
 
-                                        await context.read<LoginCubit>().login(
+                                        await context.read<LoginCubit>().signIn(
                                             LoginFormModel(username: email,
                                               password: password,
-                                              //  deviceIp:"d072d3502e687a5f20c9080c4296842a60b5bf9f697a0e902d4bb9b539351e56"
-                                         //  deviceIp:await FlutterUdid.consistentUdid
+//  deviceIp:"d072d3502e687a5f20c9080c4296842a60b5bf9f697a0e902d4bb9b539351e56"
+                        //  deviceIp:await FlutterUdid.consistentUdid
                                                 ),
-                                              context
                                         );
                                       }
                                     },
                                     isLoading: isLoading),
-                                if (!isEmployee) LoginForm(
-                                  emailController: emailOwnerController,
-                                  passwordController: passwordOwnerController,
-                                  onSubmit:() async {
-                                  if (formKey.currentState?.validate() ?? false)
-                                      {
-                                  final email =
-                                  emailOwnerController.text.trim();
-                                  final password =
-                                  passwordOwnerController.text.trim();
-
-                                    await context.read<LoginCubit>().loginOwner(
-                                            LoginFormModel(username: email,
-                                                password: password),
-                                           // context
-                                        );
-                                      }
-                                    }, isLoading: isLoading),
+                                // if (!isEmployee) LoginForm(
+                                //   emailController: emailOwnerController,
+                         //   passwordController: passwordOwnerController,
+                                //   onSubmit:() async {
+                     //   if (formKey.currentState?.validate() ?? false)
+                                //       {
+                                //   final email =
+                                //   emailOwnerController.text.trim();
+                                //   final password =
+                                //   passwordOwnerController.text.trim();
+                                //
+                     //     await context.read<LoginCubit>().loginOwner(
+                                //             LoginFormModel(username: email,
+                                //                 password: password),
+                                //            // context
+                                //         );
+                                //       }
+                                //     }, isLoading: isLoading),
                               ],
                             ),
                           ),

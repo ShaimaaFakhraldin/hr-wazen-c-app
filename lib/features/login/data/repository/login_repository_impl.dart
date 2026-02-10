@@ -53,4 +53,18 @@ class LoginRepositoryImpl implements LoginRepository{
       return Left(exception);
     }
   }
+
+  @override
+  Future<Either<AppExceptions, LoginModel>>
+  signIn(LoginFormModel loginFormEntity) async{
+    try
+    {
+      final response = await _loginSource.signIn(loginFormEntity);
+      return Right(response);
+    }
+    catch(e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
  }

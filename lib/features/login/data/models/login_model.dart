@@ -10,6 +10,7 @@ class LoginModel with _$LoginModel {
     int? status,
     String? message,
     @JsonKey(name: 'access_token') String? accessToken,
+    @JsonKey(name: 'login_type') String? loginType,
     @JsonKey(name: 'token_type') String? tokenType,
     @JsonKey(name: 'data') UserModel? data,
   }) = _LoginModel;
@@ -44,6 +45,7 @@ class UserModel with _$UserModel {
     int? allowBreaks,
     int? allowFingerprintVerification,
     int? allowChangeLocations,
+    bool? allow_toggle,
     dynamic deviceIp,
     String? role,
   }) = _UserModel;
