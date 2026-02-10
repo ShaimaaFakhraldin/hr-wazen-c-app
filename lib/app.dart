@@ -57,7 +57,8 @@ class App extends StatelessWidget {
         BlocProvider<SettingCubit>(
           lazy: false,
           create: (_) => getIt<SettingCubit>()..loadIsNotificationsEnabled()
-                        ..allowToggleEnabled(),
+                        //..allowToggleEnabled()
+          ,
         ),
         BlocProvider(
           create: (_) => getIt<LanguageCubit>()..loadLanguage(context: context),

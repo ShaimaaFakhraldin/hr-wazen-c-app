@@ -61,6 +61,7 @@ class SettingCubit extends Cubit<SettingState> {
     final value = await localStorage.get(StorageKeys.allowToggle);
     allowToggle = value == 'true';
     emit(SettingState.allowToggle(allowToggle));
+
   }
   // ================= SWITCH ROLE =================
 

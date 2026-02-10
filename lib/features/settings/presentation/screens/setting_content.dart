@@ -76,11 +76,15 @@ class _SettingContentState extends State<_SettingContent> {
 
     //toggle user
     final cubit = context.read<LoginCubit>();
-    final cubitSetting = context.read<SettingCubit>()
-
-    ..allowToggleEnabled();
+    final cubitSetting = context.read<SettingCubit>();
+    cubitSetting.allowToggleEnabled().then((_) {
+      setState(() {
+        isAllowToggle = cubitSetting.allowToggle;
+      });
+    });
+ //   ..allowToggleEnabled();
     cubit.loadCurrentRole();
-    isAllowToggle = cubitSetting.allowToggle;
+  //  isAllowToggle = cubitSetting.allowToggle;
     controllerToggle = ValueNotifier<bool>(
       cubit.currentRole == UserRole.owner,
     );
@@ -144,17 +148,38 @@ class _SettingContentState extends State<_SettingContent> {
                       context.router.pushPath(RoutePaths.changePasswordScreen);
                     },
                   ),
-                  if (isAllowToggle ==true) _buildToggleItem(
-                    iconPath: Assets.svg.people.path,
-                    title: 'وضع الموظف/المدير',
-                    subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
-                     value: controllerToggle.value,
-                    controller: controllerToggle,
-                      onChanged: (value) {
-                        controllerToggle.value = value;
-                      },
-                  ) else const SizedBox(),
-                ]),
+                  BlocBuilder<SettingCubit, SettingState>(
+                    builder: (context, state) {
+                      return state.maybeMap(
+                        allowToggle: (state) {
+                          if (!state.isAllowed) return const SizedBox();
+
+                          return _buildToggleItem(
+                            iconPath: Assets.svg.people.path,
+                            title: 'وضع الموظف/المدير',
+                            subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
+                            value: controllerToggle.value,
+                            controller: controllerToggle,
+                            onChanged: (value) {
+                              controllerToggle.value = value;
+                            },
+                          );
+                        },
+                        orElse: () => const SizedBox(),
+                      );
+                    },
+                  ),
+                //   if (isAllowToggle ==true) _buildToggleItem(
+                //     iconPath: Assets.svg.people.path,
+                //     title: 'وضع الموظف/المدير',
+                //     subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
+                //      value: controllerToggle.value,
+                //     controller: controllerToggle,
+                //       onChanged: (value) {
+                //         controllerToggle.value = value;
+                //       },
+                //   ) else const SizedBox(),
+                 ]),
                 const SizedBox(height: 16),
                 // // Preferences Section
                 _buildSectionTitle(context.l10n.favourite),
