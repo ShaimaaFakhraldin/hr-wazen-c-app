@@ -2727,6 +2727,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ending Credit Balance'**
   String get creditEndingBalance;
+
+  /// No description provided for @companies.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get companies;
+
+  /// No description provided for @changeCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Current Company'**
+  String get changeCompany;
+
+  /// No description provided for @noCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'No Companies Found'**
+  String get noCompanies;
 }
 
 class _AppLocalizationsDelegate
