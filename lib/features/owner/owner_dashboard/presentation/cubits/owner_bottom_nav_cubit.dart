@@ -18,7 +18,9 @@ class OwnerBottomNavCubit extends Cubit<OwnerBottomNavState> {
 
   void changePage({required int page}) {
     onPageChanged(page: page);
-    pageController.jumpToPage(page);
+    if (pageController.hasClients) {
+      pageController.jumpToPage(page);
+    }
   }
 
   void onPageChanged({required int page}) {

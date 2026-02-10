@@ -15,9 +15,15 @@ class BottomNavCubit extends Cubit<BottomNavState> {
 
   void changePage({required int page}) {
     onPageChanged(page: page);
-    pageController.jumpToPage(page);
+    if (pageController.hasClients) {
+      pageController.jumpToPage(page);
+    }
   }
 
+  void reset() {
+    currentPage = 0;
+    emit(const BottomNavState.initial());
+  }
   void onPageChanged({required int page}) {
     if (currentPage == page) return;
     currentPage = page;

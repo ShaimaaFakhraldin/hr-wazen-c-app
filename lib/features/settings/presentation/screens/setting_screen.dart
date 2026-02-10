@@ -41,9 +41,17 @@ class SettingScreen extends StatelessWidget {
 
                 print('ENTERChANGEPAGE');
                 final user=context.read<AttendanceCubit>().userModel;
-                user.role=='employee' ?
-                context.read<BottomNavCubit>().changePage(page: 0):
-                context.read<OwnerBottomNavCubit>().changePage(page: 0);
+                if (user.role == 'employee') {
+                  final employeeNav = context.read<BottomNavCubit>();
+                  if (employeeNav.pageController.hasClients) {
+                    employeeNav.changePage(page: 0);
+                  }
+                } else {
+                  final ownerNav = context.read<OwnerBottomNavCubit>();
+                  if (ownerNav.pageController.hasClients) {
+                    ownerNav.changePage(page: 0);
+                  }
+                }
                 context.read<AttendanceCubit>().reset();
                 context.router.pushAndPopUntil(
                   const SplashRoute(),
