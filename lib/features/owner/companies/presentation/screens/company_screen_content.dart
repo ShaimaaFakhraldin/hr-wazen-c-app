@@ -55,18 +55,23 @@ class _OwnnerCompanyScreenContentState
               loadOwnerCompanies: (data, searchList) => searchList,
               orElse: () => cubit.companies?.data?.companies ?? [],
             );
+            final hasData = OwnerCompanies.isNotEmpty;
+            final showEmpty = !isLoading && !hasData;
             return Skeletonizer(
               enabled: isLoading,
 
               child: PageContainer(
                 child: Column(
                   children: [
-                    if (OwnerCompanies.isNotEmpty || OwnerCompanies.length!=0)
-                    _buildSearchBar(false) else _buildSearchBar(true),
+
+                    _buildSearchBar(showEmpty),
                     const SizedBox(height: 20),
-                   if (OwnerCompanies.isNotEmpty || OwnerCompanies.length!=0)
+
                     Expanded(
-                      child: ListView.builder(
+                      child:
+                      showEmpty?
+                       EmptyView(emptyMessage: context.l10n.noCompanies,):
+                      ListView.builder(
                         itemCount: isLoading ? 5 : OwnerCompanies.length,
                         itemBuilder: (context, index) {
                           if (isLoading) return const CompanyTile(name: 'Loading...', isSelected: false);
@@ -93,7 +98,7 @@ class _OwnnerCompanyScreenContentState
                           );
                         },
                       ),
-                    ) else EmptyView(emptyMessage: context.l10n.noCompanies,)
+                    )
                   ],
                 ),
               ),
