@@ -1,4 +1,4 @@
-import 'package:hr_wazen/features/settings/data/models/faq_model.dart';
+import 'package:hr_wazen/features/login/data/models/login_model.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:injectable/injectable.dart';
 
@@ -23,5 +23,11 @@ class SettingsSourceImpl implements SettingsSource {
   @override
   Future<FaqModel> getFaqData(String type) async {
     return _settingsService.getFaqData(type);
+  }
+  @override
+  Future<LoginModel> changeUser(
+      ChangeUserFormModel form,
+      ){
+    return _settingsService.changeUser(form);
   }
 }

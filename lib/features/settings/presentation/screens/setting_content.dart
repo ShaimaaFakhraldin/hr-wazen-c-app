@@ -75,26 +75,37 @@ class _SettingContentState extends State<_SettingContent> {
     });
 
     //toggle user
-    final cubit = context.read<LoginCubit>();
+   // final cubit = context.read<LoginCubit>();
+    final user=context.read<AttendanceCubit>().userModel;
     final cubitSetting = context.read<SettingCubit>();
     cubitSetting.allowToggleEnabled().then((_) {
       setState(() {
         isAllowToggle = cubitSetting.allowToggle;
       });
     });
- //   ..allowToggleEnabled();
-    cubit.loadCurrentRole();
+   // ..allowToggleEnabled()
+    cubitSetting.loadCurrentRole();
   //  isAllowToggle = cubitSetting.allowToggle;
     controllerToggle = ValueNotifier<bool>(
-      cubit.currentRole == UserRole.owner,
+      cubitSetting.currentRole == UserRole.owner,
     );
     controllerToggle.addListener(() {
       final role = controllerToggle.value
           ? UserRole.owner
           : UserRole.employee;
+      final form = role == UserRole.employee
+          ? ChangeUserFormModel(
+        user_id: user.employee_id,
+        company_id: user.companyId,
+        user_type: 'employee',
+      )
+          : ChangeUserFormModel(
+        user_id: user.user_id,
+        company_id: user.companyId,
+        user_type: 'owner',
+      );
 
-      cubit.switchRole(role);
-      setState(() {});
+      cubitSetting.switchRole(role, form);
     });
 
   }
@@ -149,27 +160,27 @@ class _SettingContentState extends State<_SettingContent> {
                     },
                   ),
                   BlocBuilder<SettingCubit, SettingState>(
+                    buildWhen: (_, _) => true,
                     builder: (context, state) {
-                      return state.maybeMap(
-                        allowToggle: (state) {
-                          if (!state.isAllowed) return const SizedBox();
+                      final cubit = context.read<SettingCubit>();
 
-                          return _buildToggleItem(
-                            iconPath: Assets.svg.people.path,
-                            title: 'وضع الموظف/المدير',
-                            subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
-                            value: controllerToggle.value,
-                            controller: controllerToggle,
-                            onChanged: (value) {
-                              controllerToggle.value = value;
-                            },
-                          );
+                      if (!cubit.allowToggle) {
+                        return const SizedBox();
+                      }
+                      return _buildToggleItem(
+                        iconPath: Assets.svg.people.path,
+                        title: 'وضع الموظف/المدير',
+                        subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',
+                        value: controllerToggle.value,
+                        controller: controllerToggle,
+                        onChanged: (value) {
+                          controllerToggle.value = value;
                         },
-                        orElse: () => const SizedBox(),
                       );
                     },
                   ),
-                //   if (isAllowToggle ==true) _buildToggleItem(
+
+                  //   if (isAllowToggle ==true) _buildToggleItem(
                 //     iconPath: Assets.svg.people.path,
                 //     title: 'وضع الموظف/المدير',
                 //     subtitle: 'الإنتقال بين نوع المستخدم بالتطبيق',

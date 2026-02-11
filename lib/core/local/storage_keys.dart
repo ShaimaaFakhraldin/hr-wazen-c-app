@@ -13,7 +13,5 @@ class StorageKeys {
   static const userRole = 'userRole';
   static const loginType = 'loginType';
   static const allowToggle='allowToggle';
-  static const email='email';
-  static const password='password';
 
 }

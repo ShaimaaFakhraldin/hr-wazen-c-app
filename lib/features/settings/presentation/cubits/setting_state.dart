@@ -1,6 +1,7 @@
 import 'package:hr_wazen/core/data/enums/loading_list_type.dart';
 import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hr_wazen/features/login/data/models/login_model.dart';
 
 part 'setting_state.freezed.dart';
 
@@ -31,6 +32,11 @@ abstract class SettingState with _$SettingState {
 
   const factory SettingState.switchRoleError(AppExceptions error) =
   _SwitchRoleError;
+  const factory SettingState.success({
+    required LoginModel data
+  }) = _Success;
+  const factory SettingState.switchLoading() = _SwitchLoading;
+
 
 
 }

@@ -48,6 +48,9 @@ class UserModel with _$UserModel {
     bool? allow_toggle,
     dynamic deviceIp,
     String? role,
+    int? user_id,
+    int? employee_id,
+
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
