@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/features/tasks/data/models/project_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
@@ -70,25 +71,32 @@ class TasksWidget extends StatelessWidget {
                 const SizedBox(
                   width: 10,
                 ),
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: context.adaptiveBackground,
-                    border: Border.all(color: context.shimmerBase),
-                    borderRadius:  BorderRadius.circular(10),
-                  ),
-                  child:   Center(
-                    child: Assets.svg.icSort.svg(
-                      width: 24,
-                      height: 24,
-                      colorFilter: ColorFilter.mode(
-                        context.onSurface,
-                        BlendMode.srcIn,
+                InkWell(
+                  onTap:(){
+                    //show filter bottomsheet
+                    _showBottomSheetMenu(context,projectCubit);
+                  },
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: context.adaptiveBackground,
+                      border: Border.all(color: context.shimmerBase),
+                      borderRadius:  BorderRadius.circular(10),
+                    ),
+                    child:   Center(
+                      child: Assets.svg.icSort.svg(
+                        width: 24,
+                        height: 24,
+                        colorFilter: ColorFilter.mode(
+                          context.onSurface,
+                          BlendMode.srcIn,
+                        ),
                       ),
                     ),
                   ),
                 ),
+
               ],
             ),
           ),
@@ -117,12 +125,94 @@ class TasksWidget extends StatelessWidget {
       ) ;},
     listener: ( context,  state) {  },);
   }
+void _showBottomSheetMenu(BuildContext context,ProjectsCubit projectCubit) {
+   // final cubit = context.read<ProjectsCubit>();
+
+    showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: context.surface, // Ensure it matches your theme
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // Wrap content height
+              children: [
+                // Drag Handle
+                Container(
+                  width: 32, height: 4,
+                  decoration: BoxDecoration(
+                    color: context.shimmerBase,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // Text(
+                //   context.l10n.chooseAction,
+                //   style: context.labelMedium?.copyWith(fontWeight: FontWeight.bold),
+                // ),
+                // const SizedBox(height: 10),
+                TwoTextRowWidget(
+                  firstText: context.l10n.sortBy,
+                  secondText: context.l10n.reset,
+                  onTapSecond: () {
+                    projectCubit.onDateSelected(
+                        projectCubit.selectedDate,'');
+                  //  cubit.applyFilter(null, perPage);
+                    Navigator.pop(context);
+                  },
+                ),
+                const SizedBox(height: 10),
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline, color: Colors.green),
+                  title: Text(context.l10n.tasksCompleted),
+                  onTap: () {
+                    projectCubit.onDateSelected(
+                        projectCubit.selectedDate,'closed');
+                    // cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'reject'));
+                    Navigator.pop(context);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline,
+                      color: Color(0xFFFFA726)),
+                  title: Text(context.l10n.tasksInProgress),
+                  onTap: () {
+                    projectCubit.onDateSelected(
+                        projectCubit.selectedDate,'active');
+                    // cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
+                    Navigator.pop(context);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline,
+                      color: Color(0xFFE57373)),
+                  title: Text(context.l10n.tasksDelayed),
+                  onTap: () {
+                    projectCubit.onDateSelected(
+                        projectCubit.selectedDate,'not_started');
+                    // cubit.updateDocumentStatus(DocumentForm(id: documentId, action: 'approve'));
+                    Navigator.pop(context);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
  Widget _showCalender(BuildContext context, ProjectsCubit projectCubit
   ){
     return DateSelectorWidget(
       selectedDate: projectCubit.selectedDate,
       onDateSelected: (date, focusedDay) {
-        projectCubit.onDateSelected(date);
+        projectCubit.onDateSelected(date,"");
       },
       backgroundColor: context.primary,
       textColor: Colors.white,
@@ -134,12 +224,6 @@ class TasksWidget extends StatelessWidget {
     );
  }
 }
-
-
-
-
-
-
 
 class TaskItemsWidget extends StatelessWidget {
   const TaskItemsWidget({

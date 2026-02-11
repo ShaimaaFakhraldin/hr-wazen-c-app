@@ -12,7 +12,7 @@ class OwnerTasksByDateUseCase {
   final ProjectsRepository _projectsRepository;
 
   Future<Either<AppExceptions,  ApiResponse<List<TaskModel>>>>  execute(
-      String date ) {
-    return _projectsRepository.getOwnerTasksByDate(date);
+      String date, String stage ) {
+    return _projectsRepository.getOwnerTasksByDate(date,stage);
   }
 }

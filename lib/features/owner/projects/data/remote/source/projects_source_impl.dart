@@ -19,8 +19,9 @@ class ProjectsSourceImpl implements ProjectsSource {
     return _projectsService.getOwnerTasks();
   }
   @override
-  Future<ApiResponse<List<TaskModel>>> getOwnerTasksByDate(String date) {
-    return _projectsService.getOwnerTasksByDate(date);
+  Future<ApiResponse<List<TaskModel>>> getOwnerTasksByDate(String date,
+      String stage) {
+    return _projectsService.getOwnerTasksByDate(date,stage);
   }
   @override
   Future<TasksCountModel> getTasksSummary(String month) {

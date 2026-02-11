@@ -39,7 +39,8 @@ class ProjectsCubit extends Cubit<ProjectsState> {
   }
 
 
-  Future<void> onDateSelected(DateTime date, {bool withLoading = false}) async {
+  Future<void> onDateSelected(DateTime date,String stage,
+       {bool withLoading = false}) async {
     _selectedDate = date;
     emit(state.copyWith(
       dateSelected:_selectedDate,
@@ -48,7 +49,7 @@ class ProjectsCubit extends Cubit<ProjectsState> {
     try{
       final formattedDate = DateFormat('yyyy-MM-dd').format(_selectedDate);
       final response =
-      await _ownerTasksByDateUseCase.execute(formattedDate);
+      await _ownerTasksByDateUseCase.execute(formattedDate,stage);
       response.fold(
             (failure) => emit(
             state.copyWith(isLoadingTasksList: false,

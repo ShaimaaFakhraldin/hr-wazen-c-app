@@ -8,7 +8,7 @@ abstract class ProjectsSource {
   Future<ApiResponse<List<TaskModel>>> getOwnerTasks(
       );
   Future<ApiResponse<List<TaskModel>>> getOwnerTasksByDate(
-    String date  );
+      String date, String stage  );
   Future<TasksCountModel> getTasksSummary(
       String month);
 }

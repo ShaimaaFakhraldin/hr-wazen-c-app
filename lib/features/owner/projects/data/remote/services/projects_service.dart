@@ -24,7 +24,8 @@ abstract class ProjectsService {
 
   @GET(ProjectsEndpoints.getOwnerTasks)
   Future<ApiResponse<List<TaskModel>>> getOwnerTasksByDate(
-      @Query('date') String date,
+      @Query('date')  String date,
+      @Query('stage') String stage,
       );
 
   @GET(ProjectsEndpoints.getTasksSummary)
