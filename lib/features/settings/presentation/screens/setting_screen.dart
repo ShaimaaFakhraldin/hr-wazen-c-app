@@ -59,7 +59,9 @@ class SettingScreen extends StatelessWidget {
               unRegisterPushError: (AppExceptions error) {
                 DialogLoading.hideLoading();
               },
-
+                switchLoading: () {
+                  DialogLoading.showLoading(context: context);
+                },
               success: (data) async {
                 if (data.loginType == 'owner') {
                   await context.read<AttendanceCubit>().loadCurrentUserModel();
