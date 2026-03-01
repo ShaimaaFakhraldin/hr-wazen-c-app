@@ -835,7 +835,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createdBy => 'Created by:';
 
   @override
-  String get generalAlert => 'General Alert';
+  String get generalAlert => 'Add Event ';
 
   @override
   String get alertType => 'Alert Type';
@@ -1043,7 +1043,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentProjects => 'Current Projects';
 
   @override
-  String get employeesCount => 'Employees Count';
+  String get employeesCount => 'Employees';
 
   @override
   String get sales => 'Sales';

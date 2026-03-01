@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/create_p
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_general_alert_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/domain/use_cases/get_task_data_use_case.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
+import 'package:hr_wazen/features/owner/projects/presentation/cubit/projects_cubit.dart';
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 @injectable
@@ -15,7 +16,11 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
   OwnerTimelineCubit(this._ownerTimelineRepository,
       this._dashboardSummaryUseCase,
       this._activeClosedProjectsUseCase,
-      this._projectsProgressUseCase, this._generalAlertUseCase, this._addGeneralAlertUseCase, this._createProjectUseCase, this._getTaskDataUseCase, this._addTaskUseCase) : super(const OwnerTimelineState());
+      this._projectsProgressUseCase,
+      this._generalAlertUseCase, this._addGeneralAlertUseCase,
+      this._createProjectUseCase, this._getTaskDataUseCase,
+      this._addTaskUseCase,
+      this._projectsCubit) : super(const OwnerTimelineState());
   final GetFinancialSummaryUseCase _ownerTimelineRepository;
   final GetDashboardSummaryUseCase _dashboardSummaryUseCase;
   final GetActiveClosedProjectsUseCase _activeClosedProjectsUseCase;
@@ -25,7 +30,7 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
    final CreateProjectUseCase _createProjectUseCase;
    final GetTaskDataUseCase _getTaskDataUseCase;
    final AddTaskUseCase _addTaskUseCase;
-
+  final ProjectsCubit _projectsCubit;
   DashboardSummary dashboardSummary = const DashboardSummary(
     status: 'Not loaded',
   );
@@ -332,10 +337,8 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
             isSendingAlert: false,
             success: success.message,
           ));
-          emit(state.copyWith(
-            success: null,
-            error: null,
-          ));
+          _projectsCubit.getOwnerTasks(); // ✅
+          emit(state.copyWith(success: null, error: null));
         },
       );
     } catch (e) {

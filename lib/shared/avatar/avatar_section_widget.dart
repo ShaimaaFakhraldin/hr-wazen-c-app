@@ -122,7 +122,7 @@ class AvatarSectionWidget extends StatelessWidget {
           SizedBox(
             width: _responsiveSpacing * 0.375,
           ), // 3px equivalent for 32px avatars
-          _buildAddButton(),
+         // _buildAddButton(),
           SizedBox(width: _responsiveSpacing),
         ],
       ],

@@ -1041,7 +1041,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentProjects => 'المشاريع الحالية';
 
   @override
-  String get employeesCount => 'عدد الموظفين';
+  String get employeesCount => 'الموظفين';
 
   @override
   String get sales => 'المبيعات';

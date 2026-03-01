@@ -39,5 +39,6 @@ class RoutePaths {
   static String emplyeeDetailsRoute = '/EmployeeDetailsScreenRoute';
   static String ownerProfile = '/ownerProfile_route';
   static String ownerCompanies = '/ownerCompany_route';
+  static String taskDetails = '/TaskDetailsScreen';
 
 }

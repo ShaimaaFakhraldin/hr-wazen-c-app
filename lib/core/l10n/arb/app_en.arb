@@ -299,7 +299,7 @@
   "docType": "Doc Type:",
   "createdBy" : "Created by:",
   "@@generalAlert": "*****************************************************",
-  "generalAlert": "General Alert",
+  "generalAlert": "Add Event ",
   "alertType": "Alert Type",
   "selectAlertType": "Select Alert Type",
   "alertTitle": "Alert Title",
@@ -380,7 +380,7 @@
   "project": "Project",
   "currentProjects": "Current Projects",
 
-  "employeesCount": "Employees Count",
+  "employeesCount": "Employees",
 
   "sales": "Sales",
   "latestUpdates": "Latest Updates",

@@ -44,17 +44,17 @@ class ProjectsScreen extends StatelessWidget {
               statistics: [
                 {
                   'number': '${model?.closed??''}',
-                  'unit': context.l10n.project,
+               //   'unit': context.l10n.project,
                   'label': context.l10n.completedProject,
                 },
                  {
                   'number': '${model?.active?? ''}',
-                  'unit': context.l10n.project,
+              //    'unit': context.l10n.project,
                   'label': context.l10n.currentProjects,
                 },
                  {
                   'number': '${model?.notStarted ??''}',
-                  'unit':  context.l10n.project,
+             //     'unit':  context.l10n.project,
                   'label':context.l10n.overdueProjects,
                 },
               ],

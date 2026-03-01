@@ -1,9 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hr_wazen/config/constants/app_colors.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/core/data/models/chart_data_model.dart';
+import 'package:hr_wazen/core/utilities/helper.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/features/tasks/data/models/project_model.dart';
@@ -31,7 +35,7 @@ class TasksWidget extends StatelessWidget {
     return BlocConsumer<ProjectsCubit, ProjectsState>(
         builder: (context, state) {
           final tasksCount = state.tasksCount;
-          final _allTasks = state.ownerTasks;
+          final allTasks = state.ownerTasks;
           return Column(
         children: [
             Skeletonizer(
@@ -105,21 +109,40 @@ class TasksWidget extends StatelessWidget {
           ),
           if (state.showCalendar)
             _showCalender(context, projectCubit),
-          TaskItemsWidget(
-            tasks: state.isLoadingTasksList
-                ? List.generate(2, (_) => const TaskModel(
-              id: 0,
-              name: '',
-              description: '',
-              startDate: '',
-              endDate: '',
-              comments: [],
-              attachments: [],
-              project: ProjectModel(name: ''),
-            ))
-                : _allTasks,
-            loading: state.isLoadingTasksList,
-          ),
+
+          // TaskItemsWidget(
+          //   tasks: state.isLoadingTasksList
+          //       ? List.generate(2, (_) => const TaskModel(
+          //     id: 0,
+          //     name: '',
+          //     description: '',
+          //     startDate: '',
+          //     endDate: '',
+          //     comments: [],
+          //     attachments: [],
+          //     project: ProjectModel(name: ''),
+          //   ))
+          //       : _allTasks,
+          //   loading: state.isLoadingTasksList,
+          // ),
+          if (state.isLoadingTasksList)
+            Column(
+              children: List.generate(2, (_) => const Skeletonizer(
+                child: _TaskItemCard(task: TaskModel(
+                  project: ProjectModel(),), loading: true),
+              )),
+            )
+          else if (allTasks.isEmpty)
+            const EmptyTasksView()
+          else
+            Column(
+              children: allTasks.map((task) => _TaskItemCard(
+                key: ValueKey(task.id),
+                task: task,
+                loading: false,
+              )).toList(),
+            ),
+
 
         ],
       ) ;},
@@ -224,247 +247,582 @@ void _showBottomSheetMenu(BuildContext context,ProjectsCubit projectCubit) {
     );
  }
 }
-
-class TaskItemsWidget extends StatelessWidget {
-  const TaskItemsWidget({
-    required this.tasks,
-   // required this.onChangedStage,
-    this.loading = false,
-    super.key,
-  //  this.onStatusChanged,
+class _TaskItemCard extends StatelessWidget {
+  const _TaskItemCard({
+    required this.task, required this.loading, super.key,
   });
 
-   final List<TaskModel>  tasks;
+  final TaskModel task;
   final bool loading;
-  // final void Function(AssignedUsersModel)? onStatusChanged;
-  // final void Function(StagesTaskModel stage) onChangedStage;
 
   @override
   Widget build(BuildContext context) {
-    if (tasks.isEmpty) {
-      return const EmptyTasksView();
-    }
-    return  ListView.builder(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppDimens.x4s,
-            horizontal: AppDimens.x4s,
-          ),
-          itemCount: tasks.length,
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemBuilder: (context, index) {
-            final task = tasks[index];
-            return Skeletonizer(
-                enabled: loading,
-                child: MainCardWidget(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(AppDimens.x3s),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+    return  InkWell(
+      onTap:(){
+        //show filter bottomsheet
+      //  _showBottomSheetMenu(context,projectCubit);
 
-                    /// Header Row
-                    Row(
-                      children: [
-                        Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 15,
-                              backgroundColor: Colors.transparent,
-                              child: Assets.images.profile.image(),
-                            ),
-                            SizedBox(width: 2,),
-                            Text(
-                              task.project!.name.isNotEmpty ? task.project!.name : context.l10n
-                                  .noNameFound,
-                              textAlign: TextAlign.start,
+      },
+      child: Container(
+        margin: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: context.adaptiveBackground,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: const Color(0xff9B9B9B).withValues(alpha: 0.15),
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppDimens.x3s),
+          onTap: () {
+            context.router.push(
+              TaskDetailsWidgetRoute(task: task),
+            );
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // --- Header: Project name + Stage tag ---
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 5),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: Colors.transparent,
+                            child: Assets.images.profile.image(),
+                          ),
+                          const SizedBox(width: 2),
+                          Expanded( // ✅ منع overflow في اسم المشروع
+                            child: Text(
+                              task.project?.name.isNotEmpty == true
+                                  ? task.project!.name
+                                  : context.l10n.noNameFound,
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                               style: context.labelMedium?.copyWith(
                                 fontSize: 14,
                                 fontFamily: 'Rubik-Medium',
-                                //  color: const Color(0xFF222222),
                                 fontWeight: FontWeight.w600,
                                 height: 1.71,
                               ),
                             ),
-                          ],
-                        ),
-                        // SizedBox(width: 5,),
-                        Spacer(),
-                        Row(
-                          children: [
-                            SvgPicture.asset(
-                              Assets.svg.icAlert.path, width: AppDimens.f2XL,
-                              height: AppDimens.f2XL,
-                              colorFilter: ColorFilter.mode(
-                                loading ? context.shimmerColor : const Color(
-                                    0xFFFF6969),
-                                BlendMode.srcIn,
-                              ),),
-                            SizedBox(width: 2,),
-                            Text(task.startDate,
-                              style: context.labelMedium!.copyWith(
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12,
-                                fontFamily: 'Rubik-Medium',
-                              ),
-                            ),
-                          ],
-                        )
-
-                      ],
-                    ),
-
-                    const SizedBox(height: AppDimens.x5s),
-
-                    /// Title Row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start: AppDimens.x6s,
-                            top: AppDimens.x5s,
-                            end: AppDimens.x5s,
-                          ),
-                          child: DirectionalSvg(
-                            assetName: Assets.svg.icHighLight.path,
-                            size: 19,
-                            colorFilter: loading
-                                ? ColorFilter.mode(
-                              context.shimmerColor,
-                              BlendMode.srcIn,
-                            )
-                                : null,
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            task.name.isNotEmpty ? task.name : context.l10n
-                                .noNameFound,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.start,
-                            style: context.labelMedium?.copyWith(
-                              fontSize: 14,
-                              //   color: Colors.black
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: AppDimens.x5s),
-
-                    /// Description
-                    Text(
-                      task.description.isNotEmpty
-                          ? task.description
-                          : context.l10n.noDateFound, textAlign: TextAlign.start,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                      style: context.labelMedium?.copyWith(
-                        fontSize: 10,
-                        // color: Colors.black,
-                        fontWeight: FontWeight.w500,
-                        height: 1.60,
-                      ),
-                    ),
-
-                    const SizedBox(height: AppDimens.x5s),
-
-                    Flexible(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: AvatarSectionWidget(
-                              addButtonColor: Colors.white,
-                              borderWidth: 1.2,
-                              avatarSize: 28,
-                              addButtonBoarderColor: context.primary,
-                              moreAvatarColor: context.primary,
-                              moreBorderColor: context.primary,
-                              userBorderColor: Colors.transparent,
-                              maxVisibleAvatars: task.comments.length > 3
-                                  ? 3
-                                  : task.comments.length,
-                              avatars: task.comments
-                                  .map(
-                                    (user) =>
-                                    AvatarModel(
-                                      id: '${user.auther?.id}',
-                                      name: user.auther?.username ?? 'Wazen',
-                                      imageUrl: user.auther?.avatarUrl,
-                                    ),
-                              )
-                                  .toList(),
-                              onAddUser: () {},
-                              onMoreAvatarTap: () {},
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Assets.svg.icLink.svg(
-                                width: AppDimens.f2XL,
-                                height: AppDimens.f2XL,
-                                colorFilter: loading
-                                    ? ColorFilter.mode(
-                                  context.shimmerColor,
-                                  BlendMode.srcIn,
-                                )
-                                    : null,
-                              ),
-                              const SizedBox(width: AppDimens.x5s),
-                              Text(
-                                task.attachments.length.toString(),
-                                style: context.labelMedium?.copyWith(
-                                  fontSize: 14,
-                                  color: context.labelMedium?.color?.withValues(
-                                    alpha: .5,
-                                  ),
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(width: AppDimens.x6s),
-                          Row(
-                            children: [
-                              Assets.svg.icChat.svg(
-                                width: AppDimens.f2XL,
-                                height: AppDimens.f2XL,
-                                colorFilter: loading
-                                    ? ColorFilter.mode(
-                                  context.shimmerColor,
-                                  BlendMode.srcIn,
-                                )
-                                    : null,
-                              ),
-                              const SizedBox(width: AppDimens.x5s),
-                              Text(
-                                task.comments.length.toString(),
-                                style: context.labelMedium?.copyWith(
-                                  fontSize: 14,
-                                  color: context.labelMedium?.color?.withValues(
-                                    alpha: .5,
-                                  ),
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 93,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: colorFromHex(task.stage?.color ?? '#ffffff'),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(13),
+                        bottomRight: Radius.circular(16),
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        task.stage?.name ?? '',
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 12),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: AppDimens.x5s),
+
+              // --- Start Date ---
+              Padding(
+                padding:
+                const EdgeInsets.symmetric(vertical: 4, horizontal: 5),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.svg.icAlert.path,
+                      width: AppDimens.f2XL,
+                      height: AppDimens.f2XL,
+                      colorFilter: ColorFilter.mode(
+                        loading
+                            ? context.shimmerColor
+                            : const Color(0xFFFF6969),
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    Text(
+                      task.startDate,
+                      style: context.labelMedium!.copyWith(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 12,
+                        fontFamily: 'Rubik-Medium',
                       ),
                     ),
                   ],
                 ),
               ),
-            ));
-          });
+
+              const SizedBox(height: AppDimens.x5s),
+
+              // --- Task Title ---
+              Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 4, horizontal: 5),
+                    child: DirectionalSvg(
+                      assetName: Assets.svg.icHighLight.path,
+                      size: 19,
+                      colorFilter: loading
+                          ? ColorFilter.mode(
+                          context.shimmerColor, BlendMode.srcIn)
+                          : null,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      task.name.isNotEmpty
+                          ? task.name
+                          : context.l10n.noNameFound,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.labelMedium?.copyWith(fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: AppDimens.x5s),
+
+              // --- Description ---
+              Padding(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 5),
+                child: Text(
+                  task.description.isNotEmpty
+                      ? task.description
+                      : context.l10n.noDateFound,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  style: context.labelMedium?.copyWith(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    height: 1.60,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: AppDimens.x5s),
+
+              // --- Assigned Users ---
+              // ✅ مفيش Flexible جوا Padding - ده كان سبب الـ crash
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    vertical: 5, horizontal: 5),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: AvatarSectionWidget(
+                        addButtonColor: Colors.white,
+                        borderWidth: 1.2,
+                        avatarSize: 28,
+                        addButtonBoarderColor: context.primary,
+                        moreAvatarColor: context.primary,
+                        moreBorderColor: context.primary,
+                        userBorderColor: Colors.transparent,
+                        maxVisibleAvatars:
+                        task.assignedUsers.length > 3
+                            ? 3
+                            : task.assignedUsers.length,
+                        avatars: task.assignedUsers
+                            .map(
+                              (user) => AvatarModel(
+                            id: '${user.id}',
+                            name: user.firstName ?? 'Wazen',
+                            imageUrl: user.avatar,
+                          ),
+                        )
+                            .toList(),
+                        onAddUser: () {},
+                        onMoreAvatarTap: () {},
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
+// class TaskItemsWidget extends StatelessWidget {
+//   const TaskItemsWidget({
+//     required this.tasks,
+//    // required this.onChangedStage,
+//     this.loading = false,
+//     super.key,
+//   //  this.onStatusChanged,
+//   });
+//
+//    final List<TaskModel>  tasks;
+//   final bool loading;
+//   // final void Function(AssignedUsersModel)? onStatusChanged;
+//   // final void Function(StagesTaskModel stage) onChangedStage;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     if (tasks.isEmpty) {
+//       return const EmptyTasksView();
+//     }
+//     return  ListView.builder(
+//           padding: const EdgeInsets.symmetric(
+//             vertical: AppDimens.x4s,
+//             horizontal: AppDimens.x4s,
+//           ),
+//           itemCount: tasks.length,
+//           physics: const NeverScrollableScrollPhysics(),
+//           shrinkWrap: true,
+//           itemBuilder: (context, index) {
+//             final task = tasks[index];
+//             return Skeletonizer(
+//                 enabled: loading,
+//                 child: Container(
+//                   margin: const EdgeInsets.all(5),
+//                     decoration: BoxDecoration(
+//                       color: context.adaptiveBackground,
+//                       borderRadius: BorderRadius.circular(16),
+//                       border: Border.all(
+//                         color: const Color(0xff9B9B9B).withValues(alpha: 0.15),
+//                       ),
+//                     ),
+//                     child: InkWell(
+//                 borderRadius: BorderRadius.circular(AppDimens.x3s),
+//                 child: Column(
+//                   mainAxisSize: MainAxisSize.min,
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Row(
+//                       crossAxisAlignment: CrossAxisAlignment.start,
+//                       children: [
+//                         Expanded(
+//                           child: Padding(
+//                             padding: const EdgeInsets.symmetric(
+//                               vertical: 4,
+//                               horizontal: 5,
+//                             ),
+//                             child: Row(
+//                               children: [
+//                                 CircleAvatar(
+//                                   radius: 15,
+//                                   backgroundColor: Colors.transparent,
+//                                   child: Assets.images.profile.image(),
+//                                 ),
+//                                 const SizedBox(width: 2,),
+//                                 Text(
+//                                   task.project!.name.isNotEmpty ? task.project!.name : context.l10n
+//                                       .noNameFound,
+//                                   textAlign: TextAlign.start,
+//                                   overflow: TextOverflow.ellipsis,
+//                                   maxLines: 1,
+//                                   style: context.labelMedium?.copyWith(
+//                                     fontSize: 14,
+//                                     fontFamily: 'Rubik-Medium',
+//                                     //  color: const Color(0xFF222222),
+//                                     fontWeight: FontWeight.w600,
+//                                     height: 1.71,
+//                                   ),
+//                                 ),
+//                               ],
+//                             ),
+//                           ),
+//                         ),
+//                         Container(
+//                           width: 93,
+//                           height: 30,
+//                           decoration: BoxDecoration(
+//                             color: colorFromHex(task.stage?.color ?? '#ffffff') ,
+//                             borderRadius: const BorderRadius.only(
+//                               topLeft: Radius.circular(13),
+//                               bottomRight: Radius.circular(16),
+//                             ),
+//                           ),
+//                           child: Center(
+//                             child: Text(
+//                               task.stage?.name ??'',
+//                               style: const TextStyle(
+//                                 color: Colors.white,
+//                                 fontSize: 12,
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                     /// Header Row
+//                     // Row(
+//                     //   children: [
+//                     //     Row(
+//                     //       children: [
+//                     //         CircleAvatar(
+//                     //           radius: 15,
+//                     //           backgroundColor: Colors.transparent,
+//                     //           child: Assets.images.profile.image(),
+//                     //         ),
+//                     //         SizedBox(width: 2,),
+//                     //         Text(
+//                     //           task.project!.name.isNotEmpty ? task.project!.name : context.l10n
+//                     //               .noNameFound,
+//                     //           textAlign: TextAlign.start,
+//                     //           overflow: TextOverflow.ellipsis,
+//                     //           maxLines: 1,
+//                     //           style: context.labelMedium?.copyWith(
+//                     //             fontSize: 14,
+//                     //             fontFamily: 'Rubik-Medium',
+//                     //             //  color: const Color(0xFF222222),
+//                     //             fontWeight: FontWeight.w600,
+//                     //             height: 1.71,
+//                     //           ),
+//                     //         ),
+//                     //       ],
+//                     //     ),
+//                     //     // SizedBox(width: 5,),
+//                     //     Spacer(),
+//                     //         _buildTypeTag(task.stage?.name,
+//                     //         colorFromHex(task.stage?.color ?? '#ffffff')),
+//                     //     // Row(
+//                     //     //   children: [
+//                     //     //     SvgPicture.asset(
+//                     //     //       Assets.svg.icAlert.path, width: AppDimens.f2XL,
+//                     //     //       height: AppDimens.f2XL,
+//                     //     //       colorFilter: ColorFilter.mode(
+//                     //     //         loading ? context.shimmerColor : const Color(
+//                     //     //             0xFFFF6969),
+//                     //     //         BlendMode.srcIn,
+//                     //     //       ),),
+//                     //     //     SizedBox(width: 2,),
+//                     //     //     Text(task.startDate,
+//                     //     //       style: context.labelMedium!.copyWith(
+//                     //     //         fontWeight: FontWeight.w400,
+//                     //     //         fontSize: 12,
+//                     //     //         fontFamily: 'Rubik-Medium',
+//                     //     //       ),
+//                     //     //     ),
+//                     //     //   ],
+//                     //     // )
+//                     //
+//                     //   ],
+//                     // ),
+//
+//                     const SizedBox(height: AppDimens.x5s),
+//                        Padding(
+//                         padding: const EdgeInsets.symmetric(
+//                           vertical: 4,
+//                           horizontal: 5,
+//                         ),child:Row(
+//                       children: [
+//                         SvgPicture.asset(
+//                           Assets.svg.icAlert.path, width: AppDimens.f2XL,
+//                           height: AppDimens.f2XL,
+//                           colorFilter: ColorFilter.mode(
+//                             loading ? context.shimmerColor : const Color(
+//                                 0xFFFF6969),
+//                             BlendMode.srcIn,
+//                           ),),
+//                         SizedBox(width: 2,),
+//                         Text(task.startDate,
+//                           style: context.labelMedium!.copyWith(
+//                             fontWeight: FontWeight.w400,
+//                             fontSize: 12,
+//                             fontFamily: 'Rubik-Medium',
+//                           ),
+//                         ),
+//                       ],
+//                     )),
+//                     const SizedBox(height: AppDimens.x5s),
+//                     /// Title Row
+//                     Row(
+//                       mainAxisAlignment: MainAxisAlignment.center,
+//                       children: [
+//                        Padding(
+//                           padding: const EdgeInsets.symmetric(
+//                             vertical: 4,
+//                             horizontal: 5,
+//                           ),
+//                           child: DirectionalSvg(
+//                             assetName: Assets.svg.icHighLight.path,
+//                             size: 19,
+//                             colorFilter: loading
+//                                 ? ColorFilter.mode(
+//                               context.shimmerColor,
+//                               BlendMode.srcIn,
+//                             )
+//                                 : null,
+//                           ),
+//                         ),
+//                         Expanded(
+//                           child: Text(
+//                             task.name.isNotEmpty ? task.name : context.l10n
+//                                 .noNameFound,
+//                             maxLines: 1,
+//                             overflow: TextOverflow.ellipsis,
+//                             textAlign: TextAlign.start,
+//                             style: context.labelMedium?.copyWith(
+//                               fontSize: 14,
+//                               //   color: Colors.black
+//                             ),
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//
+//                     const SizedBox(height: AppDimens.x5s),
+//
+//                     /// Description
+//                     Text(
+//                       task.description.isNotEmpty
+//                           ? task.description
+//                           : context.l10n.noDateFound, textAlign: TextAlign.start,
+//                       overflow: TextOverflow.ellipsis,
+//                       maxLines: 2,
+//                       style: context.labelMedium?.copyWith(
+//                         fontSize: 10,
+//                         // color: Colors.black,
+//                         fontWeight: FontWeight.w500,
+//                         height: 1.60,
+//                       ),
+//                     ),
+//
+//                     const SizedBox(height: AppDimens.x5s),
+//
+//                     Padding(
+//                           padding: const EdgeInsets.symmetric(
+//                             vertical: 5,
+//                             horizontal: 5,
+//                           ),
+//                       child: Row(
+//                         children: [
+//                           Expanded(
+//                             child: AvatarSectionWidget(
+//                               addButtonColor: Colors.white,
+//                               borderWidth: 1.2,
+//                               avatarSize: 28,
+//                               addButtonBoarderColor: context.primary,
+//                               moreAvatarColor: context.primary,
+//                               moreBorderColor: context.primary,
+//                               userBorderColor: Colors.transparent,
+//                               maxVisibleAvatars: task.assignedUsers.length > 3
+//                                   ? 3
+//                                   : task.assignedUsers.length,
+//                               avatars: task.assignedUsers
+//                                   .map(
+//                                     (user) =>
+//                                     AvatarModel(
+//                                       id: '${user.id}',
+//                                       name: user.firstName ?? 'Wazen',
+//                                       imageUrl: user.avatar,
+//                                     ),
+//                               )
+//                                   .toList(),
+//                               onAddUser: () {},
+//                               onMoreAvatarTap: () {},
+//                             ),
+//                           ),
+//                           // Row(
+//                           //   children: [
+//                           //     Assets.svg.icLink.svg(
+//                           //       width: AppDimens.f2XL,
+//                           //       height: AppDimens.f2XL,
+//                           //       colorFilter: loading
+//                           //           ? ColorFilter.mode(
+//                           //         context.shimmerColor,
+//                           //         BlendMode.srcIn,
+//                           //       )
+//                           //           : null,
+//                           //     ),
+//                           //     const SizedBox(width: AppDimens.x5s),
+//                           //     Text(
+//                           //       task.attachments.length.toString(),
+//                           //       style: context.labelMedium?.copyWith(
+//                           //         fontSize: 14,
+//                           //         color: context.labelMedium?.color?.withValues(
+//                           //           alpha: .5,
+//                           //         ),
+//                           //         fontWeight: FontWeight.w500,
+//                           //       ),
+//                           //     ),
+//                           //   ],
+//                           // ),
+//                           // const SizedBox(width: AppDimens.x6s),
+//                           // Row(
+//                           //   children: [
+//                           //     Assets.svg.icChat.svg(
+//                           //       width: AppDimens.f2XL,
+//                           //       height: AppDimens.f2XL,
+//                           //       colorFilter: loading
+//                           //           ? ColorFilter.mode(
+//                           //         context.shimmerColor,
+//                           //         BlendMode.srcIn,
+//                           //       )
+//                           //           : null,
+//                           //     ),
+//                           //     const SizedBox(width: AppDimens.x5s),
+//                           //     Text(
+//                           //       task.comments.length.toString(),
+//                           //       style: context.labelMedium?.copyWith(
+//                           //         fontSize: 14,
+//                           //         color: context.labelMedium?.color?.withValues(
+//                           //           alpha: .5,
+//                           //         ),
+//                           //         fontWeight: FontWeight.w500,
+//                           //       ),
+//                           //     ),
+//                           //   ],
+//                           // ),
+//
+//                         ],
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ));
+//           });
+//   }
+//   Widget _buildTypeTag(String? Shipment,Color color) {
+//     return Row(
+//       mainAxisAlignment: MainAxisAlignment.end,
+//       children: <Widget>[
+//         Container(
+//             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+//             decoration:  BoxDecoration(
+//               color: color,
+//               borderRadius: const BorderRadiusDirectional.only(
+//                 topEnd: Radius.circular(16),
+//                 bottomStart: Radius.circular(16),
+//               ),
+//             ),
+//             child: Text("$Shipment",
+//               style: const TextStyle(
+//                 color: Colors.white,
+//                 fontWeight: FontWeight.bold,
+//               ),
+//             )
+//         ),
+//       ],
+//     );
+//   }
+// }
 class _taskCountSection extends StatelessWidget {
    _taskCountSection({ required this.tasksCount, super.key});
   TasksCountModelData? tasksCount;

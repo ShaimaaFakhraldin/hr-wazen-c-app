@@ -1,7 +1,9 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/constants/app_dimens.dart';
+import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/widget/bottom_sheet_content_widget.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/two_text_row_widget.dart';
@@ -10,6 +12,7 @@ import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner_timeline_state.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/achievment_card_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
+import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/empty_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/projects_content_widget.dart';
 import 'package:hr_wazen/features/owner/projects/presentation/widgets/custom_progress_bar_card.dart';
 import 'package:hr_wazen/features/owner/projects/projects.dart';
@@ -17,6 +20,7 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
 import 'package:hr_wazen/shared/input_fields/input_field.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProjectsWidget extends StatefulWidget {
   const ProjectsWidget({super.key});
@@ -43,12 +47,21 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
   Widget build(BuildContext context) {
     return BlocConsumer<OwnerTimelineCubit, OwnerTimelineState>(
       builder: (context, state) {
-        final activeCloseData = state.activeCloseData;
+        final isLoading = state.isActiveClosedLoading || state.isFiltering;
+        final projects = isLoading
+            ? List.generate(
+          3,
+              (_) => const ActiveClosedProjectsModelDataList(
+            id: 0, name: '', status: '',
+            totalTasks: 0, completedTasks: 0, completionPercentage: 0,
+          ),
+        )
+            : state.filteredProjects;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const AchievementCard(),
-            const SizedBox(height: AppDimens.f5XL),
+          //  const AchievementCard(),
+            //const SizedBox(height: AppDimens.f5XL),
 
             SectionTitleContainerHeader(
               title: context.l10n.projects,
@@ -274,22 +287,93 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
             ),
             const SizedBox(height: AppDimens.f5XL),
 
-            ProjectListContent(
-              isLoading: state.isActiveClosedLoading || state.isFiltering,
-              list: (state.isActiveClosedLoading || state.isFiltering)
-                  ? List.generate(3, (_) => const ActiveClosedProjectsModelDataList(
-                  id: 0, name: '', status: '',
-                  totalTasks: 0, completedTasks: 0, completionPercentage: 0))
-                  : state.filteredProjects,
-              length: (state.isActiveClosedLoading || state.isFiltering)
-                  ? 3
-                  : state.filteredProjects.length,
-            )
+            // ProjectListContent(
+            //   isLoading: state.isActiveClosedLoading || state.isFiltering,
+            //   list: (state.isActiveClosedLoading || state.isFiltering)
+            //       ? List.generate(3, (_) => const ActiveClosedProjectsModelDataList(
+            //       id: 0, name: '', status: '',
+            //       totalTasks: 0, completedTasks: 0, completionPercentage: 0))
+            //       : state.filteredProjects,
+            //   length: (state.isActiveClosedLoading || state.isFiltering)
+            //       ? 3
+            //       : state.filteredProjects.length,
+            // ),
+            Column(
+              children: projects.map((project) => Skeletonizer(
+                enabled: isLoading,
+                child: CustomProgressBarCard(
+                  key: ValueKey(project.id),
+                  value: '${project.completionPercentage}',
+                  totalSteps: project.totalTasks ?? 0,
+                  currentStep: project.completedTasks ?? 0,
+                  loading: isLoading,
+                  img: '',
+                  progressGradient: const LinearGradient(
+                    colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
+                  ),
+                  backgroundColor: const Color(0xFFF4F4F5),
+                  name: project.name ?? '',
+                  status: project.status ?? '',
+                  onTap: () {
+                    context.router.push(
+                      ProjectDetailsRoute(project: project),
+                    );
+                  },
+                ),
+              )).toList(),
+            ),
 
           ],
         );
       },
       listener: (BuildContext context, OwnerTimelineState state) {},
+    );
+  }
+}
+class ProjectListItemWidget extends StatelessWidget {
+  const ProjectListItemWidget({
+    required this.list,
+    this.isLoading = false,
+    this.length = 1,
+    super.key,
+  });
+
+  final List<ActiveClosedProjectsModelDataList> list;
+  final bool isLoading;
+  final int length;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isLoading && list.isEmpty) {
+      return const EmptyWidget();
+    }
+
+    // ✅ Column بدل ListView
+    return Column(
+      children: List.generate(length, (index) {
+        final project = list[index];
+        return Skeletonizer(
+          enabled: isLoading,
+          child: CustomProgressBarCard(
+            value: '${project.completionPercentage}',
+            totalSteps: project.totalTasks!,
+            currentStep: project.completedTasks!,
+            loading: false,
+            img: '',
+            progressGradient: const LinearGradient(
+              colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
+            ),
+            backgroundColor: const Color(0xFFF4F4F5),
+            name: project.name!,
+            status: project.status!,
+            onTap: () {
+              context.router.push(
+                ProjectDetailsRoute(project: project),
+              );
+            },
+          ),
+        );
+      }),
     );
   }
 }

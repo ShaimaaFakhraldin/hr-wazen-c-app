@@ -1729,7 +1729,7 @@ abstract class AppLocalizations {
   /// No description provided for @generalAlert.
   ///
   /// In en, this message translates to:
-  /// **'General Alert'**
+  /// **'Add Event '**
   String get generalAlert;
 
   /// No description provided for @alertType.
@@ -2143,7 +2143,7 @@ abstract class AppLocalizations {
   /// No description provided for @employeesCount.
   ///
   /// In en, this message translates to:
-  /// **'Employees Count'**
+  /// **'Employees'**
   String get employeesCount;
 
   /// No description provided for @sales.

@@ -62,126 +62,129 @@ class CustomProgressBarCard extends StatelessWidget {
       ),
     );
 
-    return MainCardWidget(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          /// ---------- Header ----------
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 26,
-                backgroundColor: Colors.transparent,
-                child: ClipOval(
-                  child: SizedBox(
-                    width: 40,
-                    height: 40,
-                    child: Assets.images.profile.image(),
+    return InkWell(
+      onTap:onTap,
+      child: MainCardWidget(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// ---------- Header ----------
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 26,
+                  backgroundColor: Colors.transparent,
+                  child: ClipOval(
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Assets.images.profile.image(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      style: context.labelMedium?.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        height: 1.05,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: context.labelMedium?.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          height: 1.05,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: status == 'closed'
+                                  ? const Color(0xFF7FDD53)
+                                  : const Color(0xFFF3C94A),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            status,
+                            style: context.labelMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: status == 'closed'
+                                  ? const Color(0xFF7FDD53)
+                                  : const Color(0xFFF3C94A),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              //  const SizedBox(width: 14),
+                // more for details
+                // InkWell(
+                //   onTap:onTap,
+                //   child: SizedBox(
+                //     width: 40,
+                //     height: 40,
+                //     child: SvgPicture.asset(
+                //       Assets.svg.frame60811.path,
+                //     ),
+                //   ),
+                // ),
+              ],
+            ),
+
+            const SizedBox(height: AppDimens.x5s),
+
+            /// ---------- Progress ----------
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: StepProgressIndicator(
+                      totalSteps: safeTotalSteps,
+                      currentStep: safeCurrentStep,
+                      padding: 0,
+                      size: 7,
+                      progressDirection:
+                      isArabic ? TextDirection.rtl : TextDirection.ltr,
+                      roundedEdges:
+                      const Radius.circular(AppDimens.fXS),
+                      selectedGradientColor: gradient,
+                      unselectedGradientColor: LinearGradient(
+                        begin:
+                        isArabic ? Alignment.topLeft : Alignment.topRight,
+                        end: isArabic
+                            ? Alignment.bottomRight
+                            : Alignment.bottomLeft,
+                        colors: [
+                          Colors.pink[50] ?? Colors.pink,
+                          Colors.pink[50] ?? Colors.pink,
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: status == 'closed'
-                                ? const Color(0xFF7FDD53)
-                                : const Color(0xFFF3C94A),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          status,
-                          style: context.labelMedium?.copyWith(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: status == 'closed'
-                                ? const Color(0xFF7FDD53)
-                                : const Color(0xFFF3C94A),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 14),
-              // more for details
-              InkWell(
-                onTap:onTap,
-                child: SizedBox(
-                  width: 40,
-                  height: 40,
-                  child: SvgPicture.asset(
-                    Assets.svg.frame60811.path,
                   ),
                 ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: AppDimens.x5s),
-
-          /// ---------- Progress ----------
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: StepProgressIndicator(
-                    totalSteps: safeTotalSteps,
-                    currentStep: safeCurrentStep,
-                    padding: 0,
-                    size: 7,
-                    progressDirection:
-                    isArabic ? TextDirection.rtl : TextDirection.ltr,
-                    roundedEdges:
-                    const Radius.circular(AppDimens.fXS),
-                    selectedGradientColor: gradient,
-                    unselectedGradientColor: LinearGradient(
-                      begin:
-                      isArabic ? Alignment.topLeft : Alignment.topRight,
-                      end: isArabic
-                          ? Alignment.bottomRight
-                          : Alignment.bottomLeft,
-                      colors: [
-                        Colors.pink[50] ?? Colors.pink,
-                        Colors.pink[50] ?? Colors.pink,
-                      ],
-                    ),
+                const SizedBox(width: 8),
+                Text(
+                  totalSteps > 0 ? '$value%' : '0%',
+                  style: context.labelMedium?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.02,
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                totalSteps > 0 ? '$value%' : '0%',
-                style: context.labelMedium?.copyWith(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.02,
-                ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
