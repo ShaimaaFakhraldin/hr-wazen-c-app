@@ -33,7 +33,6 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
   TextEditingController complateTaskaskController = TextEditingController();
   TextEditingController statusController = TextEditingController();
   late final TabController _tabController;
-  int selectedTabIndex = 0;
 
   String? desc;
   @override
@@ -50,17 +49,6 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
     );
 
     // إضافة مستمع للتغيرات لتحديث الواجهة عند سحب الـ Tab أو الضغط عليه
-    _tabController.addListener(() {
-      // indexIsChanging تكون true أثناء حركة الأنميشن
-      // نحن نريد التحديث فقط عندما تنتهي الحركة ويستقر الـ index
-      if (!_tabController.indexIsChanging) {
-        if (selectedTabIndex != _tabController.index) { // تأكدي أن الـ index اختلف فعلاً
-          setState(() {
-            selectedTabIndex = _tabController.index;
-          });
-        }
-      }
-    });
 
   }
   @override
@@ -150,40 +138,37 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
               const SizedBox(height: 10),
 
               // --- الجزء الديناميكي للـ Tabs ---
-              if (stages.isNotEmpty) ...[
-                Column(
-                  children: [
-                    TabBar(
-                      controller: _tabController,
-                      isScrollable: true,
-                      // استخدام index الـ controller أضمن في الـ animation
-                      labelColor:
-                      colorFromHex(stages[_tabController.index].color
-                          ?? '#000000'),
-                      labelStyle:TextStyle(fontSize: 18),
-                      unselectedLabelColor: Colors.grey,
-                      indicatorColor:
-                      colorFromHex(stages[_tabController.index].color
-                          ?? '#000000'),
-                      indicator: UnderlineTabIndicator(
-                        borderSide: BorderSide(
-                          width: 3.0, // خليته 3 عشان يبان اللون بوضوح
-                          color:colorFromHex(stages[_tabController.index].color
-                              ?? '#000000'),
+              if (stages.isNotEmpty)
+                AnimatedBuilder(
+                  animation: _tabController,
+                  builder: (context, _) {
+                    final idx = _tabController.index;
+                    final color = colorFromHex(stages[idx].color ?? '#000000');
+                    return Column(
+                      children: [
+                        TabBar(
+                          controller: _tabController,
+                          isScrollable: true,
+                          labelColor: color,
+                          labelStyle: const TextStyle(fontSize: 18),
+                          unselectedLabelColor: Colors.grey,
+                          indicatorColor: color,
+                          indicator: UnderlineTabIndicator(
+                            borderSide: BorderSide(width: 3.0, color: color),
+                            insets: const EdgeInsets.symmetric(horizontal: 16.0),
+                          ),
+                          indicatorSize: TabBarIndicatorSize.label,
+                          tabs: stages
+                              .map((stage) => Tab(text: stage.name ?? 'Unknown'))
+                              .toList(),
                         ),
-                        insets: const EdgeInsets.symmetric(horizontal: 16.0),
-                      ),
-                      indicatorSize: TabBarIndicatorSize.label, // بيخلي الخط على قد الكلمة بالظبط (أشيك)
-                      tabs: stages.map((stage) =>
-                          Tab(text: stage.name ?? 'Unknown')).toList(),
-                    ),
-
-                    const SizedBox(height: 15),
-
-                    // عرض المهام بناءً على التبويب المختار
-                    _buildTasksList(stages[_tabController.index].tasks),                ],
-                ),
-              ] else
+                        const SizedBox(height: 15),
+                        _buildTasksList(stages[idx].tasks),
+                      ],
+                    );
+                  },
+                )
+              else
                 const Center(child: Text("No Stages Available")),            ],
 
           ),
