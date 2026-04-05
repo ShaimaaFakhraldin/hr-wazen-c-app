@@ -27,7 +27,7 @@ class AuthGuard extends AutoRouteGuard {
     if (hasValidTokens || isPublicRoute) {
       resolver.next();
     } else {
-      await resolver.redirectUntil(const LoginRoute());
+      resolver.redirectUntil(const LoginRoute());
     }
   }
 

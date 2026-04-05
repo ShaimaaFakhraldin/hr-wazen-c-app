@@ -76,12 +76,12 @@ class _EmployeeScrennContentState extends State<_EmployeeScrennContent> {
           statistics: [
             {
               'number': '${cubit?.employeesCount ?? 0}',
-              'unit': context.l10n.employee,
+              'unit': '',
               'label': context.l10n.totalEmployees,
             },
             {
               'number': '${cubit?.activeEmployeesCount ?? 0}',
-              'unit': context.l10n.employee,
+              'unit': '',
               'label': context.l10n.activeToday,
             },
             {

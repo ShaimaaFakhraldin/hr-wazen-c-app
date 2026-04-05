@@ -1134,10 +1134,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get ownerAccount => 'प्रबन्धक खाता';
 
   @override
-  String get totalRevenue => 'Total Revenue';
+  String get totalRevenue => 'Revenue';
 
   @override
-  String get totalExpense => 'Total Expenses';
+  String get totalExpense => 'Expenses';
 
   @override
   String get netProfit => 'Net Profit';

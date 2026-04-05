@@ -325,16 +325,20 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     }
     return RefreshIndicator.adaptive(
       onRefresh: () async => _cubit.accountBalancesPagingController.refresh(),
-      child: PagedListView<int, AccountBalanceModel>(
-        padding: const EdgeInsets.all(16),
-        pagingController: _cubit.accountBalancesPagingController,
-        builderDelegate: PagedChildBuilderDelegate<AccountBalanceModel>(
-          firstPageProgressIndicatorBuilder: (_) =>
-              AccountBalanceReportsItemWidget.loading(),
-          noItemsFoundIndicatorBuilder: (_) =>
-              Center(child: Text(context.l10n.noItemsFound)),
-          itemBuilder: (_, item, _) =>
-              AccountBalanceReportsItemWidget(model: item),
+      child: ListenableBuilder(
+        listenable: _cubit.accountBalancesPagingController,
+        builder: (context, _) => PagedListView<int, AccountBalanceModel>(
+          padding: const EdgeInsets.all(16),
+          state: _cubit.accountBalancesPagingController.value,
+          fetchNextPage: _cubit.accountBalancesPagingController.fetchNextPage,
+          builderDelegate: PagedChildBuilderDelegate<AccountBalanceModel>(
+            firstPageProgressIndicatorBuilder: (_) =>
+                AccountBalanceReportsItemWidget.loading(),
+            noItemsFoundIndicatorBuilder: (_) =>
+                Center(child: Text(context.l10n.noItemsFound)),
+            itemBuilder: (_, item, __) =>
+                AccountBalanceReportsItemWidget(model: item),
+          ),
         ),
       ),
     );
@@ -344,16 +348,23 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     if (data.isEmpty) return Center(child: Text(context.l10n.noData));
     return RefreshIndicator.adaptive(
       onRefresh: () async => _cubit.accountStatementPagingController.refresh(),
-      child: PagedListView<int, AccountStatementModel>(
-        padding: const EdgeInsets.all(16),
-        pagingController: _cubit.accountStatementPagingController,
-        builderDelegate: PagedChildBuilderDelegate<AccountStatementModel>(
-          firstPageProgressIndicatorBuilder: (_) =>
-              AccountStatementReportsItemWidget.loading(),
-          noItemsFoundIndicatorBuilder: (_) =>
-              Center(child: Text(context.l10n.noItemsFound)),
-          itemBuilder: (_, item, _) =>
-              AccountStatementReportsItemWidget(modelItem: item),
+      child: ListenableBuilder(
+        listenable: _cubit.accountStatementPagingController,
+        builder: (context, _) =>
+            PagedListView<int, AccountStatementModel>(
+          padding: const EdgeInsets.all(16),
+          state: _cubit.accountStatementPagingController.value,
+          fetchNextPage:
+              _cubit.accountStatementPagingController.fetchNextPage,
+          builderDelegate:
+              PagedChildBuilderDelegate<AccountStatementModel>(
+            firstPageProgressIndicatorBuilder: (_) =>
+                AccountStatementReportsItemWidget.loading(),
+            noItemsFoundIndicatorBuilder: (_) =>
+                Center(child: Text(context.l10n.noItemsFound)),
+            itemBuilder: (_, item, __) =>
+                AccountStatementReportsItemWidget(modelItem: item),
+          ),
         ),
       ),
     );
@@ -363,16 +374,20 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     if (data.isEmpty) return Center(child: Text(context.l10n.noData));
     return RefreshIndicator.adaptive(
       onRefresh: () async => _cubit.salesPagingController.refresh(),
-      child: PagedListView<int, SalesModel>(
-        padding: const EdgeInsets.all(16),
-        pagingController: _cubit.salesPagingController,
-        builderDelegate: PagedChildBuilderDelegate<SalesModel>(
-          firstPageProgressIndicatorBuilder: (_) =>
-              SalesReportsItemWidget.loading(),
-          noItemsFoundIndicatorBuilder: (_) =>
-              Center(child: Text(context.l10n.noItemsFound)),
-          itemBuilder: (_, item, _) =>
-              SalesReportsItemWidget(salesModelItem: item),
+      child: ListenableBuilder(
+        listenable: _cubit.salesPagingController,
+        builder: (context, _) => PagedListView<int, SalesModel>(
+          padding: const EdgeInsets.all(16),
+          state: _cubit.salesPagingController.value,
+          fetchNextPage: _cubit.salesPagingController.fetchNextPage,
+          builderDelegate: PagedChildBuilderDelegate<SalesModel>(
+            firstPageProgressIndicatorBuilder: (_) =>
+                SalesReportsItemWidget.loading(),
+            noItemsFoundIndicatorBuilder: (_) =>
+                Center(child: Text(context.l10n.noItemsFound)),
+            itemBuilder: (_, item, __) =>
+                SalesReportsItemWidget(salesModelItem: item),
+          ),
         ),
       ),
     );

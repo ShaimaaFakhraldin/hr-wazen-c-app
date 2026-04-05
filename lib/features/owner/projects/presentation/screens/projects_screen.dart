@@ -45,17 +45,17 @@ class ProjectsScreen extends StatelessWidget {
                 {
                   'number': '${model?.closed??''}',
                //   'unit': context.l10n.project,
-                  'label': context.l10n.completedProject,
+                  'label': context.l10n.tasksCompleted,
                 },
                  {
                   'number': '${model?.active?? ''}',
               //    'unit': context.l10n.project,
-                  'label': context.l10n.currentProjects,
+                  'label': context.l10n.tasksInProgress,
                 },
                  {
                   'number': '${model?.notStarted ??''}',
              //     'unit':  context.l10n.project,
-                  'label':context.l10n.overdueProjects,
+                  'label':context.l10n.tasksDelayed,
                 },
               ],
               onDateSelected:

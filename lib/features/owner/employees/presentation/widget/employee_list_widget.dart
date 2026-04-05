@@ -71,19 +71,19 @@ Widget employeeListWidget( List<OwnerEmployeesEntityDataEmployees> ownerEmployee
               emp.job?.nameEn ?? '',
               style: const TextStyle(fontSize: 12),
             ),
-            trailing:InkWell(
-              onTap: (){
-
-                context.router.push(
-                    EmployeeDetailsRoute(employeeId: int.parse(emp.id.toString()))
-                );
-              },
-              child: const FaIcon(
-                FontAwesomeIcons
-                    .eye,
-                size: AppDimens.x3s,
-              ),
-            ),
+            // trailing:InkWell(
+            //   onTap: (){
+            //
+            //     context.router.push(
+            //         EmployeeDetailsRoute(employeeId: int.parse(emp.id.toString()))
+            //     );
+            //   },
+            //   child: const FaIcon(
+            //     FontAwesomeIcons
+            //         .eye,
+            //     size: AppDimens.x3s,
+            //   ),
+            // ),
           ),
         ),
       );

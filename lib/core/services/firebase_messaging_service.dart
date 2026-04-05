@@ -48,7 +48,7 @@ class NotificationService {
     InitializationSettings(android: androidInit, iOS: iosInit);
 
     await _localNotifications.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse:
           (NotificationResponse response) async {
         debugPrint(' Local notification clicked: ${response.payload}');
@@ -146,10 +146,10 @@ class NotificationService {
 
       final notificationId = DateTime.now().millisecondsSinceEpoch.remainder(100000);
       await _localNotifications.show(
-        notificationId,
-        title,
-        body,
-        platform,
+        id: notificationId,
+        title: title,
+        body: body,
+        notificationDetails: platform,
         payload: message.data.isNotEmpty ? message.data.toString() : null,
       );
 

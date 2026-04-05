@@ -2311,13 +2311,13 @@ abstract class AppLocalizations {
   /// No description provided for @totalRevenue.
   ///
   /// In en, this message translates to:
-  /// **'Total Revenue'**
+  /// **'Revenue'**
   String get totalRevenue;
 
   /// No description provided for @totalExpense.
   ///
   /// In en, this message translates to:
-  /// **'Total Expenses'**
+  /// **'Expenses'**
   String get totalExpense;
 
   /// No description provided for @netProfit.

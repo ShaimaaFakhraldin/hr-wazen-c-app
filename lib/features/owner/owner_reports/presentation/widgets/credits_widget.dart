@@ -36,9 +36,9 @@ class _CreditsWidgetState extends State<CreditsWidget> {
   String selectedFilterKey = "all";
   Map<String, String> get optionsMap => {
     "all": context.l10n.sortByDate,
-    "accepted": context.l10n.documentsAccepted,
-    "rejected": context.l10n.documentsRejected,
-    "pending": context.l10n.documentsPending,
+    "accepted": context.l10n.accepted,
+    "rejected": context.l10n.rejected,
+    "pending": context.l10n.pending,
   };
 
   @override
@@ -300,11 +300,11 @@ class _CreditsWidgetState extends State<CreditsWidget> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.documentsAccepted, value: '${creditStatistics?.data?.acceptedDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFF3CBAB3), title: context.l10n.accepted, value: '${creditStatistics?.data?.acceptedDocs ?? 0}'),
               const SizedBox(height: 16),
-              IndicatorChart(color: const Color(0xFFFFA726), title: context.l10n.documentsPending, value: '${creditStatistics?.data?.pendingDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFFFFA726), title: context.l10n.pending, value: '${creditStatistics?.data?.pendingDocs ?? 0}'),
               const SizedBox(height: 16),
-              IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.documentsRejected, value: '${creditStatistics?.data?.rejectedDocs ?? 0}'),
+              IndicatorChart(color: const Color(0xFFE57373), title: context.l10n.rejected, value: '${creditStatistics?.data?.rejectedDocs ?? 0}'),
             ],
           ),
           const SizedBox(width: 10),

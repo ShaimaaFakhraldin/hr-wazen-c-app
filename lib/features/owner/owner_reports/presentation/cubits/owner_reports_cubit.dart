@@ -11,18 +11,135 @@ part 'owner_reports_cubit.freezed.dart';
 
 @injectable
 class OwnerReportsCubit extends Cubit<OwnerReportsState> {
-  OwnerReportsCubit(this._getAccountBalancesListUseCase,
-      this._getAccountBalancesFilterUseCase,
-      this._getAccountStatementListUseCase,
-      this._getAccountStatementFilterUseCase,
-      this._getSalesListUseCase,
-      this._getSalesFilterUseCase,
-      this._getCreditsStatitsticsUseCase,
-      this._getDocumentUseCase,) : super(const OwnerReportsState.initial()) {
-    _initAccountBalancesPagination();
-    _initAccountStatementPagination();
-    _initSalesPagination();
-    _initDocumentPagination();
+  OwnerReportsCubit(
+    this._getAccountBalancesListUseCase,
+    this._getAccountBalancesFilterUseCase,
+    this._getAccountStatementListUseCase,
+    this._getAccountStatementFilterUseCase,
+    this._getSalesListUseCase,
+    this._getSalesFilterUseCase,
+    this._getCreditsStatitsticsUseCase,
+    this._getDocumentUseCase,
+  ) : super(const OwnerReportsState.initial()) {
+    accountBalancesPagingController =
+        PagingController<int, AccountBalanceModel>(
+      getNextPageKey: (state) {
+        if (state.pages == null) return 1;
+        final last = state.pages!.last;
+        return last.length < 10 ? null : state.pages!.length + 1;
+      },
+      fetchPage: (pageKey) async {
+        if (pageKey == 1) {
+          emit(const OwnerReportsState.accountBalancesLoading());
+        }
+        final response = await _getAccountBalancesListUseCase.execute(
+          requestAccountBalanceModel.copyWith(page: pageKey),
+        );
+        return response.fold(
+          (failure) {
+            emit(OwnerReportsState.accountBalancesError(failure));
+            throw Exception(failure.message);
+          },
+          (data) {
+            final items = data.data ?? [];
+            if (items.isEmpty) {
+              if (pageKey == 1) emit(const OwnerReportsState.accountBalancesEmpty());
+              return items;
+            }
+            emit(OwnerReportsState.accountBalancesLoaded(data));
+            return items;
+          },
+        );
+      },
+    );
+
+    accountStatementPagingController =
+        PagingController<int, AccountStatementModel>(
+      getNextPageKey: (state) {
+        if (state.pages == null) return 1;
+        final last = state.pages!.last;
+        return last.length < 10 ? null : state.pages!.length + 1;
+      },
+      fetchPage: (pageKey) async {
+        if (pageKey == 1) {
+          emit(const OwnerReportsState.accountStatementLoading());
+        }
+        final response = await _getAccountStatementListUseCase.execute(
+          requestAccountStatementModel.copyWith(page: pageKey),
+        );
+        return response.fold(
+          (failure) {
+            emit(OwnerReportsState.accountStatementError(failure));
+            throw Exception(failure.message);
+          },
+          (data) {
+            final items = data.data ?? [];
+            if (items.isEmpty) {
+              if (pageKey == 1) emit(const OwnerReportsState.accountStatementEmpty());
+              return items;
+            }
+            emit(OwnerReportsState.accountStatementLoaded(data));
+            return items;
+          },
+        );
+      },
+    );
+
+    salesPagingController = PagingController<int, SalesModel>(
+      getNextPageKey: (state) {
+        if (state.pages == null) return 1;
+        final last = state.pages!.last;
+        return last.length < 10 ? null : state.pages!.length + 1;
+      },
+      fetchPage: (pageKey) async {
+        if (pageKey == 1) emit(const OwnerReportsState.salesLoading());
+        final request = requestSalesModel.copyWith(page: pageKey);
+        final response = await _getSalesListUseCase.execute(request);
+        return response.fold(
+          (failure) {
+            emit(OwnerReportsState.salesError(failure));
+            throw Exception(failure.message);
+          },
+          (data) {
+            final items = data.data ?? [];
+            if (items.isEmpty) {
+              if (pageKey == 1) emit(const OwnerReportsState.salesEmpty());
+              return items;
+            }
+            final displayItems =
+                request.reversed ? items.reversed.toList() : items;
+            emit(
+              OwnerReportsState.salesLoaded(
+                request.reversed
+                    ? data.copyWith(data: data.data?.reversed.toList())
+                    : data,
+              ),
+            );
+            return displayItems;
+          },
+        );
+      },
+    );
+
+    documentPagingController = PagingController<int, DocumentModel>(
+      getNextPageKey: (state) {
+        if (state.pages == null) return 1;
+        final last = state.pages!.last;
+        return last.length < 10 ? null : state.pages!.length + 1;
+      },
+      fetchPage: (pageKey) async {
+        final response = await _getDocumentUseCase.execute(
+          OwnerPaginationRequest.createDefault(page: pageKey),
+        );
+        return response.fold<List<DocumentModel>>(
+          (failure) => throw Exception(failure.message),
+              (data) {
+            // تأكد من عمل casting صريح هنا
+          final List<DocumentModel> items = (data.data ?? []).cast<DocumentModel>();            return items;
+          },
+        );
+      },
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -46,58 +163,18 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   // 🔹 Pagination Controllers
   // ---------------------------------------------------------------------------
-  final PagingController<int, AccountBalanceModel>
-  accountBalancesPagingController = PagingController(firstPageKey: 1);
-
-  final PagingController<int, AccountStatementModel>
-  accountStatementPagingController = PagingController(firstPageKey: 1);
-
-  final PagingController<int, SalesModel> salesPagingController =
-      PagingController(firstPageKey: 1);
-
-  final PagingController<int, DocumentModel> documentPagingController =
-      PagingController(firstPageKey: 1);
+  late final PagingController<int, AccountBalanceModel>
+      accountBalancesPagingController;
+  late final PagingController<int, AccountStatementModel>
+      accountStatementPagingController;
+  late final PagingController<int, SalesModel> salesPagingController;
+  late final PagingController<int, DocumentModel> documentPagingController;
 
   // ---------------------------------------------------------------------------
   // 🔹 Other State
   // ---------------------------------------------------------------------------
   int selectedIndex = 0;
   CreditsRateModel? cachedCreditStatistic;
-
-  // ---------------------------------------------------------------------------
-  // 🔹 Init Pagination for each Controller
-  // ---------------------------------------------------------------------------
-  void _initAccountBalancesPagination() {
-    accountBalancesPagingController.addPageRequestListener(
-      (pageKey) => getAccountBalances(
-        RequestAccountBalanceModel.createDefault(page: pageKey),
-      ),
-    );
-  }
-
-  void _initAccountStatementPagination() {
-    accountStatementPagingController.addPageRequestListener(
-      (pageKey) => getAccountStatement(
-        RequestAccountStatementModel.createDefault(page: pageKey),
-      ),
-    );
-  }
-
-  void _initSalesPagination() {
-    salesPagingController.addPageRequestListener(
-      (pageKey) => getSales(
-        RequestSalesModel.createDefault(page: pageKey),
-      ),
-    );
-  }
-
-  void _initDocumentPagination() {
-    documentPagingController.addPageRequestListener(
-      (pageKey) => getDocuments(
-        OwnerPaginationRequest.createDefault(page: pageKey),
-      ),
-    );
-  }
 
   // ---------------------------------------------------------------------------
   // 🔹 Change Tab
@@ -111,38 +188,8 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // 📌 ACCOUNT BALANCES
   // ---------------------------------------------------------------------------
   Future<void> getAccountBalances(RequestAccountBalanceModel request) async {
-    emit(const OwnerReportsState.accountBalancesLoading());
     requestAccountBalanceModel = request;
-    try {
-      final response = await _getAccountBalancesListUseCase.execute(request);
-      response.fold(
-        (failure) {
-          accountBalancesPagingController.error = Exception(failure.message);
-          emit(OwnerReportsState.accountBalancesError(failure));
-        },
-        (data) {
-          final items = data.data ?? [];
-          if (items.isEmpty) {
-            emit(const OwnerReportsState.accountBalancesEmpty());
-          } else {
-            emit(
-              OwnerReportsState.accountBalancesLoaded(data),
-            );
-          }
-          _appendPage(
-            controller: accountBalancesPagingController,
-            items: items,
-            page: requestAccountBalanceModel.page,
-          );
-        },
-      );
-    } on Exception catch (e) {
-      emit(
-        OwnerReportsState.accountBalancesError(
-          AppExceptions(message: e.toString()),
-        ),
-      );
-    }
+    accountBalancesPagingController.refresh();
   }
 
   Future<void> loadAccountBalancesFilter(String levelNo) async {
@@ -180,39 +227,8 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // 📌 ACCOUNT STATEMENT
   // ---------------------------------------------------------------------------
   Future<void> getAccountStatement(RequestAccountStatementModel request) async {
-    emit(const OwnerReportsState.accountStatementLoading());
     requestAccountStatementModel = request;
-    try {
-      final response = await _getAccountStatementListUseCase.execute(request);
-      response.fold(
-        (failure) {
-          accountStatementPagingController.error = Exception(failure.message);
-          emit(OwnerReportsState.accountStatementError(failure));
-        },
-        (data) {
-          final items = data.data ?? [];
-          if (items.isEmpty) {
-            emit(const OwnerReportsState.accountStatementEmpty());
-          } else {
-            emit(
-              OwnerReportsState.accountStatementLoaded(data),
-            );
-          }
-
-          _appendPage(
-            controller: accountStatementPagingController,
-            items: items,
-            page: requestAccountStatementModel.page,
-          );
-        },
-      );
-    } on Exception catch (e) {
-      emit(
-        OwnerReportsState.accountStatementError(
-          AppExceptions(message: e.toString()),
-        ),
-      );
-    }
+    accountStatementPagingController.refresh();
   }
 
   Future<void> loadAccountStatementFilter() async {
@@ -245,44 +261,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   Future<void> getSales(RequestSalesModel request) async {
     requestSalesModel = request;
-    emit(const OwnerReportsState.salesLoading());
-    try {
-      final response = await _getSalesListUseCase.execute(requestSalesModel);
-      response.fold(
-        (failure) {
-          salesPagingController.error = Exception(failure.message);
-          emit(OwnerReportsState.salesError(failure));
-        },
-        (data) {
-          final items = data.data ?? [];
-          if (items.isEmpty) {
-            emit(const OwnerReportsState.salesEmpty());
-          } else {
-            emit(
-              OwnerReportsState.salesLoaded(
-                request.reversed
-                    ? data.copyWith(data: data.data?.reversed.toList())
-                    : data,
-              ),
-            );
-          }
-
-          _appendPage(
-            controller: salesPagingController,
-            items: request.reversed
-                ? data.data?.reversed.toList() ?? []
-                : data.data ?? [],
-            page: requestSalesModel.page,
-          );
-        },
-      );
-    } on Exception catch (e) {
-      emit(
-        OwnerReportsState.salesError(
-          AppExceptions(message: e.toString()),
-        ),
-      );
-    }
+    salesPagingController.refresh();
   }
 
   Future<void> loadSalesFilter() async {
@@ -320,21 +299,6 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   }
 
   // ---------------------------------------------------------------------------
-  // 📌 DOCUMENTS
-  // ---------------------------------------------------------------------------
-  Future<void> getDocuments(OwnerPaginationRequest request) async {
-    final response = await _getDocumentUseCase.execute(request);
-    response.fold(
-      (failure) => documentPagingController.error = Exception(failure.message),
-      (data) => _appendPage(
-        controller: documentPagingController,
-        items: data.data ?? [],
-        page: request.page,
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
   // 📌 CREDIT STATISTICS
   // ---------------------------------------------------------------------------
   Future<void> getCreditsRate() async {
@@ -350,25 +314,12 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   }
 
   // ---------------------------------------------------------------------------
-  // 🔹 Helpers
+  // 🔹 Refresh helpers
   // ---------------------------------------------------------------------------
-  void _appendPage<T>({
-    required PagingController<int, T> controller,
-    required List<T> items,
-    required int page,
-    int pageSize = 10,
-  }) {
-    final isLastPage = items.length < pageSize;
-    if (isLastPage) {
-      controller.appendLastPage(items);
-    } else {
-      controller.appendPage(items, page + 1);
-    }
-  }
-
   void refreshAccountBalances() => accountBalancesPagingController.refresh();
 
-  void refreshAccountStatement() => accountStatementPagingController.refresh();
+  void refreshAccountStatement() =>
+      accountStatementPagingController.refresh();
 
   void refreshSales() => salesPagingController.refresh();
 

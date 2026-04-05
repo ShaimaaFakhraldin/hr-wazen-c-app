@@ -1129,10 +1129,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ownerAccount => 'Owner Account';
 
   @override
-  String get totalRevenue => 'Total Revenue';
+  String get totalRevenue => 'Revenue';
 
   @override
-  String get totalExpense => 'Total Expenses';
+  String get totalExpense => 'Expenses';
 
   @override
   String get netProfit => 'Net Profit';
