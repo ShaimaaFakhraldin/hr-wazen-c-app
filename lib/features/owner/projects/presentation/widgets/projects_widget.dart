@@ -79,7 +79,8 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                             child: BlocProvider.value(
                               value: context.read<ProjectsCubit>(),
 
-                              child: BlocBuilder<OwnerTimelineCubit, OwnerTimelineState>(
+                              child: BlocBuilder<OwnerTimelineCubit,
+                                  OwnerTimelineState>(
                                 builder: (context, state) {
                                   return Padding(
                                     padding: const EdgeInsets.only(
@@ -94,12 +95,12 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                         Center(
                                           child: Text(
                                             context.l10n.search,
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 10,
                                         ),
                                         InputField(
@@ -117,7 +118,7 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                           suffix: InkWell(
                                             onTap: () {},
                                             child: Container(
-                                              margin: EdgeInsets.only(
+                                              margin: const EdgeInsets.only(
                                                 left: 5,
                                               ),
                                               width: 40,
@@ -125,7 +126,8 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                               decoration: BoxDecoration(
                                                 color: context
                                                     .adaptiveContainerIconColor,
-                                                //border: Border.all(color: context.shimmerBase),
+                                                //border: Border.all(color
+                                                // : context.shimmerBase),
                                                 borderRadius:
                                                     BorderRadius.circular(
                                                       10,
@@ -144,7 +146,7 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
                                               FloatingLabelBehavior.always,
                                           //controller: controller,
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 10,
                                         ),
                                         const Divider(
@@ -302,21 +304,22 @@ class _ProjectsWidgetState extends State<ProjectsWidget> {
               children: projects.map((project) => Skeletonizer(
                 enabled: isLoading,
                 child: CustomProgressBarCard(
-                  key: ValueKey(project.id),
-                  value: '${project.completionPercentage}',
-                  totalSteps: project.totalTasks ?? 0,
-                  currentStep: project.completedTasks ?? 0,
+                  key: ValueKey(project?.id),
+                  value: '${project?.completionPercentage}',
+                  totalSteps: project?.totalTasks ?? 0,
+                  currentStep: project?.completedTasks ?? 0,
                   loading: isLoading,
                   img: '',
                   progressGradient: const LinearGradient(
                     colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
                   ),
                   backgroundColor: const Color(0xFFF4F4F5),
-                  name: project.name ?? '',
-                  status: project.status ?? '',
+                  name: project?.name ?? '',
+                  status: project?.status ?? '',
                   onTap: () {
                     context.router.push(
-                      ProjectDetailsRoute(project: project),
+                     ProjectDetailsRoute(project: project),
+                        //TasksBoardRoute()
                     );
                   },
                 ),

@@ -31,7 +31,8 @@ class ProjectsContent extends StatelessWidget {
     return  BlocConsumer<OwnerTimelineCubit, OwnerTimelineState>(
         builder: (context, state) {
           final activeCloseData = state.activeCloseData;
-          final projectsProgressList = state.projectProgressData;
+          final projectsProgressList = state.filteredGeneralActivity;
+          final ownerTimelineCubit = context.read<OwnerTimelineCubit>();
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -45,113 +46,71 @@ class ProjectsContent extends StatelessWidget {
                      showModalBottomSheet<void>(
                        context: context,
                        isScrollControlled: true,
-                       builder: (context) {
+                       builder: (modalContext) { // سياق المودال نفسه
                          return FractionallySizedBox(
-                           heightFactor: 0.83, // 80% of screen height
+                           heightFactor: 0.83,
                            child: BlocProvider.value(
-                             value: context.read<ProjectsCubit>(),
-
-                             child: BlocBuilder<OwnerTimelineCubit, OwnerTimelineState>(
-                               builder: (context, state) {
-                                 return Padding(
-                                   padding: const EdgeInsets.only(
-                                     top: 20,
-                                     left: 20,
-                                     right: 20,
+                             value: ownerTimelineCubit, // بنمرر الكيوبت اللي معانا من برا
+                             child: Padding(
+                               padding: const EdgeInsets.all(20),
+                               child: Column(
+                                 children: [
+                                   // ... العنوان ...
+                                   InputField(
+                                     hint: context.l10n.searchNoOrLetter,
+                                     onChanged:
+                                     ownerTimelineCubit.searchGeneralActivity,
+                                 suffixIconConstraints:
+                                 const BoxConstraints(
+                                 minWidth: 40,
+                                 minHeight: 40,
+                               ),
+                               suffix: InkWell(
+                                 onTap: () {},
+                                 child: Container(
+                                   margin: const EdgeInsets.only(
+                                     left: 5,
                                    ),
-                                   child: Column(
-                                     crossAxisAlignment:
-                                     CrossAxisAlignment.start,
-                                     children: [
-                                       Center(
-                                         child: Text(
-                                           context.l10n.search,
-                                           style: TextStyle(
-                                             fontWeight: FontWeight.w600,
-                                           ),
-                                         ),
-                                       ),
-                                       SizedBox(
-                                         height: 10,
-                                       ),
-                                       InputField(
-                                         hint: context.l10n.searchNoOrLetter,
-                                         onChanged: (value) {
-                                           context
-                                               .read<OwnerTimelineCubit>()
-                                               .searchProjects(value);
-                                         },
-                                         suffixIconConstraints:
-                                         const BoxConstraints(
-                                           minWidth: 40,
-                                           minHeight: 40,
-                                         ),
-                                         suffix: InkWell(
-                                           onTap: () {},
-                                           child: Container(
-                                             margin: EdgeInsets.only(
-                                               left: 5,
-                                             ),
-                                             width: 40,
-                                             height: 40,
-                                             decoration: BoxDecoration(
-                                               color: context
-                                                   .adaptiveContainerIconColor,
-                                               //border: Border.all(color: context.shimmerBase),
-                                               borderRadius:
-                                               BorderRadius.circular(
-                                                 10,
-                                               ),
-                                             ),
-                                             child: Center(
-                                               child: SvgPicture.asset(
-                                                 Assets.svg.icSearch.path,
-                                                 width: 24,
-                                                 height: 24,
-                                               ),
-                                             ),
-                                           ),
-                                         ),
-                                         floatingLabelBehavior:
-                                         FloatingLabelBehavior.always,
-                                         //controller: controller,
-                                       ),
-                                       SizedBox(
-                                         height: 10,
-                                       ),
-                                       const Divider(
-                                         color: ThemeColors.multiDropDownColor,
-                                       ),
-                                       Expanded(
-                                         child:
-                                         BlocBuilder<
-                                             OwnerTimelineCubit,
-                                             OwnerTimelineState
-                                         >(
-                                           builder: (context, state) {
-                                             return SingleChildScrollView(
-                                               child: ProjectListProgressContent(
-                                                 list:state.isProjectProgressLoading
-                                                     ?List.generate(3, (_) => const ProjectsProgressModelData
-                                                   (
-                                                   id: 0,
-                                                   name: '',
-                                                   description: '',
-                                                   totalTasks: 0,
-                                                   completedTasks: 0,
-                                                   completionPercentage: 0,
-                                                 ))
-                                                     :projectsProgressList ?? [],
-                                                 isLoading: state.isActiveClosedLoading,
-                                               ),
-                                             );
-                                           },
-                                         ),
-                                       ),
-                                     ],
+                                   width: 40,
+                                   height: 40,
+                                   decoration: BoxDecoration(
+                                     color: context
+                                         .adaptiveContainerIconColor,
+                                     //border: Border.all(color
+                                     // : context.shimmerBase),
+                                     borderRadius:
+                                     BorderRadius.circular(
+                                       10,
+                                     ),
                                    ),
-                                 );
-                               },
+                                   child: Center(
+                                     child: SvgPicture.asset(
+                                       Assets.svg.icSearch.path,
+                                       width: 24,
+                                       height: 24,
+                                     ),
+                                   ),
+                                 ),
+                               ),
+                               floatingLabelBehavior:
+                               FloatingLabelBehavior.always,
+                                     // ...
+                                   ),
+                                  // const Divider(),
+                                   Expanded(
+                                     child: BlocBuilder<OwnerTimelineCubit, OwnerTimelineState>(
+                                       // الـ BlocBuilder هنا هيسمع لأي تغيير يحصل في الـ state
+                                       builder: (context, state) {
+                                         return ProjectListProgressContent(
+                                           // ✅ لازم نستخدم state.filteredGeneralActivity هنا
+                                           list: state.filteredGeneralActivity,
+                                           isLoading: state.isProjectProgressLoading,
+                                         );
+                                       },
+                                     ),
+                                   ),
+                                 ],
+                               ),
                              ),
                            ),
                          );
@@ -276,7 +235,7 @@ class ProjectListContent extends StatelessWidget {
     this.isLoading = false,
     this.length=1,
     super.key});
- final List<ActiveClosedProjectsModelDataList> list;
+ final List<ActiveClosedProjectsModelDataList?> list;
  final bool isLoading;
  final int length;
 
@@ -294,22 +253,23 @@ class ProjectListContent extends StatelessWidget {
           return Skeletonizer(
               enabled: isLoading,
               child: CustomProgressBarCard(
-                value:'${project.completionPercentage}',
-                totalSteps: project.totalTasks!,
-                currentStep: project.completedTasks!,
+                value:'${project?.completionPercentage}',
+                totalSteps: project?.totalTasks??1,
+                currentStep: project?.completedTasks ??0,
                 loading: false,
                 img: '',
                 progressGradient: const LinearGradient(
                   colors: [Color(0xFF2FEA9B), Color(0xFF7FDD53)],
                 ),
                 backgroundColor: Color(0xFFF4F4F5),
-                name: project.name!,
-                status: project.status!,
+                name: project?.name ??'',
+                status: project?.status ??'',
                 onTap: (){
                   print('HELLLLO');
                   print(project);
                   context.router.push(
-                    ProjectDetailsRoute(project: project),
+                   ProjectDetailsRoute(project: project),
+                    //  TasksBoardRoute()
                   );
                 },
               ));
@@ -321,7 +281,7 @@ class ProjectProgressContent extends StatelessWidget {
     required this.list,
     this.isLoading = false,
     super.key});
-  final List<ProjectsProgressModelData> list;
+  final List<ProjectsProgressModelData?> list;
   final bool isLoading;
 
   @override
@@ -342,11 +302,11 @@ class ProjectProgressContent extends StatelessWidget {
               enabled: isLoading,
               child: ProgressbarWidget(
                 loading: false,
-                label: '${project.name}',
+                label: '${project?.name}',
                 img: '',
-                value: '${project.completionPercentage}',
-                totalSteps: project.totalTasks!,
-                currentStep: project.completedTasks!,
+                value: '${project?.completionPercentage}',
+                totalSteps: project?.totalTasks??0,
+                currentStep: project?.completedTasks??0,
               ),);
         });
   }
@@ -356,7 +316,7 @@ class ProjectListProgressContent extends StatelessWidget {
       {required this.list,
         this.isLoading = false,
         super.key});
-  final List<ProjectsProgressModelData> list;
+  final List<ProjectsProgressModelData?> list;
   final bool isLoading;
 
   @override
@@ -375,11 +335,11 @@ class ProjectListProgressContent extends StatelessWidget {
               child: MainCardWidget(
                 child: ProgressbarWidget(
                   loading: false,
-                  label: '${project.name}',
+                  label: '${project?.name}',
                   img: '',
-                  value: '${project.completionPercentage}',
-                  totalSteps: project.totalTasks!,
-                  currentStep: project.completedTasks!,
+                  value: '${project?.completionPercentage}',
+                  totalSteps: project?.totalTasks??0,
+                  currentStep: project?.completedTasks??0,
                 ),
               ));
         });

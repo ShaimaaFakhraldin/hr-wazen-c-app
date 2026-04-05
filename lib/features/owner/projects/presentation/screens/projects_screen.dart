@@ -77,8 +77,17 @@ class ProjectsScreen extends StatelessWidget {
 
                     title: context.l10n.addProject,
                     image: Assets.svg.addCircle.path,
-                    onTap: () {
-                      context.router.pushPath(RoutePaths.addProjectScreen);
+                    onTap: () async {
+
+                      final bool? isAdded = await context.router.pushPath(RoutePaths.addProjectScreen);
+
+                      // إذا كانت النتيجة true، نقوم بتحديث لستة المهام
+                      if (isAdded == true) {
+                        final cubit = context.read<ProjectsCubit>()
+                          ..getOwnerTasks()   // تحديث القائمة
+                          ..getTasksCount()   // تحديث أرقام الـ Header
+                          ..getTasksSummary(false); //
+                      }
 
                     },
                   ),
@@ -90,8 +99,18 @@ class ProjectsScreen extends StatelessWidget {
                   child: StartWorkWidget(
                     title: context.l10n.addTask,
                     image: Assets.svg.addCircle.path,
-                    onTap: () {
-                     context.router.pushPath(RoutePaths.adTaskScreen);
+                    onTap: () async {
+                      // ننتظر النتيجة من الشاشة التي ستُغلق
+                      final bool? isAdded = await context.router.pushPath(RoutePaths.adTaskScreen);
+
+                      // إذا كانت النتيجة true، نقوم بتحديث لستة المهام
+                      if (isAdded == true) {
+                        final cubit = context.read<ProjectsCubit>()
+                        ..getOwnerTasks()   // تحديث القائمة
+                        ..getTasksCount()   // تحديث أرقام الـ Header
+                        ..getTasksSummary(false); //
+                      }
+
                     },
                   ),
                 ),

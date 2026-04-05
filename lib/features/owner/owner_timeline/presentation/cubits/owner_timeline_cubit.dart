@@ -100,7 +100,8 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
                 error: failure.message)),
             (success) {
               emit(state.copyWith(isActiveClosedLoading: false,
-                activeCloseData: success.data, filteredProjects: success.data?.list ?? [],));
+                activeCloseData: success.data,
+                filteredProjects: success.data?.list ?? [],));
             },
 
       );
@@ -120,7 +121,9 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
             (failure) => emit(state.copyWith(isProjectProgressLoading: false,
             error: failure.message)),
             (success) => emit(state.copyWith(isProjectProgressLoading: false,
-            projectProgressData: success.data)),
+                projectProgressData: success.data,
+                filteredGeneralActivity:success.data??[]
+            )),
       );
     } catch (e) {
       emit(state.copyWith(isProjectProgressLoading: false, error: e.toString()));
@@ -246,8 +249,8 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
       return;
     }
     final filtered = allProjects.where((project) {
-      final name = project.name?.toLowerCase() ?? '';
-      final id = project.id.toString();
+      final name = project?.name?.toLowerCase() ?? '';
+      final id = project?.id.toString() ??'';
       final searchInput = query.toLowerCase();
 
       return name.contains(searchInput) || id.contains(searchInput);
@@ -255,15 +258,37 @@ class OwnerTimelineCubit extends Cubit<OwnerTimelineState> {
 
     emit(state.copyWith(filteredProjects: filtered));
   }
+  void searchGeneralActivity(String query) {
+    final allProjects = state.projectProgressData ?? [];
+
+    if (query.isEmpty) {
+      emit(state.copyWith(filteredGeneralActivity: allProjects));
+      return;
+    }
+
+    final searchInput = query.toLowerCase();
+
+    final filtered = allProjects.where((project) {
+      final name = project.name?.toLowerCase() ?? '';
+      final id = project.id?.toString() ?? ''; // تأكدي من التعامل مع الـ null هنا
+
+      return name.contains(searchInput) || id.contains(searchInput);
+    }).toList();
+    print("Searching for: $query");
+    print("Found items: ${filtered.length}");
+    emit(state.copyWith(filteredGeneralActivity: filtered));
+  }
   void filterProjectsByStatus(String status) async {
     emit(state.copyWith(isFiltering: true));
     await Future.delayed(const Duration(milliseconds: 500));
 
     final allProjects = state.activeCloseData?.list ?? [];
-    List<ActiveClosedProjectsModelDataList> filtered;
+    List<ActiveClosedProjectsModelDataList?> filtered;
 
-    if (status == "Active" || status == "Closed") {
-      filtered = allProjects.where((p) => p.status?.toLowerCase() == status.toLowerCase()).toList();
+    if (status == 'Active' || status == 'Closed') {
+      filtered =
+          allProjects.where((p) => p?.status?.toLowerCase()
+              == status.toLowerCase()).toList();
     } else {
       filtered = allProjects;
     }
