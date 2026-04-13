@@ -6,7 +6,7 @@ import 'package:hr_wazen/features/login/data/models/login_model.dart';
 part 'setting_state.freezed.dart';
 
 @freezed
-abstract class SettingState with _$SettingState {
+sealed class SettingState with _$SettingState {
   const factory SettingState.initial() = _Initial;
 
   const factory SettingState.logout() = _logout;

@@ -4,7 +4,7 @@ import 'package:hr_wazen/core/exceptions/app_exceptions.dart';
 part 'change_password_state.freezed.dart';
 
 @freezed
-class ChangePasswordState with _$ChangePasswordState {
+sealed class ChangePasswordState with _$ChangePasswordState {
   const factory ChangePasswordState.initial({
   @Default(true) bool isPasswordHidden,
   @Default(true) bool isNewPasswordHidden,

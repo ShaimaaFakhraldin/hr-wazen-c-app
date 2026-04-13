@@ -5,7 +5,7 @@ part 'owner_employees_entity.freezed.dart';
 part 'owner_employees_entity.g.dart';
 
 @freezed
-class OwnerEmployeesEntity with _$OwnerEmployeesEntity {
+abstract class OwnerEmployeesEntity with _$OwnerEmployeesEntity {
   const factory OwnerEmployeesEntity({
     int? status,
     OwnerEmployeesEntityData? data,
@@ -16,7 +16,7 @@ class OwnerEmployeesEntity with _$OwnerEmployeesEntity {
 }
 
 @freezed
-class OwnerEmployeesEntityData with _$OwnerEmployeesEntityData {
+abstract class OwnerEmployeesEntityData with _$OwnerEmployeesEntityData {
   const factory OwnerEmployeesEntityData({
    @Default([]) List<OwnerEmployeesEntityDataEmployees> employees,
     @JsonKey(name: 'employees_count') int? employeesCount,
@@ -29,7 +29,7 @@ class OwnerEmployeesEntityData with _$OwnerEmployeesEntityData {
 }
 
 @freezed
-class OwnerEmployeesEntityDataEmployees
+abstract class OwnerEmployeesEntityDataEmployees
     with _$OwnerEmployeesEntityDataEmployees {
   const factory OwnerEmployeesEntityDataEmployees({
     int? id,
@@ -47,7 +47,7 @@ class OwnerEmployeesEntityDataEmployees
 }
 
 @freezed
-class OwnerEmployeesEntityDataEmployeesJob
+abstract class OwnerEmployeesEntityDataEmployeesJob
     with _$OwnerEmployeesEntityDataEmployeesJob {
   const factory OwnerEmployeesEntityDataEmployeesJob({
     @JsonKey(name: 'Job_No') int? JobNo,
@@ -61,7 +61,7 @@ class OwnerEmployeesEntityDataEmployeesJob
 }
 
 @freezed
-class OwnerEmployeesEntityDataEmployeesFinancial
+abstract class OwnerEmployeesEntityDataEmployeesFinancial
     with _$OwnerEmployeesEntityDataEmployeesFinancial {
   const factory OwnerEmployeesEntityDataEmployeesFinancial({
     @JsonKey(name: 'ID_No') int? IDNo,

@@ -5,7 +5,7 @@ part 'attend_summary_model.freezed.dart';
 part 'attend_summary_model.g.dart';
 
 @freezed
-class AttendSummaryModel with _$AttendSummaryModel {
+abstract class AttendSummaryModel with _$AttendSummaryModel {
   const factory AttendSummaryModel({
     @JsonKey(name: 'attend_and_departure') @Default(0) int attendAndDeparture,
     @JsonKey(name: 'absence_days') @Default(0) int absenceDays,

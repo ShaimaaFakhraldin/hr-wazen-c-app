@@ -33,6 +33,7 @@ abstract class TaskModel with _$TaskModel {
     @JsonKey(name: 'createdAt') @Default('') String createdAt,
     @JsonKey(name: 'project') ProjectModel? project,
     @JsonKey(name: 'comments') @Default([]) List<CommentModel> comments,
+    @JsonKey(name: 'can_edit') bool? canEdit,
     @JsonKey(name: 'files') @Default([])
     List<AttachmentModel> attachments,
   }) = _TaskModel;

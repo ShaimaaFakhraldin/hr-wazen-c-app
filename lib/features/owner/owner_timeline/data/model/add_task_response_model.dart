@@ -5,7 +5,7 @@ part 'add_task_response_model.freezed.dart';
 part 'add_task_response_model.g.dart';
 
 @freezed
-class AddTaskResponseModel with _$AddTaskResponseModel {
+abstract class AddTaskResponseModel with _$AddTaskResponseModel {
   const factory AddTaskResponseModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class AddTaskResponseModel with _$AddTaskResponseModel {
 }
 
 @freezed
-class AddTaskResponseModelData with _$AddTaskResponseModelData {
+abstract class AddTaskResponseModelData with _$AddTaskResponseModelData {
   const factory AddTaskResponseModelData({
     int? id,
     int? companyId,
@@ -36,7 +36,7 @@ class AddTaskResponseModelData with _$AddTaskResponseModelData {
 }
 
 @freezed
-class AddTaskResponseModelDataStages with _$AddTaskResponseModelDataStages {
+abstract class AddTaskResponseModelDataStages with _$AddTaskResponseModelDataStages {
   const factory AddTaskResponseModelDataStages({
     int? id,
     int? companyId,

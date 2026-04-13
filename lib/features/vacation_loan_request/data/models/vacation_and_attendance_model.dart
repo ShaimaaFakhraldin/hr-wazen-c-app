@@ -5,7 +5,7 @@ part 'vacation_and_attendance_model.freezed.dart';
 part 'vacation_and_attendance_model.g.dart';
 
 @freezed
-class VacationAndAttendanceModel with _$VacationAndAttendanceModel {
+abstract class VacationAndAttendanceModel with _$VacationAndAttendanceModel {
   const factory VacationAndAttendanceModel({
     int? status,
     VacationAndAttendanceModelData? data,
@@ -16,7 +16,7 @@ class VacationAndAttendanceModel with _$VacationAndAttendanceModel {
 }
 
 @freezed
-class VacationAndAttendanceModelData with _$VacationAndAttendanceModelData {
+abstract class VacationAndAttendanceModelData with _$VacationAndAttendanceModelData {
   const factory VacationAndAttendanceModelData({
     @JsonKey(name: 'vacations_types')
     List<VacationAndAttendanceModelDataVacationsTypes?>? vacationsTypes,
@@ -29,7 +29,7 @@ class VacationAndAttendanceModelData with _$VacationAndAttendanceModelData {
 }
 
 @freezed
-class VacationAndAttendanceModelDataVacationsTypes
+abstract class VacationAndAttendanceModelDataVacationsTypes
     with _$VacationAndAttendanceModelDataVacationsTypes {
   const factory VacationAndAttendanceModelDataVacationsTypes({
     int? id,
@@ -42,7 +42,7 @@ class VacationAndAttendanceModelDataVacationsTypes
 }
 
 @freezed
-class VacationAndAttendanceModelDataAttendanceType
+abstract class VacationAndAttendanceModelDataAttendanceType
     with _$VacationAndAttendanceModelDataAttendanceType {
   const factory VacationAndAttendanceModelDataAttendanceType({
     String? id,

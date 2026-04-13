@@ -4,7 +4,7 @@ import 'package:hr_wazen/features/reports_details/data/model/over_time_details.d
 part 'over_time_report_details_state.freezed.dart';
 
 @freezed
-class OverTimeReportDetailsState with _$OverTimeReportDetailsState {
+sealed class OverTimeReportDetailsState with _$OverTimeReportDetailsState {
   const factory OverTimeReportDetailsState.initial() = _Initial;
   const factory OverTimeReportDetailsState.onDateSelected(DateTime date) =
   _OnDateSelected;

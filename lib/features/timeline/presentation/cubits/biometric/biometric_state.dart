@@ -4,7 +4,7 @@ import 'package:hr_wazen/core/core.dart';
 part 'biometric_state.freezed.dart';
 
 @freezed
-abstract class BiometricState with _$BiometricState {
+sealed class BiometricState with _$BiometricState {
   const factory BiometricState.initial() = _Initial;
 
   const factory BiometricState.changeEnabledBiometrics(

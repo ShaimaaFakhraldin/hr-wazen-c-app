@@ -6,7 +6,7 @@ part 'filter_account_balance_model.freezed.dart';
 part 'filter_account_balance_model.g.dart';
 
 @freezed
-class FilterAccountBalanceModel with _$FilterAccountBalanceModel {
+abstract class FilterAccountBalanceModel with _$FilterAccountBalanceModel {
   const factory FilterAccountBalanceModel({
     @JsonKey(name: 'accounts') @Default([]) List<AccountsModel> accounts,
     @JsonKey(name: 'accountTypes') @Default([]) List<AccountTypes> accountTypes,
@@ -34,7 +34,7 @@ abstract class AccountTypes with _$AccountTypes {
 }
 
 @freezed
-class FilterAccountBalanceLevelsModel with _$FilterAccountBalanceLevelsModel {
+abstract class FilterAccountBalanceLevelsModel with _$FilterAccountBalanceLevelsModel {
   const factory FilterAccountBalanceLevelsModel({
     int? value,
     int? label,
@@ -45,7 +45,7 @@ class FilterAccountBalanceLevelsModel with _$FilterAccountBalanceLevelsModel {
 }
 
 @freezed
-class FilterAccountBalanceAccNatureOptionsModel
+abstract class FilterAccountBalanceAccNatureOptionsModel
     with _$FilterAccountBalanceAccNatureOptionsModel {
   const factory FilterAccountBalanceAccNatureOptionsModel({
     int? value,

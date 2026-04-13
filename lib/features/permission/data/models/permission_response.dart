@@ -5,7 +5,7 @@ part 'permission_response.freezed.dart';
 part 'permission_response.g.dart';
 
 @freezed
-class PermissionResponse with _$PermissionResponse {
+abstract class PermissionResponse with _$PermissionResponse {
   const factory PermissionResponse({int? status, String? message}) =
       _PermissionResponse;
 

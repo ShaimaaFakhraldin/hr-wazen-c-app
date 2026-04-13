@@ -5,7 +5,7 @@ part 'all_requests.freezed.dart';
 part 'all_requests.g.dart';
 
 @freezed
-class AllRequests with _$AllRequests {
+abstract class AllRequests with _$AllRequests {
   const factory AllRequests({int? status, AllRequestsData? data}) =
       _AllRequests;
 
@@ -14,7 +14,7 @@ class AllRequests with _$AllRequests {
 }
 
 @freezed
-class AllRequestsData with _$AllRequestsData {
+abstract class AllRequestsData with _$AllRequestsData {
   const factory AllRequestsData({
     @JsonKey(name: 'pending_requests')
     AllRequestsDataPendingRequests? pendingRequests,
@@ -29,7 +29,7 @@ class AllRequestsData with _$AllRequestsData {
 }
 
 @freezed
-class AllRequestsDataPendingRequests with _$AllRequestsDataPendingRequests {
+abstract class AllRequestsDataPendingRequests with _$AllRequestsDataPendingRequests {
   const factory AllRequestsDataPendingRequests({
     List<AllRequestsDataPendingRequestsData?>? data,
   }) = _AllRequestsDataPendingRequests;
@@ -39,7 +39,7 @@ class AllRequestsDataPendingRequests with _$AllRequestsDataPendingRequests {
 }
 
 @freezed
-class AllRequestsDataPendingRequestsData
+abstract class AllRequestsDataPendingRequestsData
     with _$AllRequestsDataPendingRequestsData {
   const factory AllRequestsDataPendingRequestsData({
     int? id,
@@ -62,7 +62,7 @@ class AllRequestsDataPendingRequestsData
 }
 
 @freezed
-class AllRequestsDataAcceptedRequests with _$AllRequestsDataAcceptedRequests {
+abstract class AllRequestsDataAcceptedRequests with _$AllRequestsDataAcceptedRequests {
   const factory AllRequestsDataAcceptedRequests({
     List<AllRequestsDataAcceptedRequestsData?>? data,
   }) = _AllRequestsDataAcceptedRequests;
@@ -72,7 +72,7 @@ class AllRequestsDataAcceptedRequests with _$AllRequestsDataAcceptedRequests {
 }
 
 @freezed
-class AllRequestsDataAcceptedRequestsData
+abstract class AllRequestsDataAcceptedRequestsData
     with _$AllRequestsDataAcceptedRequestsData {
   const factory AllRequestsDataAcceptedRequestsData({
     int? id,
@@ -95,7 +95,7 @@ class AllRequestsDataAcceptedRequestsData
 }
 
 @freezed
-class AllRequestsDataRejectedRequests with _$AllRequestsDataRejectedRequests {
+abstract class AllRequestsDataRejectedRequests with _$AllRequestsDataRejectedRequests {
   const factory AllRequestsDataRejectedRequests({
     List<AllRequestsDataRejectedRequestsData?>? data,
   }) = _AllRequestsDataRejectedRequests;
@@ -105,7 +105,7 @@ class AllRequestsDataRejectedRequests with _$AllRequestsDataRejectedRequests {
 }
 
 @freezed
-class AllRequestsDataRejectedRequestsData
+abstract class AllRequestsDataRejectedRequestsData
     with _$AllRequestsDataRejectedRequestsData {
   const factory AllRequestsDataRejectedRequestsData({
     int? id,

@@ -4,7 +4,7 @@ part 'send_request_data.freezed.dart';
 part 'send_request_data.g.dart';
 
 @freezed
-class SendRequestData with _$SendRequestData {
+abstract class SendRequestData with _$SendRequestData {
   const factory SendRequestData({
     @JsonKey(name: 'request_type') int? requestType,
     @JsonKey(name: 'sub_request_type') dynamic subRequestType,

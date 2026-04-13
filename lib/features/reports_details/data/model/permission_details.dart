@@ -10,7 +10,7 @@ part 'permission_details.freezed.dart';
 part 'permission_details.g.dart';
 
 @freezed
-class PermissionDetails with _$PermissionDetails {
+abstract class PermissionDetails with _$PermissionDetails {
   const factory PermissionDetails({
     int? status,
     @Default([]) List<PermissionDetailsData> data,
@@ -21,7 +21,7 @@ class PermissionDetails with _$PermissionDetails {
 }
 
 @freezed
-class PermissionDetailsData with _$PermissionDetailsData {
+abstract class PermissionDetailsData with _$PermissionDetailsData {
   const factory PermissionDetailsData({
     int? id,
     String? name,

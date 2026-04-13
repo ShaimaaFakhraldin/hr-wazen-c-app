@@ -8,6 +8,7 @@ import 'package:hr_wazen/core/eventbus/report_details_event.dart';
 import 'package:hr_wazen/features/reports/data/enums/reports_type.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/financial_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/financial_report_details_state.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/finance/financial_details_card.dart';
 import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';

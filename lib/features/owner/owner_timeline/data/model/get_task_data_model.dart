@@ -5,7 +5,7 @@ part 'get_task_data_model.freezed.dart';
 part 'get_task_data_model.g.dart';
 
 @freezed
-class GetTaskDataModel with _$GetTaskDataModel {
+abstract class GetTaskDataModel with _$GetTaskDataModel {
   const factory GetTaskDataModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class GetTaskDataModel with _$GetTaskDataModel {
 }
 
 @freezed
-class GetTaskDataModelData with _$GetTaskDataModelData {
+abstract class GetTaskDataModelData with _$GetTaskDataModelData {
   const factory GetTaskDataModelData({
     List<GetTaskDataModelDataProjects?>? projects,
     List<GetTaskDataModelDataUsers?>? users,
@@ -29,7 +29,7 @@ class GetTaskDataModelData with _$GetTaskDataModelData {
 }
 
 @freezed
-class GetTaskDataModelDataProjects with _$GetTaskDataModelDataProjects {
+abstract class GetTaskDataModelDataProjects with _$GetTaskDataModelDataProjects {
   const factory GetTaskDataModelDataProjects({
     int? id,
     String? name,
@@ -42,7 +42,7 @@ class GetTaskDataModelDataProjects with _$GetTaskDataModelDataProjects {
 }
 
 @freezed
-class GetTaskDataModelDataProjectsStages
+abstract class GetTaskDataModelDataProjectsStages
     with _$GetTaskDataModelDataProjectsStages {
   const factory GetTaskDataModelDataProjectsStages({
     int? id,
@@ -59,7 +59,7 @@ class GetTaskDataModelDataProjectsStages
 }
 
 @freezed
-class GetTaskDataModelDataUsers with _$GetTaskDataModelDataUsers {
+abstract class GetTaskDataModelDataUsers with _$GetTaskDataModelDataUsers {
   const factory GetTaskDataModelDataUsers({
     int? id,
     String? name,
@@ -75,7 +75,7 @@ class GetTaskDataModelDataUsers with _$GetTaskDataModelDataUsers {
 }
 
 @freezed
-class GetTaskDataModelDataPriorities with _$GetTaskDataModelDataPriorities {
+abstract class GetTaskDataModelDataPriorities with _$GetTaskDataModelDataPriorities {
   const factory GetTaskDataModelDataPriorities({
     String? id,
     String? label,

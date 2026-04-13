@@ -8,7 +8,7 @@ part 'owner_timeline_state.freezed.dart';
 
 
 @freezed
-class OwnerTimelineState with _$OwnerTimelineState {
+abstract class OwnerTimelineState with _$OwnerTimelineState {
   const factory OwnerTimelineState({
     @Default(0) int selectedIndex,
     @Default(false) bool isLoading,

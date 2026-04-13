@@ -5,7 +5,7 @@ import 'package:hr_wazen/features/profile/data/model/owner_data_info.dart';
 part  'profile_data_state.freezed.dart';
 
 @freezed
-class ProfileDataState with _$ProfileDataState {
+sealed class ProfileDataState with _$ProfileDataState {
   const factory ProfileDataState.initial() = _Initial;
   const factory ProfileDataState.loading(bool isLoading) = _Loading;
   const factory ProfileDataState.loadProfileData(EmployeeDataEntity profileModel) = _LoadProfileData;

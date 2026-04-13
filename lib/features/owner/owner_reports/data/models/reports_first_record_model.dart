@@ -8,7 +8,7 @@ part 'reports_first_record_model.freezed.dart';
 part 'reports_first_record_model.g.dart';
 
 @freezed
-class ReportsFirstRecordModel with _$ReportsFirstRecordModel {
+abstract class ReportsFirstRecordModel with _$ReportsFirstRecordModel {
   const factory ReportsFirstRecordModel({
     String? status,
     String? message,
@@ -20,7 +20,7 @@ class ReportsFirstRecordModel with _$ReportsFirstRecordModel {
 }
 
 @freezed
-class ReportsFirstRecordModelData with _$ReportsFirstRecordModelData {
+abstract class ReportsFirstRecordModelData with _$ReportsFirstRecordModelData {
   const factory ReportsFirstRecordModelData({
     SalesModel? firstSale,
     AccountStatementModel? firstAccountStatement,
@@ -32,7 +32,7 @@ class ReportsFirstRecordModelData with _$ReportsFirstRecordModelData {
 }
 
 @freezed
-class ReportsFirstRecordModelDataFirstSale
+abstract class ReportsFirstRecordModelDataFirstSale
     with _$ReportsFirstRecordModelDataFirstSale {
   const factory ReportsFirstRecordModelDataFirstSale({
     @JsonKey(name: 'Doc_No') int? DocNo,
@@ -52,7 +52,7 @@ class ReportsFirstRecordModelDataFirstSale
 }
 
 @freezed
-class ReportsFirstRecordModelDataFirstAccountStatement
+abstract class ReportsFirstRecordModelDataFirstAccountStatement
     with _$ReportsFirstRecordModelDataFirstAccountStatement {
   const factory ReportsFirstRecordModelDataFirstAccountStatement({
     String? accountName,
@@ -71,7 +71,7 @@ class ReportsFirstRecordModelDataFirstAccountStatement
 }
 
 @freezed
-class ReportsFirstRecordModelDataFirstAccountBalance
+abstract class ReportsFirstRecordModelDataFirstAccountBalance
     with _$ReportsFirstRecordModelDataFirstAccountBalance {
   const factory ReportsFirstRecordModelDataFirstAccountBalance({
     String? accountName,

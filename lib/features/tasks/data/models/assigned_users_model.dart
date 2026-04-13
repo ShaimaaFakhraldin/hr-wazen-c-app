@@ -5,7 +5,7 @@ part 'assigned_users_model.freezed.dart';
 part 'assigned_users_model.g.dart';
 
 @freezed
-class AssignedUsersModel with _$AssignedUsersModel {
+abstract class AssignedUsersModel with _$AssignedUsersModel {
   const factory AssignedUsersModel({
     dynamic id,
    @Default('') String username,

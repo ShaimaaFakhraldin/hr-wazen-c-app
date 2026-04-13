@@ -5,7 +5,7 @@ part 'active_closed_projects_model.freezed.dart';
 part 'active_closed_projects_model.g.dart';
 
 @freezed
-class ActiveClosedProjectsModel with _$ActiveClosedProjectsModel {
+abstract class ActiveClosedProjectsModel with _$ActiveClosedProjectsModel {
   const factory ActiveClosedProjectsModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class ActiveClosedProjectsModel with _$ActiveClosedProjectsModel {
 }
 
 @freezed
-class ActiveClosedProjectsModelData with _$ActiveClosedProjectsModelData {
+abstract class ActiveClosedProjectsModelData with _$ActiveClosedProjectsModelData {
   const factory ActiveClosedProjectsModelData({
     @JsonKey(name: 'active_count') int? activeCount,
     @JsonKey(name: 'closed_count') int? closedCount,
@@ -29,7 +29,7 @@ class ActiveClosedProjectsModelData with _$ActiveClosedProjectsModelData {
 }
 
 @freezed
-class ActiveClosedProjectsModelDataList
+abstract class ActiveClosedProjectsModelDataList
     with _$ActiveClosedProjectsModelDataList {
   const factory ActiveClosedProjectsModelDataList({
     int? id,
@@ -48,7 +48,7 @@ class ActiveClosedProjectsModelDataList
 }
 
 @freezed
-class ActiveClosedProjectsModelDataListStages
+abstract class ActiveClosedProjectsModelDataListStages
     with _$ActiveClosedProjectsModelDataListStages {
   const factory ActiveClosedProjectsModelDataListStages({
     int? id,
@@ -66,7 +66,7 @@ class ActiveClosedProjectsModelDataListStages
 }
 
 @freezed
-class ActiveClosedProjectsModelDataListStagesTasks
+abstract class ActiveClosedProjectsModelDataListStagesTasks
     with _$ActiveClosedProjectsModelDataListStagesTasks {
   const factory ActiveClosedProjectsModelDataListStagesTasks({
     int? id,
@@ -87,7 +87,7 @@ class ActiveClosedProjectsModelDataListStagesTasks
 }
 
 @freezed
-class ActiveClosedProjectsModelDataListStagesTasksCreatedBy
+abstract class ActiveClosedProjectsModelDataListStagesTasksCreatedBy
     with _$ActiveClosedProjectsModelDataListStagesTasksCreatedBy {
   const factory ActiveClosedProjectsModelDataListStagesTasksCreatedBy({
     int? id,
@@ -100,7 +100,7 @@ class ActiveClosedProjectsModelDataListStagesTasksCreatedBy
 }
 
 @freezed
-class ActiveClosedProjectsModelDataListStagesTasksAssignees
+abstract class ActiveClosedProjectsModelDataListStagesTasksAssignees
     with _$ActiveClosedProjectsModelDataListStagesTasksAssignees {
   const factory ActiveClosedProjectsModelDataListStagesTasksAssignees({
     int? id,

@@ -1,7 +1,7 @@
 part of 'requests_cubit.dart';
 
 @freezed
-class RequestsState with _$RequestsState {
+sealed class RequestsState with _$RequestsState {
   const factory RequestsState.initial() = _Initial;
   const factory RequestsState.loading() = _Loading;
   const factory RequestsState.getAllRequests(

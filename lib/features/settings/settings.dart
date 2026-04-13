@@ -16,7 +16,6 @@ export './presentation/cubits/setting_cubit.dart';
 export './presentation/cubits/setting_state.dart';
 export './presentation/cubits/theme_cubit.dart';
 export './presentation/screens/faq_screen.dart';
-
 export './presentation/screens/setting_screen.dart';
 export './presentation/widgets/empty_faq.dart';
 export './presentation/widgets/faq_card.dart';

@@ -5,7 +5,7 @@ part 'owner_company_model.freezed.dart';
 part 'owner_company_model.g.dart';
 
 @freezed
-class OwnerCompanyModel with _$OwnerCompanyModel {
+abstract class OwnerCompanyModel with _$OwnerCompanyModel {
   const factory OwnerCompanyModel({
     int? status,
     String? message,
@@ -17,7 +17,7 @@ class OwnerCompanyModel with _$OwnerCompanyModel {
 }
 
 @freezed
-class OwnerCompanyModelData with _$OwnerCompanyModelData {
+abstract class OwnerCompanyModelData with _$OwnerCompanyModelData {
   const factory OwnerCompanyModelData({
    @Default([]) List<OwnerCompanyModelDataCompanies> companies,
   }) = _OwnerCompanyModelData;
@@ -27,7 +27,7 @@ class OwnerCompanyModelData with _$OwnerCompanyModelData {
 }
 
 @freezed
-class OwnerCompanyModelDataCompanies with _$OwnerCompanyModelDataCompanies {
+abstract class OwnerCompanyModelDataCompanies with _$OwnerCompanyModelDataCompanies {
   const factory OwnerCompanyModelDataCompanies({
     int? id,
     @JsonKey(name: 'company_id') int? companyId,

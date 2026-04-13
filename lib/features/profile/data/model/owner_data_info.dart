@@ -5,7 +5,7 @@ part 'owner_data_info.freezed.dart';
 part 'owner_data_info.g.dart';
 
 @freezed
-class OwnerDataInfo with _$OwnerDataInfo {
+abstract class OwnerDataInfo with _$OwnerDataInfo {
   const factory OwnerDataInfo({
     int? status,
     String? message,
@@ -17,7 +17,7 @@ class OwnerDataInfo with _$OwnerDataInfo {
 }
 
 @freezed
-class OwnerDataInfoData with _$OwnerDataInfoData {
+abstract class OwnerDataInfoData with _$OwnerDataInfoData {
   const factory OwnerDataInfoData({
     int? id,
     String? username,

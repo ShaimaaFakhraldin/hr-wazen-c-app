@@ -5,7 +5,7 @@ part 'filter_account_statement_model.freezed.dart';
 part 'filter_account_statement_model.g.dart';
 
 @freezed
-class FilterAccountStatementModel with _$FilterAccountStatementModel {
+abstract class FilterAccountStatementModel with _$FilterAccountStatementModel {
   const factory FilterAccountStatementModel({
     @Default([]) List<AccountsModel?>? accounts,
     @Default([]) List<BranchesModel?> branches,
@@ -36,7 +36,7 @@ class FilterAccountStatementModel with _$FilterAccountStatementModel {
 }
 
 @freezed
-class FilterAccountStatementDataCostCentersModel
+abstract class FilterAccountStatementDataCostCentersModel
     with _$FilterAccountStatementDataCostCentersModel {
   const factory FilterAccountStatementDataCostCentersModel({
     @JsonKey(name: 'Costcntr_No') int? CostcntrNo,
@@ -49,7 +49,7 @@ class FilterAccountStatementDataCostCentersModel
 }
 
 @freezed
-class FilterAccountStatementDataAnalyticAccountsModel
+abstract class FilterAccountStatementDataAnalyticAccountsModel
     with _$FilterAccountStatementDataAnalyticAccountsModel {
   const factory FilterAccountStatementDataAnalyticAccountsModel({
     @JsonKey(name: 'AccAnalytic_No') String? AccAnalyticNo,

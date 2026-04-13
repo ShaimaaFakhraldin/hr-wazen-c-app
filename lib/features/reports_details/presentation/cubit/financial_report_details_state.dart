@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hr_wazen/features/reports_details/data/model/financial_details.dart';
 part  'financial_report_details_state.freezed.dart';
 @freezed
-class FinancialReportDetailsState with _$FinancialReportDetailsState {
+sealed class FinancialReportDetailsState with _$FinancialReportDetailsState {
   const factory FinancialReportDetailsState.initial() = _Initial;
   const factory FinancialReportDetailsState.onDateSelected(DateTime date) =
   _OnDateSelected;

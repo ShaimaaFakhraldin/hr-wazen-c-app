@@ -4,7 +4,7 @@ part 'send_permission_data.freezed.dart';
 part 'send_permission_data.g.dart';
 
 @freezed
-class SendPermissionData with _$SendPermissionData {
+abstract class SendPermissionData with _$SendPermissionData {
   const factory SendPermissionData({
     @JsonKey(name: 'request_type') int? requestType,
     @JsonKey(name: 'sub_request_type') int? subRequestType,

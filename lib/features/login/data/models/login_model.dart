@@ -5,7 +5,7 @@ part 'login_model.freezed.dart';
 part 'login_model.g.dart';
 
 @freezed
-class LoginModel with _$LoginModel {
+abstract class LoginModel with _$LoginModel {
   const factory LoginModel({
     int? status,
     String? message,
@@ -20,7 +20,7 @@ class LoginModel with _$LoginModel {
 }
 
 @freezed
-class UserModel with _$UserModel {
+abstract class UserModel with _$UserModel {
   const factory UserModel({
     int? id,
     @JsonKey(name: 'operator_id') int? operatorId,

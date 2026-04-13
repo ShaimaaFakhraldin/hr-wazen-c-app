@@ -3,7 +3,7 @@ import 'package:hr_wazen/features/reports_details/data/model/permission_details.
 part 'permission_report_details_state.freezed.dart';
 
 @freezed
-class PermissionReportDetailsState with _$PermissionReportDetailsState {
+sealed class PermissionReportDetailsState with _$PermissionReportDetailsState {
   const factory PermissionReportDetailsState.initial() = _Initial;
   const factory PermissionReportDetailsState.onDateSelected(DateTime date) =
       _OnDateSelected;

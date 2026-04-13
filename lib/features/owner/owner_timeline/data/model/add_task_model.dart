@@ -5,7 +5,7 @@ part 'add_task_model.freezed.dart';
 part 'add_task_model.g.dart';
 
 @freezed
-class AddTaskModel with _$AddTaskModel {
+abstract class AddTaskModel with _$AddTaskModel {
   const factory AddTaskModel({
     @JsonKey(name: 'project_id') int? projectId,
     String? title,

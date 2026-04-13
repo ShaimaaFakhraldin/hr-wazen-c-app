@@ -5,7 +5,7 @@ part 'comment_replay_model.freezed.dart';
 part 'comment_replay_model.g.dart';
 
 @freezed
-class CommentReplayModel with _$CommentReplayModel {
+abstract class CommentReplayModel with _$CommentReplayModel {
   const factory CommentReplayModel({
     int? id,
     CommentReplayAutherModel? auther,
@@ -21,7 +21,7 @@ class CommentReplayModel with _$CommentReplayModel {
 }
 
 @freezed
-class CommentReplayAutherModel with _$CommentReplayAutherModel {
+abstract class CommentReplayAutherModel with _$CommentReplayAutherModel {
   const factory CommentReplayAutherModel({
     int? id,
     String? username,
@@ -34,7 +34,7 @@ class CommentReplayAutherModel with _$CommentReplayAutherModel {
 }
 
 @freezed
-class CommentReplayTaskModel with _$CommentReplayTaskModel {
+abstract class CommentReplayTaskModel with _$CommentReplayTaskModel {
   const factory CommentReplayTaskModel({
     int? id,
     int? companyId,
@@ -58,7 +58,7 @@ class CommentReplayTaskModel with _$CommentReplayTaskModel {
 }
 
 @freezed
-class CommentReplayTaskCreatedByModel with _$CommentReplayTaskCreatedByModel {
+abstract class CommentReplayTaskCreatedByModel with _$CommentReplayTaskCreatedByModel {
   const factory CommentReplayTaskCreatedByModel({
     int? id,
     String? username,

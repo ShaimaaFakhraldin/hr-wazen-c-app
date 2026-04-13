@@ -5,7 +5,7 @@ part 'owner_company_state.freezed.dart';
 
 
 @freezed
-class OwnerCompanyState with _$OwnerCompanyState {
+sealed class OwnerCompanyState with _$OwnerCompanyState {
   const factory OwnerCompanyState.initial() = _Initial;
   const factory OwnerCompanyState.loading(bool isLoading) = _Loading;
   // Add searchList here to carry the filtered results

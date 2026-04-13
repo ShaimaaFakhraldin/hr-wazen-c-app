@@ -4,7 +4,7 @@ import 'package:hr_wazen/features/reports_details/data/model/permission_details.
 part 'attendance_report_details_state.freezed.dart';
 
 @freezed
-class AttendenceReportDetailsState with _$AttendenceReportDetailsState {
+sealed class AttendenceReportDetailsState with _$AttendenceReportDetailsState {
   const factory AttendenceReportDetailsState.initial() = _Initial;
   const factory AttendenceReportDetailsState.onDateSelected(DateTime date) =
   _OnDateSelected;

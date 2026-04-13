@@ -7,6 +7,7 @@ import 'package:hr_wazen/core/eventbus/report_details_event.dart';
 import 'package:hr_wazen/features/reports/data/enums/reports_type.dart';
 import 'package:hr_wazen/features/reports_details/data/model/over_time_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/over_time_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/over_time_report_details_state.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/over_time/over_time_details_list.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/widgets/date_selector_widget.dart';

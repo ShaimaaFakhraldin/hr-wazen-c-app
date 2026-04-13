@@ -8,7 +8,7 @@ part 'holiday_details.freezed.dart';
 part 'holiday_details.g.dart';
 
 @freezed
-class HolidayDetails with _$HolidayDetails {
+abstract class HolidayDetails with _$HolidayDetails {
   const factory HolidayDetails({
     int? status,
     @Default([])  List<HolidayDetailsData> data,
@@ -19,7 +19,7 @@ class HolidayDetails with _$HolidayDetails {
 }
 
 @freezed
-class HolidayDetailsData with _$HolidayDetailsData {
+abstract class HolidayDetailsData with _$HolidayDetailsData {
   const factory HolidayDetailsData({
     int? id,
     String? name,

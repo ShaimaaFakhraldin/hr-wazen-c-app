@@ -8,7 +8,7 @@ part 'request_sales_model.g.dart';
 String _formatDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
 
 @freezed
-class RequestSalesModel with _$RequestSalesModel {
+abstract class RequestSalesModel with _$RequestSalesModel {
   const factory RequestSalesModel({
     required String fromDate,
     required String toDate,

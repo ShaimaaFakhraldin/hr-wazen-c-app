@@ -7,7 +7,7 @@ part 'reports_data_model.freezed.dart';
 part 'reports_data_model.g.dart';
 
 @freezed
-class ReportsDataEntity with _$ReportsDataEntity {
+abstract class ReportsDataEntity with _$ReportsDataEntity {
   const factory ReportsDataEntity({
     int? status,
     List<ReportsDataDataEntity>? data,

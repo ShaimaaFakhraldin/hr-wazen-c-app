@@ -10,7 +10,7 @@ import 'package:hr_wazen/features/login/data/models/login_model.dart';
 part 'attendence_state.freezed.dart';
 
 @freezed
-class AttendanceState with _$AttendanceState {
+sealed class AttendanceState with _$AttendanceState {
   const factory AttendanceState.initial() = _Initial;
 
   const factory AttendanceState.loading() = _Loading;

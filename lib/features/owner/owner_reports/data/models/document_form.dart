@@ -5,7 +5,7 @@ part 'document_form.freezed.dart';
 part 'document_form.g.dart';
 
 @freezed
-class DocumentForm with _$DocumentForm {
+abstract class DocumentForm with _$DocumentForm {
   const factory DocumentForm({
     int? id,
     String? action,

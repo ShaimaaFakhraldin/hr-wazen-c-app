@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'countdown_state.freezed.dart';
 
 @freezed
-class CountdownState with _$CountdownState {
+sealed class CountdownState with _$CountdownState {
   const factory CountdownState.initial(int duration) = _CountdownInitial;
 
   const factory CountdownState.running(int timeLeft) = _CountdownRunning;

@@ -5,7 +5,7 @@ part 'credits_rate_model.freezed.dart';
 part 'credits_rate_model.g.dart';
 
 @freezed
-class CreditsRateModel with _$CreditsRateModel {
+abstract class CreditsRateModel with _$CreditsRateModel {
   const factory CreditsRateModel({
     int? status,
     CreditsRateModelData? data,
@@ -16,7 +16,7 @@ class CreditsRateModel with _$CreditsRateModel {
 }
 
 @freezed
-class CreditsRateModelData with _$CreditsRateModelData {
+abstract class CreditsRateModelData with _$CreditsRateModelData {
   const factory CreditsRateModelData({
     @JsonKey(name: 'accepted_docs') int? acceptedDocs,
     @JsonKey(name: 'accepted_percent') int? acceptedPercent,

@@ -5,7 +5,7 @@ part 'project_response_model.freezed.dart';
 part 'project_response_model.g.dart';
 
 @freezed
-class ProjectResponseModel with _$ProjectResponseModel {
+abstract class ProjectResponseModel with _$ProjectResponseModel {
   const factory ProjectResponseModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class ProjectResponseModel with _$ProjectResponseModel {
 }
 
 @freezed
-class ProjectResponseModelData with _$ProjectResponseModelData {
+abstract class ProjectResponseModelData with _$ProjectResponseModelData {
   const factory ProjectResponseModelData({
     int? id,
     int? companyId,
@@ -36,7 +36,7 @@ class ProjectResponseModelData with _$ProjectResponseModelData {
 }
 
 @freezed
-class ProjectResponseModelDataStages with _$ProjectResponseModelDataStages {
+abstract class ProjectResponseModelDataStages with _$ProjectResponseModelDataStages {
   const factory ProjectResponseModelDataStages({
     int? id,
     int? companyId,

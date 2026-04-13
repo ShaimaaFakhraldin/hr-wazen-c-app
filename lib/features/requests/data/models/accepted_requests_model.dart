@@ -5,7 +5,7 @@ part 'accepted_requests_model.freezed.dart';
 part 'accepted_requests_model.g.dart';
 
 @freezed
-class AcceptedRequestsModel with _$AcceptedRequestsModel {
+abstract class AcceptedRequestsModel with _$AcceptedRequestsModel {
   const factory AcceptedRequestsModel({
     int? status,
     AcceptedRequestsModelData? data,
@@ -16,7 +16,7 @@ class AcceptedRequestsModel with _$AcceptedRequestsModel {
 }
 
 @freezed
-class AcceptedRequestsModelData with _$AcceptedRequestsModelData {
+abstract class AcceptedRequestsModelData with _$AcceptedRequestsModelData {
   const factory AcceptedRequestsModelData({
     @JsonKey(name: 'accepted_requests')
     AcceptedRequestsModelDataAcceptedRequests? acceptedRequests,
@@ -27,7 +27,7 @@ class AcceptedRequestsModelData with _$AcceptedRequestsModelData {
 }
 
 @freezed
-class AcceptedRequestsModelDataAcceptedRequests
+abstract class AcceptedRequestsModelDataAcceptedRequests
     with _$AcceptedRequestsModelDataAcceptedRequests {
   const factory AcceptedRequestsModelDataAcceptedRequests({
     AcceptedRequestsModelDataAcceptedRequestsPagination? pagination,
@@ -40,7 +40,7 @@ class AcceptedRequestsModelDataAcceptedRequests
 }
 
 @freezed
-class AcceptedRequestsModelDataAcceptedRequestsPagination
+abstract class AcceptedRequestsModelDataAcceptedRequestsPagination
     with _$AcceptedRequestsModelDataAcceptedRequestsPagination {
   const factory AcceptedRequestsModelDataAcceptedRequestsPagination({
     int? total,
@@ -56,7 +56,7 @@ class AcceptedRequestsModelDataAcceptedRequestsPagination
 }
 
 @freezed
-class AcceptedRequestsModelDataAcceptedRequestsData
+abstract class AcceptedRequestsModelDataAcceptedRequestsData
     with _$AcceptedRequestsModelDataAcceptedRequestsData {
   const factory AcceptedRequestsModelDataAcceptedRequestsData({
     int? id,

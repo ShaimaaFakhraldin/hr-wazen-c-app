@@ -5,7 +5,7 @@ part 'tasks_count_model.freezed.dart';
 part 'tasks_count_model.g.dart';
 
 @freezed
-class TasksCountModel with _$TasksCountModel {
+abstract class TasksCountModel with _$TasksCountModel {
   const factory TasksCountModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class TasksCountModel with _$TasksCountModel {
 }
 
 @freezed
-class TasksCountModelData with _$TasksCountModelData {
+abstract class TasksCountModelData with _$TasksCountModelData {
   const factory TasksCountModelData({
     @JsonKey(name: 'not_started') int? notStarted,
     @JsonKey(name: 'not_started_percent') int? notStartedPercent,

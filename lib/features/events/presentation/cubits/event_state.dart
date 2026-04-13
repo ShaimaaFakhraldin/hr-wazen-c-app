@@ -1,7 +1,7 @@
 part of 'events_cubit.dart';
 
 @freezed
-class EventState with _$EventState {
+sealed class EventState with _$EventState {
   const factory EventState.initial() = _Initial;
 
   const factory EventState.eventsListLoading() = _EventsListLoading;

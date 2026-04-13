@@ -5,7 +5,7 @@ part 'add_project_model.freezed.dart';
 part 'add_project_model.g.dart';
 
 @freezed
-class AddProjectModel with _$AddProjectModel {
+abstract class AddProjectModel with _$AddProjectModel {
   const factory AddProjectModel({
     String? name,
     String? description,

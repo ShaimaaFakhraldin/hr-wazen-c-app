@@ -4,7 +4,7 @@ part 'forget_password_form_model.freezed.dart';
 part 'forget_password_form_model.g.dart';
 
 @freezed
-class ForgetPasswordFormModel with _$ForgetPasswordFormModel {
+abstract class ForgetPasswordFormModel with _$ForgetPasswordFormModel {
   const factory ForgetPasswordFormModel({
     String? email,
     String? deviceIp,

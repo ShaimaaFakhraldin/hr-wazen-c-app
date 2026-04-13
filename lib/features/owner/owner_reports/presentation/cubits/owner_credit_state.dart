@@ -7,7 +7,7 @@ import 'package:hr_wazen/features/owner/owner_reports/data/models/reports_first_
 part 'owner_credit_state.freezed.dart';
 
 @freezed
-class OwnerCreditState with _$OwnerCreditState {
+abstract class OwnerCreditState with _$OwnerCreditState {
   const factory OwnerCreditState({
     @Default(false) bool creditStatisticLoading,
     @Default(false) bool isLoadingDocument,

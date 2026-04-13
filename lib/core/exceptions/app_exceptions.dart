@@ -128,7 +128,7 @@ enum StatusCode {
 }
 
 @freezed
-class NetworkException extends AppExceptions with _$NetworkException {
+abstract class NetworkException extends AppExceptions with _$NetworkException {
   NetworkException._();
 
   factory NetworkException.requestCancelled() = _RequestCancelled;

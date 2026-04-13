@@ -5,7 +5,7 @@ part 'employee_data_entity.freezed.dart';
 part 'employee_data_entity.g.dart';
 
 @freezed
-class EmployeeDataEntity with _$EmployeeDataEntity {
+abstract class EmployeeDataEntity with _$EmployeeDataEntity {
   const factory EmployeeDataEntity({
     int? status,
     EmployeeDataDataEntity? data,
@@ -16,7 +16,7 @@ class EmployeeDataEntity with _$EmployeeDataEntity {
 }
 
 @freezed
-class EmployeeDataDataEntity with _$EmployeeDataDataEntity {
+abstract class EmployeeDataDataEntity with _$EmployeeDataDataEntity {
   const factory EmployeeDataDataEntity({
     @JsonKey(name: 'employee_no') int? employeeNo,
     @JsonKey(name: 'employee_name_ar') String? employeeNameAr,

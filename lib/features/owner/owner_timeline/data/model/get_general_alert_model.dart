@@ -5,7 +5,7 @@ part 'get_general_alert_model.freezed.dart';
 part 'get_general_alert_model.g.dart';
 
 @freezed
-class GetGeneralAlertModel with _$GetGeneralAlertModel {
+abstract class GetGeneralAlertModel with _$GetGeneralAlertModel {
   const factory GetGeneralAlertModel({
     int? status,
     GetGeneralAlertModelData? data,
@@ -16,7 +16,7 @@ class GetGeneralAlertModel with _$GetGeneralAlertModel {
 }
 
 @freezed
-class GetGeneralAlertModelData with _$GetGeneralAlertModelData {
+abstract class GetGeneralAlertModelData with _$GetGeneralAlertModelData {
   const factory GetGeneralAlertModelData({
     @Default([])  List<GetGeneralAlertModelDataEventType?> eventType,
   @Default([]) List<GetGeneralAlertModelDataEmployees?> employees,
@@ -27,7 +27,7 @@ class GetGeneralAlertModelData with _$GetGeneralAlertModelData {
 }
 
 @freezed
-class GetGeneralAlertModelDataEventType
+abstract class GetGeneralAlertModelDataEventType
     with _$GetGeneralAlertModelDataEventType {
   const factory GetGeneralAlertModelDataEventType({
     int? id,
@@ -40,7 +40,7 @@ class GetGeneralAlertModelDataEventType
 }
 
 @freezed
-class GetGeneralAlertModelDataEmployees
+abstract class GetGeneralAlertModelDataEmployees
     with _$GetGeneralAlertModelDataEmployees {
   const factory GetGeneralAlertModelDataEmployees({
     int? id,

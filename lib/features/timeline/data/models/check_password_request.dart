@@ -5,7 +5,7 @@ part 'check_password_request.freezed.dart';
 part 'check_password_request.g.dart';
 
 @freezed
-class CheckPasswordRequest with _$CheckPasswordRequest {
+abstract class CheckPasswordRequest with _$CheckPasswordRequest {
   const factory CheckPasswordRequest({
     String? password,
   }) = _CheckPasswordRequest;

@@ -5,7 +5,7 @@ part 'rejected_requests_model.freezed.dart';
 part 'rejected_requests_model.g.dart';
 
 @freezed
-class RejectedRequestsModel with _$RejectedRequestsModel {
+abstract class RejectedRequestsModel with _$RejectedRequestsModel {
   const factory RejectedRequestsModel({
     int? status,
     RejectedRequestsModelData? data,
@@ -16,7 +16,7 @@ class RejectedRequestsModel with _$RejectedRequestsModel {
 }
 
 @freezed
-class RejectedRequestsModelData with _$RejectedRequestsModelData {
+abstract class RejectedRequestsModelData with _$RejectedRequestsModelData {
   const factory RejectedRequestsModelData({
     @JsonKey(name: 'rejected_requests')
     RejectedRequestsModelDataRejectedRequests? rejectedRequests,
@@ -27,7 +27,7 @@ class RejectedRequestsModelData with _$RejectedRequestsModelData {
 }
 
 @freezed
-class RejectedRequestsModelDataRejectedRequests
+abstract class RejectedRequestsModelDataRejectedRequests
     with _$RejectedRequestsModelDataRejectedRequests {
   const factory RejectedRequestsModelDataRejectedRequests({
     RejectedRequestsModelDataRejectedRequestsPagination? pagination,
@@ -40,7 +40,7 @@ class RejectedRequestsModelDataRejectedRequests
 }
 
 @freezed
-class RejectedRequestsModelDataRejectedRequestsPagination
+abstract class RejectedRequestsModelDataRejectedRequestsPagination
     with _$RejectedRequestsModelDataRejectedRequestsPagination {
   const factory RejectedRequestsModelDataRejectedRequestsPagination({
     int? total,
@@ -54,7 +54,7 @@ class RejectedRequestsModelDataRejectedRequestsPagination
 }
 
 @freezed
-class RejectedRequestsModelDataRejectedRequestsData
+abstract class RejectedRequestsModelDataRejectedRequestsData
     with _$RejectedRequestsModelDataRejectedRequestsData {
   const factory RejectedRequestsModelDataRejectedRequestsData({
     int? id,

@@ -5,7 +5,7 @@ part 'financial_table_model.freezed.dart';
 part 'financial_table_model.g.dart';
 
 @freezed
-class FinancialTableModel with _$FinancialTableModel {
+abstract class FinancialTableModel with _$FinancialTableModel {
   const factory FinancialTableModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class FinancialTableModel with _$FinancialTableModel {
 }
 
 @freezed
-class FinancialTableModelData with _$FinancialTableModelData {
+abstract class FinancialTableModelData with _$FinancialTableModelData {
   const factory FinancialTableModelData({
     FinancialTableModelDataSales? sales,
     FinancialTableModelDataPurchases? purchases,
@@ -29,7 +29,7 @@ class FinancialTableModelData with _$FinancialTableModelData {
 }
 
 @freezed
-class FinancialTableModelDataSales with _$FinancialTableModelDataSales {
+abstract class FinancialTableModelDataSales with _$FinancialTableModelDataSales {
   const factory FinancialTableModelDataSales({
     @JsonKey(name: 'current_month') double? currentMonth,
     @JsonKey(name: 'last_month') int? lastMonth,
@@ -41,7 +41,7 @@ class FinancialTableModelDataSales with _$FinancialTableModelDataSales {
 }
 
 @freezed
-class FinancialTableModelDataPurchases with _$FinancialTableModelDataPurchases {
+abstract class FinancialTableModelDataPurchases with _$FinancialTableModelDataPurchases {
   const factory FinancialTableModelDataPurchases({
     @JsonKey(name: 'current_month') int? currentMonth,
     @JsonKey(name: 'last_month') int? lastMonth,
@@ -54,7 +54,7 @@ class FinancialTableModelDataPurchases with _$FinancialTableModelDataPurchases {
 }
 
 @freezed
-class FinancialTableModelDataProfit with _$FinancialTableModelDataProfit {
+abstract class FinancialTableModelDataProfit with _$FinancialTableModelDataProfit {
   const factory FinancialTableModelDataProfit({
     @JsonKey(name: 'current_month') double? currentMonth,
     @JsonKey(name: 'last_month') int? lastMonth,

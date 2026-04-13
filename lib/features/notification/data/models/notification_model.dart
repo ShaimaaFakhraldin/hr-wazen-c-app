@@ -31,7 +31,7 @@ class StyleNotification {
 }
 
 @freezed
-class NotificationModel with _$NotificationModel {
+abstract class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     int? id,
     @JsonKey(name: 'company_id') int? companyId,

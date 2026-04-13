@@ -7,6 +7,7 @@ import 'package:hr_wazen/core/eventbus/report_details_event.dart';
 import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/data/model/permission_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_state.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/report_details_list.dart';
 import 'package:hr_wazen/features/tasks/domain/enums/task_status_enum.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';

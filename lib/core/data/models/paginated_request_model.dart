@@ -4,7 +4,7 @@ part 'paginated_request_model.freezed.dart';
 part 'paginated_request_model.g.dart';
 
 @freezed
-class PaginatedRequestModel with _$PaginatedRequestModel {
+abstract class PaginatedRequestModel with _$PaginatedRequestModel {
   @JsonSerializable(includeIfNull: false)
   factory PaginatedRequestModel({
     @JsonKey(name: 'PageNumber') @Default(1) int pageNumber,

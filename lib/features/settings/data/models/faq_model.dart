@@ -5,7 +5,7 @@ part 'faq_model.freezed.dart';
 part 'faq_model.g.dart';
 
 @freezed
-class FaqModel with _$FaqModel {
+abstract class FaqModel with _$FaqModel {
   const factory FaqModel({
     int? status,
     @Default([]) List<FaqModelData> data,
@@ -16,7 +16,7 @@ class FaqModel with _$FaqModel {
 }
 
 @freezed
-class FaqModelData with _$FaqModelData {
+abstract class FaqModelData with _$FaqModelData {
   const factory FaqModelData({
     int? id,
     String? type,

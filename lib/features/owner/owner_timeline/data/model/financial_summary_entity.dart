@@ -5,7 +5,7 @@ part 'financial_summary_entity.freezed.dart';
 part 'financial_summary_entity.g.dart';
 
 @freezed
-class FinancialSummaryEntity with _$FinancialSummaryEntity {
+abstract class FinancialSummaryEntity with _$FinancialSummaryEntity {
 
   const factory FinancialSummaryEntity(
       {String? status, String? message, FinancialSummaryEntityData? data,}) = _FinancialSummaryEntity;
@@ -15,7 +15,7 @@ class FinancialSummaryEntity with _$FinancialSummaryEntity {
 }
 
 @freezed
-class FinancialSummaryEntityData with _$FinancialSummaryEntityData {
+abstract class FinancialSummaryEntityData with _$FinancialSummaryEntityData {
 
   const factory FinancialSummaryEntityData(
       {FinancialSummaryEntityDataSales? sales, FinancialSummaryEntityDataPurchases? purchases, FinancialSummaryEntityDataProfit? profit,}) = _FinancialSummaryEntityData;
@@ -25,7 +25,7 @@ class FinancialSummaryEntityData with _$FinancialSummaryEntityData {
 }
 
 @freezed
-class FinancialSummaryEntityDataSales with _$FinancialSummaryEntityDataSales {
+abstract class FinancialSummaryEntityDataSales with _$FinancialSummaryEntityDataSales {
 
   const factory FinancialSummaryEntityDataSales(
       {@JsonKey(name: 'current_week') int? currentWeek, @JsonKey(
@@ -40,7 +40,7 @@ class FinancialSummaryEntityDataSales with _$FinancialSummaryEntityDataSales {
 }
 
 @freezed
-class FinancialSummaryEntityDataPurchases
+abstract class FinancialSummaryEntityDataPurchases
     with _$FinancialSummaryEntityDataPurchases {
 
   const factory FinancialSummaryEntityDataPurchases(
@@ -55,7 +55,7 @@ class FinancialSummaryEntityDataPurchases
 }
 
 @freezed
-class FinancialSummaryEntityDataProfit with _$FinancialSummaryEntityDataProfit {
+abstract class FinancialSummaryEntityDataProfit with _$FinancialSummaryEntityDataProfit {
 
   const factory FinancialSummaryEntityDataProfit(
       {@JsonKey(name: 'current_week') int? currentWeek, @JsonKey(

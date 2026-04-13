@@ -7,7 +7,7 @@ part 'request_account_balance_model.g.dart';
 String _formatDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
 
 @freezed
-class RequestAccountBalanceModel with _$RequestAccountBalanceModel {
+abstract class RequestAccountBalanceModel with _$RequestAccountBalanceModel {
   factory RequestAccountBalanceModel({
     @JsonKey(name: 'page') @Default(1) int page,
     @JsonKey(name: 'per_page') @Default(10) int perPage,

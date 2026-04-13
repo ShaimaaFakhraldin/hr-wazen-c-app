@@ -5,7 +5,7 @@ part 'new_password_model.freezed.dart';
 part 'new_password_model.g.dart';
 
 @freezed
-class NewPasswordModel with _$NewPasswordModel {
+abstract class NewPasswordModel with _$NewPasswordModel {
   const factory NewPasswordModel({
     String? passwordConfirmation,
     String? currentPassword,

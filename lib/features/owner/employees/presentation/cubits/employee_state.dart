@@ -6,7 +6,7 @@ import 'package:hr_wazen/features/owner/employees/data/models/owner_employees_en
 
 part 'employee_state.freezed.dart';
 @freezed
-class EmployeeState with _$EmployeeState {
+sealed class EmployeeState with _$EmployeeState {
   const factory EmployeeState({
     @Default(false) bool isLoadingRate,
     @Default(false) bool isLoadingEmployees,

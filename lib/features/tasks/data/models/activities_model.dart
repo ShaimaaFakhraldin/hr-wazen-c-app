@@ -4,7 +4,7 @@ part 'activities_model.freezed.dart';
 part 'activities_model.g.dart';
 
 @freezed
-class ActivitiesModel with _$ActivitiesModel {
+abstract class ActivitiesModel with _$ActivitiesModel {
   const factory ActivitiesModel({
     int? id,
     ActivitiesCauserModel? causer,
@@ -61,7 +61,7 @@ class ActivitiesModel with _$ActivitiesModel {
 }
 
 @freezed
-class ActivitiesCauserModel with _$ActivitiesCauserModel {
+abstract class ActivitiesCauserModel with _$ActivitiesCauserModel {
   const factory ActivitiesCauserModel({
     int? id,
     String? username,

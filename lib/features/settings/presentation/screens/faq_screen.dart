@@ -6,6 +6,7 @@ import 'package:hr_wazen/features/reports_details/presentation/widget/permission
 import 'package:hr_wazen/features/settings/data/models/faq_model.dart';
 import 'package:hr_wazen/features/settings/presentation/cubits/faq_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/features/settings/presentation/cubits/faq_state.dart';
 import 'package:hr_wazen/features/settings/presentation/widgets/empty_faq.dart';
 import 'package:hr_wazen/features/settings/presentation/widgets/faq_card.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';

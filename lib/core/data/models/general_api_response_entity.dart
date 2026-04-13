@@ -5,7 +5,7 @@ part 'general_api_response_entity.freezed.dart';
 part 'general_api_response_entity.g.dart';
 
 @freezed
-class GeneralApiResponseEntity with _$GeneralApiResponseEntity {
+abstract class GeneralApiResponseEntity with _$GeneralApiResponseEntity {
   const factory GeneralApiResponseEntity({int? status, String? message}) =
       _GeneralApiResponseEntity;
 

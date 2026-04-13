@@ -8,7 +8,7 @@ part 'attendence_details.freezed.dart';
 part 'attendence_details.g.dart';
 
 @freezed
-class AttendenceDetails with _$AttendenceDetails {
+abstract class AttendenceDetails with _$AttendenceDetails {
   const factory AttendenceDetails({
     int? status,
     @Default([]) List<AttendenceDetailsData> data,
@@ -19,7 +19,7 @@ class AttendenceDetails with _$AttendenceDetails {
 }
 
 @freezed
-class AttendenceDetailsData with _$AttendenceDetailsData {
+abstract class AttendenceDetailsData with _$AttendenceDetailsData {
   const factory AttendenceDetailsData({
     @JsonKey(name: 'attend_and_departure') int? attendAndDeparture,
     @JsonKey(name: 'attendance_count') int? attendanceCount,
@@ -53,7 +53,7 @@ class AttendenceDetailsData with _$AttendenceDetailsData {
 }
 
 @freezed
-class AttendenceDetailsDataAttendance with _$AttendenceDetailsDataAttendance {
+abstract class AttendenceDetailsDataAttendance with _$AttendenceDetailsDataAttendance {
   const factory AttendenceDetailsDataAttendance({
     String? date,
     @JsonKey(name: 'time_A') String? timeA,
@@ -72,7 +72,7 @@ class AttendenceDetailsDataAttendance with _$AttendenceDetailsDataAttendance {
 }
 
 @freezed
-class AttendenceDetailsDataAttendanceBreaksFirstPeriod
+abstract class AttendenceDetailsDataAttendanceBreaksFirstPeriod
     with _$AttendenceDetailsDataAttendanceBreaksFirstPeriod {
   const factory AttendenceDetailsDataAttendanceBreaksFirstPeriod({
     String? start,
@@ -85,7 +85,7 @@ class AttendenceDetailsDataAttendanceBreaksFirstPeriod
 }
 
 @freezed
-class AttendenceDetailsDataAttendanceBreaksSecondPeriod
+abstract class AttendenceDetailsDataAttendanceBreaksSecondPeriod
     with _$AttendenceDetailsDataAttendanceBreaksSecondPeriod {
   const factory AttendenceDetailsDataAttendanceBreaksSecondPeriod({
     String? start,

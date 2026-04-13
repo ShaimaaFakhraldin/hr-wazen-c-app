@@ -4,7 +4,7 @@ part 'app_version_model.freezed.dart';
 part 'app_version_model.g.dart';
 
 @freezed
-class AppVersionModel with _$AppVersionModel {
+abstract class AppVersionModel with _$AppVersionModel {
   const factory AppVersionModel({
     String? baseVersion,
     String? build,

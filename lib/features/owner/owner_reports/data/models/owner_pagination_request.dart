@@ -7,7 +7,7 @@ part 'owner_pagination_request.g.dart';
 String _formatDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
 
 @freezed
-class OwnerPaginationRequest with _$OwnerPaginationRequest {
+abstract class OwnerPaginationRequest with _$OwnerPaginationRequest {
   const factory OwnerPaginationRequest({
     @JsonKey(name: 'page') @Default(1) int page,
     @JsonKey(name: 'per_page') int? perPage,

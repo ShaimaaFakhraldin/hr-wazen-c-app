@@ -1,7 +1,7 @@
 part of 'timeline_cubit.dart';
 
 @freezed
-class TimeLineState with _$TimeLineState {
+sealed class TimeLineState with _$TimeLineState {
   const factory TimeLineState.initial() = _Initial;
 
   // ---------------------------------------------------------------------------

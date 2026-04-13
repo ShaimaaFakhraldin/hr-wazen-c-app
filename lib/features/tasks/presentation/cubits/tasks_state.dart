@@ -6,7 +6,7 @@ import 'package:hr_wazen/features/tasks/tasks.dart';
 part 'tasks_state.freezed.dart';
 
 @freezed
-class TasksState with _$TasksState {
+sealed class TasksState with _$TasksState {
   const factory TasksState.initial() = _Initial;
 
   const factory TasksState.taskOpened() = _TaskOpened;

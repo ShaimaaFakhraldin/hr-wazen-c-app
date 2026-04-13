@@ -5,7 +5,7 @@ part 'employee_info_model.freezed.dart';
 part 'employee_info_model.g.dart';
 
 @freezed
-class EmployeeInfoModel with _$EmployeeInfoModel {
+abstract class EmployeeInfoModel with _$EmployeeInfoModel {
   const factory EmployeeInfoModel({
     int? status,
     EmployeeInfoModelData? data,
@@ -16,7 +16,7 @@ class EmployeeInfoModel with _$EmployeeInfoModel {
 }
 
 @freezed
-class EmployeeInfoModelData with _$EmployeeInfoModelData {
+abstract class EmployeeInfoModelData with _$EmployeeInfoModelData {
   const factory EmployeeInfoModelData({
     EmployeeInfoModelDataEmployee? employee,
     EmployeeInfoModelDataAttendance? attendance,
@@ -28,7 +28,7 @@ class EmployeeInfoModelData with _$EmployeeInfoModelData {
 }
 
 @freezed
-class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
+abstract class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
   const factory EmployeeInfoModelDataEmployee({
     int? id,
     @JsonKey(name: 'employee_no') dynamic employeeNo,
@@ -56,7 +56,7 @@ class EmployeeInfoModelDataEmployee with _$EmployeeInfoModelDataEmployee {
 }
 
 @freezed
-class EmployeeInfoModelDataAttendance with _$EmployeeInfoModelDataAttendance {
+abstract class EmployeeInfoModelDataAttendance with _$EmployeeInfoModelDataAttendance {
   const factory EmployeeInfoModelDataAttendance({
     @JsonKey(name: 'attendance_days') int? attendanceDays,
     @JsonKey(name: 'attendance_percentage') int? attendancePercentage,
@@ -71,7 +71,7 @@ class EmployeeInfoModelDataAttendance with _$EmployeeInfoModelDataAttendance {
 }
 
 @freezed
-class EmployeeInfoModelDataTasks with _$EmployeeInfoModelDataTasks {
+abstract class EmployeeInfoModelDataTasks with _$EmployeeInfoModelDataTasks {
   const factory EmployeeInfoModelDataTasks({
     @JsonKey(name: 'completed_tasks') int? completedTasks,
     @JsonKey(name: 'completed_percentage') int? completedPercentage,

@@ -8,7 +8,7 @@ part 'over_time_details.freezed.dart';
 part 'over_time_details.g.dart';
 
 @freezed
-class OverTimeDetails with _$OverTimeDetails {
+abstract class OverTimeDetails with _$OverTimeDetails {
   const factory OverTimeDetails({
     int? status,
     @Default([])  List<OverTimeDetailsData> data,
@@ -19,7 +19,7 @@ class OverTimeDetails with _$OverTimeDetails {
 }
 
 @freezed
-class OverTimeDetailsData with _$OverTimeDetailsData {
+abstract class OverTimeDetailsData with _$OverTimeDetailsData {
   const factory OverTimeDetailsData({
     @Default([]) List<OverTimeDetailsDataOvertimes> overtimes,
     String? date,
@@ -42,7 +42,7 @@ class OverTimeDetailsData with _$OverTimeDetailsData {
 }
 
 @freezed
-class OverTimeDetailsDataOvertimes with _$OverTimeDetailsDataOvertimes {
+abstract class OverTimeDetailsDataOvertimes with _$OverTimeDetailsDataOvertimes {
   const factory OverTimeDetailsDataOvertimes({
     String? start,
     String? end,

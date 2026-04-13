@@ -8,7 +8,7 @@ part 'request_account_statement_model.g.dart';
 String _formatDate(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
 
 @freezed
-class RequestAccountStatementModel with _$RequestAccountStatementModel {
+abstract class RequestAccountStatementModel with _$RequestAccountStatementModel {
   const factory RequestAccountStatementModel({
     @JsonKey(name: 'page') @Default(1) int page,
     @JsonKey(name: 'per_page') @Default(15) int perPage,

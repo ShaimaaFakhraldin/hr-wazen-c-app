@@ -5,7 +5,7 @@ part 'document_model.freezed.dart';
 part 'document_model.g.dart';
 
 @freezed
-class DocumentModel with _$DocumentModel {
+abstract class DocumentModel with _$DocumentModel {
   const factory DocumentModel({
     int? status,
     String? message,
@@ -18,7 +18,7 @@ class DocumentModel with _$DocumentModel {
 }
 
 @freezed
-class DocumentModelData with _$DocumentModelData {
+abstract class DocumentModelData with _$DocumentModelData {
   const factory DocumentModelData({
     int? id,
     @JsonKey(name: 'document_type') String? documentType,
@@ -35,7 +35,7 @@ class DocumentModelData with _$DocumentModelData {
 }
 
 @freezed
-class DocumentModelPagination with _$DocumentModelPagination {
+abstract class DocumentModelPagination with _$DocumentModelPagination {
   const factory DocumentModelPagination({
     @JsonKey(name: 'current_page') int? currentPage,
     @JsonKey(name: 'per_page') int? perPage,

@@ -4,7 +4,7 @@ part 'dashboard_summary.freezed.dart';
 part 'dashboard_summary.g.dart';
 
 @freezed
-class DashboardSummary with _$DashboardSummary {
+abstract class DashboardSummary with _$DashboardSummary {
 
   const factory DashboardSummary({String? status, String? message, DashboardSummaryData? data,}) = _DashboardSummary;
 
@@ -12,7 +12,7 @@ class DashboardSummary with _$DashboardSummary {
 }
 
 @freezed
-class DashboardSummaryData with _$DashboardSummaryData {
+abstract class DashboardSummaryData with _$DashboardSummaryData {
 
   const factory DashboardSummaryData({int? employees, int? projects, int? sales,}) = _DashboardSummaryData;
 

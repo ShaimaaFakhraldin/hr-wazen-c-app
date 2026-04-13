@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/language/presentation/cubit/language_cubit.dart';
 import 'package:hr_wazen/features/reports_details/data/model/attendence_details.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_cubit.dart';
+import 'package:hr_wazen/features/reports_details/presentation/cubit/attendance_report_details_state.dart';
 import 'package:hr_wazen/features/reports_details/presentation/cubit/permission_report_details_cubit.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/empty_report_view.dart';
 import 'package:hr_wazen/features/reports_details/presentation/widget/attendance/report_details_card.dart';

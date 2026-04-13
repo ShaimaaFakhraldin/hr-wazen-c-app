@@ -5,7 +5,7 @@ import 'package:hr_wazen/features/login/login.dart';
 part 'login_state.freezed.dart';
 
 @freezed
-class LoginState with _$LoginState {
+sealed class LoginState with _$LoginState {
   const factory LoginState.initial({
     @Default(true) bool isPasswordHidden,
     @Default(false) bool isChecked,

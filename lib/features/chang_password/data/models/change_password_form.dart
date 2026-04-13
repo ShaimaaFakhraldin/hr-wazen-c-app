@@ -5,7 +5,7 @@ part 'change_password_form.freezed.dart';
 part 'change_password_form.g.dart';
 
 @freezed
-class ChangePasswordForm with _$ChangePasswordForm {
+abstract class ChangePasswordForm with _$ChangePasswordForm {
   const factory ChangePasswordForm({
     @JsonKey(name: 'current_password') String? currentPassword,
     @JsonKey(name: 'new_password') String? newPassword,

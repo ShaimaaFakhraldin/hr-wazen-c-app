@@ -4,7 +4,7 @@ part 'login_form_model.freezed.dart';
 part 'login_form_model.g.dart';
 
 @freezed
-class LoginFormModel with _$LoginFormModel {
+abstract class LoginFormModel with _$LoginFormModel {
   const factory LoginFormModel({
     String? username,
     String? password,

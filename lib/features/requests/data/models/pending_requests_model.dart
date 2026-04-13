@@ -5,7 +5,7 @@ part 'pending_requests_model.freezed.dart';
 part 'pending_requests_model.g.dart';
 
 @freezed
-class PendingRequestsModel with _$PendingRequestsModel {
+abstract class PendingRequestsModel with _$PendingRequestsModel {
   const factory PendingRequestsModel({
     int? status,
     PendingRequestsModelData? data,
@@ -16,7 +16,7 @@ class PendingRequestsModel with _$PendingRequestsModel {
 }
 
 @freezed
-class PendingRequestsModelData with _$PendingRequestsModelData {
+abstract class PendingRequestsModelData with _$PendingRequestsModelData {
   const factory PendingRequestsModelData({
     @JsonKey(name: 'pending_requests')
     PendingRequestsModelDataPendingRequests? pendingRequests,
@@ -27,7 +27,7 @@ class PendingRequestsModelData with _$PendingRequestsModelData {
 }
 
 @freezed
-class PendingRequestsModelDataPendingRequests
+abstract class PendingRequestsModelDataPendingRequests
     with _$PendingRequestsModelDataPendingRequests {
   const factory PendingRequestsModelDataPendingRequests({
     PendingRequestsModelDataPendingRequestsPagination? pagination,
@@ -40,7 +40,7 @@ class PendingRequestsModelDataPendingRequests
 }
 
 @freezed
-class PendingRequestsModelDataPendingRequestsPagination
+abstract class PendingRequestsModelDataPendingRequestsPagination
     with _$PendingRequestsModelDataPendingRequestsPagination {
   const factory PendingRequestsModelDataPendingRequestsPagination({
     int? total,
@@ -56,7 +56,7 @@ class PendingRequestsModelDataPendingRequestsPagination
 }
 
 @freezed
-class PendingRequestsModelDataPendingRequestsData
+abstract class PendingRequestsModelDataPendingRequestsData
     with _$PendingRequestsModelDataPendingRequestsData {
   const factory PendingRequestsModelDataPendingRequestsData({
     int? id,

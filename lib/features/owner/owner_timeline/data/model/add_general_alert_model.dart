@@ -5,7 +5,7 @@ part 'add_general_alert_model.freezed.dart';
 part 'add_general_alert_model.g.dart';
 
 @freezed
-class AddGeneralAlertModel with _$AddGeneralAlertModel {
+abstract class AddGeneralAlertModel with _$AddGeneralAlertModel {
   const factory AddGeneralAlertModel({
     @JsonKey(name: 'event_name_ar') String? eventNameAr,
     @JsonKey(name: 'event_name_en') String? eventNameEn,

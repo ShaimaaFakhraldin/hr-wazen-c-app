@@ -4,7 +4,7 @@ import 'package:hr_wazen/features/reports/data/models/reports_data_model.dart';
 part 'reports_state.freezed.dart';
 
 @freezed
-class ReportsState with _$ReportsState {
+sealed class ReportsState with _$ReportsState {
   const factory ReportsState.initial() = _Initial;
 
   // const factory ReportsState.loadDataList(

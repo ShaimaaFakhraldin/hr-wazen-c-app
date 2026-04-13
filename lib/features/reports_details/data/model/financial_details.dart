@@ -4,7 +4,7 @@ part 'financial_details.freezed.dart';
 part 'financial_details.g.dart';
 
 @freezed
-class FinancialDetails with _$FinancialDetails {
+abstract class FinancialDetails with _$FinancialDetails {
   const factory FinancialDetails({
     int? status,
     FinancialDetailsData? data,
@@ -15,7 +15,7 @@ class FinancialDetails with _$FinancialDetails {
 }
 
 @freezed
-class FinancialDetailsData with _$FinancialDetailsData {
+abstract class FinancialDetailsData with _$FinancialDetailsData {
   const factory FinancialDetailsData({
     @JsonKey(name: 'hours_entitlement') int? hoursEntitlement,
     @JsonKey(name: 'days_entitlement') int? daysEntitlement,

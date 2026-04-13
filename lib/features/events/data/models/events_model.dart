@@ -9,7 +9,7 @@ part 'events_model.freezed.dart';
 part 'events_model.g.dart';
 
 @freezed
-class EventsModel with _$EventsModel {
+abstract class EventsModel with _$EventsModel {
   const factory EventsModel({
     int? id,
     @JsonKey(name: 'isSeen') @Default(false) bool isSeen,

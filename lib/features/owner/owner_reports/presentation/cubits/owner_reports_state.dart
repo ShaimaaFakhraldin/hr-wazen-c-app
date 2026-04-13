@@ -1,7 +1,7 @@
 part of 'owner_reports_cubit.dart';
 
 @freezed
-class OwnerReportsState with _$OwnerReportsState {
+sealed class OwnerReportsState with _$OwnerReportsState {
   // ---------------------------------------------------------------------------
   // 🔰 Initial
   // ---------------------------------------------------------------------------

@@ -5,7 +5,7 @@ import 'package:hr_wazen/features/reports_details/data/model/holiday_details.dar
 part 'holiday_report_details_state.freezed.dart';
 
 @freezed
-class HolidayReportDetailsState with _$HolidayReportDetailsState {
+sealed class HolidayReportDetailsState with _$HolidayReportDetailsState {
   const factory HolidayReportDetailsState.initial() = _Initial;
   const factory HolidayReportDetailsState.onDateSelected(DateTime date) =
   _OnDateSelected;

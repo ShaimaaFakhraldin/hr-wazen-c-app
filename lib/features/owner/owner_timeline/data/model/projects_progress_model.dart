@@ -5,7 +5,7 @@ part 'projects_progress_model.freezed.dart';
 part 'projects_progress_model.g.dart';
 
 @freezed
-class ProjectsProgressModel with _$ProjectsProgressModel {
+abstract class ProjectsProgressModel with _$ProjectsProgressModel {
   const factory ProjectsProgressModel({
     String? status,
     String? message,
@@ -17,7 +17,7 @@ class ProjectsProgressModel with _$ProjectsProgressModel {
 }
 
 @freezed
-class ProjectsProgressModelData with _$ProjectsProgressModelData {
+abstract class ProjectsProgressModelData with _$ProjectsProgressModelData {
   const factory ProjectsProgressModelData({
     int? id,
     String? name,
