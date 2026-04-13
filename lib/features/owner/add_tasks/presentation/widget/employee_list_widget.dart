@@ -33,7 +33,7 @@ class _UsersMultiSelectDropdownState extends State<UsersMultiSelectDropdown> {
   // Create a unique Dummy for 'Select All'
   final _selectAllDummy = const GetTaskDataModelDataUsers(
     id: -1,
-    employeeNameAr: "Select All",
+    name: "Select All",
   );
 
   List<GetTaskDataModelDataUsers> get _pureEmployees =>
@@ -45,7 +45,7 @@ class _UsersMultiSelectDropdownState extends State<UsersMultiSelectDropdown> {
     final items = [
       MultiSelectItem(_selectAllDummy, context.l10n.selectAll),
       ..._pureEmployees.map((e) {
-        final item = MultiSelectItem(e, e.employeeNameAr ?? '');
+        final item = MultiSelectItem(e, e.name ?? '');
         item.selected = _selectedItems.contains(e);
         return item;
       }),
@@ -57,9 +57,9 @@ class _UsersMultiSelectDropdownState extends State<UsersMultiSelectDropdown> {
     if (selectedRealEmployees.isEmpty) {
       buttonDisplay = context.l10n.selectUsers;
     } else if (selectedRealEmployees.length <= 2) {
-      buttonDisplay = selectedRealEmployees.map((e) => e.employeeNameAr).join(', ');
+      buttonDisplay = selectedRealEmployees.map((e) => e.name).join(', ');
     } else {
-      final firstTwo = selectedRealEmployees.take(2).map((e) => e.employeeNameAr).join(', ');
+      final firstTwo = selectedRealEmployees.take(2).map((e) => e.name).join(', ');
       final othersCount = selectedRealEmployees.length - 2;
       buttonDisplay = '$firstTwo +$othersCount';
     }
