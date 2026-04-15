@@ -37,6 +37,7 @@ class TimelineScreen extends StatelessWidget {
                       .read<AttendanceCubit>()
                       .attendanceSummaryModel;
                   return CustomActionAppBarWidget(
+                    initialDate: context.read<AttendanceCubit>().selectedDate,
                     statistics: [
                       {
                         'number': '${model.days}',

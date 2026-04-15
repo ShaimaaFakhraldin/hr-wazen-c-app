@@ -9,7 +9,9 @@ class CustomActionAppBarWidget extends StatefulWidget {
   const CustomActionAppBarWidget({
     required this.statistics,
     required this.onDateSelected,
-    this.showCalendarByDefault=true, super.key,
+    this.showCalendarByDefault = true,
+    this.initialDate,
+    super.key,
     this.backgroundColor,
   });
 
@@ -17,6 +19,7 @@ class CustomActionAppBarWidget extends StatefulWidget {
   final void Function(DateTime selectedDay, DateTime focusedDay) onDateSelected;
   final Color? backgroundColor;
   final bool? showCalendarByDefault;
+  final DateTime? initialDate;
 
   @override
   State<CustomActionAppBarWidget> createState() =>
@@ -24,13 +27,15 @@ class CustomActionAppBarWidget extends StatefulWidget {
 }
 
 class _CustomActionAppBarWidgetState extends State<CustomActionAppBarWidget> {
-  DateTime _focusedDay = DateTime.now();
+  late DateTime _focusedDay;
   DateTime? _selectedDay;
   bool _showCalendar = false;
 
   @override
   void initState() {
     super.initState();
+    _focusedDay = widget.initialDate ?? DateTime.now();
+    _selectedDay = widget.initialDate;
   }
 
   @override

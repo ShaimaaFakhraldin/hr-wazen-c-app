@@ -57,7 +57,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   AttendSummaryModel attendanceSummaryModel = const AttendSummaryModel(
     status: 'Not loaded',
   );
-   UserModel userModel=UserModel();
+  DateTime selectedDate = DateTime.now();
+  UserModel userModel = UserModel();
 
   // ─────────────────────────────────────────────────────────────
   // 🕒 Real-time Clock Stream
@@ -247,7 +248,8 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   Future<void> _loadAttendSummary(bool inStart, {DateTime? datetime}) async {
     try {
       final now = DateTime.now();
-      final formattedDate = DateFormat('yyyy-MM-dd').format(datetime ?? now);
+      selectedDate = datetime ?? now;
+      final formattedDate = DateFormat('yyyy-MM-dd').format(selectedDate);
       if (!inStart) emit(const AttendanceState.attendSummaryLoading());
 
       final result = await _getAttendSummaryUseCase.execute(formattedDate);
