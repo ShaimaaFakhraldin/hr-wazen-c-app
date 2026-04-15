@@ -65,6 +65,10 @@ class TimelineMainView extends StatelessWidget {
                 child: TaskItem(
                   task: timeLineModel.task!,
                   onChangedStage: (StagesTaskModel stage) {
+                    if (timeLineModel.task?.canEdit != true) {
+                      context.errorToast(message: 'لا يوجد لديك صلاحية للتعديل');
+                      return;
+                    }
                     context.read<TimelineCubit>().updateTaskData(
                       TaskFormRequestModel(
                         stageId: stage.id,
@@ -108,7 +112,7 @@ class TimelineMainView extends StatelessWidget {
             if (timeLineModel.news != null)
               EventsWidget(
                 onTap: () {},
-                eventsData: timeLineModel.news!.copyWith(isSeen: true),
+                eventsData: timeLineModel.news!.copyWith(seeIt: true),
               )
             else
               MainCardWidget(
@@ -153,7 +157,7 @@ class TimelineMainView extends StatelessWidget {
             if (timeLineModel.acceptedRequests != null &&
                 timeLineModel.acceptedRequests!.data.isNotEmpty)
               SizedBox(
-                height: 120,
+                height: context.screenHeight * AppDimens.a14,
                 child: ListView.builder(
                   shrinkWrap: true,
                   itemCount: timeLineModel.acceptedRequests!.data.length,
@@ -164,6 +168,7 @@ class TimelineMainView extends StatelessWidget {
                         title:
                             timeLineModel.acceptedRequests!.data[index].name ??
                             context.l10n.noNameFound,
+                        type:timeLineModel.acceptedRequests!.data[index].typeName ,
                         image: Assets.images.acceptCircle.path,
                         date:
                             timeLineModel
@@ -177,7 +182,7 @@ class TimelineMainView extends StatelessWidget {
                                         .data[index]
                                         .companyNo ??
                                     0)
-                                .toString(),
+                                .toString(), startDate: '', endDate: '', requestProgress: '', note: '',
                       ),
                 ),
               )
@@ -211,9 +216,7 @@ class TimelineMainView extends StatelessWidget {
             if (timeLineModel.rejectedRequests != null &&
                 timeLineModel.rejectedRequests!.data.isNotEmpty)
               SizedBox(
-                height: context.screenHeight > 855
-                    ? context.screenHeight * AppDimens.a09
-                    : context.screenHeight * AppDimens.a12,
+                height: context.screenHeight * AppDimens.a14,
                 child: ListView.builder(
                   shrinkWrap: true,
                   itemCount: timeLineModel.rejectedRequests?.data.length,
@@ -224,6 +227,7 @@ class TimelineMainView extends StatelessWidget {
                         title:
                             timeLineModel.rejectedRequests!.data[index].name ??
                             context.l10n.noNameFound,
+                        type:timeLineModel.rejectedRequests!.data[index].typeName,
                         image: Assets.images.acceptCircle.path,
                         date:
                             timeLineModel
@@ -237,7 +241,7 @@ class TimelineMainView extends StatelessWidget {
                                         .data[index]
                                         .companyNo ??
                                     0)
-                                .toString(),
+                                .toString(), startDate: '', endDate: '', requestProgress: '', note: '',
                       ),
                 ),
               )

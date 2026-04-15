@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/config/config.dart';
+import 'package:hr_wazen/core/ext/toast_ext.dart';
 import 'package:hr_wazen/features/tasks/tasks.dart';
 import 'package:hr_wazen/shared/widgets/custom_open_container.dart';
 
@@ -35,6 +36,10 @@ class TasksList extends StatelessWidget {
             child: TaskItem(
               task: task,
               onChangedStage: (StagesTaskModel stage) {
+                if (task.canEdit != true) {
+                  context.errorToast(message: 'لا يوجد لديك صلاحية للتعديل');
+                  return;
+                }
                 context.read<TasksCubit>().updateTaskData(
                   isUpdateTaskInfo: false,
                   updateSelectedTask: false,

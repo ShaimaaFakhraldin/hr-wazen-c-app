@@ -275,32 +275,34 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   }) {
     final task = tasksCubit.selectedTask;
 
+    if (task.canEdit != true) {
+      context.errorToast(message: 'لا يوجد لديك صلاحية للتعديل');
+      return;
+    }
+
     final model = isUpdateTaskInfo
         ? TaskFormRequestModel.updateUserInfo(
-      taskId: task.id,
-      name: name ?? task.name,
-      description: description ?? task.description,
-      priority:
-      priority ??
-          TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
-      startDate:
-      startDate ??
-          (task.startDate.isNotEmpty
-              ? task.startDate.toFormattedDate(
-            AppConstants.serverDateFormatPattern,
+            taskId: task.id,
+            name: name ?? task.name,
+            description: description ?? task.description,
+            priority: priority ??
+                TaskPriorityEnum.getTaskPriority(task.priority).valueEn,
+            startDate: startDate ??
+                (task.startDate.isNotEmpty
+                    ? task.startDate.toFormattedDate(
+                        AppConstants.serverDateFormatPattern,
+                      )
+                    : null),
+            endDate: endDate ??
+                (task.endDate.isNotEmpty
+                    ? task.endDate.toFormattedDate(
+                        AppConstants.serverDateFormatPattern,
+                      )
+                    : null),
           )
-              : null),
-      endDate:
-      endDate ??
-          (task.endDate.isNotEmpty
-              ? task.endDate.toFormattedDate(
-            AppConstants.serverDateFormatPattern,
-          )
-              : null),
-    )
         : TaskFormRequestModel(stageId: stageId, taskId: task.id);
 
-    tasksCubit.updateTaskData(model);
+    tasksCubit.updateTaskData(model, isUpdateTaskInfo: isUpdateTaskInfo);
   }
 
   // ────────────────────────────────────────────────
@@ -372,12 +374,8 @@ class _DialogWrapper extends StatelessWidget {
         style: context.titleLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
       content: SizedBox(
-        height: 300,
-        width: context.screenWidth,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: InputField(controller: controller, maxLines: 10),
-        ),
+        height: 180,
+        child: InputField(controller: controller, maxLines: 6),
       ),
       actions: [
         TextButton(
@@ -389,12 +387,15 @@ class _DialogWrapper extends StatelessWidget {
             style: context.labelLarge?.copyWith(color: context.primary),
           ),
         ),
-        PrimaryButton(
-          text: context.l10n.send,
-          onPressed: () {
-            onSubmit();
-            if (context.mounted) Navigator.pop(context);
-          },
+        SizedBox(
+          width: 100,
+          child: PrimaryButton(
+            text: context.l10n.send,
+            onPressed: () {
+              onSubmit();
+              if (context.mounted) Navigator.pop(context);
+            },
+          ),
         ),
       ],
     );
