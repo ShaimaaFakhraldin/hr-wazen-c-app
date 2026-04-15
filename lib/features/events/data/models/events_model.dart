@@ -12,13 +12,13 @@ part 'events_model.g.dart';
 abstract class EventsModel with _$EventsModel {
   const factory EventsModel({
     int? id,
-    @JsonKey(name: 'isSeen') @Default(false) bool isSeen,
+    // @JsonKey(name: 'isSeen') @Default(false) bool isSeen,
     @JsonKey(name: 'event_name') String? eventName,
     @JsonKey(name: 'start_date') String? startDate,
     @JsonKey(name: 'end_date') String? endDate,
     @JsonKey(name: 'event_type') String? eventType,
     String? description,
-    @JsonKey(name: 'see_it') bool? seeIt,
+    @JsonKey(name: 'see_it') @Default(false) bool seeIt,
     @JsonKey(name: 'created_at') String? createdAt,
   }) = _EventsModel;
 

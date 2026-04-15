@@ -56,7 +56,7 @@ class EventCubit extends Cubit<EventState> {
         // update local list
         events = events.map((n) {
           if (n.id.toString() == id) {
-            return n.copyWith(isSeen: true);
+            return n.copyWith(seeIt: true);
           }
           return n;
         }).toList();

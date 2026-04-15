@@ -25,7 +25,7 @@ class EventsWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: MainCardWidget(
-        backgroundColor: eventsData.isSeen
+        backgroundColor: eventsData.seeIt
             ? (context.isDarkMode ? const Color(0xff0D0D0D) : context.cardColor)
             : context.primary.withValues(
                 alpha: 0.1,
