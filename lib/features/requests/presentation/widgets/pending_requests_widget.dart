@@ -91,9 +91,10 @@ class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
           AcceptedDeclinedRequestsWidget(
             title: 'abdelrhman elkasaby',
             date: '02-02-2022',
+            type: 'gggg',
             no: '123456',
               isLoading: true,
-              image: Assets.images.clock.path)),
+              image: Assets.images.clock.path, startDate: '', endDate: '', requestProgress: '', note: '',)),
           getPendingRequests: (PendingRequestsModel
           pendingRequest)=>items!.length > 0 ?ListView.builder(
               controller: _controller,
@@ -102,10 +103,15 @@ class _PendingRequestsWidgetState extends State<PendingRequestsWidget> {
               itemBuilder: (context, index) =>
                   AcceptedDeclinedRequestsWidget(
                       isLoading: false,
-                    title: '${items?[index]?.name}',
+                      title: '${items?[index]?.name}',
+                      type: '${items?[index]?.typeName}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image:Assets.images.clock.path)
+                    image:Assets.images.clock.path,
+                    startDate: '${items?[index]?.startDate??items?[index]?.transactionDate}',
+                    endDate: items?[index]?.endDate??'',
+                    requestProgress: '${items?[index]?.requestProgressName}',
+                    note: '${items?[index]?.noteAr}',)
           ): Text(context.l10n.noPendingRequests,textAlign: TextAlign.center,
             style: const TextStyle(
                 fontSize: AppDimens.iDefault,

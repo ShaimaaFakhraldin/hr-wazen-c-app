@@ -51,7 +51,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                     SizedBox(
                       height:
-                      context.screenHeight * AppDimens.a12,
+                      context.screenHeight * AppDimens.a14,
                       child: ListView.builder(
                         shrinkWrap: true,
                         itemCount:2,
@@ -60,10 +60,15 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                             AcceptedDeclinedRequestsWidget(
                                 isLoading: true,
                               title: 'xxxxxxxxxxxxx',
+                              type: 'aaaaaaa',
                               // this value from backend
                               date: 'aaaaaaaaaaaaa',
                               no: 'aaaaa',
-                                image: Assets.images.acceptCircle.path),
+                                image: Assets.images.acceptCircle.path,
+                              startDate: '',
+                              endDate: '',
+                              requestProgress: '',
+                              note: '',),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -80,7 +85,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                      SizedBox(
                       height:
-                      context.screenHeight * AppDimens.a12,
+                      context.screenHeight * AppDimens.a14,
                       child: ListView.builder(
                         shrinkWrap: true,
                         itemCount: 2,
@@ -88,11 +93,14 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemBuilder: (context, index) =>
                             AcceptedDeclinedRequestsWidget(
                               title: 'aaaaaaaaa',
+                              type: 'aaaaaaa',
                               date: 'aaaaaaaa',
                               isLoading: true,
                               no: 'aaaaaaaa',
                               // this value from backend
-                              image: Assets.images.declinedCircle.path,),
+                              image: Assets.images.declinedCircle.path,
+                              startDate: '', endDate: '',
+                              requestProgress: '', note: '',),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -109,7 +117,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     const SizedBox(height: AppDimens.fXS,),
                       SizedBox(
                       height:
-                      context.screenHeight * AppDimens.a12,
+                      context.screenHeight * AppDimens.a14,
                       child: ListView.builder(
                         shrinkWrap: true,
                         itemCount: 3,
@@ -117,11 +125,13 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                         itemBuilder: (context, index) =>
                             AcceptedDeclinedRequestsWidget(
                               title: '2222222',
+                                type: 'aaaaaaa',
                               date: '222222222',
                               no: '22222222222',
                                 isLoading: true,
                               // this value from backend
-                                image: Assets.images.clock.path),
+                                image: Assets.images.clock.path, startDate: '',
+                              endDate: '', requestProgress: '', note: '',),
                       ),
                     ),
                     const SizedBox(height: AppDimens.x2s,),
@@ -154,7 +164,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                      Center(child: Text(context.l10n.noAcceptedRequests))
                   else SizedBox(
                     height:
-                    context.screenHeight * AppDimens.a12,
+                    context.screenHeight * AppDimens.a14,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount:
@@ -165,12 +175,20 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                             isLoading: false,
                             title: '${allRequestsData.data?.acceptedRequests?.
                             data?[index]?.name}',
+                            type: '${allRequestsData.data?.acceptedRequests?.
+                            data?[index]?.typeName}',
                             // this value from backend
                             date: '${allRequestsData.data?.acceptedRequests?.
                             data?[index]?.transactionDate}',
                             no: '${allRequestsData.data?.acceptedRequests?.
                             data?[index]?.id}',
-                            image: Assets.images.acceptCircle.path,),
+                            image: Assets.images.acceptCircle.path,
+                            startDate: '${allRequestsData.data?.acceptedRequests?.
+                            data?[index]?.transactionDate}',
+                            endDate: '',
+                            requestProgress: '${allRequestsData.data?.acceptedRequests?.
+                            data?[index]?.requestProgress}',
+                            note: '',),
                     ),
                   ),
                   const SizedBox(height: AppDimens.x2s,),
@@ -191,7 +209,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     height:
                     // context.screenHeight > 855 ?
                     // context.screenHeight * AppDimens.alpha09 :
-                    context.screenHeight * AppDimens.a12,
+                    context.screenHeight * AppDimens.a14,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: allRequestsData.data?.rejectedRequests?.
@@ -202,12 +220,19 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                             isLoading: false,
                             title: '${allRequestsData.data?.rejectedRequests?.
                             data?[index]?.name}',
+                            type: '${allRequestsData.data?.rejectedRequests?.
+                            data?[index]?.typeName}',
                             date: '${allRequestsData.data?.rejectedRequests?.
                             data?[index]?.transactionDate}',
                             no: '${allRequestsData.data?.rejectedRequests?.
                             data?[index]?.id}',
                             // this value from backend
-                            image: Assets.images.declinedCircle.path,),
+                            image: Assets.images.declinedCircle.path,
+                            startDate: '${allRequestsData.data?.rejectedRequests?.
+                            data?[index]?.transactionDate}', endDate: '',
+                            requestProgress: '${allRequestsData.data?.rejectedRequests?.
+                            data?[index]?.requestProgressName}'
+                            , note: '',),
                     ),
                   ),
                   const SizedBox(height: AppDimens.x2s,),
@@ -228,7 +253,7 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                     height:
                     // context.screenHeight > 855 ?
                     // context.screenHeight * AppDimens.alpha09 :
-                    context.screenHeight * AppDimens.a12,
+                    context.screenHeight * AppDimens.a14,
                     child: ListView.builder(
                       shrinkWrap: true,
                       itemCount: allRequestsData.data?.pendingRequests?.
@@ -239,12 +264,20 @@ class _AllRequestsWidgetState extends State<AllRequestsWidget> {
                             isLoading: false,
                             title: '${allRequestsData.data?.pendingRequests?.
                             data?[index]?.name}',
+                            type: '${allRequestsData.data?.acceptedRequests?.
+                            data?[index]?.typeName}',
                             date: '${allRequestsData.data?.pendingRequests?.
                             data?[index]?.transactionDate}',
                             no: '${allRequestsData.data?.pendingRequests?.
                             data?[index]?.id}',
                             // this value from backend
-                            image: Assets.images.clock.path,),
+                            image: Assets.images.clock.path,
+                            startDate: '${allRequestsData.data?.pendingRequests?.
+                            data?[index]?.transactionDate}',
+                            endDate: '',
+                            requestProgress: '${allRequestsData.data?.pendingRequests?.
+                          data?[index]?.requestProgressName}',
+                            note: '',),
                     ),
                   ),
                   const SizedBox(height: AppDimens.x2s,),

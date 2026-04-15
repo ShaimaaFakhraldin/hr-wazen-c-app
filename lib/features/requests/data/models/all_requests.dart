@@ -54,6 +54,7 @@ abstract class AllRequestsDataPendingRequestsData
     @JsonKey(name: 'replied_date') dynamic repliedDate,
     @JsonKey(name: 'replied_time') dynamic repliedTime,
     @JsonKey(name: 'created_at') String? createdAt,
+
   }) = _AllRequestsDataPendingRequestsData;
 
   factory AllRequestsDataPendingRequestsData.fromJson(
@@ -87,6 +88,8 @@ abstract class AllRequestsDataAcceptedRequestsData
     @JsonKey(name: 'replied_date') String? repliedDate,
     @JsonKey(name: 'replied_time') String? repliedTime,
     @JsonKey(name: 'created_at') String? createdAt,
+
+
   }) = _AllRequestsDataAcceptedRequestsData;
 
   factory AllRequestsDataAcceptedRequestsData.fromJson(

@@ -90,9 +90,11 @@ class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
           AcceptedDeclinedRequestsWidget(
             isLoading: true,
             title: 'abdelrhman elkasaby',
+            type: 'vvvvv',
             date: '02/02/2022',
             no: '102345',
-            image: Assets.images.declinedCircle.path,)),
+            image: Assets.images.declinedCircle.path, startDate: '', endDate: ''
+            , requestProgress: '', note: '',)),
           getRejectedRequests: (RejectedRequestsModel
           pendingRequest)=>items!.isNotEmpty ?ListView.builder(
               controller: _controller,
@@ -102,9 +104,13 @@ class _DeclinedRequestsWidgetState extends State<DeclinedRequestsWidget> {
                   AcceptedDeclinedRequestsWidget(
                       isLoading: false,
                     title: '${items?[index]?.name}',
+                    type: '${items?[index]?.typeName}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image:Assets.images.declinedCircle.path)
+                    image:Assets.images.declinedCircle.path,
+                    startDate: '${items?[index]?.transactionDate}', endDate: '',
+                    requestProgress: '${items?[index]?.requestProgressName}',
+                    note: '${items?[index]?.noteAr}',)
           ): Text(context.l10n.noRejectedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
             fontSize: AppDimens.iDefault,

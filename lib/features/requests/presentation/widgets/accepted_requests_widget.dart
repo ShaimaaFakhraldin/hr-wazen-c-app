@@ -88,9 +88,15 @@ class _AcceptedRequestsWidgetState extends State<AcceptedRequestsWidget> {
           AcceptedDeclinedRequestsWidget(
             title: 'abdelrhman elkasaby',
             date: '20/02/2025',
+              type: 'test',
             no: '12345',
               isLoading: true,
-              image: Assets.images.acceptCircle.path)),
+              image: Assets.images.acceptCircle.path,
+                startDate: '',
+                endDate: '',
+                requestProgress: '',
+                note: ''
+          ),),
           getAcceptedRequests: (AcceptedRequestsModel
           pendingRequest)=>items!.length >0 ?ListView.builder(
               controller: _controller,
@@ -100,9 +106,14 @@ class _AcceptedRequestsWidgetState extends State<AcceptedRequestsWidget> {
                   AcceptedDeclinedRequestsWidget(
                       isLoading: false,
                     title: '${items?[index]?.name}',
+                    type: '${items?[index]?.typeName}',
                     date: '${items?[index]?.transactionDate}',
                     no: '${items?[index]?.id}',
-                    image:Assets.images.acceptCircle.path)
+                    image:Assets.images.acceptCircle.path,
+                    startDate: '${items?[index]?.transactionDate}',
+                    endDate: '',
+                    requestProgress: '${items?[index]?.requestProgress}',
+                    note: '${items?[index]?.noteAr}',)
           ): Text(context.l10n.noAcceptedRequests,textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: AppDimens.iDefault,
