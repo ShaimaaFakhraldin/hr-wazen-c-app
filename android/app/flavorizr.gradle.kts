@@ -8,17 +8,17 @@ android.apply {
     productFlavors {
         create("dev") {
             dimension = "flavor-type"
-            applicationId = "com.mywazen.hr"
+            applicationId = "com.wapps.hr"
             resValue(type = "string", name = "app_name", value = "My Wazen Dev")
         }
         create("staging") {
             dimension = "flavor-type"
-            applicationId = "com.mywazen.hr"
+            applicationId = "com.wapps.hr"
             resValue(type = "string", name = "app_name", value = "My Wazen Staging")
         }
         create("prod") {
             dimension = "flavor-type"
-            applicationId = "com.mywazen.hr"
+            applicationId = "com.wapps.hr"
             resValue(type = "string", name = "app_name", value = "My Wazen")
         }
     }

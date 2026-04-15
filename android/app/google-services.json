@@ -1,40 +1,21 @@
 {
   "project_info": {
-    "project_number": "690416085363",
-    "project_id": "wazen-hr",
-    "storage_bucket": "wazen-hr.firebasestorage.app"
+    "project_number": "367980930084",
+    "project_id": "wazenhr-172c8",
+    "storage_bucket": "wazenhr-172c8.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:690416085363:android:40e32cc9df81b2a0e77d06",
+        "mobilesdk_app_id": "1:367980930084:android:798b8b16f3ea90d3f664b1",
         "android_client_info": {
-          "package_name": "com.mywazen.hr"
+          "package_name": "com.wapps.hr"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA_cwGncPd8NAJRENmS7ysdUqlf8hCPQLk"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:690416085363:android:b319941413120f16e77d06",
-        "android_client_info": {
-          "package_name": "com.mywazen.hr"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyA_cwGncPd8NAJRENmS7ysdUqlf8hCPQLk"
+          "current_key": "AIzaSyDLBEm8dPvTtZVKZYOPPJ4FRwao-86ejVo"
         }
       ],
       "services": {

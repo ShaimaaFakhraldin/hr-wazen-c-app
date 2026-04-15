@@ -177,14 +177,19 @@ class RequestDetails extends StatelessWidget {
       child: PageContainer(
         verticalPadding: 0,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             // const SizedBox(height: AppDimens.x6s),
             Text(
-              context.l10n.request,
+              'تفاصيل الطلب',
               textAlign: TextAlign.center,
+            style: context.labelMedium?.copyWith(
+              fontSize: AppDimens.x2s,
+              overflow: TextOverflow.ellipsis,
+              fontWeight: FontWeight.bold,
+            )
             ),
-            const SizedBox(height: AppDimens.x6s),
+            const SizedBox(height: AppDimens.x3s),
             // Row(
             //
             //   children: [
