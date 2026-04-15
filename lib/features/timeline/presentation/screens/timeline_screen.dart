@@ -7,6 +7,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_stat
 import 'package:hr_wazen/features/tasks/presentation/widgets/list/empty_tasks_view.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_state.dart';
+import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/timeline_cubit.dart';
 import 'package:hr_wazen/features/timeline/timeline.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
@@ -20,8 +21,15 @@ class TimelineScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<TimelineCubit>(
-      create: (_) => getIt<TimelineCubit>()..loadTimeLine(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<TimelineCubit>(
+          create: (_) => getIt<TimelineCubit>()..loadTimeLine(),
+        ),
+        BlocProvider<NotificationCubit>(
+          create: (_) => getIt<NotificationCubit>()..sendFcm(),
+        ),
+      ],
       child: Scaffold(
         body: MainScrollBody(
           onRefresh: () async {

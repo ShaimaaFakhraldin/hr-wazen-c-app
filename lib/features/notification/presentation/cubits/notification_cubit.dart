@@ -122,7 +122,7 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> sendFcm() async {
     emit(const NotificationState.notificationListLoading());
     String? token = await NotificationService.instance.getToken();
-
+    debugPrint('Fcm token:$token');
     if (token != null) {
       final response = await sendFcmTokenUseCase.execute(token);
       response.fold(
