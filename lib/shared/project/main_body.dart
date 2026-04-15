@@ -20,6 +20,7 @@ class MainScrollBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.primary,
+      resizeToAvoidBottomInset: false,
       body: noScrollView(context),
     );
   }
@@ -50,7 +51,6 @@ class MainScrollBody extends StatelessWidget {
                 child: RefreshIndicator.adaptive(
                   onRefresh: () async => onRefresh,
                   child: CustomScrollView(
-                    key: UniqueKey(),
                     slivers: [
                       SliverFillRemaining(
                         child: mainView,
