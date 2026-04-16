@@ -11,10 +11,10 @@ import flutter_local_notifications
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-   GMSServices.provideAPIKey("AIzaSyDydN82GLQ6s8RqKGT5y-EA2uQFT6VDaRw")
-   FlutterDownloaderPlugin.setPluginRegistrantCallback(registerPlugins)
+    GMSServices.provideAPIKey("AIzaSyDydN82GLQ6s8RqKGT5y-EA2uQFT6VDaRw")
+    FlutterDownloaderPlugin.setPluginRegistrantCallback(registerPlugins)
+    UNUserNotificationCenter.current().delegate = self
     GeneratedPluginRegistrant.register(with: self)
-        UNUserNotificationCenter.current().delegate = self
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }

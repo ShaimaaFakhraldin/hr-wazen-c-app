@@ -121,16 +121,25 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   Future<void> sendFcm() async {
     emit(const NotificationState.notificationListLoading());
-    String? token = await NotificationService.instance.getToken();
-    debugPrint('Fcm token:$token');
+
+    // Print APNs token first (iOS only)
+    final apnsToken =
+        await NotificationService.instance.getAPNSToken();
+    debugPrint('============================================');
+    debugPrint('APNs Token: $apnsToken');
+
+    final token = await NotificationService.instance.getToken();
+    debugPrint('FCM Token: $token');
+    debugPrint('============================================');
+
     if (token != null) {
       final response = await sendFcmTokenUseCase.execute(token);
       response.fold(
-        (failure) => debugPrint('Failed to get FCM Token'),
-        (data) => debugPrint(data.message),
+        (failure) => debugPrint('Failed to send FCM Token to backend'),
+        (data) => debugPrint('FCM Token sent: ${data.message}'),
       );
     } else {
-      debugPrint('Failed to get FCM Token');
+      debugPrint('FCM Token is NULL — check APNs setup in Firebase Console');
     }
   }
 
