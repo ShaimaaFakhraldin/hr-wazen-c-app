@@ -214,23 +214,23 @@ flavorizr:
       android:
         applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.example.timeAttendance"
+        bundleId: "com.mywazen.hr"
 
     staging:
       app:
         name: "Wazen Hr Staging"
       android:
-        applicationId: "com.wapps.hr"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.example.timeAttendance"
+        bundleId: "com.mywazen.hr"
 
     prod:
       app:
         name: "Wazen Hr"
       android:
-        applicationId: "com.wapps.hr"
+        applicationId: "com.mywazen.hr"
       ios:
-        bundleId: "com.example.timeAttendance"
+        bundleId: "com.mywazen.hr"
 
   instructions:
     - assets:download

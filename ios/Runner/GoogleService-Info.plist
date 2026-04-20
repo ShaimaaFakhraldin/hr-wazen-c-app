@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCVUCXMi6Ug7jTczy0e4gN5QQXb6hhss1A</string>
+	<string>AIzaSyAHhzpWi99EpEMxnJhc0-Yy1jjS_1Nt4eU</string>
 	<key>GCM_SENDER_ID</key>
-	<string>367980930084</string>
+	<string>690416085363</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<string>com.mywazen.hr</string>
 	<key>PROJECT_ID</key>
-	<string>wazenhr-172c8</string>
+	<string>wazen-hr</string>
 	<key>STORAGE_BUCKET</key>
-	<string>wazenhr-172c8.appspot.com</string>
+	<string>wazen-hr.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:367980930084:ios:5dc9d4bc229e47a4f664b1</string>
+	<string>1:690416085363:ios:a1774262ecd1f474e77d06</string>
 </dict>
 </plist>

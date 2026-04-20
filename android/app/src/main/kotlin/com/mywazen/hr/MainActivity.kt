@@ -1,4 +1,4 @@
-package com.wapps.hr
+package com.mywazen.hr
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
