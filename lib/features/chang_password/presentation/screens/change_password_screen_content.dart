@@ -15,12 +15,15 @@ class ChangePasswordScreenContent extends StatelessWidget {
     return BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
       listener: (context, state) {
         state.maybeWhen(
-          success: (message,_, _, _, _, _, _, _, _, _, _, _, _) {
-            context.router.back();
+          success: (message, _, _, _, _, _, _, _, _, _, _, _, _) {
             context.successToast(
-              message: message.isNotEmpty ? message : context.l10n.logOut,
+              message: message.isNotEmpty ? message : context.l10n.updatedSuccess,
             );
-            context.router.push(const LoginRoute());
+            context.read<BottomNavCubit>().reset();
+            context.router.pushAndPopUntil(
+              const LoginRoute(),
+              predicate: (route) => false,
+            );
           },
           error: (_, _, _, _, _, _, _, _, _, _, _, _, message) {
             context.errorToast(

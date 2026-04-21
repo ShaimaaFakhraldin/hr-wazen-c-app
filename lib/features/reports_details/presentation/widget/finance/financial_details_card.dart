@@ -231,50 +231,50 @@ class FinanceCard extends StatelessWidget {
                       ),
                     ),
                 
-                    const SizedBox(
-                      height: AppDimens.fXS,
-                    ),
-                    MainCardWidget(
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(6),
-                            decoration: BoxDecoration(
-                              color: AppColors.filesBoxShadowColor,
-                              borderRadius: BorderRadius.circular(AppDimens.x5s),
-                            ),
-                            child: Assets.images.moneyGreen.image(
-                              width: AppDimens.xs,
-                              height: AppDimens.xs,
-                            ),
-                          ),
-                          const SizedBox(
-                            width: AppDimens.fXS,
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.l10n.taxDeduct,
-                                style: context.labelMedium?.copyWith(
-                                  fontSize: AppDimens.fM,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                              //const SizedBox(height: AppDimens.rS),
-                              Text(
-                                '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
-                                style: context.labelMedium?.copyWith(
-                                  fontSize: AppDimens.fM,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
-                          ),
-                          // const Spacer(),
-                        ],
-                      ),
-                    ),
+                    // const SizedBox(
+                    //   height: AppDimens.fXS,
+                    // ),
+                    // MainCardWidget(
+                    //   child: Row(
+                    //     children: [
+                    //       Container(
+                    //         padding: const EdgeInsets.all(6),
+                    //         decoration: BoxDecoration(
+                    //           color: AppColors.filesBoxShadowColor,
+                    //           borderRadius: BorderRadius.circular(AppDimens.x5s),
+                    //         ),
+                    //         child: Assets.images.moneyGreen.image(
+                    //           width: AppDimens.xs,
+                    //           height: AppDimens.xs,
+                    //         ),
+                    //       ),
+                    //       const SizedBox(
+                    //         width: AppDimens.fXS,
+                    //       ),
+                    //       Column(
+                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                    //         children: [
+                    //           Text(
+                    //             context.l10n.taxDeduct,
+                    //             style: context.labelMedium?.copyWith(
+                    //               fontSize: AppDimens.fM,
+                    //               fontWeight: FontWeight.w400,
+                    //             ),
+                    //           ),
+                    //           //const SizedBox(height: AppDimens.rS),
+                    //           Text(
+                    //             '- ${data?.loanDeduct ?? ''} ${context.l10n.sr}',
+                    //             style: context.labelMedium?.copyWith(
+                    //               fontSize: AppDimens.fM,
+                    //               fontWeight: FontWeight.w700,
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //       // const Spacer(),
+                    //     ],
+                    //   ),
+                    // ),
                 
                     const SizedBox(
                       height: AppDimens.fXS,

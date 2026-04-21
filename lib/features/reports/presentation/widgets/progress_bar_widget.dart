@@ -201,7 +201,7 @@ class _ProgressbarWidgetState extends State<ProgressbarWidget> {
           padding: const EdgeInsets.only(top: AppDimens.fL),
           child: SizedBox(
             child: Text(
-              '${widget.value}%',
+              '${widget.value}',
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               textAlign: TextAlign.center,
