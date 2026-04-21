@@ -10,6 +10,7 @@ abstract class LoginFormModel with _$LoginFormModel {
     String? password,
     String? deviceIp,
     String? login_type,
+    String? fcm_token,
   }) = _LoginFormModel;
 
   factory LoginFormModel.fromJson(Map<String, dynamic> json) =>
