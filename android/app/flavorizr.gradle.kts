@@ -9,7 +9,7 @@ android.apply {
         create("dev") {
             dimension = "flavor-type"
             applicationId = "com.mywazen.hr"
-            resValue(type = "string", name = "app_name", value = "My Wazen Dev")
+            resValue(type = "string", name = "app_name", value = "My Wazen")
         }
         create("staging") {
             dimension = "flavor-type"

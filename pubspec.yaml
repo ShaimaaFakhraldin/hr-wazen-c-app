@@ -210,7 +210,7 @@ flavorizr:
   flavors:
     dev:
       app:
-        name: "Wazen Hr Dev"
+        name: "My Wazen Hr"
       android:
         applicationId: "com.mywazen.hr"
       ios:
