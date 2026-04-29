@@ -2,7 +2,7 @@ name: hr_wazen
 description: "HR application for wazen"
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.9.0
@@ -205,32 +205,32 @@ flavorizr:
     android:
       flavorDimensions: "flavor-type"
     ios:
-      bundleIdPrefix: "com.mywazen.hr"
+      bundleIdPrefix: "com.mywazen.hrapp"
 
   flavors:
     dev:
       app:
         name: "My Wazen Hr"
       android:
-        applicationId: "com.mywazen.hr"
+        applicationId: "com.mywazen.hrapp"
       ios:
-        bundleId: "com.mywazen.hr"
+        bundleId: "com.mywazen.hrapp"
 
     staging:
       app:
         name: "Wazen Hr Staging"
       android:
-        applicationId: "com.mywazen.hr"
+        applicationId: "com.mywazen.hrapp"
       ios:
-        bundleId: "com.mywazen.hr"
+        bundleId: "com.mywazen.hrapp"
 
     prod:
       app:
         name: "Wazen Hr"
       android:
-        applicationId: "com.mywazen.hr"
+        applicationId: "com.mywazen.hrapp"
       ios:
-        bundleId: "com.mywazen.hr"
+        bundleId: "com.mywazen.hrapp"
 
   instructions:
     - assets:download

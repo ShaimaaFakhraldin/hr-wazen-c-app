@@ -9,18 +9,20 @@ class BottomNavCubit extends Cubit<BottomNavState> {
   BottomNavCubit(this.localStorage) : super(const BottomNavState.initial());
   final LocalStorage localStorage;
 
-  final PageController pageController = PageController();
+  PageController _pageController = PageController();
+  PageController get pageController => _pageController;
 
   int currentPage = 0;
 
   void changePage({required int page}) {
     onPageChanged(page: page);
-    if (pageController.hasClients) {
-      pageController.jumpToPage(page);
+    if (_pageController.hasClients && _pageController.positions.length == 1) {
+      _pageController.jumpToPage(page);
     }
   }
 
   void reset() {
+    _pageController = PageController();
     currentPage = 0;
     emit(const BottomNavState.initial());
   }
@@ -32,7 +34,7 @@ class BottomNavCubit extends Cubit<BottomNavState> {
 
   @override
   Future<void> close() {
-    pageController.dispose();
+    _pageController.dispose();
     return super.close();
   }
 
