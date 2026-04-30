@@ -120,8 +120,6 @@ class NotificationCubit extends Cubit<NotificationState> {
   }
 
   Future<void> sendFcm() async {
-    emit(const NotificationState.notificationListLoading());
-
     // Print APNs token first (iOS only)
     final apnsToken =
         await NotificationService.instance.getAPNSToken();

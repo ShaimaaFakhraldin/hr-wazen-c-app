@@ -14,8 +14,6 @@ class _NotificationScreenContent extends StatelessWidget {
           height: 10,
         ),
         itemCount: notificationList.length,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) => NotificationItem(
           index: index,
           notificationModel: notificationList[index],
