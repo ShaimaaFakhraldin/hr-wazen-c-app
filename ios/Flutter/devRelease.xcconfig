@@ -4,3 +4,4 @@
 //ASSET_PREFIX=dev
 BUNDLE_NAME=Wazen Hr Dev
 BUNDLE_DISPLAY_NAME=Wazen Hr Dev
+FLUTTER_TARGET=lib/config/env/dev/dev_main.dart

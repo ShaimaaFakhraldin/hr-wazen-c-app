@@ -106,14 +106,21 @@ class NotificationService {
           retries++;
         }
         if (apnsToken == null) {
-          debugPrint(' APNs token not available after retries');
-          return null;
+          debugPrint(' APNs token not available — simulator or APNs not configured');
+        } else {
+          debugPrint(' APNs Token: $apnsToken');
         }
-        debugPrint(' APNs Token: $apnsToken');
       }
       final token = await _messaging.getToken();
       debugPrint(' FCM Token: $token');
       return token;
+    } on FirebaseException catch (e) {
+      if (e.code == 'apns-token-not-set') {
+        debugPrint(' FCM not supported on iOS simulator');
+      } else {
+        debugPrint(' Error getting FCM token: $e');
+      }
+      return null;
     } catch (e) {
       debugPrint(' Error getting FCM token: $e');
       return null;

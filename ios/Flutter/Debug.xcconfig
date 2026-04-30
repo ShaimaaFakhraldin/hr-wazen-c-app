@@ -1,2 +1,4 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
 #include "Generated.xcconfig"
+FLUTTER_TARGET=lib/config/env/dev/dev_main.dart
+BUNDLE_DISPLAY_NAME=My Wazen

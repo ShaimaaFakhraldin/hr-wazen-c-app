@@ -4,3 +4,4 @@
 //ASSET_PREFIX=staging
 BUNDLE_NAME=Wazen Hr Staging
 BUNDLE_DISPLAY_NAME=Wazen Hr Staging
+FLUTTER_TARGET=lib/config/env/staging/staging_main.dart
