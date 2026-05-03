@@ -31,11 +31,11 @@ class _HomeScreenState extends State<DashboardScreen>
     WidgetsBinding.instance.addObserver(this);
     // context.read<BottomNavCubit>()
     // .changePage(page: 0);
+    context.read<NotificationCubit>().sendFcm();
     if (widget.isFromLogin) {
       context.read<AttendanceCubit>().getAttendSummary(false);
       context.read<AttendanceCubit>().loadCurrentUserModel();
       context.read<AttendanceCubit>().getCurrentLocation();
-     // context.read<NotificationCubit>().loadNotificationList();
       context.read<NotificationCubit>().initializeNotifications();
     }
   }
