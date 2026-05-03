@@ -67,6 +67,8 @@ class TaskItem extends StatelessWidget {
                     ),
                     selectedItemBuilder: (StagesTaskModel status) => Text(
                       status.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: context.labelSmall?.copyWith(
                         color: AppColors.white,
                       ),
