@@ -11,45 +11,42 @@ class ReportsSceneContent extends StatelessWidget {
       appBar: const CustomAppBar(),
       body: MainScrollBody(
         onRefresh: () async {},
-        header: Container(
-          height: context.screenHeight < 750
-              ? context.screenHeight * .3
-              : context.screenHeight * .24,
-          margin: const EdgeInsets.only(bottom: 10),
-          child: BlocBuilder<ReportsCubit, ReportsState>(
-            builder: (context, state) {
-              return GridView.count(
-                physics: const NeverScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                crossAxisCount: 3,
-                mainAxisSpacing: 14,
-                crossAxisSpacing: 22,
-                childAspectRatio: 1.3,
-                children:
-                    [
-                      l10n.attendance,
-                      l10n.permissions,
-                      l10n.holidays,
-                      l10n.finance,
-                      l10n.overTime,
-                      l10n.files,
-                    ].map((title) {
-                      return DashboardItem(
-                        title: title,
-                        isSelected:
-                            context.read<ReportsCubit>().selectedItem == title,
-                        onTap: () {
-                          context.read<ReportsCubit>().fetchByItem(
-                            context,
-                            title,
-                          );
-                        },
-                      );
-                    }).toList(),
+        header: Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: BlocBuilder<ReportsCubit, ReportsState>(
+        builder: (context, state) {
+          return GridView.count(
+            shrinkWrap: true, // 👈
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
+            crossAxisCount: 3,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 22,
+            childAspectRatio: 1.3,
+            children: [
+              l10n.attendance,
+              l10n.permissions,
+              l10n.holidays,
+              l10n.finance,
+              l10n.overTime,
+              l10n.files,
+            ].map((title) {
+              return DashboardItem(
+                title: title,
+                isSelected:
+                context.read<ReportsCubit>().selectedItem == title,
+                onTap: () {
+                  context.read<ReportsCubit>().fetchByItem(
+                    context,
+                    title,
+                  );
+                },
               );
-            },
-          ),
-        ),
+            }).toList(),
+          );
+        },
+      ),
+    ),
         mainView: PageContainer(
           verticalPadding: 0,
           child: BlocBuilder<ReportsCubit, ReportsState>(
