@@ -189,7 +189,9 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   Future<void> getAccountBalances(RequestAccountBalanceModel request) async {
     requestAccountBalanceModel = request;
-    accountBalancesPagingController.refresh();
+    accountBalancesPagingController
+      ..refresh()
+      ..fetchNextPage();
   }
 
   Future<void> loadAccountBalancesFilter(String levelNo) async {
@@ -228,7 +230,9 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   Future<void> getAccountStatement(RequestAccountStatementModel request) async {
     requestAccountStatementModel = request;
-    accountStatementPagingController.refresh();
+    accountStatementPagingController
+      ..refresh()
+      ..fetchNextPage();
   }
 
   Future<void> loadAccountStatementFilter() async {
@@ -261,7 +265,9 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   Future<void> getSales(RequestSalesModel request) async {
     requestSalesModel = request;
-    salesPagingController.refresh();
+    salesPagingController
+      ..refresh()
+      ..fetchNextPage();
   }
 
   Future<void> loadSalesFilter() async {
@@ -316,14 +322,21 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   // ---------------------------------------------------------------------------
   // 🔹 Refresh helpers
   // ---------------------------------------------------------------------------
-  void refreshAccountBalances() => accountBalancesPagingController.refresh();
+  void refreshAccountBalances() => accountBalancesPagingController
+    ..refresh()
+    ..fetchNextPage();
 
-  void refreshAccountStatement() =>
-      accountStatementPagingController.refresh();
+  void refreshAccountStatement() => accountStatementPagingController
+    ..refresh()
+    ..fetchNextPage();
 
-  void refreshSales() => salesPagingController.refresh();
+  void refreshSales() => salesPagingController
+    ..refresh()
+    ..fetchNextPage();
 
-  void refreshDocuments() => documentPagingController.refresh();
+  void refreshDocuments() => documentPagingController
+    ..refresh()
+    ..fetchNextPage();
 
   void refreshAll() {
     refreshAccountBalances();

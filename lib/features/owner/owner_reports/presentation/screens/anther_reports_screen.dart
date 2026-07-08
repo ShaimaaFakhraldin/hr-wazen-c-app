@@ -113,6 +113,25 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
     );
   }
 
+  // ===================== Search =====================
+  void _openSearchBottomSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.85,
+        child: _SearchSheet(
+          enumReportsScreens: widget.enumReportsScreens,
+          cubit: _cubit,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -177,7 +196,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
               ),
               const SizedBox(width: 5),
               IconCustomButton(
-                onTap: () {},
+                onTap: _openSearchBottomSheet,
                 svgIconPath: Assets.svg.icSearchIcon.path,
               ),
             ],
@@ -389,6 +408,121 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
                 SalesReportsItemWidget(salesModelItem: item),
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ===================== Search bottom sheet =====================
+class _SearchSheet extends StatefulWidget {
+  const _SearchSheet({
+    required this.enumReportsScreens,
+    required this.cubit,
+  });
+
+  final EnumReportsScreens enumReportsScreens;
+  final OwnerReportsCubit cubit;
+
+  @override
+  State<_SearchSheet> createState() => _SearchSheetState();
+}
+
+class _SearchSheetState extends State<_SearchSheet> {
+  final TextEditingController _controller = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool _matches(dynamic item, String query) {
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        final model = item as AccountBalanceModel;
+        return model.accName.toLowerCase().contains(query) ||
+            model.accountNo.toString().contains(query);
+      case EnumReportsScreens.statement:
+        final model = item as AccountStatementModel;
+        return model.accountName.toLowerCase().contains(query) ||
+            model.accountNo.toString().contains(query);
+      case EnumReportsScreens.sales:
+        final model = item as SalesModel;
+        return model.customerName.toLowerCase().contains(query) ||
+            model.salesmanName.toLowerCase().contains(query) ||
+            model.DocNo.toString().contains(query);
+    }
+  }
+
+  List<dynamic> _loadedItems() {
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        return widget.cubit.accountBalancesPagingController.items ?? [];
+      case EnumReportsScreens.statement:
+        return widget.cubit.accountStatementPagingController.items ?? [];
+      case EnumReportsScreens.sales:
+        return widget.cubit.salesPagingController.items ?? [];
+    }
+  }
+
+  Widget _buildItem(dynamic item) {
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        return AccountBalanceReportsItemWidget(
+          model: item as AccountBalanceModel,
+        );
+      case EnumReportsScreens.statement:
+        return AccountStatementReportsItemWidget(
+          modelItem: item as AccountStatementModel,
+        );
+      case EnumReportsScreens.sales:
+        return SalesReportsItemWidget(salesModelItem: item as SalesModel);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final normalizedQuery = _query.trim().toLowerCase();
+    final results = normalizedQuery.isEmpty
+        ? _loadedItems()
+        : _loadedItems()
+            .where((item) => _matches(item, normalizedQuery))
+            .toList();
+
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Center(
+            child: Text(
+              context.l10n.search,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 16,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            decoration: InputDecoration(
+              hintText: context.l10n.searchNoOrLetter,
+              prefixIcon: const Icon(Icons.search),
+            ),
+            onChanged: (value) => setState(() => _query = value),
+          ),
+          const Divider(),
+          Expanded(
+            child: results.isEmpty
+                ? Center(child: Text(context.l10n.noItemsFound))
+                : ListView.separated(
+                    itemCount: results.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 6),
+                    itemBuilder: (_, index) => _buildItem(results[index]),
+                  ),
+          ),
+        ],
       ),
     );
   }
