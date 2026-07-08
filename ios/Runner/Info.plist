@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Need to use Face ID for authentication</string>
+	<key>NSCameraUsageDescription</key>
+	<string>This app uses the camera to allow you to update your profile photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires access to the photo library to upload attachments.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

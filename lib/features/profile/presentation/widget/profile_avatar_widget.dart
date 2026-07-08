@@ -8,10 +8,10 @@ import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ProfileAvatar extends StatelessWidget {
+class ProfileAvatar extends StatefulWidget {
   final String? avatarUrl;
   final String? localAvatarPath;
-  final bool isLoading; // first-time loading OR updating
+  final bool isLoading;
 
   const ProfileAvatar({
     super.key,
@@ -21,6 +21,11 @@ class ProfileAvatar extends StatelessWidget {
   });
 
   @override
+  State<ProfileAvatar> createState() => _ProfileAvatarState();
+}
+
+class _ProfileAvatarState extends State<ProfileAvatar> {
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => _showPicker(context),
@@ -28,24 +33,21 @@ class ProfileAvatar extends StatelessWidget {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          // 🔹 Avatar with shimmer support only inside the box
           SizedBox(
             width: 125,
             height: 120,
             child: Skeletonizer(
-              enabled: isLoading,
+              enabled: widget.isLoading,
               effect: ShimmerEffect(
                 baseColor: context.shimmerColor,
                 highlightColor: context.shimmerColor,
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppDimens.x4s),
-                child: _buildAvatarImage(localAvatarPath ?? avatarUrl),
+                child: _buildAvatarImage(widget.localAvatarPath ?? widget.avatarUrl),
               ),
             ),
           ),
-
-          // 🔹 Edit button
           Positioned(
             bottom: -12,
             right: 4,
@@ -88,6 +90,7 @@ class ProfileAvatar extends StatelessWidget {
   );
 
   void _showPicker(BuildContext context) {
+    final cubit = context.read<ProfileDataCubit>();
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -102,7 +105,12 @@ class ProfileAvatar extends StatelessWidget {
               title: Text(context.l10n.camera),
               onTap: () {
                 Navigator.pop(context);
-                context.read<ProfileDataCubit>().pickImage(ImageSource.camera);
+                // Wait for the bottom sheet to fully dismiss before presenting
+                // the native camera picker — required on iPad to avoid crash
+                Future.delayed(const Duration(milliseconds: 400), () {
+                  if (!mounted) return;
+                  cubit.pickImage(ImageSource.camera);
+                });
               },
             ),
             ListTile(
@@ -110,7 +118,10 @@ class ProfileAvatar extends StatelessWidget {
               title: Text(context.l10n.gallery),
               onTap: () {
                 Navigator.pop(context);
-                context.read<ProfileDataCubit>().pickImage(ImageSource.gallery);
+                Future.delayed(const Duration(milliseconds: 400), () {
+                  if (!mounted) return;
+                  cubit.pickImage(ImageSource.gallery);
+                });
               },
             ),
           ],
