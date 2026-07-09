@@ -191,11 +191,6 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
           widget: Row(
             children: [
               IconCustomButton(
-                onTap: () {},
-                svgIconPath: Assets.svg.icPrintDuotone.path,
-              ),
-              const SizedBox(width: 5),
-              IconCustomButton(
                 onTap: _openSearchBottomSheet,
                 svgIconPath: Assets.svg.icSearchIcon.path,
               ),
