@@ -17,6 +17,7 @@ class _SettingContentState extends State<_SettingContent> {
   late ValueNotifier<bool> controllerNotification;
   late ValueNotifier<bool> controllerBiometric;
   late ValueNotifier<bool> controllerToggle;
+  bool _isRevertingToggleProgrammatically = false;
 
   @override
   void initState() {
@@ -90,6 +91,8 @@ class _SettingContentState extends State<_SettingContent> {
       cubitSetting.currentRole == UserRole.owner,
     );
     controllerToggle.addListener(() {
+      if (_isRevertingToggleProgrammatically) return;
+
       final role = controllerToggle.value
           ? UserRole.owner
           : UserRole.employee;
@@ -113,7 +116,18 @@ class _SettingContentState extends State<_SettingContent> {
   @override
   Widget build(BuildContext context) {
     final user=context.read<AttendanceCubit>().userModel;
-    return Scaffold(
+    return BlocListener<SettingCubit, SettingState>(
+      listener: (context, state) {
+        state.whenOrNull(
+          switchRoleError: (message) {
+            final cubit = context.read<SettingCubit>();
+            _isRevertingToggleProgrammatically = true;
+            controllerToggle.value = cubit.currentRole == UserRole.owner;
+            _isRevertingToggleProgrammatically = false;
+          },
+        );
+      },
+      child: Scaffold(
       body: MainScrollBody(
         onRefresh: () async {},
         header: const CustomAppBar(),
@@ -262,6 +276,7 @@ class _SettingContentState extends State<_SettingContent> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

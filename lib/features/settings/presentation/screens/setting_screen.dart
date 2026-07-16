@@ -63,6 +63,7 @@ class SettingScreen extends StatelessWidget {
                   DialogLoading.showLoading(context: context);
                 },
               success: (data) async {
+                DialogLoading.hideLoading();
                 if (data.loginType == 'owner') {
                   await context.read<AttendanceCubit>().loadCurrentUserModel();
                   context.router.replace(OwnerDashboardRoute(isFromLogin: true));
@@ -75,6 +76,7 @@ class SettingScreen extends StatelessWidget {
                 }
               },
               switchRoleError: (message) {
+                DialogLoading.hideLoading();
                 context.errorToast(
                   message: message.message ?? context.l10n.unexpectedError,
                 );
