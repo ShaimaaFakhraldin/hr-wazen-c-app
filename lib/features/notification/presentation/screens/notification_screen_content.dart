@@ -17,6 +17,9 @@ class _NotificationScreenContent extends StatelessWidget {
         itemBuilder: (context, index) => NotificationItem(
           index: index,
           notificationModel: notificationList[index],
+          onTap: () => context.read<NotificationCubit>().markNotificationAsSeen(
+            notificationList[index].id.toString(),
+          ),
         ),
       ),
     );

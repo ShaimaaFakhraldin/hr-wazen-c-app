@@ -10,6 +10,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubi
 import 'package:hr_wazen/features/attendance/presentation/cubits/attendence_state.dart';
 import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_notification/presentation/cubits/owner_notification_cubit.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -137,55 +138,60 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(
                   width: AppDimens.fXS,
                 ),
-                InkWell(
+                Builder(
+                  builder: (context) {
+                    final userModel =
+                        context.read<AttendanceCubit>().userModel;
+                    final isEmployee = userModel.role == 'employee';
 
-                  onTap: () {
-                    final userModel = context.read<AttendanceCubit>().userModel;
-                    userModel.role=='employee' ?
-                    context.router.pushPath(RoutePaths.notificationScreen):
-                      context.infoToast(message: context.l10n.comingSoon);
-
+                    return InkWell(
+                      onTap: () {
+                        isEmployee
+                            ? context.router.pushPath(
+                                RoutePaths.notificationScreen,
+                              )
+                            : context.router.pushPath(
+                                RoutePaths.ownerNotificationScreen,
+                              );
+                      },
+                      child: isEmployee
+                          ? BlocBuilder<NotificationCubit, NotificationState>(
+                              buildWhen: (previous, current) =>
+                                  current.maybeWhen(
+                                    notificationListLoaded: (_) => true,
+                                    orElse: () => false,
+                                  ),
+                              builder: (context, state) {
+                                final notifications = state.maybeWhen(
+                                  notificationListLoaded: (notifications) =>
+                                      notifications,
+                                  orElse: () => null,
+                                );
+                                return _NotificationBadge(
+                                  notifications: notifications,
+                                );
+                              },
+                            )
+                          : BlocBuilder<OwnerNotificationCubit,
+                              OwnerNotificationState>(
+                              buildWhen: (previous, current) =>
+                                  current.maybeWhen(
+                                    notificationListLoaded: (_) => true,
+                                    orElse: () => false,
+                                  ),
+                              builder: (context, state) {
+                                final notifications = state.maybeWhen(
+                                  notificationListLoaded: (notifications) =>
+                                      notifications,
+                                  orElse: () => null,
+                                );
+                                return _NotificationBadge(
+                                  notifications: notifications,
+                                );
+                              },
+                            ),
+                    );
                   },
-                  child: BlocBuilder<NotificationCubit, NotificationState>(
-                    buildWhen: (previous, current) => current.maybeWhen(
-                      notificationListLoaded: (_) => true,
-                      orElse: () => false,
-                    ),
-                    builder: (context, state) {
-                      final notifications = state.maybeWhen(
-                        notificationListLoaded: (notifications) =>
-                            notifications,
-                        orElse: () => null,
-                      );
-                      return Container(
-                        height: AppDimens.p4XL,
-                        width: AppDimens.p4XL,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: AppColors.white.withValues(
-                              alpha: AppDimens.a35,
-                            ),
-                          ),
-                          borderRadius: AppBorders.borderRadiusSm10,
-                        ),
-                        child: badges.Badge(
-                          badgeContent: Text(
-                            '${NotificationModel.getUnseen(notifications ?? [])?.length ?? 0}',
-                            style: context.labelMedium?.copyWith(
-                              fontSize: 8,
-                              color: AppColors.white,
-                            ),
-                          ),
-                          position: badges.BadgePosition.topStart(
-                            start: 2,
-                          ),
-                          child: Center(
-                            child: Assets.images.notification1.svg(),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
                 ),
               ],
             ),
@@ -198,6 +204,44 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 20);
 }
+
+class _NotificationBadge extends StatelessWidget {
+  const _NotificationBadge({required this.notifications});
+
+  final List<NotificationModel>? notifications;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: AppDimens.p4XL,
+      width: AppDimens.p4XL,
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: AppColors.white.withValues(
+            alpha: AppDimens.a35,
+          ),
+        ),
+        borderRadius: AppBorders.borderRadiusSm10,
+      ),
+      child: badges.Badge(
+        badgeContent: Text(
+          '${NotificationModel.getUnseen(notifications ?? []).length}',
+          style: context.labelMedium?.copyWith(
+            fontSize: 8,
+            color: AppColors.white,
+          ),
+        ),
+        position: badges.BadgePosition.topStart(
+          start: 2,
+        ),
+        child: Center(
+          child: Assets.images.notification1.svg(),
+        ),
+      ),
+    );
+  }
+}
+
 Widget _buildProfileImage(String imageSource) {
   const double width = 45;
   const double height = 45;

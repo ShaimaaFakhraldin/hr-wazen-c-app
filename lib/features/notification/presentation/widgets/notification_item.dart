@@ -1,15 +1,14 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
-import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
   const NotificationItem({
     required this.notificationModel,
     required this.index,
+    required this.onTap,
     this.isLoading = false,
 
     super.key,
@@ -18,15 +17,12 @@ class NotificationItem extends StatelessWidget {
   final NotificationModel notificationModel;
   final int index;
   final bool isLoading;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        context.read<NotificationCubit>().markNotificationAsSeen(
-          notificationModel.id.toString(),
-        );
-      },
+      onTap: onTap,
       child: Column(
         children: [
           IntrinsicHeight(

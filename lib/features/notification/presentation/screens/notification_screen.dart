@@ -115,6 +115,7 @@ class _NotificationView extends StatelessWidget {
               index: 0,
               isLoading: true,
               notificationModel: NotificationModel.mock(),
+              onTap: () {},
             ),
           ),
           notificationListEmpty: () {

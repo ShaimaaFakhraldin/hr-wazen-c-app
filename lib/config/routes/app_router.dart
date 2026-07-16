@@ -18,6 +18,7 @@ import 'package:hr_wazen/features/owner/companies/presentation/screens/company_s
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_details_screen.dart';
 import 'package:hr_wazen/features/owner/employees/presentation/screens/employee_screen.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/screens/owner_dashboard_screen.dart';
+import 'package:hr_wazen/features/owner/owner_notification/presentation/screens/owner_notification_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/domain/enum/enum_reports_screens.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/anther_reports_screen.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/screens/general_reports_screen.dart';
@@ -84,6 +85,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: RoutePaths.notificationScreen,
       page: NotificationRoute.page,
+    ),
+    AutoRoute(
+      path: RoutePaths.ownerNotificationScreen,
+      page: OwnerNotificationRoute.page,
     ),
     AutoRoute(
       path: RoutePaths.timelineScreen,

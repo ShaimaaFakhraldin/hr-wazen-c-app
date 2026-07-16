@@ -12,6 +12,7 @@ import 'package:hr_wazen/features/login/presentation/cubits/login_cubit.dart';
 import 'package:hr_wazen/features/notification/presentation/cubits/notification_cubit.dart';
 import 'package:hr_wazen/features/owner/employees/employees.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/presentation/cubits/owner_bottom_nav_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_notification/presentation/cubits/owner_notification_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_credit_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_reports_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/owner_timeline.dart';
@@ -52,6 +53,15 @@ class App extends StatelessWidget {
           lazy: false,
           create: (_) => getIt<NotificationCubit>()
             ..initializeNotifications()
+            ..loadNotificationList(),
+        ),
+        // Note: intentionally does NOT call initializeNotifications() here —
+        // that registers its own FirebaseMessaging.onMessage listener, and
+        // NotificationCubit above already registers one app-wide. Calling it
+        // on both cubits would fire two local-notification popups per push.
+        BlocProvider<OwnerNotificationCubit>(
+          lazy: false,
+          create: (_) => getIt<OwnerNotificationCubit>()
             ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
