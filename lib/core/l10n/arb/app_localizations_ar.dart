@@ -484,10 +484,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toTime => 'الي وقت';
 
   @override
-  String get fromDate => 'من تاريخ';
+  String get fromDate => 'من ';
 
   @override
-  String get toDate => 'الي تاريخ';
+  String get toDate => 'الي ';
 
   @override
   String get desc => 'الوصف';
@@ -1080,6 +1080,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createReport => 'إنشاء تقرير';
 
   @override
+  String get reportType => 'نوع التقرير';
+
+  @override
+  String get pleaseSelectReportType => 'من فضلك اختر نوع التقرير';
+
+  @override
+  String get period => 'الفترة';
+
+  @override
+  String get todayLabel => 'اليوم';
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
   String get credits => 'الأعتمادات';
 
   @override
@@ -1240,6 +1258,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get generalReportsSubtitle => 'قائمة من كروت التقارير المتخصصة';
+
+  @override
+  String get noFilteredReportsFound => 'لا توجد تقارير مفلترة';
 
   @override
   String get ok => 'موافق';

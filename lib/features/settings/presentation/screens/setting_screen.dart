@@ -8,6 +8,7 @@ import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubi
 import 'package:hr_wazen/features/dashboard/presentation/cubits/bottom_nav_cubit.dart';
 import 'package:hr_wazen/features/language/presentation/widgets/language_widget.dart';
 import 'package:hr_wazen/features/owner/owner_dashboard/owner_dashboard.dart';
+import 'package:hr_wazen/features/owner/owner_reports/presentation/cubits/owner_reports_cubit.dart';
 import 'package:hr_wazen/features/settings/settings.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_cubit.dart';
 import 'package:hr_wazen/features/timeline/presentation/cubits/biometric/biometric_state.dart';
@@ -51,6 +52,7 @@ class SettingScreen extends StatelessWidget {
                   }
                 }
                 context.read<AttendanceCubit>().reset();
+                context.read<OwnerReportsCubit>().clearSavedReportFilters();
                 context.router.pushAndPopUntil(
                   const SplashRoute(),
                   predicate: (route) => false,

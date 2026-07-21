@@ -9,11 +9,13 @@ class DataSectionRow extends StatefulWidget {
     required this.onDateChanged,
     this.startDate,
     this.endDate,
+    this.visible,
     super.key,
   });
 
   DateTime? startDate;
   DateTime? endDate;
+  bool? visible;
 
   final void Function({
     DateTime? fromDate,
@@ -133,12 +135,12 @@ class _DataSectionRowState extends State<DataSectionRow> {
     return Column(
       children: [
         TwoTextRowWidget(
-          firstText: 'الفترة',
-          secondText: 'إعادة ضبط',
+          firstText: context.l10n.period,
+          secondText: context.l10n.resetB,
           onTapSecond: _resetDates,
         ),
 
-        const SizedBox(height: 10),
+        const SizedBox(height: 25),
 
         // =================
         // Custom Date Range
@@ -151,7 +153,7 @@ class _DataSectionRowState extends State<DataSectionRow> {
                 child: FilterDateField(
                   date: widget.startDate != null
                       ? dateFormat.format(widget.startDate!)
-                      : "اختر التاريخ",
+                      : context.l10n.selectDate,
                   label:context.l10n.fromDate,
                 ),
               ),
@@ -163,7 +165,7 @@ class _DataSectionRowState extends State<DataSectionRow> {
                 child: FilterDateField(
                   date: widget.endDate != null
                       ? dateFormat.format(widget.endDate!)
-                      : "اختر التاريخ",
+                      : context.l10n.selectDate,
                   label:context.l10n.toDate,
                 ),
               ),
@@ -176,32 +178,35 @@ class _DataSectionRowState extends State<DataSectionRow> {
         // ==========
         // Quick Picks
         // ==========
-        Row(
-          children: [
-            Expanded(
-              child: SingleContainerDate(
-                label: "اليوم",
-                isSelected: isTodaySelected,
-                onPressed: _selectToday,
+        Visibility(
+          visible: widget.visible ?? true,
+          child: Row(
+            children: [
+              Expanded(
+                child: SingleContainerDate(
+                  label: context.l10n.todayLabel,
+                  isSelected: isTodaySelected,
+                  onPressed: _selectToday,
+                ),
               ),
-            ),
-            const SizedBox(width: 5),
-            Expanded(
-              child: SingleContainerDate(
-                label: "هذا الأسبوع",
-                isSelected: isWeekSelected,
-                onPressed: _selectThisWeek,
+              const SizedBox(width: 5),
+              Expanded(
+                child: SingleContainerDate(
+                  label: context.l10n.thisWeek,
+                  isSelected: isWeekSelected,
+                  onPressed: _selectThisWeek,
+                ),
               ),
-            ),
-            const SizedBox(width: 5),
-            Expanded(
-              child: SingleContainerDate(
-                label: "هذا الشهر",
-                isSelected: isMonthSelected,
-                onPressed: _selectThisMonth,
+              const SizedBox(width: 5),
+              Expanded(
+                child: SingleContainerDate(
+                  label: context.l10n.thisMonth,
+                  isSelected: isMonthSelected,
+                  onPressed: _selectThisMonth,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );

@@ -51,6 +51,7 @@ class SecureStorageImpl implements LocalStorage {
     await storage.delete(key: StorageKeys.userRole);
     await storage.delete(key: StorageKeys.allowToggle);
     await storage.delete(key: StorageKeys.loginType);
+    await storage.delete(key: StorageKeys.savedReportFilters);
   }
 
   @override

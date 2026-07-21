@@ -124,4 +124,11 @@ sealed class OwnerReportsState with _$OwnerReportsState {
   const factory OwnerReportsState.getDocumentLoaded(
       DocumentModel data,
       ) = _GetDocumentLoaded;
+
+  // ---------------------------------------------------------------------------
+  // 📌 Saved Report Filters
+  // ---------------------------------------------------------------------------
+  const factory OwnerReportsState.savedReportFiltersLoaded(
+    List<SavedReportFilterModel> savedReportFilters,
+  ) = _SavedReportFiltersLoaded;
 }

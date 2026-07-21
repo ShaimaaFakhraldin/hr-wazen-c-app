@@ -104,7 +104,8 @@ class App extends StatelessWidget {
           ..getFinancialTable(true),
         ),
         BlocProvider<OwnerReportsCubit>(
-          create: (context) => getIt.get<OwnerReportsCubit>(),
+          create: (context) => getIt.get<OwnerReportsCubit>()
+            ..loadSavedReportFilters(),
         ),
         BlocProvider<EmployeeCubit>(
           create: (context) => getIt.get<EmployeeCubit>(),

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -5,6 +7,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:injectable/injectable.dart';
+import 'package:intl/intl.dart';
 
 part 'owner_reports_state.dart';
 part 'owner_reports_cubit.freezed.dart';
@@ -20,6 +23,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
     this._getSalesFilterUseCase,
     this._getCreditsStatitsticsUseCase,
     this._getDocumentUseCase,
+    this._localStorage,
   ) : super(const OwnerReportsState.initial()) {
     accountBalancesPagingController =
         PagingController<int, AccountBalanceModel>(
@@ -153,6 +157,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   final GetSalesFilterUseCase _getSalesFilterUseCase;
   final GetCreditsStatitsticsUseCase _getCreditsStatitsticsUseCase;
   final GetDocumentUseCase _getDocumentUseCase;
+  final LocalStorage _localStorage;
 
   RequestSalesModel requestSalesModel = RequestSalesModel.createDefault();
   RequestAccountBalanceModel requestAccountBalanceModel =
@@ -182,6 +187,56 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   void changeTab(int index) {
     selectedIndex = index;
     emit(OwnerReportsState.tabChanged(index));
+  }
+
+  // ---------------------------------------------------------------------------
+  // 📌 SAVED REPORT FILTERS (Create Report -> General Reports list)
+  // ---------------------------------------------------------------------------
+  List<SavedReportFilterModel> savedReportFilters = [];
+
+  Future<void> loadSavedReportFilters() async {
+    final raw = await _localStorage.get(StorageKeys.savedReportFilters);
+    savedReportFilters = raw == null || raw.isEmpty
+        ? []
+        : (jsonDecode(raw) as List<dynamic>)
+              .map(
+                (e) =>
+                    SavedReportFilterModel.fromJson(e as Map<String, dynamic>),
+              )
+              .toList();
+    emit(OwnerReportsState.savedReportFiltersLoaded(savedReportFilters));
+  }
+
+  Future<void> saveReportFilters({
+    required List<EnumReportsScreens> reportTypes,
+    required DateTime fromDate,
+    required DateTime toDate,
+  }) async {
+    final dateFormat = DateFormat('yyyy-MM-dd');
+    final now = DateTime.now();
+    final newEntries = reportTypes.map(
+      (type) => SavedReportFilterModel(
+        id: '${now.microsecondsSinceEpoch}-${type.index}',
+        reportType: type,
+        fromDate: dateFormat.format(fromDate),
+        toDate: dateFormat.format(toDate),
+      ),
+    );
+
+    savedReportFilters = [...newEntries, ...savedReportFilters];
+    await _localStorage.save(
+      StorageKeys.savedReportFilters,
+      jsonEncode(savedReportFilters.map((e) => e.toJson()).toList()),
+    );
+    emit(OwnerReportsState.savedReportFiltersLoaded(savedReportFilters));
+  }
+
+  /// Clears the in-memory saved report filters (e.g. on logout), so the
+  /// General Reports section reflects an empty list immediately without
+  /// waiting for the app to restart and reload from storage.
+  void clearSavedReportFilters() {
+    savedReportFilters = [];
+    emit(const OwnerReportsState.savedReportFiltersLoaded([]));
   }
 
   // ---------------------------------------------------------------------------

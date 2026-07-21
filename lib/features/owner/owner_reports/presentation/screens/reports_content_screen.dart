@@ -73,26 +73,87 @@ class _ReportsContentScreenState extends State<ReportsContentScreen> {
               listener: (BuildContext context, OwnerCreditState state) {},
             ),
           ),
-          // const SizedBox(height: 20),
-          // InkWell(
-          //   onTap: () {
-          //     context.router.pushPath(RoutePaths.generalReportsRoute);
-          //   },
-          //   child: SectionTitleContainerHeader(
-          //     title: context.l10n.generalReportsTitle,
-          //     subtitle: context.l10n.reportsSubtitle,
-          //     widget: Text(
-          //       context.l10n.viewAll,
-          //       style: context.titleSmall?.copyWith(
-          //         color: context.primary,
-          //         fontSize: 13,
-          //         fontWeight: FontWeight.w500,
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          // const SizedBox(height: 20),
-          // const ReportsItemWidget(),
+          const SizedBox(height: 20),
+          InkWell(
+            onTap: () {
+              context.router.pushPath(RoutePaths.generalReportsRoute);
+            },
+            child: SectionTitleContainerHeader(
+              title: context.l10n.generalReportsTitle,
+              subtitle: context.l10n.reportsSubtitle,
+              widget: Text(
+                context.l10n.viewAll,
+                style: context.titleSmall?.copyWith(
+                  color: context.primary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          BlocBuilder<OwnerReportsCubit, OwnerReportsState>(
+            buildWhen: (previous, current) => current.maybeWhen(
+              savedReportFiltersLoaded: (_) => true,
+              orElse: () => false,
+            ),
+            builder: (context, state) {
+              final savedReports = state.maybeWhen(
+                savedReportFiltersLoaded: (reports) => reports,
+                orElse: () =>
+                    context.read<OwnerReportsCubit>().savedReportFilters,
+              );
+
+              if (savedReports.isEmpty) {
+                return Container(
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(AppDimens.cXS),
+                  decoration: ShapeDecoration(
+                    color: context.cardColor,
+
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    shadows: const [
+                      BoxShadow(
+                        color: Color(0x269B9B9B),
+                        blurRadius: 5,
+                        spreadRadius: 1,
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    context.l10n.noFilteredReportsFound,
+                    style: context.labelMedium?.copyWith(
+                      fontSize: AppDimens.f2XL,
+                      fontWeight: FontWeight.w600,
+                      color: context.labelMedium?.color?.withValues(
+                        alpha: 0.3,
+                      ),
+                      height: 1.4,
+                    ),
+                  ),
+                );
+              }
+
+              final latest = savedReports.first;
+              return ReportsItemWidget(
+                title: latest.reportType.title(context),
+                subtitle: '${latest.fromDate} - ${latest.toDate}',
+                onTap: () {
+                  context.router.push(
+                    AnotherReportsRoute(
+                      title: latest.reportType.title(context),
+                      subTitle: context.l10n.reportsSubtitle,
+                      enumReportsScreens: latest.reportType,
+                      initialFromDate: DateTime.parse(latest.fromDate),
+                      initialToDate: DateTime.parse(latest.toDate),
+                    ),
+                  );
+                },
+              );
+            },
+          ),
           const SizedBox(height: 20),
           const ReportsSection(),
         ],

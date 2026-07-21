@@ -2,13 +2,14 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_wazen/core/core.dart';
-import 'package:hr_wazen/features/notification/data/models/notification_model.dart';
-import 'package:hr_wazen/features/notification/presentation/widgets/notification_item.dart';
+import 'package:hr_wazen/features/owner/owner_notification/data/models/owner_notification_model.dart';
 import 'package:hr_wazen/features/owner/owner_notification/presentation/cubits/owner_notification_cubit.dart';
+import 'package:hr_wazen/features/owner/owner_notification/presentation/widgets/owner_notification_item.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 import 'package:hr_wazen/shared/shared.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 part 'owner_notification_screen_content.dart';
 
@@ -42,11 +43,7 @@ class _OwnerNotificationScreenState extends State<OwnerNotificationScreen> {
             title: 'Notifications',
             withMore: true,
             moreWidget: InkWell(
-              onTap: () {
-                context
-                    .read<OwnerNotificationCubit>()
-                    .markAllNotificationsAsSeen();
-              },
+              onTap: () => context.infoToast(message: context.l10n.comingSoon),
               child: Container(
                 height: 24,
                 margin: const EdgeInsetsGeometry.directional(end: 28),
@@ -67,43 +64,7 @@ class _OwnerNotificationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<OwnerNotificationCubit, OwnerNotificationState>(
-      listener: (previous, current) {
-        current.maybeWhen(
-          markAllAsSeenLoading: () {
-            DialogLoading.showLoading(context: context);
-          },
-          markAllAsSeenSuccess: () {
-            DialogLoading.hideLoading();
-            context.successToast(
-              message: context.l10n.updatedSuccess,
-            );
-          },
-          markAllAsSeenError: (AppExceptions error) {
-            DialogLoading.hideLoading();
-            context.errorToast(
-              message: error.message ?? '',
-            );
-          },
-          markAsSeenLoading: () {
-            DialogLoading.showLoading(context: context);
-          },
-          markAsSeenSuccess: (_) {
-            DialogLoading.hideLoading();
-            context.successToast(
-              message: context.l10n.updatedSuccess,
-            );
-          },
-          markAsSeenError: (AppExceptions error) {
-            DialogLoading.hideLoading();
-            context.errorToast(
-              message: error.message ?? '',
-            );
-          },
-          orElse: () {},
-        );
-      },
-
+    return BlocBuilder<OwnerNotificationCubit, OwnerNotificationState>(
       buildWhen: (previous, current) => current.maybeWhen(
         notificationListEmpty: () => true,
         notificationListLoading: () => true,
@@ -114,10 +75,9 @@ class _OwnerNotificationView extends StatelessWidget {
         return state.maybeWhen(
           initial: () => const SizedBox(),
           notificationListLoading: () => LoadingListView(
-            child: NotificationItem(
-              index: 0,
+            child: OwnerNotificationItem(
               isLoading: true,
-              notificationModel: NotificationModel.mock(),
+              notificationModel: OwnerNotificationModel.mock(),
               onTap: () {},
             ),
           ),

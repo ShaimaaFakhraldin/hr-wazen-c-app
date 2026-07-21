@@ -1089,6 +1089,24 @@ class AppLocalizationsNe extends AppLocalizations {
   String get createReport => 'प्रतिवेदन सिर्जना गर्नुहोस्';
 
   @override
+  String get reportType => 'Report Type';
+
+  @override
+  String get pleaseSelectReportType => 'Please select a report type';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get todayLabel => 'Today';
+
+  @override
+  String get thisWeek => 'This Week';
+
+  @override
+  String get thisMonth => 'This Month';
+
+  @override
   String get credits => 'क्रेडिटहरू';
 
   @override
@@ -1249,6 +1267,9 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get generalReportsSubtitle => 'A list of specialized report cards';
+
+  @override
+  String get noFilteredReportsFound => 'No filtered reports found';
 
   @override
   String get ok => 'OK';

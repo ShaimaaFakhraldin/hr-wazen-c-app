@@ -13,6 +13,7 @@ import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 import 'package:hr_wazen/shared/shared.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:intl/intl.dart';
 
 @RoutePage()
 class AnotherReportsScreen extends StatelessWidget {
@@ -20,12 +21,16 @@ class AnotherReportsScreen extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.enumReportsScreens,
+    this.initialFromDate,
+    this.initialToDate,
     super.key,
   });
 
   final String title;
   final String subTitle;
   final EnumReportsScreens enumReportsScreens;
+  final DateTime? initialFromDate;
+  final DateTime? initialToDate;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +40,8 @@ class AnotherReportsScreen extends StatelessWidget {
         title: title,
         subTitle: subTitle,
         enumReportsScreens: enumReportsScreens,
+        initialFromDate: initialFromDate,
+        initialToDate: initialToDate,
       ),
     );
   }
@@ -45,12 +52,16 @@ class AnotherReportsScreenMain extends StatefulWidget {
     required this.title,
     required this.subTitle,
     required this.enumReportsScreens,
+    this.initialFromDate,
+    this.initialToDate,
     super.key,
   });
 
   final String title;
   final String subTitle;
   final EnumReportsScreens enumReportsScreens;
+  final DateTime? initialFromDate;
+  final DateTime? initialToDate;
 
   @override
   State<AnotherReportsScreenMain> createState() =>
@@ -59,6 +70,7 @@ class AnotherReportsScreenMain extends StatefulWidget {
 
 class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
   late final OwnerReportsCubit _cubit;
+  static final _dateFormat = DateFormat('yyyy-MM-dd');
 
   @override
   void initState() {
@@ -69,15 +81,32 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
   }
 
   void _loadData() {
+    final fromDate = widget.initialFromDate != null
+        ? _dateFormat.format(widget.initialFromDate!)
+        : null;
+    final toDate = widget.initialToDate != null
+        ? _dateFormat.format(widget.initialToDate!)
+        : null;
+
     switch (widget.enumReportsScreens) {
       case EnumReportsScreens.balances:
-        _cubit.getAccountBalances(RequestAccountBalanceModel.createDefault());
+        _cubit.getAccountBalances(
+          RequestAccountBalanceModel.createDefault(
+            fromDate: fromDate,
+            toDate: toDate,
+          ),
+        );
       case EnumReportsScreens.statement:
         _cubit.getAccountStatement(
-          RequestAccountStatementModel.createDefault(),
+          RequestAccountStatementModel.createDefault(
+            fromDate: fromDate,
+            toDate: toDate,
+          ),
         );
       case EnumReportsScreens.sales:
-        _cubit.getSales(RequestSalesModel.createDefault());
+        _cubit.getSales(
+          RequestSalesModel.createDefault(fromDate: fromDate, toDate: toDate),
+        );
     }
   }
 
@@ -348,8 +377,16 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
           builderDelegate: PagedChildBuilderDelegate<AccountBalanceModel>(
             firstPageProgressIndicatorBuilder: (_) =>
                 AccountBalanceReportsItemWidget.loading(),
-            noItemsFoundIndicatorBuilder: (_) =>
+            noItemsFoundIndicatorBuilder: (_) => Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(
+                  opacity: 0,
+                  child: AccountBalanceReportsItemWidget.loading(),
+                ),
                 Center(child: Text(context.l10n.noItemsFound)),
+              ],
+            ),
             itemBuilder: (_, item, __) =>
                 AccountBalanceReportsItemWidget(model: item),
           ),

@@ -92,6 +92,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
+                      if (userModel.role != 'employee')
+                        Text(
+                          context.isArabic
+                              ? (userModel.companyNameAr ?? '')
+                              : (userModel.companyNameEn ?? ''),
+                          maxLines: 1,
+                          style: context.labelLarge?.copyWith(
+                            color: AppColors.white,
+                            overflow: TextOverflow.ellipsis,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 11,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -168,7 +181,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   orElse: () => null,
                                 );
                                 return _NotificationBadge(
-                                  notifications: notifications,
+                                  unreadCount: NotificationModel.getUnseen(
+                                    notifications ?? [],
+                                  ).length,
                                 );
                               },
                             )
@@ -186,7 +201,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                                   orElse: () => null,
                                 );
                                 return _NotificationBadge(
-                                  notifications: notifications,
+                                  unreadCount: (notifications ?? [])
+                                      .where((n) => n.readAt == null)
+                                      .length,
                                 );
                               },
                             ),
@@ -202,13 +219,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 20);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 40);
 }
 
 class _NotificationBadge extends StatelessWidget {
-  const _NotificationBadge({required this.notifications});
+  const _NotificationBadge({required this.unreadCount});
 
-  final List<NotificationModel>? notifications;
+  final int unreadCount;
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +242,7 @@ class _NotificationBadge extends StatelessWidget {
       ),
       child: badges.Badge(
         badgeContent: Text(
-          '${NotificationModel.getUnseen(notifications ?? []).length}',
+          '$unreadCount',
           style: context.labelMedium?.copyWith(
             fontSize: 8,
             color: AppColors.white,

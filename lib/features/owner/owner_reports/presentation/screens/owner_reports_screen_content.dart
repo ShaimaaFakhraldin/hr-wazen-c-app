@@ -47,17 +47,34 @@ class _OwnreReportScreenContent extends StatelessWidget {
               title: context.l10n.createReport,
               image: Assets.svg.icAdd.path,
               onTap: () {
-                // context.openBottomSheet(
-                //   isScrollControlled: true,
-                //   shape: const RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.only(
-                //       topLeft: Radius.circular(20),
-                //       topRight: Radius.circular(20),
-                //     ),
-                //   ),
-                //   clipBehavior: Clip.antiAlias,
-                //   child: const ReportFilterWidget(),
-                // );
+                context.openBottomSheet(
+                  isScrollControlled: true,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(20),
+                      topRight: Radius.circular(20),
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: ReportFilterWidget(
+                    onCreate: (type, fromDate, toDate) async {
+                      await context.read<OwnerReportsCubit>().saveReportFilters(
+                        reportTypes: [type],
+                        fromDate: fromDate,
+                        toDate: toDate,
+                      );
+                      context.router.push(
+                        AnotherReportsRoute(
+                          title: type.title(context),
+                          subTitle: context.l10n.reportsSubtitle,
+                          enumReportsScreens: type,
+                          initialFromDate: fromDate,
+                          initialToDate: toDate,
+                        ),
+                      );
+                    },
+                  ),
+                );
               },
             ),
             const SizedBox(

@@ -1039,13 +1039,13 @@ abstract class AppLocalizations {
   /// No description provided for @fromDate.
   ///
   /// In en, this message translates to:
-  /// **'From Date'**
+  /// **'From '**
   String get fromDate;
 
   /// No description provided for @toDate.
   ///
   /// In en, this message translates to:
-  /// **'To Date'**
+  /// **'To '**
   String get toDate;
 
   /// No description provided for @desc.
@@ -2218,6 +2218,42 @@ abstract class AppLocalizations {
   /// **'Create Report'**
   String get createReport;
 
+  /// No description provided for @reportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Type'**
+  String get reportType;
+
+  /// No description provided for @pleaseSelectReportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a report type'**
+  String get pleaseSelectReportType;
+
+  /// No description provided for @period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get period;
+
+  /// No description provided for @todayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayLabel;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get thisWeek;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
   /// No description provided for @credits.
   ///
   /// In en, this message translates to:
@@ -2541,6 +2577,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A list of specialized report cards'**
   String get generalReportsSubtitle;
+
+  /// No description provided for @noFilteredReportsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No filtered reports found'**
+  String get noFilteredReportsFound;
 
   /// No description provided for @ok.
   ///

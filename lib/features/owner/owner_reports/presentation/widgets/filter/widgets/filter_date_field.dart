@@ -16,6 +16,10 @@ class FilterDateField extends StatelessWidget {
       decoration: InputDecoration(
           contentPadding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
            labelText: label,
+          labelStyle: const TextStyle(
+            fontSize: 15,
+            color: AppColors.hintGray
+          ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: borderColor ?? AppColors.grayBackground,),
