@@ -43,7 +43,9 @@ class _OwnerNotificationScreenState extends State<OwnerNotificationScreen> {
             title: 'Notifications',
             withMore: true,
             moreWidget: InkWell(
-              onTap: () => context.infoToast(message: context.l10n.comingSoon),
+              onTap: () =>
+                  context.read<OwnerNotificationCubit>()
+                      .markAllNotificationsAsSeen(),
               child: Container(
                 height: 24,
                 margin: const EdgeInsetsGeometry.directional(end: 28),
@@ -64,7 +66,23 @@ class _OwnerNotificationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<OwnerNotificationCubit, OwnerNotificationState>(
+    return BlocConsumer<OwnerNotificationCubit, OwnerNotificationState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          markAllAsSeenLoading: () {
+            DialogLoading.showLoading(context: context);
+          },
+          markAllAsSeenSuccess: () {
+            DialogLoading.hideLoading();
+            context.successToast(message: context.l10n.updatedSuccess);
+          },
+          markAllAsSeenError: (AppExceptions error) {
+            DialogLoading.hideLoading();
+            context.errorToast(message: error.message ?? '');
+          },
+          orElse: () {},
+        );
+      },
       buildWhen: (previous, current) => current.maybeWhen(
         notificationListEmpty: () => true,
         notificationListLoading: () => true,

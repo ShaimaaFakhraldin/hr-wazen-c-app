@@ -3,4 +3,8 @@ import 'package:hr_wazen/features/owner/owner_notification/data/models/owner_not
 
 abstract class OwnerNotificationSource {
   Future<ApiResponse<List<OwnerNotificationModel>>> getOwnerNotifications();
+
+  Future<ApiResponse<dynamic>> markAsSeen(String id);
+
+  Future<ApiResponse<dynamic>> markAllAsSeen(List<String> ids);
 }

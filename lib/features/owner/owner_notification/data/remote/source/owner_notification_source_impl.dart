@@ -14,4 +14,14 @@ class OwnerNotificationSourceImpl implements OwnerNotificationSource {
   Future<ApiResponse<List<OwnerNotificationModel>>> getOwnerNotifications() {
     return _ownerNotificationService.getOwnerNotifications();
   }
+
+  @override
+  Future<ApiResponse<dynamic>> markAsSeen(String id) {
+    return _ownerNotificationService.markAsSeen(id);
+  }
+
+  @override
+  Future<ApiResponse<dynamic>> markAllAsSeen(List<String> ids) {
+    return _ownerNotificationService.markAllAsSeen(ids);
+  }
 }

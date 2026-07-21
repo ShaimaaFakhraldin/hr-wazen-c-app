@@ -5,7 +5,16 @@ class _OwnerNotificationScreenContent extends StatelessWidget {
 
   final List<OwnerNotificationModel> notificationList;
 
-  Future<void> _openNotification(OwnerNotificationModel notification) async {
+  Future<void> _openNotification(
+    BuildContext context,
+    OwnerNotificationModel notification,
+  ) async {
+    if (notification.readAt == null) {
+      context.read<OwnerNotificationCubit>().markNotificationAsSeen(
+        notification.id,
+      );
+    }
+
     final url = notification.data.url;
     if (url == null || url.isEmpty) return;
     final uri = Uri.tryParse(url);
@@ -24,7 +33,7 @@ class _OwnerNotificationScreenContent extends StatelessWidget {
         itemCount: notificationList.length,
         itemBuilder: (context, index) => OwnerNotificationItem(
           notificationModel: notificationList[index],
-          onTap: () => _openNotification(notificationList[index]),
+          onTap: () => _openNotification(context, notificationList[index]),
         ),
       ),
     );

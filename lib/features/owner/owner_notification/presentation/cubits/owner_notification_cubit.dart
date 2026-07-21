@@ -7,6 +7,8 @@ import 'package:hr_wazen/core/local/storage_keys.dart';
 import 'package:hr_wazen/core/services/firebase_messaging_service.dart';
 import 'package:hr_wazen/features/owner/owner_notification/data/models/owner_notification_model.dart';
 import 'package:hr_wazen/features/owner/owner_notification/domain/use_cases/get_owner_notifications_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_notification/domain/use_cases/mark_all_owner_notifications_as_seen_use_case.dart';
+import 'package:hr_wazen/features/owner/owner_notification/domain/use_cases/mark_owner_notification_as_seen_use_case.dart';
 import 'package:injectable/injectable.dart';
 
 part 'owner_notification_state.dart';
@@ -20,10 +22,15 @@ part 'owner_notification_cubit.freezed.dart';
 class OwnerNotificationCubit extends Cubit<OwnerNotificationState> {
   OwnerNotificationCubit(
     this.getOwnerNotificationsUseCase,
+    this.markOwnerNotificationAsSeenUseCase,
+    this.markAllOwnerNotificationsAsSeenUseCase,
     this.localStorage,
   ) : super(const OwnerNotificationState.initial());
 
   final GetOwnerNotificationsUseCase getOwnerNotificationsUseCase;
+  final MarkOwnerNotificationAsSeenUseCase markOwnerNotificationAsSeenUseCase;
+  final MarkAllOwnerNotificationsAsSeenUseCase
+  markAllOwnerNotificationsAsSeenUseCase;
   final LocalStorage localStorage;
 
   List<OwnerNotificationModel> notifications = [];
@@ -56,6 +63,52 @@ class OwnerNotificationCubit extends Cubit<OwnerNotificationState> {
         },
       );
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // ✅ Mark a single notification as seen
+  // ---------------------------------------------------------------------------
+  Future<void> markNotificationAsSeen(String id) async {
+    final response = await markOwnerNotificationAsSeenUseCase.execute(id);
+
+    response.fold(
+      (failure) => emit(OwnerNotificationState.markAsSeenError(failure)),
+      (_) {
+        notifications = notifications.map((n) {
+          if (n.id == id) {
+            return n.copyWith(readAt: DateTime.now().toIso8601String());
+          }
+          return n;
+        }).toList();
+
+        emit(OwnerNotificationState.notificationListLoaded(notifications));
+      },
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // ✅ Mark all notifications as seen
+  // ---------------------------------------------------------------------------
+  Future<void> markAllNotificationsAsSeen() async {
+    final ids = notifications.map((n) => n.id).toList();
+    if (ids.isEmpty) return;
+
+    emit(const OwnerNotificationState.markAllAsSeenLoading());
+
+    final response = await markAllOwnerNotificationsAsSeenUseCase.execute(ids);
+
+    response.fold(
+      (failure) => emit(OwnerNotificationState.markAllAsSeenError(failure)),
+      (_) {
+        final now = DateTime.now().toIso8601String();
+        notifications = notifications
+            .map((n) => n.copyWith(readAt: n.readAt ?? now))
+            .toList();
+
+        emit(const OwnerNotificationState.markAllAsSeenSuccess());
+        emit(OwnerNotificationState.notificationListLoaded(notifications));
+      },
+    );
   }
 
   // ---------------------------------------------------------------------------

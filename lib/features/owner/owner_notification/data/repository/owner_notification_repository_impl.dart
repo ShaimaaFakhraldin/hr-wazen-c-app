@@ -22,4 +22,30 @@ class OwnerNotificationRepositoryImpl implements OwnerNotificationRepository {
       return Left(exception);
     }
   }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> markAsSeen(
+    String id,
+  ) async {
+    try {
+      final response = await _ownerNotificationSource.markAsSeen(id);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions(message: e.toString());
+      return Left(exception);
+    }
+  }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> markAllAsSeen(
+    List<String> ids,
+  ) async {
+    try {
+      final response = await _ownerNotificationSource.markAllAsSeen(ids);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions(message: e.toString());
+      return Left(exception);
+    }
+  }
 }

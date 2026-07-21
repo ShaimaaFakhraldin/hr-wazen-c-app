@@ -15,4 +15,10 @@ abstract class OwnerNotificationService {
 
   @GET(OwnerNotificationEndpoints.getOwnerNotifications)
   Future<ApiResponse<List<OwnerNotificationModel>>> getOwnerNotifications();
+
+  @POST(OwnerNotificationEndpoints.markAsSeen)
+  Future<ApiResponse<dynamic>> markAsSeen(@Query('id') String id);
+
+  @POST(OwnerNotificationEndpoints.markAllAsSeen)
+  Future<ApiResponse<dynamic>> markAllAsSeen(@Query('ids[]') List<String> ids);
 }

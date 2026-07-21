@@ -5,4 +5,10 @@ import 'package:hr_wazen/features/owner/owner_notification/data/models/owner_not
 abstract class OwnerNotificationRepository {
   Future<Either<AppExceptions, ApiResponse<List<OwnerNotificationModel>>>>
   getOwnerNotifications();
+
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> markAsSeen(String id);
+
+  Future<Either<AppExceptions, ApiResponse<dynamic>>> markAllAsSeen(
+    List<String> ids,
+  );
 }

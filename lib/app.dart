@@ -55,13 +55,10 @@ class App extends StatelessWidget {
             ..initializeNotifications()
             ..loadNotificationList(),
         ),
-        // Note: intentionally does NOT call initializeNotifications() here —
-        // that registers its own FirebaseMessaging.onMessage listener, and
-        // NotificationCubit above already registers one app-wide. Calling it
-        // on both cubits would fire two local-notification popups per push.
         BlocProvider<OwnerNotificationCubit>(
           lazy: false,
           create: (_) => getIt<OwnerNotificationCubit>()
+            ..initializeNotifications()
             ..loadNotificationList(),
         ),
         BlocProvider<SettingCubit>(
