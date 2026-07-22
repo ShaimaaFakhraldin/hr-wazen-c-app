@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -248,37 +250,10 @@ Widget employeeListWidget( List<AssignedUsersModel> ownerEmployees){
         child: ListTile(
           leading: ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: (emp.avatar != null && emp.avatar!.isNotEmpty)
-                ? Image.network(
-              emp.avatar!,
-              width: 50,
-              height: 50,
-              fit: BoxFit.cover,
-              // This handles cases where the URL is invalid or the server returns 404
-              errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(
-                width: 50,
-                height: 50,
-                fit: BoxFit.cover,
-              ),
-              // Optional: Show a loading spinner while the image downloads
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) return child;
-                return Container(
-                  width: 50,
-                  height: 50,
-                  color: Colors.grey[200],
-                  child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-                );
-              },
-            )
-                : Assets.images.avatar.image(
-              width: 50,
-              height: 50,
-              fit: BoxFit.cover,
-            ),
+            child: _buildAssignedUserAvatar(emp.avatar, size: 50),
           ),
           title: Text(
-           '${emp.firstName} ${emp.lastName}' ,
+           emp.username ,
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 16,
@@ -293,5 +268,62 @@ Widget employeeListWidget( List<AssignedUsersModel> ownerEmployees){
       );
     },
     separatorBuilder: (_, __) => SizedBox(height: 8),
+  );
+}
+
+/// Builds an assigned-user avatar, handling both plain network URLs and
+/// base64 `data:image` URIs — the backend returns either shape depending
+/// on the source, same as the profile avatar in the shared app bar.
+Widget _buildAssignedUserAvatar(String? avatar, {required double size}) {
+  if (avatar == null || avatar.isEmpty) {
+    return Assets.images.avatar.image(
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+    );
+  }
+
+  if (avatar.startsWith('data:image')) {
+    try {
+      final base64String = avatar.split(',').last;
+      return Image.memory(
+        base64Decode(base64String),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+        ),
+      );
+    } catch (_) {
+      return Assets.images.avatar.image(
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+      );
+    }
+  }
+
+  return Image.network(
+    avatar,
+    width: size,
+    height: size,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) => Assets.images.avatar.image(
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+    ),
+    loadingBuilder: (context, child, loadingProgress) {
+      if (loadingProgress == null) return child;
+      return Container(
+        width: size,
+        height: size,
+        color: Colors.grey[200],
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+    },
   );
 }
