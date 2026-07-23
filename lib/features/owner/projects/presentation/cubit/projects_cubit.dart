@@ -13,12 +13,14 @@ part 'projects_cubit.freezed.dart';
 @injectable
 class ProjectsCubit extends Cubit<ProjectsState> {
   ProjectsCubit(this._countUseCase,this._ownerTasksUseCase,
-      this._getTasksSummaryUseCase,this._ownerTasksByDateUseCase)
+      this._getTasksSummaryUseCase,this._ownerTasksByDateUseCase,
+      this._getTaskDetailsUseCase)
       :super(const ProjectsState.initial());
   TasksCountUseCase _countUseCase;
   OwnerTasksUseCase _ownerTasksUseCase;
   GetTasksSummaryUseCase _getTasksSummaryUseCase;
   OwnerTasksByDateUseCase _ownerTasksByDateUseCase;
+  GetTaskDetailsUseCase _getTaskDetailsUseCase;
   late TasksCountModel  tasksCountModel=const TasksCountModel(
     status: 'Not loaded',);
 
@@ -103,6 +105,23 @@ class ProjectsCubit extends Cubit<ProjectsState> {
       emit(state.copyWith(isLoading: false, error: e.toString()));
     }
   }
+  Future<void> getTaskDetails(int id) async {
+    emit(state.copyWith(isLoadingTaskDetails: true, taskDetailsError: null));
+    try {
+      final response = await _getTaskDetailsUseCase.execute(id);
+      response.fold(
+            (failure) => emit(state.copyWith(
+            isLoadingTaskDetails: false, taskDetailsError: failure)),
+            (success) => emit(state.copyWith(
+            isLoadingTaskDetails: false, taskDetails: success.data)),
+      );
+    } catch (e) {
+      emit(state.copyWith(
+          isLoadingTaskDetails: false,
+          taskDetailsError: AppExceptions(message: e.toString())));
+    }
+  }
+
   Future<void> getTasksSummary(bool inStart, {DateTime? datetime}) async {
     try {
       final now = DateTime.now();

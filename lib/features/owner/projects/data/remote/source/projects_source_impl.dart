@@ -27,4 +27,9 @@ class ProjectsSourceImpl implements ProjectsSource {
   Future<TasksCountModel> getTasksSummary(String month) {
     return _projectsService.getTasksSummary(month);
   }
+
+  @override
+  Future<ApiResponse<TaskModel>> getTaskDetails(int id) {
+    return _projectsService.getTaskDetails(id);
+  }
 }

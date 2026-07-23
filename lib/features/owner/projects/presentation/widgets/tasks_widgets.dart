@@ -276,7 +276,7 @@ class _TaskItemCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppDimens.x3s),
           onTap: () {
             context.router.push(
-              TaskDetailsWidgetRoute(task: task),
+              TaskDetailsWidgetRoute(taskId: task.id),
             );
           },
           child: Column(

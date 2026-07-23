@@ -17,6 +17,9 @@ sealed class ProjectsState with _$ProjectsState {
     DateTime? dateSelected,
     @Default(false) bool tasksLoading,
    @Default(false) bool showCalendar,
+    TaskModel? taskDetails,
+    @Default(false) bool isLoadingTaskDetails,
+    AppExceptions? taskDetailsError,
 
   }) = _Initial;
 

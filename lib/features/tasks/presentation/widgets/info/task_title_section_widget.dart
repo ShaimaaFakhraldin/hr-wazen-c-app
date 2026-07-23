@@ -15,6 +15,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
     required this.controller,
     required this.onEditingComplete,
     this.withIcon = false,
+    this.isLoading = false,
     super.key, this.isEnable, this.iconPath,
   });
 
@@ -22,6 +23,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
   final TextEditingController controller;
   final String title;
   final bool withIcon;
+  final bool isLoading;
   final bool? isEnable;
   final String? iconPath;
 
@@ -34,7 +36,7 @@ class TaskTitleSectionWidget extends StatelessWidget {
           TaskSectionHeader(
             title: title,
             iconPath: iconPath ?? Assets.svg.icHighLight.path,
-            isLoading: false,
+            isLoading: isLoading,
           ),
 
           const SizedBox(

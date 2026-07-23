@@ -17,6 +17,7 @@ import 'package:hr_wazen/features/owner/owner_timeline/presentation/cubits/owner
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/MultiSelectionDropDown.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/alert_department_widget.dart';
 import 'package:hr_wazen/features/owner/owner_timeline/presentation/widgets/descrption_widget.dart';
+import 'package:hr_wazen/features/owner/projects/projects.dart';
 import 'package:hr_wazen/features/tasks/data/models/assigned_users_model.dart';
 import 'package:hr_wazen/features/tasks/data/models/task_model.dart';
 import 'package:hr_wazen/features/tasks/domain/enums/task_priority_enum.dart';
@@ -37,8 +38,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
 class TaskDetailsWidgetScreen extends StatefulWidget {
-  const TaskDetailsWidgetScreen({required this.task, super.key});
-  final TaskModel task;
+  const TaskDetailsWidgetScreen({required this.taskId, super.key});
+  final int taskId;
 
   @override
   State<TaskDetailsWidgetScreen> createState() => _TaskDetailsWidgetScreenState();
@@ -54,31 +55,67 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
 
   @override
   void initState() {
- //   context.read<OwnerTimelineCubit>().getTaskData(showLoader: true);
     super.initState();
-    titleController.text = widget.task.name ?? '';
-    taskStatusController.text =widget.task.stage?.name ??'';
-    priorityController.text=widget.task.priority ??'';
-    startDateController.text=widget.task.startDate ??'';
-    endDateController.text=widget.task.endDate ??'';
+    context.read<ProjectsCubit>().getTaskDetails(widget.taskId);
+  }
 
-    desc =widget.task.description;
+  void _populateControllers(TaskModel task) {
+    titleController.text = task.name;
+    taskStatusController.text = task.stage?.name ?? '';
+    priorityController.text = task.priority;
+    startDateController.text = task.startDate;
+    endDateController.text = task.endDate;
+    desc = task.description;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MainScrollBody(
-        header: SecondaryAppbar(
-          title: context.l10n.taskDetails,
-          withMore: false,
-        ),
-        mainView: _buildMainContent(context,widget.task),
-        onRefresh: () async {},
-      ),
+    return BlocConsumer<ProjectsCubit, ProjectsState>(
+      listenWhen: (previous, current) =>
+          previous.taskDetails != current.taskDetails,
+      listener: (context, state) {
+        if (state.taskDetails != null) {
+          _populateControllers(state.taskDetails!);
+        }
+      },
+      builder: (context, state) {
+        final task = state.taskDetails;
+        if (task == null && state.taskDetailsError != null) {
+          return Scaffold(
+            body: MainScrollBody(
+              header: SecondaryAppbar(
+                title: context.l10n.taskDetails,
+                withMore: false,
+              ),
+              mainView: Center(child: Text(context.l10n.someErrorOccurred)),
+              onRefresh: () async =>
+                  context.read<ProjectsCubit>().getTaskDetails(widget.taskId),
+            ),
+          );
+        }
+        return Scaffold(
+          body: MainScrollBody(
+            header: SecondaryAppbar(
+              title: context.l10n.taskDetails,
+              withMore: false,
+            ),
+            mainView: Skeletonizer(
+              enabled: state.isLoadingTaskDetails,
+              child: _buildMainContent(
+                context,
+                task ?? TaskModel.mock(),
+                state.isLoadingTaskDetails,
+              ),
+            ),
+            onRefresh: () async =>
+                context.read<ProjectsCubit>().getTaskDetails(widget.taskId),
+          ),
+        );
+      },
     );
   }
-  Widget _buildMainContent(BuildContext context,TaskModel task) {
+  Widget _buildMainContent(
+      BuildContext context, TaskModel task, bool isLoading) {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 80),
@@ -91,6 +128,7 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
             controller: titleController,
             onEditingComplete: () {},
             isEnable: false,
+            isLoading: isLoading,
           ),
           const SizedBox(height: 20),
           InkWell(
@@ -109,7 +147,7 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
                   title: context.l10n.taskStatus,
                   iconPath: Assets.svg.icFlagAlt.path,
                   withDirectionalSvg: false,
-                  isLoading: false,
+                  isLoading: isLoading,
                 ),
                 const SizedBox(
                   height: 10,
@@ -124,6 +162,7 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
                         iconPath: Assets.svg.complatedTask.path,
                         onEditingComplete: () {},
                         isEnable: false,
+                        isLoading: isLoading,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -134,6 +173,7 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
                         iconPath: Assets.svg.complatedTask.path,
                         onEditingComplete: () {},
                         isEnable: false,
+                        isLoading: isLoading,
                       ),
                     ),
                   ],
@@ -147,7 +187,7 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
             child: TaskSectionHeader(
               title: context.l10n.taskDuration,
               iconPath: Assets.svg.icClock.path,
-              isLoading: false,
+              isLoading: isLoading,
             ),
           ),
           const SizedBox(height: 10,),
@@ -209,7 +249,16 @@ class _TaskDetailsWidgetScreenState extends State<TaskDetailsWidgetScreen> {
               children: [
                 Row(
                   children: [
-                    SvgPicture.asset(Assets.svg.notebook.path, width: 20),
+                    SvgPicture.asset(
+                      Assets.svg.notebook.path,
+                      width: 20,
+                      colorFilter: isLoading
+                          ? ColorFilter.mode(
+                              context.shimmerColor,
+                              BlendMode.srcIn,
+                            )
+                          : null,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       context.l10n.users,
