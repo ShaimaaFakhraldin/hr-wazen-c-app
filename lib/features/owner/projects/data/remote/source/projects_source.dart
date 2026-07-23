@@ -11,4 +11,5 @@ abstract class ProjectsSource {
       String date, String stage  );
   Future<TasksCountModel> getTasksSummary(
       String month);
+  Future<ApiResponse<TaskModel>> getTaskDetails(int id);
 }

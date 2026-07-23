@@ -5,6 +5,7 @@ export './data/remote/source/projects_source.dart';
 export './data/remote/source/projects_source_impl.dart';
 export './data/repository/projects_repository.dart';
 export './data/repository/projects_repository_impl.dart';
+export './domain/use_cases/get_task_details_use_case.dart';
 export './domain/use_cases/get_tasks_summary_use_case.dart';
 export './domain/use_cases/owner_tasks_by_date_use_case.dart';
 export './domain/use_cases/owner_tasks_use_case.dart';

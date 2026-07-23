@@ -32,4 +32,9 @@ abstract class ProjectsService {
   Future<TasksCountModel> getTasksSummary(
       @Query('month') String month,
       );
+
+  @GET(ProjectsEndpoints.getTaskDetails)
+  Future<ApiResponse<TaskModel>> getTaskDetails(
+      @Path('id') int id,
+      );
 }

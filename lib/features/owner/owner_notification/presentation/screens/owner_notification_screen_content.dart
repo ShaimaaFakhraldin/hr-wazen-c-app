@@ -15,6 +15,13 @@ class _OwnerNotificationScreenContent extends StatelessWidget {
       );
     }
 
+    final meta = notification.meta;
+    final entityId = meta?.entityId;
+    if (meta?.screen == 'tasks' && entityId != null) {
+      await context.router.push(TaskDetailsWidgetRoute(taskId: entityId));
+      return;
+    }
+
     final url = notification.data.url;
     if (url == null || url.isEmpty) return;
     final uri = Uri.tryParse(url);

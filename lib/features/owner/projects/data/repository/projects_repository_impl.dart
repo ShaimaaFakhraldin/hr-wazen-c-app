@@ -61,4 +61,16 @@ class ProjectsRepositoryImpl implements ProjectsRepository {
       return Left(exception);
     }
   }
+
+  @override
+  Future<Either<AppExceptions, ApiResponse<TaskModel>>> getTaskDetails(
+      int id) async {
+    try {
+      final response = await _projectsSource.getTaskDetails(id);
+      return Right(response);
+    } catch (e) {
+      final exception = AppExceptions.getDioException(e);
+      return Left(exception);
+    }
+  }
 }
