@@ -14,7 +14,7 @@ class DevClientConfig extends AppClientConfig {
   final AppEnvironment appEnvironment;
 
   @override
-  String get baseUrl => appEnvironment.baseUrl;
+  String get baseUrl => appEnvironment.stagingUrl;
 
   @override
   List<Interceptor> get interceptors {
