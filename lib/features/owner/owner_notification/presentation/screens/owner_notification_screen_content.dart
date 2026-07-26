@@ -22,6 +22,12 @@ class _OwnerNotificationScreenContent extends StatelessWidget {
       return;
     }
 
+    if (meta?.screen == 'approval') {
+      context.read<OwnerReportsCubit>().changeTab(0);
+      await context.router.push(const OwnerReportRoute());
+      return;
+    }
+
     final url = notification.data.url;
     if (url == null || url.isEmpty) return;
     final uri = Uri.tryParse(url);

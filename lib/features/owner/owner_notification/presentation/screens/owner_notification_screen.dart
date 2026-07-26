@@ -6,6 +6,7 @@ import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_notification/data/models/owner_notification_model.dart';
 import 'package:hr_wazen/features/owner/owner_notification/presentation/cubits/owner_notification_cubit.dart';
 import 'package:hr_wazen/features/owner/owner_notification/presentation/widgets/owner_notification_item.dart';
+import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';

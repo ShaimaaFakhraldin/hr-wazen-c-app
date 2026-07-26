@@ -19,6 +19,16 @@ class OwnerNotificationItem extends StatelessWidget {
 
   bool get _isUnread => notificationModel.readAt == null;
 
+  bool get _isTask => notificationModel.meta?.screen == 'tasks';
+
+  static const Color _taskColor = Color(0xFF7B61FF);
+
+  Color _accentColor(BuildContext context) =>
+      _isTask ? _taskColor : context.primary;
+
+  String get _iconPath =>
+      _isTask ? Assets.svg.icHighLight.path : Assets.svg.icLate.path;
+
   DateTime? get _createdAt {
     final raw = notificationModel.createdAt;
     return raw == null ? null : DateTime.tryParse(raw);
@@ -27,6 +37,7 @@ class OwnerNotificationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final createdAt = _createdAt;
+    final accentColor = _accentColor(context);
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -38,7 +49,7 @@ class OwnerNotificationItem extends StatelessWidget {
                   height: 80,
                   width: 4,
                   decoration: ShapeDecoration(
-                    color: _isUnread ? context.primary : Colors.grey,
+                    color: _isUnread ? accentColor : Colors.grey,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -53,7 +64,7 @@ class OwnerNotificationItem extends StatelessWidget {
                     ),
                     decoration: ShapeDecoration(
                       color:
-                          (_isUnread ? context.primary : Colors.grey)
+                          (_isUnread ? accentColor : Colors.grey)
                               .withValues(alpha: 0.1),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -61,17 +72,37 @@ class OwnerNotificationItem extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        SvgPicture.asset(
-                          Assets.svg.icLate.path,
-                          width: 30,
-                          height: 30,
-                          colorFilter: isLoading
-                              ? ColorFilter.mode(
-                                  context.shimmerColor,
-                                  BlendMode.srcIn,
-                                )
-                              : null,
-                        ),
+                        _isTask
+                            ? Container(
+                                width: 44,
+                                height: 44,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: isLoading
+                                      ? context.shimmerColor
+                                      : _taskColor,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Assets.images.screen.svg(
+                                  width: 20,
+                                  height: 20,
+                                  colorFilter: const ColorFilter.mode(
+                                    Colors.white,
+                                    BlendMode.srcIn,
+                                  ),
+                                ),
+                              )
+                            : SvgPicture.asset(
+                                _iconPath,
+                                width: 30,
+                                height: 30,
+                                colorFilter: isLoading
+                                    ? ColorFilter.mode(
+                                        context.shimmerColor,
+                                        BlendMode.srcIn,
+                                      )
+                                    : null,
+                              ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
