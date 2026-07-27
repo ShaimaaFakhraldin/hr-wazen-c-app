@@ -76,8 +76,33 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
   void initState() {
     super.initState();
     _cubit = context.read<OwnerReportsCubit>();
+    _seedFilterSelectionDates();
     _loadData();
     // _refreshData();
+  }
+
+  /// Seeds the filter sheet's remembered date range with the dates picked
+  /// in the "Create Report" step, so opening the filter shows them instead
+  /// of a blank range.
+  void _seedFilterSelectionDates() {
+    final fromDate = widget.initialFromDate;
+    final toDate = widget.initialToDate;
+    if (fromDate == null && toDate == null) return;
+
+    switch (widget.enumReportsScreens) {
+      case EnumReportsScreens.balances:
+        _cubit.accountBalanceFilterSelection
+          ..startDate = fromDate
+          ..endDate = toDate;
+      case EnumReportsScreens.statement:
+        _cubit.accountStatementFilterSelection
+          ..startDate = fromDate
+          ..endDate = toDate;
+      case EnumReportsScreens.sales:
+        _cubit.salesFilterSelection
+          ..startDate = fromDate
+          ..endDate = toDate;
+    }
   }
 
   void _loadData() {

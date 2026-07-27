@@ -2817,6 +2817,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From old to new (old first)'**
   String get sortOldestFirst;
+
+  /// No description provided for @cannotSelectCurrentCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t select your current company'**
+  String get cannotSelectCurrentCompany;
 }
 
 class _AppLocalizationsDelegate

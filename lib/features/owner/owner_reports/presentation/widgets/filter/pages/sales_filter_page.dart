@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filtter_dropdown/generic_multi_filter.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filtter_dropdown/generic_single_filter.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
+import 'package:hr_wazen/shared/buttons/primary_outlined_button.dart';
 import 'package:intl/intl.dart';
 
 class SalesFilterPage extends StatefulWidget {
@@ -30,7 +32,17 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
   void initState() {
     super.initState();
 
-    context.read<OwnerReportsCubit>().loadSalesFilter();
+    final cubit = context.read<OwnerReportsCubit>();
+    final selection = cubit.salesFilterSelection;
+    startDate = selection.startDate;
+    endDate = selection.endDate;
+    customers = selection.customer;
+    salesman = selection.salesman;
+    sortByFilter = selection.sort;
+    selectedPaymentMethod = selection.paymentMethod;
+    selectedBranches = List.of(selection.branches);
+
+    cubit.loadSalesFilter();
   }
 
   @override
@@ -77,9 +89,24 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: PrimaryButton(
-                    onPressed: _applyFilter,
-                    text: context.l10n.doneButton,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: PrimaryOutlinedButton(
+                          onPressed: _resetFilter,
+                          text: context.l10n.reset,
+                          borderRadius: AppDimens.fL,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: PrimaryButton(
+                          onPressed: _applyFilter,
+                          text: context.l10n.doneButton,
+                          borderRadius: AppDimens.fL,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -171,6 +198,18 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
     );
   }
 
+  void _resetFilter() {
+    setState(() {
+      startDate = null;
+      endDate = null;
+      customers = null;
+      salesman = null;
+      sortByFilter = null;
+      selectedPaymentMethod = null;
+      selectedBranches = [];
+    });
+  }
+
   void _applyFilter() {
     /// Validation
     if (startDate == null || endDate == null) {
@@ -181,6 +220,15 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
     }
 
     final cubit = context.read<OwnerReportsCubit>();
+
+    cubit.salesFilterSelection
+      ..startDate = startDate
+      ..endDate = endDate
+      ..customer = customers
+      ..salesman = salesman
+      ..sort = sortByFilter
+      ..paymentMethod = selectedPaymentMethod
+      ..branches = List.of(selectedBranches);
 
     cubit.requestSalesModel = cubit.requestSalesModel.copyWith(
       reversed: sortByFilter?.id == 1,

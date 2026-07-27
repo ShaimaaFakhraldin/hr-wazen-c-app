@@ -1378,4 +1378,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'من القديم إلي الجديد (القديم أولاً)';
+
+  @override
+  String get cannotSelectCurrentCompany => 'لا يمكنك اختيار شركتك الحالية';
 }

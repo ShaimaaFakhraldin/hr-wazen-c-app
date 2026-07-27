@@ -494,5 +494,6 @@
   "salesman": "المندوب",
   "natureOfPayment": "طبيعة السداد",
   "sortNewestFirst": "من الجديد إلي القديم (الجديد أولاً)",
-  "sortOldestFirst": "من القديم إلي الجديد (القديم أولاً)"
+  "sortOldestFirst": "من القديم إلي الجديد (القديم أولاً)",
+  "cannotSelectCurrentCompany": "لا يمكنك اختيار شركتك الحالية"
 }

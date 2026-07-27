@@ -12,6 +12,43 @@ import 'package:intl/intl.dart';
 part 'owner_reports_state.dart';
 part 'owner_reports_cubit.freezed.dart';
 
+/// Remembers the last values picked in [SalesFilterPage] so reopening the
+/// filter sheet shows what was there before, instead of a blank form.
+class SalesFilterSelection {
+  DateTime? startDate;
+  DateTime? endDate;
+  FilterChooseModel? customer;
+  FilterChooseModel? salesman;
+  FilterChooseModel? sort;
+  FilterChooseModel? paymentMethod;
+  List<FilterChooseModel> branches = [];
+}
+
+/// Remembers the last values picked in [AccountBalanceReportFilterPage].
+class AccountBalanceFilterSelection {
+  DateTime? startDate;
+  DateTime? endDate;
+  bool generalLedger = true;
+  FilterChooseModel? level;
+  FilterChooseModel? account;
+  FilterChooseModel? fromAccount;
+  FilterChooseModel? toAccount;
+  FilterChooseModel? accountType;
+  List<FilterChooseModel> accNature = [];
+  List<FilterChooseModel> branches = [];
+}
+
+/// Remembers the last values picked in [AccountStatementReportFilter].
+class AccountStatementFilterSelection {
+  DateTime? startDate;
+  DateTime? endDate;
+  bool hideBeginningBalance = false;
+  FilterChooseModel? account;
+  FilterChooseModel? costCenter;
+  List<FilterChooseModel> analyticAccounts = [];
+  List<FilterChooseModel> branches = [];
+}
+
 @injectable
 class OwnerReportsCubit extends Cubit<OwnerReportsState> {
   OwnerReportsCubit(
@@ -164,6 +201,12 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
       RequestAccountBalanceModel.createDefault();
   RequestAccountStatementModel requestAccountStatementModel =
       RequestAccountStatementModel.createDefault();
+
+  final SalesFilterSelection salesFilterSelection = SalesFilterSelection();
+  final AccountBalanceFilterSelection accountBalanceFilterSelection =
+      AccountBalanceFilterSelection();
+  final AccountStatementFilterSelection accountStatementFilterSelection =
+      AccountStatementFilterSelection();
 
   // ---------------------------------------------------------------------------
   // 🔹 Pagination Controllers

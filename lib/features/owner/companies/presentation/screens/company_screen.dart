@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hr_wazen/config/routes/app_router.dart';
 import 'package:hr_wazen/core/core.dart';
+import 'package:hr_wazen/features/attendance/presentation/cubits/attendance_cubit.dart';
 import 'package:hr_wazen/features/owner/companies/data/models/owner_company_model.dart';
 import 'package:hr_wazen/features/owner/companies/presentation/cubit/owner_company_cubit.dart';
 import 'package:hr_wazen/features/owner/companies/presentation/cubit/owner_company_state.dart';

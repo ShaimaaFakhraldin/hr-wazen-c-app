@@ -21,6 +21,7 @@ class PrimaryButton extends StatelessWidget {
     this.color,
     this.width,
     this.height,
+    this.borderRadius,
     this.trailing = const SizedBox.shrink(),
     this.leading = const SizedBox.shrink(),
     super.key,
@@ -74,6 +75,11 @@ class PrimaryButton extends StatelessWidget {
   /// If this is null, the default button color will be used.
   final Color? color;
 
+  /// The corner radius of the button.
+  ///
+  /// If this is null, the theme's default button shape will be used.
+  final double? borderRadius;
+
   /// The width of the button.
   ///
   /// If this is null, the button will take the full width available.
@@ -104,8 +110,15 @@ class PrimaryButton extends StatelessWidget {
         width: width,
         child: ElevatedButton(
           onPressed: onPressed,
-          style: color != null
-              ? ElevatedButton.styleFrom(backgroundColor: color)
+          style: (color != null || borderRadius != null)
+              ? ElevatedButton.styleFrom(
+                  backgroundColor: color,
+                  shape: borderRadius != null
+                      ? RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(borderRadius!),
+                        )
+                      : null,
+                )
               : null,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

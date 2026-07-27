@@ -1381,4 +1381,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sortOldestFirst => 'From old to new (old first)';
+
+  @override
+  String get cannotSelectCurrentCompany =>
+      'You can\'t select your current company';
 }

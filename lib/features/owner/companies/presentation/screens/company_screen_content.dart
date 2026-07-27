@@ -11,7 +11,6 @@ class _OwnnerCompanyScreenContent extends StatefulWidget {
 class _OwnnerCompanyScreenContentState
     extends State<_OwnnerCompanyScreenContent> {
 
-  int selectedIndex = -1;
   TextEditingController controller = TextEditingController();
 
   @override
@@ -29,6 +28,7 @@ class _OwnnerCompanyScreenContentState
                success: (message){
                  Navigator.of(context, rootNavigator: true).pop();
                  context.read<OwnerBottomNavCubit>().changePage(page: 0);
+                 context.read<AttendanceCubit>().loadCurrentUserModel();
 
                  context.successToast(message: message);
 
@@ -77,15 +77,24 @@ class _OwnnerCompanyScreenContentState
                           if (isLoading) return const CompanyTile(name: 'Loading...', isSelected: false);
 
                           OwnerCompanyModelDataCompanies company = OwnerCompanies[index];
+                          final isCurrentCompany = company.companyId != null &&
+                              company.companyId == cubit.currentCompanyId;
                           return GestureDetector(
                             onTap: () {
-                              setState(() {
-                                selectedIndex = index;
-                              });
+                              if (isCurrentCompany) {
+                                context.errorToast(
+                                  message:
+                                      context.l10n.cannotSelectCurrentCompany,
+                                );
+                                return;
+                              }
                               if (company.id != null) {
                                 context.read<OwnerCompanyCubit>().switchCompanyId(
                                   company.id!,
-                                  true
+                                  true,
+                                  displayCompanyId: company.companyId,
+                                  companyNameAr: company.companyNameAr,
+                                  companyNameEn: company.companyNameEn,
                                 );
                               }
                             },
@@ -93,7 +102,7 @@ class _OwnnerCompanyScreenContentState
                               name: context.isArabic
                                   ? company.companyNameAr ?? ''
                                   : company.companyNameEn ?? '',
-                              isSelected: selectedIndex == index,
+                              isSelected: isCurrentCompany,
                             ),
                           );
                         },

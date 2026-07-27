@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hr_wazen/config/constants/app_dimens.dart';
 import 'package:hr_wazen/core/core.dart';
 import 'package:hr_wazen/features/login/presentation/widgets/custom_check_button.dart';
 import 'package:hr_wazen/features/owner/owner_reports/owner_reports.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filtter_dropdown/generic_multi_filter.dart';
 import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/filter/filtter_dropdown/generic_single_filter.dart';
 import 'package:hr_wazen/shared/buttons/primary_button.dart';
+import 'package:hr_wazen/shared/buttons/primary_outlined_button.dart';
 import 'package:intl/intl.dart';
 
 class AccountStatementReportFilter extends StatefulWidget {
@@ -32,7 +34,18 @@ class _AccountStatementReportFilterState
   @override
   void initState() {
     super.initState();
-    context.read<OwnerReportsCubit>().loadAccountStatementFilter();
+
+    final cubit = context.read<OwnerReportsCubit>();
+    final selection = cubit.accountStatementFilterSelection;
+    startDate = selection.startDate;
+    endDate = selection.endDate;
+    hideBeginningBalance = selection.hideBeginningBalance;
+    costCenter = selection.costCenter;
+    account = selection.account;
+    analyticAccounts = List.of(selection.analyticAccounts);
+    selectedBranches = List.of(selection.branches);
+
+    cubit.loadAccountStatementFilter();
   }
 
   @override
@@ -79,9 +92,24 @@ class _AccountStatementReportFilterState
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: PrimaryButton(
-                    onPressed: _applyFilter,
-                    text: context.l10n.doneButton,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: PrimaryOutlinedButton(
+                          onPressed: _resetFilter,
+                          text: context.l10n.reset,
+                          borderRadius: AppDimens.fL,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: PrimaryButton(
+                          onPressed: _applyFilter,
+                          text: context.l10n.doneButton,
+                          borderRadius: AppDimens.fL,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -210,6 +238,18 @@ class _AccountStatementReportFilterState
   // ===========================================================================
   // APPLY FILTER
   // ===========================================================================
+  void _resetFilter() {
+    setState(() {
+      startDate = null;
+      endDate = null;
+      hideBeginningBalance = false;
+      costCenter = null;
+      account = null;
+      analyticAccounts = [];
+      selectedBranches = [];
+    });
+  }
+
   void _applyFilter() {
     if (account == null || account!.id == null) {
       context.errorToast(
@@ -226,6 +266,15 @@ class _AccountStatementReportFilterState
     }
 
     final cubit = context.read<OwnerReportsCubit>();
+
+    cubit.accountStatementFilterSelection
+      ..startDate = startDate
+      ..endDate = endDate
+      ..hideBeginningBalance = hideBeginningBalance
+      ..costCenter = costCenter
+      ..account = account
+      ..analyticAccounts = List.of(analyticAccounts)
+      ..branches = List.of(selectedBranches);
 
     final request = cubit.requestAccountStatementModel.copyWith(
       page: 1,
