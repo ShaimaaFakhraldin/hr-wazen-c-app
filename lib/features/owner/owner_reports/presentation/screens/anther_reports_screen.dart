@@ -9,6 +9,7 @@ import 'package:hr_wazen/features/owner/owner_reports/presentation/widgets/sales
 import 'package:hr_wazen/gen/assets.gen.dart';
 import 'package:hr_wazen/shared/buttons/icon_custom_button.dart';
 import 'package:hr_wazen/shared/owner_chart/finance_container_header.dart';
+import 'package:hr_wazen/shared/owner_chart/summary_card.dart';
 import 'package:hr_wazen/shared/project/main_body.dart';
 import 'package:hr_wazen/shared/project/secondary_appBar.dart';
 import 'package:hr_wazen/shared/shared.dart';
@@ -196,6 +197,8 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
         mainView: Column(
           children: [
             _buildHeaderSection(),
+            if (widget.enumReportsScreens == EnumReportsScreens.sales)
+              _buildSalesSummaryStats(),
             Expanded(child: _buildReportContent()),
           ],
         ),
@@ -251,6 +254,35 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// Static totals row for the Sales report — cash vs credit sales.
+  /// TODO: wire up to real data once the backend exposes these totals.
+  Widget _buildSalesSummaryStats() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
+      child: Row(
+        children: [
+          Expanded(
+            child: buildSummaryCard(
+              title: context.l10n.totalSalesCash,
+              value: '0',
+              color: context.primary,
+              context: context,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: buildSummaryCard(
+              title: context.l10n.totalSalesCredit,
+              value: '0',
+              color: context.primary,
+              context: context,
+            ),
+          ),
+        ],
       ),
     );
   }

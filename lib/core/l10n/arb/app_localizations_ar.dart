@@ -1381,4 +1381,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cannotSelectCurrentCompany => 'لا يمكنك اختيار شركتك الحالية';
+
+  @override
+  String get totalSalesCash => 'إجمالي المبيعات النقدية';
+
+  @override
+  String get totalSalesCredit => 'إجمالي المبيعات الآجلة';
 }

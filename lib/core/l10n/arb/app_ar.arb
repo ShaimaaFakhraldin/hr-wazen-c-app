@@ -495,5 +495,7 @@
   "natureOfPayment": "طبيعة السداد",
   "sortNewestFirst": "من الجديد إلي القديم (الجديد أولاً)",
   "sortOldestFirst": "من القديم إلي الجديد (القديم أولاً)",
-  "cannotSelectCurrentCompany": "لا يمكنك اختيار شركتك الحالية"
+  "cannotSelectCurrentCompany": "لا يمكنك اختيار شركتك الحالية",
+  "totalSalesCash": "إجمالي المبيعات النقدية",
+  "totalSalesCredit": "إجمالي المبيعات الآجلة"
 }

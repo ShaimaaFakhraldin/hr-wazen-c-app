@@ -2823,6 +2823,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can\'t select your current company'**
   String get cannotSelectCurrentCompany;
+
+  /// No description provided for @totalSalesCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sales Cash'**
+  String get totalSalesCash;
+
+  /// No description provided for @totalSalesCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sales Credit'**
+  String get totalSalesCredit;
 }
 
 class _AppLocalizationsDelegate

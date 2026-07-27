@@ -1388,4 +1388,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cannotSelectCurrentCompany =>
       'You can\'t select your current company';
+
+  @override
+  String get totalSalesCash => 'Total Sales Cash';
+
+  @override
+  String get totalSalesCredit => 'Total Sales Credit';
 }
