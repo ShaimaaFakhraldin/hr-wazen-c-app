@@ -323,14 +323,14 @@ class _CreditsWidgetState extends State<CreditsWidget> {
     final accepted = (stats?.data?.acceptedPercent ?? 0).toDouble();
     final pending = (stats?.data?.pendingPercent ?? 0).toDouble();
     final rejected = (stats?.data?.rejectedPercent ?? 0).toDouble();
-    if (accepted == 0 && pending == 0 && rejected == 0) return const Center(child: Text("لا توجد بيانات"));
+    if (accepted == 0 && pending == 0 && rejected == 0) return Center(child: Text(context.l10n.noData));
 
     final maxValue = [accepted, pending, rejected].reduce((a, b) => a > b ? a : b);
     return CircularChart(
       data: [
-        ChartData('مقبولة', accepted == 0 ? 0 : fixSmall(accepted), const Color(0xFF3CBAB3)),
-        ChartData('معلقة', pending == 0 ? 0 : fixSmall(pending), const Color(0xFFFFA726)),
-        ChartData('مرفوضة', rejected == 0 ? 0 : fixSmall(rejected), const Color(0xFFE57373)),
+        ChartData(context.l10n.accepted, accepted == 0 ? 0 : fixSmall(accepted), const Color(0xFF3CBAB3)),
+        ChartData(context.l10n.pending, pending == 0 ? 0 : fixSmall(pending), const Color(0xFFFFA726)),
+        ChartData(context.l10n.rejected, rejected == 0 ? 0 : fixSmall(rejected), const Color(0xFFE57373)),
       ],
       centerText: "${maxValue.toStringAsFixed(0)}%",
       innerRadius: '65%',

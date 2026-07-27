@@ -1363,4 +1363,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noCompanies => 'لا توجد شركات';
+
+  @override
+  String get customer => 'العميل';
+
+  @override
+  String get salesman => 'المندوب';
+
+  @override
+  String get natureOfPayment => 'طبيعة السداد';
+
+  @override
+  String get sortNewestFirst => 'من الجديد إلي القديم (الجديد أولاً)';
+
+  @override
+  String get sortOldestFirst => 'من القديم إلي الجديد (القديم أولاً)';
 }

@@ -109,9 +109,9 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
 
           const Divider(),
           GenericSingleFilter<FilterChooseModel>(title: context.l10n.sortBy,
-            items: const [
-              FilterChooseModel(label: 'From new to old (new first)', id: 0),
-              FilterChooseModel(label: 'From old to new (new old)', id: 1),
+            items: [
+              FilterChooseModel(label: context.l10n.sortNewestFirst, id: 0),
+              FilterChooseModel(label: context.l10n.sortOldestFirst, id: 1),
             ],
             initialValue: sortByFilter,
             onChanged: (value) => setState(() => sortByFilter = value),
@@ -119,7 +119,7 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
           ),
           const Divider(),
           GenericSingleFilter<PaymentMethod>(
-            title: 'Nature of payment',
+            title: context.l10n.natureOfPayment,
             items: filterData.paymentMethod,
             initialValue: selectedPaymentMethod,
             onChanged: (value) => setState(() => selectedPaymentMethod = value),
@@ -132,11 +132,11 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
           const Divider(),
 
           GenericMultiFilter<BranchesModel>(
-            title: 'Branch',
+            title: context.l10n.branches,
             items: filterData.branches,
             initialValues: selectedBranches,
             onChanged: (value) => setState(() => selectedBranches = value),
-            emptyMessage: 'No branches available',
+            emptyMessage: context.l10n.noBranchesAvailable,
             itemBuilder: (branch) => FilterChooseModel(
               label: branch.name,
               id: branch.accountNo,
@@ -145,7 +145,7 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
 
           const Divider(),
           GenericSingleFilter<Customers>(
-            title: 'Customer',
+            title: context.l10n.customer,
             items: filterData.customers,
             initialValue: customers,
             onChanged: (value) => setState(() => customers = value),
@@ -157,7 +157,7 @@ class _SalesFilterPageState extends State<SalesFilterPage> {
 
           const Divider(),
           GenericSingleFilter<Salesmans>(
-            title: 'Salesman',
+            title: context.l10n.salesman,
             items: filterData.salesmans,
             initialValue: salesman,
             onChanged: (value) => setState(() => salesman = value),

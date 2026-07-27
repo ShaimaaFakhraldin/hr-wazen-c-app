@@ -2787,6 +2787,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Companies Found'**
   String get noCompanies;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @salesman.
+  ///
+  /// In en, this message translates to:
+  /// **'Salesman'**
+  String get salesman;
+
+  /// No description provided for @natureOfPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature of Payment'**
+  String get natureOfPayment;
+
+  /// No description provided for @sortNewestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'From new to old (new first)'**
+  String get sortNewestFirst;
+
+  /// No description provided for @sortOldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'From old to new (old first)'**
+  String get sortOldestFirst;
 }
 
 class _AppLocalizationsDelegate

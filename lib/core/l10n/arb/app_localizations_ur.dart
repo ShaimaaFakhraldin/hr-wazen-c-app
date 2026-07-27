@@ -1364,4 +1364,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noCompanies => 'No Companies Found';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get salesman => 'Salesman';
+
+  @override
+  String get natureOfPayment => 'Nature of Payment';
+
+  @override
+  String get sortNewestFirst => 'From new to old (new first)';
+
+  @override
+  String get sortOldestFirst => 'From old to new (old first)';
 }

@@ -489,5 +489,10 @@
   "creditEndingBalance": "رصيد آخر المدة دائن",
   "companies" : "الشركات",
   "changeCompany" : "تغيير الشركة الحالية",
-  "noCompanies" : "لا توجد شركات"
+  "noCompanies" : "لا توجد شركات",
+  "customer": "العميل",
+  "salesman": "المندوب",
+  "natureOfPayment": "طبيعة السداد",
+  "sortNewestFirst": "من الجديد إلي القديم (الجديد أولاً)",
+  "sortOldestFirst": "من القديم إلي الجديد (القديم أولاً)"
 }
