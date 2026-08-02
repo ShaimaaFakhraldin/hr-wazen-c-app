@@ -143,8 +143,13 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
           },
           (data) {
             final items = data.data ?? [];
+            final summary = data.summary != null
+                ? SalesSummaryModel.fromJson(data.summary!)
+                : null;
             if (items.isEmpty) {
-              if (pageKey == 1) emit(const OwnerReportsState.salesEmpty());
+              if (pageKey == 1) {
+                emit(const OwnerReportsState.salesEmpty());
+              }
               return items;
             }
             final displayItems =
@@ -154,6 +159,7 @@ class OwnerReportsCubit extends Cubit<OwnerReportsState> {
                 request.reversed
                     ? data.copyWith(data: data.data?.reversed.toList())
                     : data,
+                summary,
               ),
             );
             return displayItems;

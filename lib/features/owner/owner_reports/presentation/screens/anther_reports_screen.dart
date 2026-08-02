@@ -259,8 +259,17 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
   }
 
   /// Static totals row for the Sales report — cash vs credit sales.
-  /// TODO: wire up to real data once the backend exposes these totals.
   Widget _buildSalesSummaryStats() {
+    final state = context.watch<OwnerReportsCubit>().state;
+    String cashTotal = '0';
+    String deferredTotal = '0';
+    state.maybeWhen(
+      salesLoaded: (_, summary) {
+        cashTotal = summary?.cashTotal ?? '0';
+        deferredTotal = summary?.deferredTotal ?? '0';
+      },
+      orElse: () {},
+    );
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
       child: Row(
@@ -268,7 +277,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
           Expanded(
             child: buildSummaryCard(
               title: context.l10n.totalSalesCash,
-              value: '0',
+              value: cashTotal,
               color: context.primary,
               context: context,
             ),
@@ -277,7 +286,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
           Expanded(
             child: buildSummaryCard(
               title: context.l10n.totalSalesCredit,
-              value: '0',
+              value: deferredTotal,
               color: context.primary,
               context: context,
             ),
@@ -389,7 +398,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
         salesLoading: () => true,
         salesEmpty: () => true,
         salesError: (_) => true,
-        salesLoaded: (_) => true,
+        salesLoaded: (_, __) => true,
         orElse: () => false,
       ),
       listenWhen: (_, curr) => curr.maybeWhen(
@@ -411,7 +420,7 @@ class _AnotherReportsScreenMainState extends State<AnotherReportsScreenMain> {
             emptyMessage: error.message ?? context.l10n.someErrorOccurred,
           ),
           salesEmpty: () => EmptyView(emptyMessage: context.l10n.noSalesFound),
-          salesLoaded: (data) => _buildSalesList(data.data ?? []),
+          salesLoaded: (data, _) => _buildSalesList(data.data ?? []),
           orElse: () => const SizedBox.shrink(),
         );
       },

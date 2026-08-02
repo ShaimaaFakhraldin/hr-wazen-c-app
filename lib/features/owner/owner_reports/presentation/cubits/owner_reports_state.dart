@@ -84,6 +84,7 @@ sealed class OwnerReportsState with _$OwnerReportsState {
 
   const factory OwnerReportsState.salesLoaded(
     PaginatedResponse<List<SalesModel>> data,
+    SalesSummaryModel? salesSummary,
   ) = _SalesLoaded;
 
   const factory OwnerReportsState.salesEmpty() = _SalesEmpty;

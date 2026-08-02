@@ -17,6 +17,7 @@ export './data/models/request_account_balance_model.dart';
 export './data/models/request_account_statement_model.dart';
 export './data/models/request_sales_model.dart';
 export './data/models/sales_model.dart';
+export './data/models/sales_summary_model.dart';
 export './data/remote/endpoints/owner_reports_endpoints.dart';
 export './data/remote/services/owner_reports_service.dart';
 export './data/remote/source/owner_reports_source.dart';

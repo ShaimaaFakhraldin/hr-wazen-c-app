@@ -7,6 +7,7 @@ part 'paginated_response.g.dart';
 abstract class PaginatedResponse<T> with _$PaginatedResponse<T> {
   factory PaginatedResponse({
     T? data,
+    @Default(null) Map<String, dynamic>? summary,
     @Default(1) int currentPage,
     @Default(0) int endIndex,
     @Default(1) int endPage,
